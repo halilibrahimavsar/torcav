@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../../core/extensions/context_extensions.dart';
 
 import '../../../../core/di/injection.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/l10n/task_label_helper.dart';
+import '../../domain/entities/diagnosis_record.dart';
+import '../../domain/entities/diagnosis_report_labels.dart';
+import '../../domain/entities/root_cause_category.dart';
+import '../../domain/services/diagnosis_report_composer.dart';
+import '../extensions/root_cause_labels.dart';
 import '../bloc/diagnostics_bloc.dart';
 import '../bloc/diagnostics_event.dart';
 import '../bloc/diagnostics_state.dart';
@@ -238,16 +246,85 @@ class _ResultBody extends StatelessWidget {
             ),
         ],
         const SizedBox(height: 12),
-        SizedBox(
-          height: 48,
-          child: NeonButton(
-            onPressed: onRerun,
-            label: context.l10n.runAgain,
-            icon: Icons.refresh_rounded,
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: SizedBox(
+                height: 48,
+                child: NeonButton(
+                  onPressed: onRerun,
+                  label: context.l10n.runAgain,
+                  icon: Icons.refresh_rounded,
+                ),
+              ),
+            ),
+            if (state.lastRecord != null) ...[
+              const SizedBox(width: 12),
+              SizedBox(
+                height: 48,
+                child: OutlinedButton.icon(
+                  onPressed: () => _shareDiagnosis(context, state.lastRecord!),
+                  icon: const Icon(Icons.ios_share_rounded, size: 18),
+                  label: Text(
+                    context.l10n.diagShareLabel,
+                    style: GoogleFonts.rajdhani(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
+          ],
         ),
       ],
     );
+  }
+
+  /// Plain text, matching `IspEvidenceComposer`'s reasoning: every support
+  /// channel accepts it and the user can read exactly what leaves the device.
+  Future<void> _shareDiagnosis(
+    BuildContext context,
+    DiagnosisRecord record,
+  ) async {
+    final l10n = context.l10n;
+    final text = const DiagnosisReportComposer().compose(
+      record: record,
+      labels: DiagnosisReportLabels(
+        title: l10n.diagReportTitle,
+        generatedAtLabel: l10n.ispEvidenceGeneratedAt,
+        networkLabel: l10n.diagReportNetwork,
+        primaryCauseLabel: l10n.diagReportPrimaryCause,
+        measurementsHeader: l10n.ispEvidenceSamples,
+        findingsHeader: l10n.evidenceLabel,
+        actionsHeader: l10n.diagReportActions,
+        downloadLabel: l10n.downloadLabel,
+        uploadLabel: l10n.uploadLabel,
+        latencyLabel: l10n.latencyLabel,
+        loadedLatencyLabel: l10n.loadedLatencyLabel,
+        signalLabel: l10n.signalCaps,
+        channelLabel: l10n.channelCaps,
+        dnsLabel: l10n.diagReportDns,
+        disclaimer: l10n.diagReportDisclaimer,
+        causeTitles: {
+          for (final category in RootCauseCategory.values)
+            category: category.title(l10n),
+        },
+        actionLabels: _actionLabels(l10n, record),
+      ),
+    );
+    await SharePlus.instance.share(ShareParams(text: text));
+  }
+
+  Map<String, String> _actionLabels(
+    AppLocalizations l10n,
+    DiagnosisRecord record,
+  ) {
+    final out = <String, String>{};
+    for (final evidence in record.evidence) {
+      for (final action in evidence.actions) {
+        final label = TaskLabelHelper.title(l10n, action.labelKey);
+        if (label != null) out[action.labelKey] = label;
+      }
+    }
+    return out;
   }
 }
 

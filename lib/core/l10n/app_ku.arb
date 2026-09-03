@@ -4935,6 +4935,34 @@
     "@diagLastRunTitle": {
         "description": "Header of the card showing the previously stored diagnosis."
     },
+    "diagReportTitle": "TORCAV — RAPORA TEŞHÎSÊ",
+    "@diagReportTitle": {
+        "description": "Title line of the shareable diagnosis text."
+    },
+    "diagReportNetwork": "Tor",
+    "@diagReportNetwork": {
+        "description": "Field name for the network the diagnosis ran on."
+    },
+    "diagReportPrimaryCause": "Sedema sereke",
+    "@diagReportPrimaryCause": {
+        "description": "Field name for the diagnosed root cause."
+    },
+    "diagReportActions": "Gavên pêşniyarkirî",
+    "@diagReportActions": {
+        "description": "Section header for the suggested steps."
+    },
+    "diagReportDns": "DNS",
+    "@diagReportDns": {
+        "description": "Field name for the DNS resolver measurement."
+    },
+    "diagReportDisclaimer": "Nîşe: bi sepana Torcav, li ser cîhazê û bi Wi-Fi hate pîvandin. Encam li gorî demjimêra rojê û şert û mercên malê diguherin; ji bo pirsgirêkeke domdar, dîtina ku di çend teşhîsan de dubare dibe girîng e.",
+    "@diagReportDisclaimer": {
+        "description": "Closing note of the shareable diagnosis text."
+    },
+    "diagShareLabel": "Teşhîsê parve bike",
+    "@diagShareLabel": {
+        "description": "Button that shares the diagnosis result as text."
+    },
     "diagLastRunAgeMinutes": "{minutes} xl. berê",
     "@diagLastRunAgeMinutes": {
         "description": "Age of the last diagnosis, in minutes.",

@@ -6924,6 +6924,48 @@ abstract class AppLocalizations {
   /// **'LAST DIAGNOSIS'**
   String get diagLastRunTitle;
 
+  /// Title line of the shareable diagnosis text.
+  ///
+  /// In en, this message translates to:
+  /// **'TORCAV — DIAGNOSIS REPORT'**
+  String get diagReportTitle;
+
+  /// Field name for the network the diagnosis ran on.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get diagReportNetwork;
+
+  /// Field name for the diagnosed root cause.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary cause'**
+  String get diagReportPrimaryCause;
+
+  /// Section header for the suggested steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested steps'**
+  String get diagReportActions;
+
+  /// Field name for the DNS resolver measurement.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS'**
+  String get diagReportDns;
+
+  /// Closing note of the shareable diagnosis text.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: measured on-device over Wi-Fi with the Torcav app. Readings vary with time of day and in-home conditions; for a persistent problem, the finding that repeats across several diagnoses is the meaningful one.'**
+  String get diagReportDisclaimer;
+
+  /// Button that shares the diagnosis result as text.
+  ///
+  /// In en, this message translates to:
+  /// **'Share diagnosis'**
+  String get diagShareLabel;
+
   /// Age of the last diagnosis, in minutes.
   ///
   /// In en, this message translates to:

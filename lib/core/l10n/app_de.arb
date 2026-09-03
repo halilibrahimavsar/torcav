@@ -4935,6 +4935,34 @@
     "@diagLastRunTitle": {
         "description": "Header of the card showing the previously stored diagnosis."
     },
+    "diagReportTitle": "TORCAV — DIAGNOSEBERICHT",
+    "@diagReportTitle": {
+        "description": "Title line of the shareable diagnosis text."
+    },
+    "diagReportNetwork": "Netzwerk",
+    "@diagReportNetwork": {
+        "description": "Field name for the network the diagnosis ran on."
+    },
+    "diagReportPrimaryCause": "Hauptursache",
+    "@diagReportPrimaryCause": {
+        "description": "Field name for the diagnosed root cause."
+    },
+    "diagReportActions": "Empfohlene Schritte",
+    "@diagReportActions": {
+        "description": "Section header for the suggested steps."
+    },
+    "diagReportDns": "DNS",
+    "@diagReportDns": {
+        "description": "Field name for the DNS resolver measurement."
+    },
+    "diagReportDisclaimer": "Hinweis: auf dem Gerät über WLAN mit der Torcav-App gemessen. Messwerte schwanken je nach Tageszeit und Bedingungen im Haus; bei einem dauerhaften Problem zählt der Befund, der sich über mehrere Diagnosen wiederholt.",
+    "@diagReportDisclaimer": {
+        "description": "Closing note of the shareable diagnosis text."
+    },
+    "diagShareLabel": "Diagnose teilen",
+    "@diagShareLabel": {
+        "description": "Button that shares the diagnosis result as text."
+    },
     "diagLastRunAgeMinutes": "vor {minutes} Min.",
     "@diagLastRunAgeMinutes": {
         "description": "Age of the last diagnosis, in minutes.",

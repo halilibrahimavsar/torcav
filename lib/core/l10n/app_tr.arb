@@ -4935,6 +4935,34 @@
     "@diagLastRunTitle": {
         "description": "Header of the card showing the previously stored diagnosis."
     },
+    "diagReportTitle": "TORCAV — TEŞHİS RAPORU",
+    "@diagReportTitle": {
+        "description": "Title line of the shareable diagnosis text."
+    },
+    "diagReportNetwork": "Ağ",
+    "@diagReportNetwork": {
+        "description": "Field name for the network the diagnosis ran on."
+    },
+    "diagReportPrimaryCause": "Ana bulgu",
+    "@diagReportPrimaryCause": {
+        "description": "Field name for the diagnosed root cause."
+    },
+    "diagReportActions": "Önerilen adımlar",
+    "@diagReportActions": {
+        "description": "Section header for the suggested steps."
+    },
+    "diagReportDns": "DNS",
+    "@diagReportDns": {
+        "description": "Field name for the DNS resolver measurement."
+    },
+    "diagReportDisclaimer": "Not: Torcav uygulamasıyla, cihaz üzerinde ve Wi-Fi üzerinden ölçüldü. Ölçümler günün saatine ve ev içi koşullara göre değişir; kalıcı bir sorun için birden fazla teşhisin tekrarladığı bulgu anlamlıdır.",
+    "@diagReportDisclaimer": {
+        "description": "Closing note of the shareable diagnosis text."
+    },
+    "diagShareLabel": "Teşhisi paylaş",
+    "@diagShareLabel": {
+        "description": "Button that shares the diagnosis result as text."
+    },
     "diagLastRunAgeMinutes": "{minutes} dk önce",
     "@diagLastRunAgeMinutes": {
         "description": "Age of the last diagnosis, in minutes.",

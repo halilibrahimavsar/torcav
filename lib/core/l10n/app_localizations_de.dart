@@ -3929,6 +3929,28 @@ class AppLocalizationsDe extends AppLocalizations {
   String get diagLastRunTitle => 'LETZTE DIAGNOSE';
 
   @override
+  String get diagReportTitle => 'TORCAV — DIAGNOSEBERICHT';
+
+  @override
+  String get diagReportNetwork => 'Netzwerk';
+
+  @override
+  String get diagReportPrimaryCause => 'Hauptursache';
+
+  @override
+  String get diagReportActions => 'Empfohlene Schritte';
+
+  @override
+  String get diagReportDns => 'DNS';
+
+  @override
+  String get diagReportDisclaimer =>
+      'Hinweis: auf dem Gerät über WLAN mit der Torcav-App gemessen. Messwerte schwanken je nach Tageszeit und Bedingungen im Haus; bei einem dauerhaften Problem zählt der Befund, der sich über mehrere Diagnosen wiederholt.';
+
+  @override
+  String get diagShareLabel => 'Diagnose teilen';
+
+  @override
   String diagLastRunAgeMinutes(int minutes) {
     return 'vor $minutes Min.';
   }

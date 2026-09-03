@@ -3928,6 +3928,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get diagLastRunTitle => 'SON TEŞHİS';
 
   @override
+  String get diagReportTitle => 'TORCAV — TEŞHİS RAPORU';
+
+  @override
+  String get diagReportNetwork => 'Ağ';
+
+  @override
+  String get diagReportPrimaryCause => 'Ana bulgu';
+
+  @override
+  String get diagReportActions => 'Önerilen adımlar';
+
+  @override
+  String get diagReportDns => 'DNS';
+
+  @override
+  String get diagReportDisclaimer =>
+      'Not: Torcav uygulamasıyla, cihaz üzerinde ve Wi-Fi üzerinden ölçüldü. Ölçümler günün saatine ve ev içi koşullara göre değişir; kalıcı bir sorun için birden fazla teşhisin tekrarladığı bulgu anlamlıdır.';
+
+  @override
+  String get diagShareLabel => 'Teşhisi paylaş';
+
+  @override
   String diagLastRunAgeMinutes(int minutes) {
     return '$minutes dk önce';
   }

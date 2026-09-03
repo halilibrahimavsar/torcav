@@ -3921,6 +3921,28 @@ class AppLocalizationsKu extends AppLocalizations {
   String get diagLastRunTitle => 'TEŞHÎSA DAWÎ';
 
   @override
+  String get diagReportTitle => 'TORCAV — RAPORA TEŞHÎSÊ';
+
+  @override
+  String get diagReportNetwork => 'Tor';
+
+  @override
+  String get diagReportPrimaryCause => 'Sedema sereke';
+
+  @override
+  String get diagReportActions => 'Gavên pêşniyarkirî';
+
+  @override
+  String get diagReportDns => 'DNS';
+
+  @override
+  String get diagReportDisclaimer =>
+      'Nîşe: bi sepana Torcav, li ser cîhazê û bi Wi-Fi hate pîvandin. Encam li gorî demjimêra rojê û şert û mercên malê diguherin; ji bo pirsgirêkeke domdar, dîtina ku di çend teşhîsan de dubare dibe girîng e.';
+
+  @override
+  String get diagShareLabel => 'Teşhîsê parve bike';
+
+  @override
   String diagLastRunAgeMinutes(int minutes) {
     return '$minutes xl. berê';
   }
