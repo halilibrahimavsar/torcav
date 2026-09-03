@@ -107,6 +107,10 @@ class PerformanceBloc extends Bloc<PerformanceEvent, PerformanceState> {
   void _onProgress(_ProgressUpdated event, Emitter<PerformanceState> emit) {
     if (event.progress.phase == SpeedTestPhase.done) {
       emit(PerformanceSuccess(event.progress));
+      // Every measured field is persisted. Dropping packetLoss or
+      // loadedLatencyMs here would store zeros, and bufferbloat is derived
+      // downstream as `loadedLatencyMs - latencyMs` — a zero makes it read as
+      // a negative induced latency, i.e. permanently healthy.
       _history.save(
         SpeedTestResult(
           recordedAt: DateTime.now(),
@@ -114,6 +118,8 @@ class PerformanceBloc extends Bloc<PerformanceEvent, PerformanceState> {
           jitterMs: event.progress.jitterMs,
           downloadMbps: event.progress.downloadMbps,
           uploadMbps: event.progress.uploadMbps,
+          packetLoss: event.progress.packetLoss,
+          loadedLatencyMs: event.progress.loadedLatencyMs,
         ),
       );
     } else {

@@ -97,6 +97,8 @@ void main() {
               jitterMs: 3,
               downloadMbps: 200,
               uploadMbps: 40,
+              packetLoss: 1.5,
+              loadedLatencyMs: 95,
             ),
           ]),
         );
@@ -112,6 +114,11 @@ void main() {
         expect(saved.jitterMs, 3);
         expect(saved.downloadMbps, 200);
         expect(saved.uploadMbps, 40);
+        // Both were measured but not persisted before. Bufferbloat is derived
+        // downstream as loadedLatencyMs - latencyMs, so a stored zero reads as
+        // a negative induced latency and hides the problem for good.
+        expect(saved.packetLoss, 1.5);
+        expect(saved.loadedLatencyMs, 95);
       },
     );
 
