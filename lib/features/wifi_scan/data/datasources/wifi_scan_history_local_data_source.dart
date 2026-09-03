@@ -41,7 +41,7 @@ class WifiScanHistoryLocalDataSourceImpl
         'band_stats_json': jsonEncode(
           snapshot.bandStats.map(_bandStatToJson).toList(),
         ),
-      }, conflictAlgorithm: ConflictAlgorithm.replace,);
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
 
       await txn.delete(
         'wifi_observations',
@@ -211,7 +211,8 @@ class WifiScanHistoryLocalDataSourceImpl
               frequency: entry['frequency'] as int? ?? 0,
               networkCount: entry['networkCount'] as int? ?? 0,
               avgSignalDbm: entry['avgSignalDbm'] as int? ?? 0,
-              congestionScore: (entry['congestionScore'] as num? ?? 0).toDouble(),
+              congestionScore:
+                  (entry['congestionScore'] as num? ?? 0).toDouble(),
               recommendation: entry['recommendation'] as String? ?? '',
             ),
           )

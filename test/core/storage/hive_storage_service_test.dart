@@ -54,10 +54,7 @@ void main() {
 
   group('encrypted box', () {
     setUp(() async {
-      await Hive.openBox(
-        _boxName,
-        encryptionCipher: HiveAesCipher(_key(1)),
-      );
+      await Hive.openBox(_boxName, encryptionCipher: HiveAesCipher(_key(1)));
     });
 
     test('values round-trip', () async {
@@ -77,7 +74,10 @@ void main() {
 
       // A stored int read as String must not crash the caller — this guard is
       // what keeps a schema change from bricking startup.
-      expect(service.get<String>('count', defaultValue: 'fallback'), 'fallback');
+      expect(
+        service.get<String>('count', defaultValue: 'fallback'),
+        'fallback',
+      );
     });
 
     test('delete removes a single key, clearAll empties the box', () async {
@@ -153,48 +153,53 @@ void main() {
       expect(reopened.get('ssid'), 'HomeNet');
     });
 
-    test('a wrong key loses the canary, which is the signal to recreate', () async {
-      final box = await Hive.openBox(
-        _boxName,
-        encryptionCipher: HiveAesCipher(_key(1)),
-      );
-      await box.put('__torcav_cipher_canary', 'ok');
-      await service.save('ssid', 'HomeNet');
-      await Hive.close();
+    test(
+      'a wrong key loses the canary, which is the signal to recreate',
+      () async {
+        final box = await Hive.openBox(
+          _boxName,
+          encryptionCipher: HiveAesCipher(_key(1)),
+        );
+        await box.put('__torcav_cipher_canary', 'ok');
+        await service.save('ssid', 'HomeNet');
+        await Hive.close();
 
-      Hive.init(dir.path);
-      final reopened = await Hive.openBox(
-        _boxName,
-        encryptionCipher: HiveAesCipher(_key(2)),
-      );
+        Hive.init(dir.path);
+        final reopened = await Hive.openBox(
+          _boxName,
+          encryptionCipher: HiveAesCipher(_key(2)),
+        );
 
-      // No canary and no readable data.
-      expect(reopened.get('__torcav_cipher_canary'), isNull);
-      expect(reopened.isEmpty, isTrue);
-    });
+        // No canary and no readable data.
+        expect(reopened.get('__torcav_cipher_canary'), isNull);
+        expect(reopened.isEmpty, isTrue);
+      },
+    );
 
     // Why `init` measures the file before opening: Hive truncates it during
     // its own "recovery", so a size check afterwards always reports empty and
     // the mismatch would be invisible.
-    test('Hive truncates the file while recovering, so size must be read first',
-        () async {
-      final box = await Hive.openBox(
-        _boxName,
-        encryptionCipher: HiveAesCipher(_key(1)),
-      );
-      await box.put('ssid', 'HomeNet');
-      await Hive.close();
+    test(
+      'Hive truncates the file while recovering, so size must be read first',
+      () async {
+        final box = await Hive.openBox(
+          _boxName,
+          encryptionCipher: HiveAesCipher(_key(1)),
+        );
+        await box.put('ssid', 'HomeNet');
+        await Hive.close();
 
-      final file = File('${dir.path}/$_boxName.hive');
-      // Measured: an untouched box is 0 bytes, the canary alone 64, one
-      // further record 110.
-      final sizeBeforeOpen = file.lengthSync();
-      expect(sizeBeforeOpen, greaterThan(0));
+        final file = File('${dir.path}/$_boxName.hive');
+        // Measured: an untouched box is 0 bytes, the canary alone 64, one
+        // further record 110.
+        final sizeBeforeOpen = file.lengthSync();
+        expect(sizeBeforeOpen, greaterThan(0));
 
-      Hive.init(dir.path);
-      await Hive.openBox(_boxName, encryptionCipher: HiveAesCipher(_key(2)));
+        Hive.init(dir.path);
+        await Hive.openBox(_boxName, encryptionCipher: HiveAesCipher(_key(2)));
 
-      expect(file.lengthSync(), 0);
-    });
+        expect(file.lengthSync(), 0);
+      },
+    );
   });
 }

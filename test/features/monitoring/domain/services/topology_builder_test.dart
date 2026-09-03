@@ -151,10 +151,11 @@ void main() {
         connectedBssid: null,
       );
 
-      final labels = topology.nodes
-          .where((n) => n.id.startsWith('device_'))
-          .map((n) => n.label)
-          .toSet();
+      final labels =
+          topology.nodes
+              .where((n) => n.id.startsWith('device_'))
+              .map((n) => n.label)
+              .toSet();
       expect(labels, containsAll(['NAS', '192.168.1.43']));
     });
 
@@ -179,9 +180,7 @@ void main() {
       test('classifies iphone hostname as mobile', () {
         final topology = builder.build(
           wifiNetworks: const [],
-          lanDevices: [
-            buildNetworkDevice(hostName: 'Alice-iPhone'),
-          ],
+          lanDevices: [buildNetworkDevice(hostName: 'Alice-iPhone')],
           currentIp: null,
           gatewayIp: '192.168.1.1',
           connectedSsid: null,

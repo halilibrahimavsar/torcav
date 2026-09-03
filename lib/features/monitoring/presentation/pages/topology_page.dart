@@ -553,21 +553,21 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                           topology.edges.length,
                         ),
                         child: ExcludeSemantics(
-                        child: CustomPaint(
-                        size: size,
-                        painter: TopologyGraphPainter(
-                          topology: topology,
-                          nodePositions: _currentPositions,
-                          selectedNodeId: _selectedNodeId,
-                          searchQuery: _searchQuery,
-                          filterType: _filterType,
-                          pulseValue: _pulseController.value,
-                          showTraffic: _showTraffic,
-                          flowSpeed: _flowSpeed,
-                          isScanning: _isScanning,
-                          colorScheme: Theme.of(context).colorScheme,
-                        ),
-                        ),
+                          child: CustomPaint(
+                            size: size,
+                            painter: TopologyGraphPainter(
+                              topology: topology,
+                              nodePositions: _currentPositions,
+                              selectedNodeId: _selectedNodeId,
+                              searchQuery: _searchQuery,
+                              filterType: _filterType,
+                              pulseValue: _pulseController.value,
+                              showTraffic: _showTraffic,
+                              flowSpeed: _flowSpeed,
+                              isScanning: _isScanning,
+                              colorScheme: Theme.of(context).colorScheme,
+                            ),
+                          ),
                         ),
                       );
                     },

@@ -51,7 +51,10 @@ class MonitoringRepositoryImpl implements MonitoringRepository {
           return Right(network);
         } else {
           return const Left(
-            ScanFailure('Network not found', messageKey: 'failureNetworkNotFound'),
+            ScanFailure(
+              'Network not found',
+              messageKey: 'failureNetworkNotFound',
+            ),
           );
         }
       });

@@ -52,7 +52,8 @@ void main() {
     test('unavailable: canary lookup fails (device offline)', () async {
       final usecase = DnsSecurityUseCase.withLookup(
         // null = the lookup itself could not run.
-        (host) async => host.startsWith('this-should-nxdomain') ? _nxdomain : null,
+        (host) async =>
+            host.startsWith('this-should-nxdomain') ? _nxdomain : null,
       );
 
       final result = await usecase.check();

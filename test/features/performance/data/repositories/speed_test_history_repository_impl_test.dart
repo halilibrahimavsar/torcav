@@ -54,28 +54,29 @@ void main() {
     double ul = 30,
     double loss = 0,
     double loadedLatency = 14,
-  }) =>
-      SpeedTestResult(
-        recordedAt: at ?? DateTime(2026, 5, 25, 12),
-        latencyMs: latency,
-        jitterMs: jitter,
-        downloadMbps: dl,
-        uploadMbps: ul,
-        packetLoss: loss,
-        loadedLatencyMs: loadedLatency,
-      );
+  }) => SpeedTestResult(
+    recordedAt: at ?? DateTime(2026, 5, 25, 12),
+    latencyMs: latency,
+    jitterMs: jitter,
+    downloadMbps: dl,
+    uploadMbps: ul,
+    packetLoss: loss,
+    loadedLatencyMs: loadedLatency,
+  );
 
   group('SpeedTestHistoryRepositoryImpl', () {
     test('save inserts a row with all fields', () async {
-      await repo.save(sample(
-        at: DateTime.utc(2026, 1, 2, 3, 4, 5),
-        latency: 20,
-        jitter: 3,
-        dl: 250,
-        ul: 50,
-        loss: 1.5,
-        loadedLatency: 35,
-      ),);
+      await repo.save(
+        sample(
+          at: DateTime.utc(2026, 1, 2, 3, 4, 5),
+          latency: 20,
+          jitter: 3,
+          dl: 250,
+          ul: 50,
+          loss: 1.5,
+          loadedLatency: 35,
+        ),
+      );
 
       final rows = await db.query('speed_test_results');
       expect(rows, hasLength(1));

@@ -47,9 +47,9 @@ void main() {
   test('start forwards the tick interval in milliseconds', () async {
     stubChannel(reply: true);
 
-    final ok = await BackgroundMonitorImpl.forPlatform(() => true).start(
-      tickInterval: const Duration(minutes: 45),
-    );
+    final ok = await BackgroundMonitorImpl.forPlatform(
+      () => true,
+    ).start(tickInterval: const Duration(minutes: 45));
 
     expect(ok, isTrue);
     expect(calls.single.method, 'start');
@@ -62,8 +62,7 @@ void main() {
 
     await BackgroundMonitorImpl.forPlatform(() => true).start();
 
-    final strings =
-        (calls.single.arguments as Map)['strings'] as Map;
+    final strings = (calls.single.arguments as Map)['strings'] as Map;
     // The worker reads these from prefs; a missing key means a notification
     // with an empty title fires while the app is closed.
     expect(
@@ -95,34 +94,46 @@ void main() {
     expect(strings['envChangedBody'], contains('{to}'));
   });
 
-  test('the strings follow the in-app language, not the device locale', () async {
-    stubChannel(reply: true);
-    when(() => localeCubit.state).thenReturn(const Locale('tr'));
+  test(
+    'the strings follow the in-app language, not the device locale',
+    () async {
+      stubChannel(reply: true);
+      when(() => localeCubit.state).thenReturn(const Locale('tr'));
 
-    await BackgroundMonitorImpl.forPlatform(() => true).start();
+      await BackgroundMonitorImpl.forPlatform(() => true).start();
 
-    final strings = (calls.single.arguments as Map)['strings'] as Map;
-    final tr = lookupAppLocalizations(const Locale('tr'));
-    expect(strings['channelName'], tr.monitorChannelName);
-  });
+      final strings = (calls.single.arguments as Map)['strings'] as Map;
+      final tr = lookupAppLocalizations(const Locale('tr'));
+      expect(strings['channelName'], tr.monitorChannelName);
+    },
+  );
 
   test('a platform error is reported as false, not thrown', () async {
     stubChannel(error: PlatformException(code: 'ERR'));
 
-    expect(await BackgroundMonitorImpl.forPlatform(() => true).start(), isFalse);
+    expect(
+      await BackgroundMonitorImpl.forPlatform(() => true).start(),
+      isFalse,
+    );
     expect(await BackgroundMonitorImpl.forPlatform(() => true).stop(), isFalse);
   });
 
   test('a missing plugin is reported as false, not thrown', () async {
     stubChannel(error: MissingPluginException('no impl'));
 
-    expect(await BackgroundMonitorImpl.forPlatform(() => true).start(), isFalse);
+    expect(
+      await BackgroundMonitorImpl.forPlatform(() => true).start(),
+      isFalse,
+    );
   });
 
   test('a null reply is treated as failure', () async {
     stubChannel();
 
-    expect(await BackgroundMonitorImpl.forPlatform(() => true).start(), isFalse);
+    expect(
+      await BackgroundMonitorImpl.forPlatform(() => true).start(),
+      isFalse,
+    );
   });
 
   test('stop is a single idempotent call', () async {
@@ -133,13 +144,16 @@ void main() {
     expect(calls.map((c) => c.method), ['stop', 'stop']);
   });
 
-  test('an unsupported platform is refused without touching the channel', () async {
-    stubChannel(reply: true);
+  test(
+    'an unsupported platform is refused without touching the channel',
+    () async {
+      stubChannel(reply: true);
 
-    final monitor = BackgroundMonitorImpl.forPlatform(() => false);
+      final monitor = BackgroundMonitorImpl.forPlatform(() => false);
 
-    expect(await monitor.start(), isFalse);
-    expect(await monitor.stop(), isFalse);
-    expect(calls, isEmpty);
-  });
+      expect(await monitor.start(), isFalse);
+      expect(await monitor.stop(), isFalse);
+      expect(calls, isEmpty);
+    },
+  );
 }

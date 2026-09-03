@@ -64,17 +64,15 @@ class ImageWatermarkService {
       ],
     );
 
-    final titlePainter =
-        TextPainter(
-          text: TextSpan(text: titleText, style: titleStyle),
-          textDirection: TextDirection.ltr,
-        )..layout(maxWidth: width * 0.9);
+    final titlePainter = TextPainter(
+      text: TextSpan(text: titleText, style: titleStyle),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: width * 0.9);
 
-    final subtitlePainter =
-        TextPainter(
-          text: TextSpan(text: subtitleText, style: subtitleStyle),
-          textDirection: TextDirection.ltr,
-        )..layout(maxWidth: width * 0.9);
+    final subtitlePainter = TextPainter(
+      text: TextSpan(text: subtitleText, style: subtitleStyle),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: width * 0.9);
 
     final marginX = width * 0.05;
     final marginY = height * 0.05;
@@ -102,11 +100,10 @@ class ImageWatermarkService {
       ],
     );
 
-    final logoPainter =
-        TextPainter(
-          text: TextSpan(text: 'TORCAV', style: logoStyle),
-          textDirection: TextDirection.ltr,
-        )..layout(maxWidth: width * 0.4);
+    final logoPainter = TextPainter(
+      text: TextSpan(text: 'TORCAV', style: logoStyle),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: width * 0.4);
 
     final logoX = width - marginX - logoPainter.width;
     final logoY = height - marginY - logoPainter.height;

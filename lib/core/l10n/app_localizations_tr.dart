@@ -1835,6 +1835,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Android, Wi-Fi ağlarını taramak için Konum izni gerektirir. Sinyal ısı haritalarını göstermek için aktivite sensörlerini de kullanıyoruz. Tüm veriler cihazınızda kalır ve asla yüklenmez. Konumunuz yalnızca yakındaki Wi-Fi sinyallerini okumak için kullanılır.';
 
   @override
+  String get onboardingLocationEnable => 'Konum iznini etkinleştir';
+
+  @override
+  String get onboardingLocationGranted => 'Konum izni verildi';
+
+  @override
+  String get onboardingAcceptAllHint =>
+      'Devam etmek için lütfen yukarıdaki tüm şartları onaylayın';
+
+  @override
   String get onboardingNotificationsTitle => 'GÜVENLİK UYARILARI';
 
   @override

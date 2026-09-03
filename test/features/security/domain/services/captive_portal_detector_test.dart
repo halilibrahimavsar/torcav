@@ -36,12 +36,15 @@ void main() {
     expect(result.event!.evidence, contains('302'));
   });
 
-  test('the SSID is unquoted and the BSSID upper-cased for the event', () async {
-    final result = await detector(() async => 200).check();
+  test(
+    'the SSID is unquoted and the BSSID upper-cased for the event',
+    () async {
+      final result = await detector(() async => 200).check();
 
-    expect(result.event!.ssid, 'CafeNet');
-    expect(result.event!.bssid, 'AA:BB:CC:DD:EE:FF');
-  });
+      expect(result.event!.ssid, 'CafeNet');
+      expect(result.event!.bssid, 'AA:BB:CC:DD:EE:FF');
+    },
+  );
 
   // The distinction the three-state result exists for: a probe that could not
   // run tells us nothing, and must not be reported as "no portal".
@@ -53,7 +56,8 @@ void main() {
   });
 
   test('a throwing probe is unknown, not clean', () async {
-    final result = await detector(() async => throw Exception('offline')).check();
+    final result =
+        await detector(() async => throw Exception('offline')).check();
 
     expect(result.status, CaptivePortalStatus.unknown);
   });

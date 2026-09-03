@@ -182,16 +182,22 @@ class TorcavApp extends StatelessWidget {
                   // Global Layout Configuration
                   builder: (context, child) {
                     final theme = Theme.of(context);
+                    final isDark = theme.brightness == Brightness.dark;
                     final topPadding = MediaQuery.of(context).viewPadding.top;
+                    final overlayBg =
+                        isDark ? const Color(0xFF040506) : AppColors.lightBg;
 
                     return AnnotatedRegion<SystemUiOverlayStyle>(
-                      value: const SystemUiOverlayStyle(
+                      value: SystemUiOverlayStyle(
                         statusBarColor: Colors.transparent,
-                        statusBarIconBrightness: Brightness.light,
-                        systemNavigationBarColor: Color(
-                          0xFF040506,
-                        ), // AppColors.deepBlack
-                        systemNavigationBarIconBrightness: Brightness.light,
+                        statusBarIconBrightness:
+                            isDark ? Brightness.light : Brightness.dark,
+                        systemNavigationBarColor:
+                            isDark
+                                ? AppColors.deepBlack
+                                : AppColors.lightSurface,
+                        systemNavigationBarIconBrightness:
+                            isDark ? Brightness.light : Brightness.dark,
                       ),
                       child: CyberGridBackground(
                         color:
@@ -234,12 +240,8 @@ class TorcavApp extends StatelessWidget {
                                           begin: Alignment.topCenter,
                                           end: Alignment.bottomCenter,
                                           colors: [
-                                            const Color(
-                                              0xFF040506,
-                                            ).withValues(alpha: 0.85),
-                                            const Color(
-                                              0xFF040506,
-                                            ).withValues(alpha: 0.2),
+                                            overlayBg.withValues(alpha: 0.85),
+                                            overlayBg.withValues(alpha: 0.2),
                                           ],
                                         ),
                                       ),

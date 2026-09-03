@@ -94,18 +94,20 @@ void main() {
     );
   });
 
-  test('setPlanSpeed persists and the settings stream triggers a reload',
-      () async {
-    history.results = [_result(45)];
-    await cubit.load();
-    expect(cubit.state, isA<PlanComparisonNoPlan>());
+  test(
+    'setPlanSpeed persists and the settings stream triggers a reload',
+    () async {
+      history.results = [_result(45)];
+      await cubit.load();
+      expect(cubit.state, isA<PlanComparisonNoPlan>());
 
-    cubit.setPlanSpeed(100);
-    await Future<void>.delayed(Duration.zero);
+      cubit.setPlanSpeed(100);
+      await Future<void>.delayed(Duration.zero);
 
-    expect(settings.settings.planDownloadMbps, 100);
-    expect(cubit.state, isA<PlanComparisonLoaded>());
-  });
+      expect(settings.settings.planDownloadMbps, 100);
+      expect(cubit.state, isA<PlanComparisonLoaded>());
+    },
+  );
 
   test('a new speed test in history triggers a reload', () async {
     settings.settings = const AppSettings(planDownloadMbps: 100);

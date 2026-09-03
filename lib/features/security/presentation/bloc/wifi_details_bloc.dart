@@ -86,9 +86,8 @@ class WifiDetailsBloc extends Bloc<WifiDetailsEvent, WifiDetailsState> {
 
     assessmentResult.fold(
       (failure) => emit(WifiDetailsInitial()), // Or error
-      (assessment) => emit(
-        WifiDetailsLoaded(assessment: assessment, isTrusted: isTrusted),
-      ),
+      (assessment) =>
+          emit(WifiDetailsLoaded(assessment: assessment, isTrusted: isTrusted)),
     );
   }
 

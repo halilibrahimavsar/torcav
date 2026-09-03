@@ -10,7 +10,8 @@ import 'package:torcav/features/security/presentation/bloc/notification/notifica
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/widget_pump.dart';
 
-class _MockNotificationBloc extends MockBloc<NotificationEvent, NotificationState>
+class _MockNotificationBloc
+    extends MockBloc<NotificationEvent, NotificationState>
     implements NotificationBloc {}
 
 class _FakeNotificationEvent extends Fake implements NotificationEvent {}
@@ -48,9 +49,9 @@ void main() {
   });
 
   testWidgets('renders empty-state when no notifications', (tester) async {
-    when(() => bloc.state).thenReturn(
-      const NotificationLoaded(notifications: [], unreadCount: 0),
-    );
+    when(
+      () => bloc.state,
+    ).thenReturn(const NotificationLoaded(notifications: [], unreadCount: 0));
 
     await pumpSheet(tester);
     await tester.pump();
@@ -95,8 +96,9 @@ void main() {
     verify(() => bloc.add(any(that: isA<ClearAllNotifications>()))).called(1);
   });
 
-  testWidgets('tapping "Mark all read" dispatches MarkAllNotificationsAsRead',
-      (tester) async {
+  testWidgets('tapping "Mark all read" dispatches MarkAllNotificationsAsRead', (
+    tester,
+  ) async {
     when(() => bloc.state).thenReturn(
       NotificationLoaded(
         notifications: [buildSecurityEvent(id: 1)],
@@ -110,7 +112,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.done_all_rounded));
     await tester.pump();
 
-    verify(() => bloc.add(any(that: isA<MarkAllNotificationsAsRead>())))
-        .called(1);
+    verify(
+      () => bloc.add(any(that: isA<MarkAllNotificationsAsRead>())),
+    ).called(1);
   });
 }

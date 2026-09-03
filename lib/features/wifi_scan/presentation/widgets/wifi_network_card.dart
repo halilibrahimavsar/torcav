@@ -216,10 +216,9 @@ class WifiNetworkCard extends StatelessWidget {
                   ),
                 if (network.estimatedMaxThroughputMbps != null)
                   _MiniTechTag(
-                    label:
-                        l10n.throughputLabel(
-                          network.estimatedMaxThroughputMbps!.round(),
-                        ),
+                    label: l10n.throughputLabel(
+                      network.estimatedMaxThroughputMbps!.round(),
+                    ),
                     icon: Icons.bolt_rounded,
                     color: AppColors.neonGreen,
                   ),

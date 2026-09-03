@@ -371,7 +371,16 @@ class DashboardPage extends StatelessWidget {
                       ),
                     ),
                   ] else if (state is DashboardFailure)
-                    Center(child: Text(state.failure.message)),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 32,
+                      ),
+                      child: NeonErrorCard(
+                        message: state.failure.message,
+                        onRetry: () => context.read<DashboardCubit>().load(),
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -637,7 +646,10 @@ class _ConnectionDetailSheet extends StatelessWidget {
   final DashboardSuccess state;
   final VoidCallback onTapContext;
 
-  const _ConnectionDetailSheet({required this.state, required this.onTapContext});
+  const _ConnectionDetailSheet({
+    required this.state,
+    required this.onTapContext,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -689,9 +701,7 @@ class _ConnectionDetailSheet extends StatelessWidget {
       decoration: BoxDecoration(
         color: scheme.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border(
-          top: BorderSide(color: accent.withValues(alpha: 0.25)),
-        ),
+        border: Border(top: BorderSide(color: accent.withValues(alpha: 0.25))),
       ),
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewPadding.bottom,

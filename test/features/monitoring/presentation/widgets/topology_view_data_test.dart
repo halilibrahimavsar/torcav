@@ -60,10 +60,8 @@ void main() {
 
       final positions = TopologyViewData.calculatePositions(topology, size);
       final innerRadius = (positions['ap']! - const Offset(400, 300)).distance;
-      final outerRadius1 =
-          (positions['d1']! - const Offset(400, 300)).distance;
-      final outerRadius2 =
-          (positions['d2']! - const Offset(400, 300)).distance;
+      final outerRadius1 = (positions['d1']! - const Offset(400, 300)).distance;
+      final outerRadius2 = (positions['d2']! - const Offset(400, 300)).distance;
 
       expect(innerRadius, lessThan(outerRadius1));
       expect(outerRadius1, closeTo(outerRadius2, 0.1));
@@ -81,9 +79,10 @@ void main() {
       );
 
       final positions = TopologyViewData.calculatePositions(topology, size);
-      final radii = positions.values
-          .map((o) => (o - const Offset(400, 300)).distance)
-          .toList();
+      final radii =
+          positions.values
+              .map((o) => (o - const Offset(400, 300)).distance)
+              .toList();
       expect(radii[0], closeTo(radii[1], 0.1));
       expect(radii[1], closeTo(radii[2], 0.1));
     });
@@ -99,9 +98,7 @@ void main() {
     });
 
     test('gateway flag wins over type', () {
-      final node = buildTopologyNode(
-        isGateway: true,
-      );
+      final node = buildTopologyNode(isGateway: true);
       expect(
         TopologyViewData.visualKindFor(node),
         TopologyNodeVisualKind.gateway,
@@ -133,9 +130,7 @@ void main() {
         30,
       );
       expect(
-        TopologyViewData.nodeRadius(
-          buildTopologyNode(isCurrentDevice: true),
-        ),
+        TopologyViewData.nodeRadius(buildTopologyNode(isCurrentDevice: true)),
         30,
       );
       expect(
@@ -157,9 +152,7 @@ void main() {
 
     test('returns Icons.computer for the current device', () {
       expect(
-        TopologyViewData.materialIcon(
-          buildTopologyNode(isCurrentDevice: true),
-        ),
+        TopologyViewData.materialIcon(buildTopologyNode(isCurrentDevice: true)),
         Icons.computer,
       );
     });

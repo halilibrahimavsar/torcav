@@ -92,11 +92,7 @@ void main() {
   testWidgets('missing diagnosis falls back to healthy verdict', (
     tester,
   ) async {
-    await pumpAppWidget(
-      tester,
-      _hero(),
-      surfaceSize: const Size(800, 900),
-    );
+    await pumpAppWidget(tester, _hero(), surfaceSize: const Size(800, 900));
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('NETWORK HEALTHY'), findsOneWidget);

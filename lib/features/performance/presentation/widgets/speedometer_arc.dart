@@ -133,6 +133,14 @@ class _SpeedometerArcState extends State<SpeedometerArc>
                               phase: widget.phase,
                               dlColor: dlColor,
                               ulColor: ulColor,
+                              isDark:
+                                  Theme.of(context).brightness ==
+                                  Brightness.dark,
+                              trackBaseColor:
+                                  Theme.of(context).brightness ==
+                                          Brightness.dark
+                                      ? Colors.white
+                                      : scheme.onSurface,
                             ),
                           );
                         },
@@ -160,6 +168,8 @@ class _SpeedometerArcState extends State<SpeedometerArc>
     final isIdle = widget.phase == SpeedTestPhase.idle;
     final isUpload = widget.phase == SpeedTestPhase.upload;
     final isDone = widget.phase == SpeedTestPhase.done;
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final centerValue = isUpload ? ul : dl;
     final centerColor = isUpload ? ulColor : dlColor;
@@ -197,7 +207,7 @@ class _SpeedometerArcState extends State<SpeedometerArc>
           style: GoogleFonts.orbitron(
             fontSize: 56,
             fontWeight: FontWeight.w900,
-            color: Colors.white,
+            color: isDark ? Colors.white : scheme.onSurface,
           ),
           glowColor: centerColor,
           glowRadius: 6,
@@ -219,7 +229,10 @@ class _SpeedometerArcState extends State<SpeedometerArc>
             context.l10n.tapToStop,
             style: GoogleFonts.orbitron(
               fontSize: 9,
-              color: Colors.white.withValues(alpha: 0.35),
+              color:
+                  isDark
+                      ? Colors.white.withValues(alpha: 0.35)
+                      : scheme.onSurfaceVariant,
               letterSpacing: 2,
             ),
           ),
@@ -229,6 +242,9 @@ class _SpeedometerArcState extends State<SpeedometerArc>
   }
 
   Widget _buildMiniStats(double dl, double ul, Color dlColor, Color ulColor) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -237,7 +253,10 @@ class _SpeedometerArcState extends State<SpeedometerArc>
           height: 24,
           width: 1,
           margin: const EdgeInsets.symmetric(horizontal: 16),
-          color: Colors.white.withValues(alpha: 0.1),
+          color:
+              isDark
+                  ? Colors.white.withValues(alpha: 0.1)
+                  : scheme.outlineVariant,
         ),
         _miniStatItem('UL', ul.toStringAsFixed(1), ulColor),
       ],
@@ -276,6 +295,8 @@ class _SpeedometerPainter extends CustomPainter {
   final SpeedTestPhase phase;
   final Color dlColor;
   final Color ulColor;
+  final bool isDark;
+  final Color trackBaseColor;
 
   _SpeedometerPainter({
     required this.download,
@@ -285,6 +306,8 @@ class _SpeedometerPainter extends CustomPainter {
     required this.phase,
     required this.dlColor,
     required this.ulColor,
+    required this.isDark,
+    required this.trackBaseColor,
   });
 
   @override
@@ -300,7 +323,7 @@ class _SpeedometerPainter extends CustomPainter {
     // ── Outer Track Base ──
     final trackPaint =
         Paint()
-          ..color = Colors.white.withValues(alpha: 0.05)
+          ..color = trackBaseColor.withValues(alpha: isDark ? 0.05 : 0.15)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 16
           ..strokeCap = StrokeCap.round;
@@ -329,7 +352,7 @@ class _SpeedometerPainter extends CustomPainter {
     // ── Inner Track (Upload) ──
     final innerTrackPaint =
         Paint()
-          ..color = Colors.white.withValues(alpha: 0.03)
+          ..color = trackBaseColor.withValues(alpha: isDark ? 0.03 : 0.08)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 6
           ..strokeCap = StrokeCap.round;
@@ -490,7 +513,9 @@ class _SpeedometerPainter extends CustomPainter {
         p1,
         p2,
         tickPaint
-          ..color = Colors.white.withValues(alpha: opacity)
+          ..color = trackBaseColor.withValues(
+            alpha: isDark ? opacity : opacity * 1.5,
+          )
           ..strokeWidth = isMajor ? 2 : 1,
       );
     }

@@ -56,11 +56,16 @@ void main() {
 
       for (final key in _allKeys) {
         final text = FailureLabels.forKey(l10n, key);
-        expect(text, isNotEmpty, reason: '$key empty in ${locale.languageCode}');
+        expect(
+          text,
+          isNotEmpty,
+          reason: '$key empty in ${locale.languageCode}',
+        );
         expect(
           text,
           isNot(generic),
-          reason: '$key falls through to the generic message '
+          reason:
+              '$key falls through to the generic message '
               'in ${locale.languageCode}',
         );
         expect(text, isNot(contains(key)), reason: '$key leaked as raw text');
@@ -105,10 +110,7 @@ void main() {
       messageKey: 'failureHostnameNotFound',
     );
 
-    expect(
-      FailureLabels.resolve(l10n, failure),
-      l10n.failureHostnameNotFound,
-    );
+    expect(FailureLabels.resolve(l10n, failure), l10n.failureHostnameNotFound);
     expect(
       FailureLabels.resolve(l10n, failure),
       isNot(contains('Hostname not found')),

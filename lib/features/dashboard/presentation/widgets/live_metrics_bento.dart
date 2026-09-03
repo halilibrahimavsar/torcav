@@ -54,9 +54,7 @@ class LiveMetricsBento extends StatelessWidget {
   /// Best channel plus how many were rated — the bars alone convey neither.
   String _channelSummary(BuildContext context) {
     if (channelRatings.isEmpty) return context.l10n.a11yChannelBarsEmpty;
-    final best = channelRatings.reduce(
-      (a, b) => a.rating >= b.rating ? a : b,
-    );
+    final best = channelRatings.reduce((a, b) => a.rating >= b.rating ? a : b);
     return context.l10n.a11yChannelBars(
       channelRatings.length,
       best.channel,

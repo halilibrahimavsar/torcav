@@ -2392,6 +2392,18 @@
     "@onboardingLocationBody": {
         "description": "Location permission explanation."
     },
+    "onboardingLocationEnable": "Cihê çalak bike",
+    "@onboardingLocationEnable": {
+        "description": "Button to request location permission in onboarding."
+    },
+    "onboardingLocationGranted": "Destûra cihê hat dayîn",
+    "@onboardingLocationGranted": {
+        "description": "Badge showing location permission has been granted."
+    },
+    "onboardingAcceptAllHint": "Ji kerema xwe ji bo berdewamiyê hemû şertan bipejirînin",
+    "@onboardingAcceptAllHint": {
+        "description": "Hint shown when start scan button is disabled on final onboarding slide."
+    },
     "onboardingNotificationsTitle": "HIŞYARÎYÊN EWLEHIYÊ",
     "@onboardingNotificationsTitle": {
         "description": "Onboarding notifications page key: onboardingNotificationsTitle"

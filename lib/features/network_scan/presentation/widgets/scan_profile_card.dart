@@ -122,11 +122,7 @@ class ScanProfileCard extends StatelessWidget {
 }
 
 class _Metric extends StatelessWidget {
-  const _Metric({
-    required this.icon,
-    required this.value,
-    required this.color,
-  });
+  const _Metric({required this.icon, required this.value, required this.color});
 
   final IconData icon;
   final String value;

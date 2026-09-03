@@ -26,11 +26,7 @@ void main() {
   testWidgets('shows spinner when isLoading is true', (tester) async {
     await pumpAppWidget(
       tester,
-      const SecurityCore(
-        label: 'loading',
-        subLabel: '—',
-        isLoading: true,
-      ),
+      const SecurityCore(label: 'loading', subLabel: '—', isLoading: true),
     );
     await tester.pump(const Duration(milliseconds: 16));
 
@@ -51,11 +47,7 @@ void main() {
     const red = Color(0xFFFF3344);
     await pumpAppWidget(
       tester,
-      const SecurityCore(
-        label: 'critical',
-        subLabel: '20%',
-        statusColor: red,
-      ),
+      const SecurityCore(label: 'critical', subLabel: '20%', statusColor: red),
     );
     await tester.pump(const Duration(milliseconds: 16));
 

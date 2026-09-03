@@ -61,8 +61,7 @@ class HomeHealthCubit extends Cubit<HomeHealthState> {
       return;
     }
 
-    final networks =
-        snapshot.networks.map((n) => n.toWifiNetwork()).toList();
+    final networks = snapshot.networks.map((n) => n.toWifiNetwork()).toList();
     final connected = await _connectedNetwork(networks);
 
     final speedResults = await _speedRepository.getRecent(limit: 1);

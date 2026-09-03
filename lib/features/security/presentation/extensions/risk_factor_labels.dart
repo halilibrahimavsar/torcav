@@ -14,9 +14,7 @@ class RiskFactorLabels {
   static String resolve(AppLocalizations l10n, RiskFactor factor) {
     final sentence = _sentence(l10n, factor.key);
     final detail = factor.detail;
-    return detail == null || detail.isEmpty
-        ? sentence
-        : '$sentence ($detail)';
+    return detail == null || detail.isEmpty ? sentence : '$sentence ($detail)';
   }
 
   static String _sentence(AppLocalizations l10n, String key) => switch (key) {

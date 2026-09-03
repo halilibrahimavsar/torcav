@@ -99,7 +99,9 @@ void main() {
       await dataSource.saveSession(
         target: '192.168.1.0/24',
         profile: 'fast',
-        hosts: [_host(findings: [finding])],
+        hosts: [
+          _host(findings: [finding]),
+        ],
       );
 
       final sessions = await db.query('lan_scan_sessions');
@@ -129,54 +131,58 @@ void main() {
       expect(await dataSource.getLatestSession(), isNull);
     });
 
-    test('returns the most recently saved session with rehydrated hosts',
-        () async {
-      await dataSource.saveSession(
-        target: '10.0.0.0/24',
-        profile: 'fast',
-        hosts: [_host(ip: '10.0.0.5')],
-      );
-      // Ensure a distinct microsecond timestamp.
-      await Future<void>.delayed(const Duration(milliseconds: 5));
-      await dataSource.saveSession(
-        target: '192.168.1.0/24',
-        profile: 'deep',
-        hosts: [
-          _host(
-            services: const [
-              ServiceFingerprint(
-                port: 80,
-                protocol: 'tcp',
-                serviceName: 'http',
-              ),
-            ],
-          ),
-        ],
-      );
+    test(
+      'returns the most recently saved session with rehydrated hosts',
+      () async {
+        await dataSource.saveSession(
+          target: '10.0.0.0/24',
+          profile: 'fast',
+          hosts: [_host(ip: '10.0.0.5')],
+        );
+        // Ensure a distinct microsecond timestamp.
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        await dataSource.saveSession(
+          target: '192.168.1.0/24',
+          profile: 'deep',
+          hosts: [
+            _host(
+              services: const [
+                ServiceFingerprint(
+                  port: 80,
+                  protocol: 'tcp',
+                  serviceName: 'http',
+                ),
+              ],
+            ),
+          ],
+        );
 
-      final latest = await dataSource.getLatestSession();
-      expect(latest, isNotNull);
-      expect(latest!.target, '192.168.1.0/24');
-      expect(latest.profile, 'deep');
-      expect(latest.hosts, hasLength(1));
-      expect(latest.hosts.first.ip, '192.168.1.42');
-      expect(latest.hosts.first.services.first.serviceName, 'http');
-    });
+        final latest = await dataSource.getLatestSession();
+        expect(latest, isNotNull);
+        expect(latest!.target, '192.168.1.0/24');
+        expect(latest.profile, 'deep');
+        expect(latest.hosts, hasLength(1));
+        expect(latest.hosts.first.ip, '192.168.1.42');
+        expect(latest.hosts.first.services.first.serviceName, 'http');
+      },
+    );
 
-    test('returns a session with empty hosts when payload_json is corrupt',
-        () async {
-      await db.insert('lan_scan_sessions', {
-        'session_key': 'broken',
-        'created_at': DateTime.now().toIso8601String(),
-        'target': '?',
-        'profile': '?',
-        'payload_json': 'this is not json',
-      });
+    test(
+      'returns a session with empty hosts when payload_json is corrupt',
+      () async {
+        await db.insert('lan_scan_sessions', {
+          'session_key': 'broken',
+          'created_at': DateTime.now().toIso8601String(),
+          'target': '?',
+          'profile': '?',
+          'payload_json': 'this is not json',
+        });
 
-      final latest = await dataSource.getLatestSession();
-      expect(latest, isNotNull);
-      expect(latest!.hosts, isEmpty);
-    });
+        final latest = await dataSource.getLatestSession();
+        expect(latest, isNotNull);
+        expect(latest!.hosts, isEmpty);
+      },
+    );
   });
 
   group('deleteAllSessions', () {

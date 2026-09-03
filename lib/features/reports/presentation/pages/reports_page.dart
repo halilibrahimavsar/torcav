@@ -236,7 +236,8 @@ class _ReportsViewState extends State<ReportsView> {
                       Switch(
                         value: _anonymize,
                         onChanged: (v) => setState(() => _anonymize = v),
-                        activeThumbColor: Theme.of(context).colorScheme.secondary,
+                        activeThumbColor:
+                            Theme.of(context).colorScheme.secondary,
                       ),
                     ],
                   ),
@@ -452,10 +453,7 @@ class _ReportsViewState extends State<ReportsView> {
       );
       await file.writeAsString(text);
       await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path)],
-          subject: l10n.healthReportTitle,
-        ),
+        ShareParams(files: [XFile(file.path)], subject: l10n.healthReportTitle),
       );
     } catch (e) {
       if (context.mounted) _toast(context, '${l10n.errorLabel}: $e');

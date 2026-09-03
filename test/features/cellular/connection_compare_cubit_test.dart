@@ -72,10 +72,7 @@ void main() {
       await cubit.refresh();
       expect(cubit.state.verdict, ConnectionVerdict.wifi);
 
-      service.cellularResult = const CellularStatus(
-        generation: '5G',
-        level: 4,
-      );
+      service.cellularResult = const CellularStatus(generation: '5G', level: 4);
       await cubit.refresh();
       expect(cubit.state.verdict, ConnectionVerdict.cellular);
       await cubit.close();

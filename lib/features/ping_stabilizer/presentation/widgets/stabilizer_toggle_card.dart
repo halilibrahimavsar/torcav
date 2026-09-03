@@ -98,19 +98,20 @@ class StabilizerToggleCard extends StatelessWidget {
                         final accepted = await showDialog<bool>(
                           context: context,
                           barrierDismissible: false,
-                          builder: (ctx) => ProminentDisclosureDialog(
-                            icon: Icons.shield_moon_rounded,
-                            title: l10n.pingStabilizerConsentTitle,
-                            description: l10n.pingStabilizerConsentDesc,
-                            privacyPoints: [
-                              l10n.pingStabilizerConsentRouting,
-                              l10n.pingStabilizerConsentDns,
-                              l10n.pingStabilizerConsentControl,
-                            ],
-                            actionLabel: l10n.pingStabilizerConsentAction,
-                            onAccept: () => Navigator.of(ctx).pop(true),
-                            onCancel: () => Navigator.of(ctx).pop(false),
-                          ),
+                          builder:
+                              (ctx) => ProminentDisclosureDialog(
+                                icon: Icons.shield_moon_rounded,
+                                title: l10n.pingStabilizerConsentTitle,
+                                description: l10n.pingStabilizerConsentDesc,
+                                privacyPoints: [
+                                  l10n.pingStabilizerConsentRouting,
+                                  l10n.pingStabilizerConsentDns,
+                                  l10n.pingStabilizerConsentControl,
+                                ],
+                                actionLabel: l10n.pingStabilizerConsentAction,
+                                onAccept: () => Navigator.of(ctx).pop(true),
+                                onCancel: () => Navigator.of(ctx).pop(false),
+                              ),
                         );
                         if (accepted != true) return;
                         // The native alert engine delivers its value while

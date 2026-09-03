@@ -164,17 +164,17 @@ class _RadialDashboardCoreState extends State<RadialDashboardCore>
           // the values, so this must not add a second, wordless node.
           ExcludeSemantics(
             child: AnimatedBuilder(
-            animation: _orbit,
-            builder: (context, _) {
-              return CustomPaint(
-                size: const Size(size, size),
-                painter: _OrbitPainter(
-                  gauges: gauges,
-                  orbit: _orbit.value,
-                  trackColor: scheme.onSurface.withValues(alpha: 0.05),
-                ),
-              );
-            },
+              animation: _orbit,
+              builder: (context, _) {
+                return CustomPaint(
+                  size: const Size(size, size),
+                  painter: _OrbitPainter(
+                    gauges: gauges,
+                    orbit: _orbit.value,
+                    trackColor: scheme.onSurface.withValues(alpha: 0.05),
+                  ),
+                );
+              },
             ),
           ),
 

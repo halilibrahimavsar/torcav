@@ -16,9 +16,7 @@ void main() {
   testWidgets('hosts the provided child widget', (tester) async {
     await pumpAppWidget(
       tester,
-      const StarfieldBackground(
-        child: Text('boot screen'),
-      ),
+      const StarfieldBackground(child: Text('boot screen')),
     );
     await tester.pump(const Duration(milliseconds: 16));
 

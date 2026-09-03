@@ -245,8 +245,7 @@ class DnsDataSource {
   /// RFC 8484 DoH query (JSON variant) against Cloudflare. A network that
   /// strips or blocks DoH causes this to fail.
   Future<bool> _probeDoh() async {
-    final client =
-        HttpClient()..connectionTimeout = const Duration(seconds: 3);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 3);
     try {
       final request = await client.getUrl(
         Uri.parse(

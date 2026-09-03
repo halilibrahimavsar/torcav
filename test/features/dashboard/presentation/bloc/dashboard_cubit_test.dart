@@ -124,27 +124,36 @@ void main() {
     ).thenAnswer((_) async => '192.168.1.1');
     when(() => networkInfo.getWifiBSSID()).thenAnswer((_) async => null);
 
-    when(() => scanStore.snapshots).thenAnswer((_) => snapshotsController.stream);
+    when(
+      () => scanStore.snapshots,
+    ).thenAnswer((_) => snapshotsController.stream);
     when(() => scanStore.latest).thenReturn(null);
     when(() => scanStore.all).thenReturn(const []);
 
-    when(() => speedRepository.getRecent(limit: any(named: 'limit')))
-        .thenAnswer((_) async => const []);
+    when(
+      () => speedRepository.getRecent(limit: any(named: 'limit')),
+    ).thenAnswer((_) async => const []);
 
     when(() => scoreStore.saveScore(any())).thenAnswer((_) async {});
-    when(() => scoreStore.getRecentScores(limit: any(named: 'limit')))
-        .thenAnswer((_) async => const []);
+    when(
+      () => scoreStore.getRecentScores(limit: any(named: 'limit')),
+    ).thenAnswer((_) async => const []);
 
-    when(() => ratingEngine.calculateRatings(any()))
-        .thenReturn(const <ChannelRating>[]);
+    when(
+      () => ratingEngine.calculateRatings(any()),
+    ).thenReturn(const <ChannelRating>[]);
 
-    when(() => signalService.getConnectedSignal()).thenAnswer((_) async => null);
+    when(
+      () => signalService.getConnectedSignal(),
+    ).thenAnswer((_) async => null);
 
-    when(() => securityRepository.getSecurityEvents())
-        .thenAnswer((_) async => const Right<Failure, List<SecurityEvent>>([]));
+    when(
+      () => securityRepository.getSecurityEvents(),
+    ).thenAnswer((_) async => const Right<Failure, List<SecurityEvent>>([]));
 
-    when(() => contextResolver.resolve(any()))
-        .thenAnswer((_) async => NetworkContextType.unknown);
+    when(
+      () => contextResolver.resolve(any()),
+    ).thenAnswer((_) async => NetworkContextType.unknown);
 
     when(
       () => securityAnalyzer.assess(
@@ -183,18 +192,18 @@ void main() {
   });
 
   DashboardCubit buildCubit() => DashboardCubit(
-        networkInfo,
-        scanStore,
-        securityAnalyzer,
-        contextResolver,
-        scoreStore,
-        ratingEngine,
-        signalService,
-        securityRepository,
-        speedRepository,
-        diagnoseUseCase,
-        healthScoreUseCase,
-      );
+    networkInfo,
+    scanStore,
+    securityAnalyzer,
+    contextResolver,
+    scoreStore,
+    ratingEngine,
+    signalService,
+    securityRepository,
+    speedRepository,
+    diagnoseUseCase,
+    healthScoreUseCase,
+  );
 
   group('DashboardCubit.load() — empty network state', () {
     blocTest<DashboardCubit, DashboardState>(
@@ -221,9 +230,7 @@ void main() {
   });
 
   group('DashboardCubit.load() — populated networks', () {
-    final connected = buildWifiNetwork(
-      
-    );
+    final connected = buildWifiNetwork();
     final neighbor = buildWifiNetwork(
       ssid: 'NeighborWiFi',
       bssid: '11:22:33:44:55:66',
@@ -302,9 +309,9 @@ void main() {
       setUp: () {
         when(() => scanStore.latest).thenReturn(snapshot);
         when(() => scanStore.all).thenReturn([snapshot]);
-        when(() => ratingEngine.calculateRatings(any())).thenReturn([
-          buildChannelRating(rating: 9.5),
-        ]);
+        when(
+          () => ratingEngine.calculateRatings(any()),
+        ).thenReturn([buildChannelRating(rating: 9.5)]);
       },
       act: (cubit) => cubit.load(),
       verify: (cubit) {
@@ -333,14 +340,16 @@ void main() {
   });
 
   group('DashboardCubit.load() — snapshot diff', () {
-    final prev = buildScanSnapshot(networks: [
-      buildWifiNetwork(bssid: 'AA:AA:AA:AA:AA:AA'),
-    ],);
-    final latest = buildScanSnapshot(networks: [
-      buildWifiNetwork(bssid: 'AA:AA:AA:AA:AA:AA'),
-      buildWifiNetwork(bssid: 'BB:BB:BB:BB:BB:BB'),
-      buildWifiNetwork(bssid: 'CC:CC:CC:CC:CC:CC'),
-    ],);
+    final prev = buildScanSnapshot(
+      networks: [buildWifiNetwork(bssid: 'AA:AA:AA:AA:AA:AA')],
+    );
+    final latest = buildScanSnapshot(
+      networks: [
+        buildWifiNetwork(bssid: 'AA:AA:AA:AA:AA:AA'),
+        buildWifiNetwork(bssid: 'BB:BB:BB:BB:BB:BB'),
+        buildWifiNetwork(bssid: 'CC:CC:CC:CC:CC:CC'),
+      ],
+    );
 
     blocTest<DashboardCubit, DashboardState>(
       'newDeviceCount equals BSSIDs new since previous snapshot',
@@ -360,30 +369,32 @@ void main() {
   group('DashboardCubit.load() — signal & rssi history', () {
     final snapshot = buildScanSnapshot(networks: [buildWifiNetwork()]);
 
-    test('rssiHistory accumulates across loads and caps at 20 samples',
-        () async {
-      when(() => scanStore.latest).thenReturn(snapshot);
-      when(() => scanStore.all).thenReturn([snapshot]);
+    test(
+      'rssiHistory accumulates across loads and caps at 20 samples',
+      () async {
+        when(() => scanStore.latest).thenReturn(snapshot);
+        when(() => scanStore.all).thenReturn([snapshot]);
 
-      var rssi = -40;
-      when(() => signalService.getConnectedSignal()).thenAnswer(
-        (_) async => buildConnectedSignal(rssi: rssi),
-      );
+        var rssi = -40;
+        when(
+          () => signalService.getConnectedSignal(),
+        ).thenAnswer((_) async => buildConnectedSignal(rssi: rssi));
 
-      final cubit = buildCubit();
-      for (var i = 0; i < 25; i++) {
-        rssi = -40 - i;
-        when(() => signalService.getConnectedSignal()).thenAnswer(
-          (_) async => buildConnectedSignal(rssi: rssi),
-        );
-        await cubit.load();
-      }
+        final cubit = buildCubit();
+        for (var i = 0; i < 25; i++) {
+          rssi = -40 - i;
+          when(
+            () => signalService.getConnectedSignal(),
+          ).thenAnswer((_) async => buildConnectedSignal(rssi: rssi));
+          await cubit.load();
+        }
 
-      final state = cubit.state as DashboardSuccess;
-      expect(state.rssiHistory.length, 20);
-      expect(state.rssiHistory.last, rssi);
-      await cubit.close();
-    });
+        final state = cubit.state as DashboardSuccess;
+        expect(state.rssiHistory.length, 20);
+        expect(state.rssiHistory.last, rssi);
+        await cubit.close();
+      },
+    );
 
     blocTest<DashboardCubit, DashboardState>(
       'signal service errors are swallowed — signalQualityPct stays null',
@@ -412,9 +423,9 @@ void main() {
           for (var i = 0; i < 25; i++)
             buildSecurityEvent(id: i, isRead: i.isEven),
         ];
-        when(() => securityRepository.getSecurityEvents()).thenAnswer(
-          (_) async => Right<Failure, List<SecurityEvent>>(events),
-        );
+        when(
+          () => securityRepository.getSecurityEvents(),
+        ).thenAnswer((_) async => Right<Failure, List<SecurityEvent>>(events));
       },
       act: (cubit) => cubit.load(),
       verify: (cubit) {
@@ -451,8 +462,9 @@ void main() {
       setUp: () {
         when(() => scanStore.latest).thenReturn(snapshot);
         when(() => scanStore.all).thenReturn([snapshot]);
-        when(() => speedRepository.getRecent(limit: any(named: 'limit')))
-            .thenAnswer((_) async => const []);
+        when(
+          () => speedRepository.getRecent(limit: any(named: 'limit')),
+        ).thenAnswer((_) async => const []);
       },
       act: (cubit) => cubit.load(),
       verify: (cubit) {
@@ -478,8 +490,9 @@ void main() {
       'emits DashboardFailure when NetworkInfo throws',
       build: buildCubit,
       setUp: () {
-        when(() => networkInfo.getWifiName())
-            .thenAnswer((_) async => throw StateError('permission denied'));
+        when(
+          () => networkInfo.getWifiName(),
+        ).thenAnswer((_) async => throw StateError('permission denied'));
       },
       act: (cubit) => cubit.load(),
       verify: (cubit) {
@@ -514,8 +527,9 @@ void main() {
       'strips surrounding double quotes from SSID',
       build: buildCubit,
       setUp: () {
-        when(() => networkInfo.getWifiName())
-            .thenAnswer((_) async => '"Quoted SSID"');
+        when(
+          () => networkInfo.getWifiName(),
+        ).thenAnswer((_) async => '"Quoted SSID"');
       },
       act: (cubit) => cubit.load(),
       verify: (cubit) {

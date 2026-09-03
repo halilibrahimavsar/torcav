@@ -36,7 +36,7 @@ void main() {
 
       final store = AppSettingsStore(mockStorage);
       await store.init();
-      
+
       const updated = AppSettings(
         scanIntervalSeconds: 12,
         defaultScanPasses: 4,
@@ -107,7 +107,10 @@ void main() {
       final store = AppSettingsStore(mockStorage);
       await store.init();
 
-      const next = AppSettings(scanIntervalSeconds: 77, strictSafetyMode: false);
+      const next = AppSettings(
+        scanIntervalSeconds: 77,
+        strictSafetyMode: false,
+      );
       store.update(next);
       await Future<void>.delayed(Duration.zero);
 

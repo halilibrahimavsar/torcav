@@ -92,7 +92,7 @@ class DashboardCubit extends Cubit<DashboardState> {
       final latestSnapshot = _scanStore.latest;
       final networks =
           latestSnapshot?.networks.map((n) => n.toWifiNetwork()).toList() ??
-              const <WifiNetwork>[];
+          const <WifiNetwork>[];
 
       // Speed test (Needed early for Health Score)
       final speedResults = await _speedRepository.getRecent(limit: 1);
@@ -100,27 +100,30 @@ class DashboardCubit extends Cubit<DashboardState> {
 
       // Security assessment
       int secScore = 100;
-      var worstAssessment = (state is DashboardSuccess)
-          ? (state as DashboardSuccess).worstAssessment
-          : null;
+      var worstAssessment =
+          (state is DashboardSuccess)
+              ? (state as DashboardSuccess).worstAssessment
+              : null;
       final ssidForCtx = _cleanSsid(results[0]) ?? '';
 
       WifiNetwork? connectedNet;
-      var connectedCtx = (state is DashboardSuccess)
-          ? (state as DashboardSuccess).connectedContext
-          : null;
+      var connectedCtx =
+          (state is DashboardSuccess)
+              ? (state as DashboardSuccess).connectedContext
+              : null;
 
       if (networks.isNotEmpty) {
         final contexts = await Future.wait(
           networks.map((n) => _contextResolver.resolve(n)),
         );
-        final assessments = networks.asMap().entries.map((entry) {
-          return _securityAnalyzer.assess(
-            entry.value,
-            localBaseline: networks,
-            context: contexts[entry.key],
-          );
-        }).toList();
+        final assessments =
+            networks.asMap().entries.map((entry) {
+              return _securityAnalyzer.assess(
+                entry.value,
+                localBaseline: networks,
+                context: contexts[entry.key],
+              );
+            }).toList();
 
         if (assessments.isNotEmpty) {
           worstAssessment = assessments.reduce(
@@ -160,22 +163,29 @@ class DashboardCubit extends Cubit<DashboardState> {
 
       // Channel ratings
       final List<ChannelRating> ratings =
-          networks.isNotEmpty ? _ratingEngine.calculateRatings(networks) : <ChannelRating>[];
-      var bestCh = (state is DashboardSuccess)
-          ? (state as DashboardSuccess).bestChannel
-          : null;
+          networks.isNotEmpty
+              ? _ratingEngine.calculateRatings(networks)
+              : <ChannelRating>[];
+      var bestCh =
+          (state is DashboardSuccess)
+              ? (state as DashboardSuccess).bestChannel
+              : null;
       int? currentCh;
 
       if (networks.isNotEmpty && ssidForCtx.isNotEmpty) {
         final connected = networks.where((n) => n.ssid == ssidForCtx).toList();
         if (connected.isNotEmpty) {
           currentCh = connected.first.channel;
-          final List<ChannelRating> band24 = ratings.where((r) => r.frequency < 4000).toList()
-            ..sort((a, b) => b.rating.compareTo(a.rating));
+          final List<ChannelRating> band24 =
+              ratings.where((r) => r.frequency < 4000).toList()
+                ..sort((a, b) => b.rating.compareTo(a.rating));
           final List<ChannelRating> band5 =
-              ratings.where((r) => r.frequency >= 4000 && r.frequency < 6000).toList()
-                ..sort((a, b) => b.rating.compareTo(a.rating),);
-          final List<ChannelRating> sameBand = connected.first.frequency < 4000 ? band24 : band5;
+              ratings
+                  .where((r) => r.frequency >= 4000 && r.frequency < 6000)
+                  .toList()
+                ..sort((a, b) => b.rating.compareTo(a.rating));
+          final List<ChannelRating> sameBand =
+              connected.first.frequency < 4000 ? band24 : band5;
 
           if (sameBand.isNotEmpty &&
               sameBand.first.channel != currentCh &&
@@ -188,14 +198,18 @@ class DashboardCubit extends Cubit<DashboardState> {
       }
 
       // Signal RSSI
-      final signal = await _signalService.getConnectedSignal().catchError((_) => null);
-      final qualityPct = signal == null
-          ? null
-          : (((signal.rssi + 100) / 70) * 100).round().clamp(0, 100);
+      final signal = await _signalService.getConnectedSignal().catchError(
+        (_) => null,
+      );
+      final qualityPct =
+          signal == null
+              ? null
+              : (((signal.rssi + 100) / 70) * 100).round().clamp(0, 100);
 
-      final rssiHistory = (state is DashboardSuccess)
-          ? List<int>.from((state as DashboardSuccess).rssiHistory)
-          : <int>[];
+      final rssiHistory =
+          (state is DashboardSuccess)
+              ? List<int>.from((state as DashboardSuccess).rssiHistory)
+              : <int>[];
       if (signal != null) {
         rssiHistory.add(signal.rssi);
         if (rssiHistory.length > 20) {
@@ -205,20 +219,25 @@ class DashboardCubit extends Cubit<DashboardState> {
 
       // Security events
       final eventsResult = await _securityRepository.getSecurityEvents();
-      final List<SecurityEvent> events = eventsResult.fold((_) => <SecurityEvent>[], (list) => list);
+      final List<SecurityEvent> events = eventsResult.fold(
+        (_) => <SecurityEvent>[],
+        (list) => list,
+      );
       final unreadCount = events.where((e) => !e.isRead).length;
 
       // Passive diagnosis — feeds both the hero card's "one action" and the
       // Network Health Score. Runs on whatever inputs exist; DiagnoseUseCase
       // degrades gracefully when probes are missing.
-      final diagnosis = _diagnoseUseCase(DiagnosisInputs(
-        connectedNetwork: connectedNet,
-        visibleNetworks: networks,
-        speedTest: lastSpeed,
-        gatewayPingMs: null,
-        dnsBenchmark: null,
-        context: connectedCtx ?? NetworkContextType.unknown,
-      ),);
+      final diagnosis = _diagnoseUseCase(
+        DiagnosisInputs(
+          connectedNetwork: connectedNet,
+          visibleNetworks: networks,
+          speedTest: lastSpeed,
+          gatewayPingMs: null,
+          dnsBenchmark: null,
+          context: connectedCtx ?? NetworkContextType.unknown,
+        ),
+      );
 
       NetworkHealthScore? healthScore;
       if (worstAssessment != null) {
@@ -228,31 +247,33 @@ class DashboardCubit extends Cubit<DashboardState> {
         );
       }
 
-      emit(DashboardSuccess(
-        ssid: _cleanSsid(results[0]) ?? '—',
-        ip: ip ?? '—',
-        gateway: gateway ?? '—',
-        isConnected: isConnected,
-        needsLocationForSsid: needsLocationForSsid,
-        networkCount: latestSnapshot?.networks.length ?? 0,
-        securityScore: secScore,
-        signalQualityPct: qualityPct,
-        threatCount: unreadCount,
-        newDeviceCount: newDeviceCount,
-        bestChannel: bestCh,
-        currentChannel: currentCh,
-        channelRatings: ratings,
-        worstAssessment: worstAssessment,
-        connectedContext: connectedCtx,
-        connectedBssid: connectedNet?.bssid ?? liveBssid,
-        scoreHistory: scoreHistory,
-        rssiHistory: rssiHistory,
-        recentEvents: events.take(20).toList(),
-        recentSnapshots: allSnapshots.reversed.take(6).toList(),
-        lastSpeedTest: lastSpeed,
-        networkHealthScore: healthScore,
-        diagnosis: diagnosis,
-      ),);
+      emit(
+        DashboardSuccess(
+          ssid: _cleanSsid(results[0]) ?? '—',
+          ip: ip ?? '—',
+          gateway: gateway ?? '—',
+          isConnected: isConnected,
+          needsLocationForSsid: needsLocationForSsid,
+          networkCount: latestSnapshot?.networks.length ?? 0,
+          securityScore: secScore,
+          signalQualityPct: qualityPct,
+          threatCount: unreadCount,
+          newDeviceCount: newDeviceCount,
+          bestChannel: bestCh,
+          currentChannel: currentCh,
+          channelRatings: ratings,
+          worstAssessment: worstAssessment,
+          connectedContext: connectedCtx,
+          connectedBssid: connectedNet?.bssid ?? liveBssid,
+          scoreHistory: scoreHistory,
+          rssiHistory: rssiHistory,
+          recentEvents: events.take(20).toList(),
+          recentSnapshots: allSnapshots.reversed.take(6).toList(),
+          lastSpeedTest: lastSpeed,
+          networkHealthScore: healthScore,
+          diagnosis: diagnosis,
+        ),
+      );
     } catch (e) {
       emit(DashboardFailure(ServerFailure(e.toString())));
     }

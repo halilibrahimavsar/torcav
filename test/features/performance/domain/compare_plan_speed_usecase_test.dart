@@ -26,14 +26,13 @@ class _FakeSettingsStore extends Fake implements AppSettingsStore {
   Stream<AppSettings> get changes => const Stream.empty();
 }
 
-SpeedTestResult _result(double downloadMbps, {DateTime? at}) =>
-    SpeedTestResult(
-      recordedAt: at ?? DateTime(2026, 7, 7),
-      latencyMs: 20,
-      jitterMs: 3,
-      downloadMbps: downloadMbps,
-      uploadMbps: 10,
-    );
+SpeedTestResult _result(double downloadMbps, {DateTime? at}) => SpeedTestResult(
+  recordedAt: at ?? DateTime(2026, 7, 7),
+  latencyMs: 20,
+  jitterMs: 3,
+  downloadMbps: downloadMbps,
+  uploadMbps: 10,
+);
 
 void main() {
   late _FakeHistory history;
@@ -75,22 +74,24 @@ void main() {
     expect(comparison.verdict, PlanVerdict.delivering);
   });
 
-  test('verdict thresholds: 80% delivering, 50% acceptable, below under',
-      () async {
-    settings.settings = const AppSettings(planDownloadMbps: 100);
+  test(
+    'verdict thresholds: 80% delivering, 50% acceptable, below under',
+    () async {
+      settings.settings = const AppSettings(planDownloadMbps: 100);
 
-    history.results = [_result(80)];
-    expect((await usecase())!.verdict, PlanVerdict.delivering);
+      history.results = [_result(80)];
+      expect((await usecase())!.verdict, PlanVerdict.delivering);
 
-    history.results = [_result(79.9)];
-    expect((await usecase())!.verdict, PlanVerdict.acceptable);
+      history.results = [_result(79.9)];
+      expect((await usecase())!.verdict, PlanVerdict.acceptable);
 
-    history.results = [_result(50)];
-    expect((await usecase())!.verdict, PlanVerdict.acceptable);
+      history.results = [_result(50)];
+      expect((await usecase())!.verdict, PlanVerdict.acceptable);
 
-    history.results = [_result(49.9)];
-    expect((await usecase())!.verdict, PlanVerdict.underDelivering);
-  });
+      history.results = [_result(49.9)];
+      expect((await usecase())!.verdict, PlanVerdict.underDelivering);
+    },
+  );
 
   test('respects the sample limit', () async {
     settings.settings = const AppSettings(planDownloadMbps: 100);

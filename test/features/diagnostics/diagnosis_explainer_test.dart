@@ -55,10 +55,7 @@ void main() {
 
   test('every category produces non-empty whatIs / whyItMatters', () {
     for (final cat in RootCauseCategory.values) {
-      final ev = DiagnosisEvidence(
-        category: cat,
-        severity: 0.6,
-      );
+      final ev = DiagnosisEvidence(category: cat, severity: 0.6);
       final exp = explainer.explain(ev, inputs(speedTest: speed()));
       expect(exp.whatIs, isNotEmpty, reason: 'whatIs for $cat');
       expect(exp.whyItMatters, isNotEmpty, reason: 'why for $cat');

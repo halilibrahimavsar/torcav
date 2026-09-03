@@ -34,7 +34,7 @@ class LanScanHistoryLocalDataSourceImpl implements LanScanHistoryRepository {
         'target': target,
         'profile': profile,
         'payload_json': jsonEncode(payload),
-      }, conflictAlgorithm: ConflictAlgorithm.replace,);
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
 
       final batch = txn.batch();
       for (final host in hosts) {
@@ -74,10 +74,8 @@ class LanScanHistoryLocalDataSourceImpl implements LanScanHistoryRepository {
     try {
       final raw = row['payload_json'] as String? ?? '[]';
       final decoded = jsonDecode(raw) as List<dynamic>;
-      hosts = decoded
-          .whereType<Map<String, dynamic>>()
-          .map(_hostFromJson)
-          .toList();
+      hosts =
+          decoded.whereType<Map<String, dynamic>>().map(_hostFromJson).toList();
     } catch (_) {
       // Return empty list on corruption
     }

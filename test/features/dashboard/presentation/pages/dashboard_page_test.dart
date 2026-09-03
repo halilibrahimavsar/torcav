@@ -45,12 +45,12 @@ void main() {
     pingStabilizerCubit = _MockPingStabilizerCubit();
 
     when(() => dashboardCubit.load()).thenAnswer((_) async {});
-    when(() => notificationBloc.state).thenReturn(
-      const NotificationLoaded(notifications: [], unreadCount: 0),
-    );
-    when(() => pingStabilizerCubit.state).thenReturn(
-      PingStabilizerState.initial(),
-    );
+    when(
+      () => notificationBloc.state,
+    ).thenReturn(const NotificationLoaded(notifications: [], unreadCount: 0));
+    when(
+      () => pingStabilizerCubit.state,
+    ).thenReturn(PingStabilizerState.initial());
     when(() => pingStabilizerCubit.bootstrap()).thenAnswer((_) async {});
 
     replaceSingleton<DashboardCubit>(dashboardCubit);
@@ -75,9 +75,9 @@ void main() {
   });
 
   testWidgets('Failure state shows error message', (tester) async {
-    when(() => dashboardCubit.state).thenReturn(
-      const DashboardFailure(ServerFailure('boom')),
-    );
+    when(
+      () => dashboardCubit.state,
+    ).thenReturn(const DashboardFailure(ServerFailure('boom')));
 
     await pumpAppWidget(
       tester,

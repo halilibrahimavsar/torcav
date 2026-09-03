@@ -13,10 +13,7 @@ void main() {
   testWidgets('renders at the requested size when heading is provided', (
     tester,
   ) async {
-    await pumpAppWidget(
-      tester,
-      const HeatmapCompass(size: 100, heading: 0),
-    );
+    await pumpAppWidget(tester, const HeatmapCompass(size: 100, heading: 0));
     await tester.pump();
 
     final sizedBox = tester.widget<SizedBox>(
@@ -33,10 +30,7 @@ void main() {
     tester,
   ) async {
     for (final heading in const [0.0, 90.0, 180.0, 270.0, 359.9]) {
-      await pumpAppWidget(
-        tester,
-        HeatmapCompass(heading: heading),
-      );
+      await pumpAppWidget(tester, HeatmapCompass(heading: heading));
       await tester.pump();
       expect(tester.takeException(), isNull, reason: 'heading=$heading');
     }

@@ -14,10 +14,7 @@ void main() {
   testWidgets('idle phase shows the "tap to start" affordance and an icon', (
     tester,
   ) async {
-    await pumpAppWidget(
-      tester,
-      const SpeedometerArc(download: 0, upload: 0),
-    );
+    await pumpAppWidget(tester, const SpeedometerArc(download: 0, upload: 0));
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
@@ -57,10 +54,9 @@ void main() {
 
       // The big center text uses fontSize 56; mini-stat uses 14. Locate the
       // 56-px Text to confirm the *center* shows the upload value.
-      final centerText = find.byWidgetPredicate((w) =>
-          w is Text &&
-          w.data == '30.0' &&
-          (w.style?.fontSize ?? 0) >= 40,);
+      final centerText = find.byWidgetPredicate(
+        (w) => w is Text && w.data == '30.0' && (w.style?.fontSize ?? 0) >= 40,
+      );
       expect(centerText, findsOneWidget);
     },
   );
@@ -88,11 +84,7 @@ void main() {
     var tapped = 0;
     await pumpAppWidget(
       tester,
-      SpeedometerArc(
-        download: 0,
-        upload: 0,
-        onTap: () => tapped++,
-      ),
+      SpeedometerArc(download: 0, upload: 0, onTap: () => tapped++),
     );
     await tester.pump(const Duration(milliseconds: 50));
 
@@ -104,11 +96,7 @@ void main() {
     for (final phase in SpeedTestPhase.values) {
       await pumpAppWidget(
         tester,
-        SpeedometerArc(
-          download: 25,
-          upload: 15,
-          phase: phase,
-        ),
+        SpeedometerArc(download: 25, upload: 15, phase: phase),
       );
       await tester.pump(const Duration(milliseconds: 50));
       expect(tester.takeException(), isNull, reason: 'phase=$phase');

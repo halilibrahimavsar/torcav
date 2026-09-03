@@ -246,9 +246,7 @@ class _AegisShieldPainter extends CustomPainter {
       final color = _hues[node.hue % _hues.length];
       final t = progress * math.pi * 2 * node.speed + node.phase;
       final r =
-          shieldR *
-          node.orbitRadius *
-          (1.0 + 0.08 * math.sin(t * node.wobble));
+          shieldR * node.orbitRadius * (1.0 + 0.08 * math.sin(t * node.wobble));
       final pos = center + Offset(math.cos(t) * r, math.sin(t) * r * 0.62);
 
       // Connection line back to the core

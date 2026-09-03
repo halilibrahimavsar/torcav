@@ -10,10 +10,10 @@ enum NotificationSeverity { error, warning, success, info }
 extension NotificationSeverityX on NotificationSeverity {
   Color backgroundColor() => switch (this) {
     NotificationSeverity.error => AppColors.neonRed.withValues(alpha: 0.92),
-    NotificationSeverity.warning =>
-      AppColors.neonOrange.withValues(alpha: 0.92),
-    NotificationSeverity.success =>
-      AppColors.neonGreen.withValues(alpha: 0.92),
+    NotificationSeverity.warning => AppColors.neonOrange.withValues(
+      alpha: 0.92,
+    ),
+    NotificationSeverity.success => AppColors.neonGreen.withValues(alpha: 0.92),
     NotificationSeverity.info => AppColors.neonCyan.withValues(alpha: 0.92),
   };
 

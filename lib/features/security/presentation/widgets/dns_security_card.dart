@@ -593,89 +593,96 @@ class _DnsProtocolSection extends StatelessWidget {
       child: Column(
         children: [
           Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.dnsProtocol.toUpperCase(),
-                      style: GoogleFonts.rajdhani(
-                        color: scheme.onSurfaceVariant,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          l10n.dnsProtocol.toUpperCase(),
+                          style: GoogleFonts.rajdhani(
+                            color: scheme.onSurfaceVariant,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        InfoIconButton(
+                          title: l10n.dnsInfoEncryptedTitle,
+                          body: l10n.dnsInfoEncryptedDesc,
+                          color: color,
+                        ),
+                      ],
                     ),
-                    InfoIconButton(
-                      title: l10n.dnsInfoEncryptedTitle,
-                      body: l10n.dnsInfoEncryptedDesc,
-                      color: color,
+                    const SizedBox(height: 4),
+                    NeonChip(
+                      label: protocol,
+                      color:
+                          protocol == 'UDP' ? scheme.onSurfaceVariant : color,
+                      icon:
+                          protocol == 'UDP'
+                              ? Icons.lock_open_rounded
+                              : Icons.lock_outline_rounded,
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
-                NeonChip(
-                  label: protocol,
-                  color: protocol == 'UDP' ? scheme.onSurfaceVariant : color,
-                  icon:
-                      protocol == 'UDP'
-                          ? Icons.lock_open_rounded
-                          : Icons.lock_outline_rounded,
-                ),
-              ],
-            ),
-          ),
-          Container(height: 30, width: 1, color: color.withValues(alpha: 0.2)),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+              ),
+              Container(
+                height: 30,
+                width: 1,
+                color: color.withValues(alpha: 0.2),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.dnsSsec.toUpperCase(),
-                      style: GoogleFonts.rajdhani(
-                        color: scheme.onSurfaceVariant,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.5,
-                      ),
+                    Row(
+                      children: [
+                        Text(
+                          l10n.dnsSsec.toUpperCase(),
+                          style: GoogleFonts.rajdhani(
+                            color: scheme.onSurfaceVariant,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        InfoIconButton(
+                          title: l10n.dnsInfoDnssecTitle,
+                          body: l10n.dnsInfoDnssecDesc,
+                          color: color,
+                        ),
+                      ],
                     ),
-                    InfoIconButton(
-                      title: l10n.dnsInfoDnssecTitle,
-                      body: l10n.dnsInfoDnssecDesc,
-                      color: color,
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(
+                          dnssec
+                              ? Icons.verified_user_rounded
+                              : Icons.gpp_maybe_rounded,
+                          size: 14,
+                          color: dnssec ? color : scheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          dnssec
+                              ? l10n.dnsStatusEnabled
+                              : l10n.dnsStatusDisabled,
+                          style: GoogleFonts.orbitron(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            color: dnssec ? color : scheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(
-                      dnssec
-                          ? Icons.verified_user_rounded
-                          : Icons.gpp_maybe_rounded,
-                      size: 14,
-                      color: dnssec ? color : scheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      dnssec ? l10n.dnsStatusEnabled : l10n.dnsStatusDisabled,
-                      style: GoogleFonts.orbitron(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        color: dnssec ? color : scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+              ),
             ],
           ),
           if (tested) ...[
@@ -709,11 +716,7 @@ class _DnsProtocolSection extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Icon(
-                    Icons.lock_open_rounded,
-                    size: 12,
-                    color: scheme.error,
-                  ),
+                  Icon(Icons.lock_open_rounded, size: 12, color: scheme.error),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
@@ -770,11 +773,7 @@ class _TransportStatus extends StatelessWidget {
                 letterSpacing: 0.5,
               ),
             ),
-            InfoIconButton(
-              title: infoTitle,
-              body: infoBody,
-              color: color,
-            ),
+            InfoIconButton(title: infoTitle, body: infoBody, color: color),
           ],
         ),
         const SizedBox(height: 4),

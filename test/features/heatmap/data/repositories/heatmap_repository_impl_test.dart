@@ -23,16 +23,17 @@ void main() {
   });
 
   HeatmapSession session(String id) => HeatmapSession(
-        id: id,
-        name: 'session $id',
-        points: const [],
-        createdAt: DateTime(2026),
-      );
+    id: id,
+    name: 'session $id',
+    points: const [],
+    createdAt: DateTime(2026),
+  );
 
   group('getSessions', () {
     test('wraps successful list in Right', () async {
-      when(() => ds.getSessions())
-          .thenAnswer((_) async => [session('a'), session('b')]);
+      when(
+        () => ds.getSessions(),
+      ).thenAnswer((_) async => [session('a'), session('b')]);
 
       final result = await repo.getSessions();
       expect(result.isRight(), isTrue);

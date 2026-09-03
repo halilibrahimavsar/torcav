@@ -248,9 +248,7 @@ class NotificationSheet extends StatelessWidget {
         if (state is NotificationError) {
           // The message is an exception string; show the generic sentence
           // and leave the detail for the logs.
-          return Center(
-            child: Text(FailureLabels.forKey(context.l10n, null)),
-          );
+          return Center(child: Text(FailureLabels.forKey(context.l10n, null)));
         }
 
         return const SizedBox();

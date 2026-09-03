@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:torcav/core/services/notification_service.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/core/di/injection.dart';
@@ -57,9 +58,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     if (mounted) {
       unawaited(
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (_) => const AppShellPage(),
-          ),
+          MaterialPageRoute(builder: (_) => const AppShellPage()),
         ),
       );
     }
@@ -73,8 +72,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -102,33 +99,34 @@ class _OnboardingPageState extends State<OnboardingPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Dots
                   Row(
                     children: List.generate(_totalPages, (i) {
+                      final active = i == _page;
                       return AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        margin: const EdgeInsets.only(right: 6),
-                        width: _page == i ? 20 : 6,
-                        height: 6,
+                        duration: const Duration(milliseconds: 300),
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        width: active ? 24 : 8,
+                        height: 8,
                         decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
                           color:
-                              _page == i
-                                  ? primary
-                                  : primary.withValues(alpha: 0.25),
-                          borderRadius: BorderRadius.circular(3),
+                              active
+                                  ? Theme.of(context).colorScheme.primary
+                                  : Theme.of(
+                                    context,
+                                  ).colorScheme.outlineVariant,
                         ),
                       );
                     }),
                   ),
-                  const Spacer(),
                   FilledButton(
                     onPressed:
                         (_page == _totalPages - 1 && !_allAccepted)
                             ? null
                             : _next,
                     style: FilledButton.styleFrom(
-                      backgroundColor: primary,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 28,
                         vertical: 14,
@@ -223,16 +221,111 @@ class _WelcomePage extends StatelessWidget {
   }
 }
 
-class _PermissionsPage extends StatelessWidget {
+class _PermissionsPage extends StatefulWidget {
   const _PermissionsPage();
 
   @override
+  State<_PermissionsPage> createState() => _PermissionsPageState();
+}
+
+class _PermissionsPageState extends State<_PermissionsPage> {
+  bool _granted = false;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_checkPermission());
+  }
+
+  Future<void> _checkPermission() async {
+    final status = await Permission.location.status;
+    if (mounted) {
+      setState(() => _granted = status.isGranted);
+    }
+  }
+
+  Future<void> _enable() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final res = await Permission.location.request();
+      if (mounted) {
+        setState(() => _granted = res.isGranted);
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return _OnboardingSlide(
-      icon: Icons.location_on_rounded,
-      title: context.l10n.onboardingLocationTitle,
-      body: context.l10n.onboardingLocationBody,
-      color: Theme.of(context).colorScheme.tertiary,
+    final tertiary = Theme.of(context).colorScheme.tertiary;
+    final onSurface = Theme.of(context).colorScheme.onSurface;
+    final onSurfaceVariant = Theme.of(context).colorScheme.onSurfaceVariant;
+
+    return Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          NeonGlowBox(
+            glowColor: tertiary,
+            child: Icon(
+              _granted ? Icons.check_circle_rounded : Icons.location_on_rounded,
+              size: 72,
+              color: tertiary,
+            ),
+          ),
+          const SizedBox(height: 40),
+          Text(
+            context.l10n.onboardingLocationTitle,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.orbitron(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: onSurface,
+              letterSpacing: 2,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            context.l10n.onboardingLocationBody,
+            textAlign: TextAlign.center,
+            style: GoogleFonts.rajdhani(
+              fontSize: 15,
+              color: onSurfaceVariant,
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 32),
+          FilledButton.icon(
+            onPressed: (_busy || _granted) ? null : _enable,
+            icon: Icon(
+              _granted ? Icons.check_rounded : Icons.location_searching_rounded,
+              size: 18,
+            ),
+            label: Text(
+              _granted
+                  ? context.l10n.onboardingLocationGranted
+                  : context.l10n.onboardingLocationEnable,
+              style: GoogleFonts.orbitron(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1,
+              ),
+            ),
+            style: FilledButton.styleFrom(
+              backgroundColor: tertiary,
+              foregroundColor: Theme.of(context).colorScheme.onTertiary,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -311,10 +404,7 @@ class _NotificationsPageState extends State<_NotificationsPage> {
             ),
             style: FilledButton.styleFrom(
               backgroundColor: secondary,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 14,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -732,6 +822,37 @@ class _DonePageState extends State<_DonePage> {
                 height: 1.4,
               ),
             ),
+          ),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child:
+                (!(_tos && _authorized && _age))
+                    ? Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.info_outline_rounded,
+                            size: 14,
+                            color: Theme.of(context).colorScheme.tertiary,
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              context.l10n.onboardingAcceptAllHint,
+                              style: GoogleFonts.rajdhani(
+                                fontSize: 12,
+                                color: Theme.of(context).colorScheme.tertiary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                    : const SizedBox(height: 14),
           ),
         ],
       ),

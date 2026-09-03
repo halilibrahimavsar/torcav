@@ -133,12 +133,8 @@ class ChannelSpectralChart extends StatelessWidget {
                     ),
               ),
             ),
-            topTitles: const AxisTitles(
-              
-            ),
-            rightTitles: const AxisTitles(
-              
-            ),
+            topTitles: const AxisTitles(),
+            rightTitles: const AxisTitles(),
           ),
           gridData: FlGridData(
             drawVerticalLine: false,

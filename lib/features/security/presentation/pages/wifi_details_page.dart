@@ -574,7 +574,6 @@ class WifiDetailsPage extends StatelessWidget {
     );
   }
 
-
   (String, String, String) _localizeVulnerability(
     BuildContext context,
     Vulnerability v,

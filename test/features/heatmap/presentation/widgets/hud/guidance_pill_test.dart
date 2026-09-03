@@ -14,10 +14,7 @@ void main() {
   testWidgets('renders the idle stage label uppercased', (tester) async {
     await pumpAppWidget(
       tester,
-      const GuidancePill(
-        stage: SurveyStage.idle,
-        tone: SurveyTone.info,
-      ),
+      const GuidancePill(stage: SurveyStage.idle, tone: SurveyTone.info),
     );
     await tester.pump();
 

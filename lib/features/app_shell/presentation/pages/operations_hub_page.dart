@@ -15,10 +15,7 @@ import '../../../security/presentation/pages/security_center_page.dart';
 /// Operations hub — every command center grouped by the question it answers,
 /// so the user can find a feature by its purpose rather than scan a flat grid.
 class OperationsHubPage extends StatelessWidget {
-  const OperationsHubPage({
-    super.key,
-    required this.onNavigate,
-  });
+  const OperationsHubPage({super.key, required this.onNavigate});
 
   final Function(String route) onNavigate;
 
@@ -79,8 +76,7 @@ class OperationsHubPage extends StatelessWidget {
                 subtitle: l10n.spectrumOptimizationOpsSubtitle,
                 icon: Icons.auto_graph_rounded,
                 color: AppColors.neonPurple,
-                onTap:
-                    () => _push(context, const SpectrumOptimizationPage()),
+                onTap: () => _push(context, const SpectrumOptimizationPage()),
                 delay: 250,
               ),
               _OperationCard(

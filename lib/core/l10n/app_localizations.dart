@@ -3312,6 +3312,24 @@ abstract class AppLocalizations {
   /// **'Android requires Location permission to scan for Wi-Fi networks. To show signal heatmaps, we also use activity sensors. All data stays on your device and is never uploaded. Your location is only used to read nearby Wi-Fi signals.'**
   String get onboardingLocationBody;
 
+  /// Button to request location permission in onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable location'**
+  String get onboardingLocationEnable;
+
+  /// Badge showing location permission has been granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission granted'**
+  String get onboardingLocationGranted;
+
+  /// Hint shown when start scan button is disabled on final onboarding slide.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept all terms above to continue'**
+  String get onboardingAcceptAllHint;
+
   /// Onboarding notifications page key: onboardingNotificationsTitle
   ///
   /// In en, this message translates to:

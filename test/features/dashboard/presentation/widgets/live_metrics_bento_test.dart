@@ -80,9 +80,7 @@ void main() {
   testWidgets('survives null signal / null speed gracefully', (tester) async {
     await pumpAppWidget(
       tester,
-      buildSubject(
-        signalQualityPct: null,
-      ),
+      buildSubject(signalQualityPct: null),
       surfaceSize: const Size(800, 1600),
     );
     await tester.pump(const Duration(milliseconds: 500));

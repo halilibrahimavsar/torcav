@@ -3,9 +3,7 @@ import 'package:torcav/features/network_scan/domain/entities/host_scan_result.da
 import 'package:torcav/features/network_scan/domain/entities/lan_exposure_finding.dart';
 import 'package:torcav/features/network_scan/domain/entities/vulnerability_finding.dart';
 
-HostScanResult _host({
-  List<LanExposureFinding> findings = const [],
-}) {
+HostScanResult _host({List<LanExposureFinding> findings = const []}) {
   return HostScanResult(
     ip: '192.168.1.42',
     mac: 'AA:BB:CC:DD:EE:FF',

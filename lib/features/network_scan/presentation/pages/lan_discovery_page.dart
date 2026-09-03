@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'package:network_info_plus/network_info_plus.dart';
+
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../monitoring/presentation/bloc/topology_bloc.dart';
@@ -40,6 +42,32 @@ class _LanDiscoveryPageState extends State<LanDiscoveryPage> {
   NetworkScanProfile _profile = NetworkScanProfile.fast;
 
   @override
+  void initState() {
+    super.initState();
+    unawaited(_detectSubnet());
+  }
+
+  Future<void> _detectSubnet() async {
+    try {
+      final info = getIt<NetworkInfo>();
+      final ip = await info.getWifiIP() ?? await info.getWifiGatewayIP();
+      if (ip != null && ip.contains('.')) {
+        final lastDot = ip.lastIndexOf('.');
+        if (lastDot > 0) {
+          final subnet = '${ip.substring(0, lastDot)}.0/24';
+          if (mounted && _targetController.text == '192.168.1.0/24') {
+            setState(() {
+              _targetController.text = subnet;
+            });
+          }
+        }
+      }
+    } catch (_) {
+      // Keep fallback default on lookup exception
+    }
+  }
+
+  @override
   void dispose() {
     _targetController.dispose();
     super.dispose();
@@ -49,9 +77,7 @@ class _LanDiscoveryPageState extends State<LanDiscoveryPage> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<NetworkScanBloc>(
-          create: (_) => getIt<NetworkScanBloc>(),
-        ),
+        BlocProvider<NetworkScanBloc>(create: (_) => getIt<NetworkScanBloc>()),
         BlocProvider<TopologyBloc>(
           create:
               (_) =>
@@ -150,8 +176,7 @@ class _LanScanBar extends StatelessWidget {
           NetworkScanLoaded(:final scanStartedAt) => scanStartedAt,
           _ => null,
         };
-        final foundCount =
-            state is NetworkScanLoaded ? state.hosts.length : 0;
+        final foundCount = state is NetworkScanLoaded ? state.hosts.length : 0;
 
         return Container(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),

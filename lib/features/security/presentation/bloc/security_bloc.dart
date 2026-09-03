@@ -193,7 +193,8 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
       // The session created by _analyzeUseCase above carries the
       // context-adjusted score; recomputing without trusted profiles and
       // context would show a different number than the stored assessment.
-      final score = latestSession?.overallScore ?? _computeScore(event.networks);
+      final score =
+          latestSession?.overallScore ?? _computeScore(event.networks);
 
       if (isClosed) return;
 
@@ -272,8 +273,7 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
           state is SecurityLoaded
               ? (state as SecurityLoaded).latestSession
               : null;
-      final score =
-          latestSession?.overallScore ?? _computeScore(_lastNetworks);
+      final score = latestSession?.overallScore ?? _computeScore(_lastNetworks);
 
       if (isClosed) return;
 

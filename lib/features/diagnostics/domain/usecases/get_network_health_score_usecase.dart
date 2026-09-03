@@ -15,12 +15,12 @@ class GetNetworkHealthScoreUseCase {
 
     double performancePenalty = 0;
     for (final evidence in diagnosisResult.allEvidence) {
-      // severity is 0.0 to 1.0. 
-      // We subtract up to 40 points based on severity per issue, so that 
+      // severity is 0.0 to 1.0.
+      // We subtract up to 40 points based on severity per issue, so that
       // multiple small issues or one big issue degrade the performance score.
       performancePenalty += (evidence.severity * 40);
     }
-    
+
     int performanceScore = (100 - performancePenalty).round().clamp(0, 100);
 
     // Total score is weighted: 50% security, 50% performance.
@@ -47,7 +47,7 @@ class GetNetworkHealthScoreUseCase {
           points = 5;
           break;
       }
-      
+
       // A rule with no honest next step produces no task. Previously every
       // unmapped rule fell back to "harden your router" pointing at the
       // hardening wizard, so an ARP-spoofing or DNS-hijacking victim was
@@ -67,7 +67,7 @@ class GetNetworkHealthScoreUseCase {
     // Diagnostics tasks
     for (final evidence in diagnosisResult.allEvidence) {
       int points = (evidence.severity * 20).round().clamp(5, 20);
-      
+
       for (final action in evidence.actions) {
         tasks.add(
           GamificationTask(
@@ -146,10 +146,9 @@ class GetNetworkHealthScoreUseCase {
       ),
 
       // ── LAN exposure: the answer is to look at what is on the network ──
-      'lan.port_open' || 'lan.device_discovered' || 'lan_discovery' => (
-        titleKey: 'review_lan_devices',
-        route: 'lan',
-      ),
+      'lan.port_open' ||
+      'lan.device_discovered' ||
+      'lan_discovery' => (titleKey: 'review_lan_devices', route: 'lan'),
 
       // ── Trust drift: review the profile that changed ──
       'trusted.baseline_drift' => (

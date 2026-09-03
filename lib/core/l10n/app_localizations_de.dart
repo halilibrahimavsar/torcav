@@ -1842,6 +1842,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Android verlangt die Standort-Berechtigung, um Wi-Fi-Netzwerke zu scannen. Für Signal-Heatmaps nutzen wir zusätzlich Bewegungssensoren. Alle Daten bleiben auf Ihrem Gerät und werden nie hochgeladen. Der Standort wird nur zum Lesen naher Wi-Fi-Signale verwendet.';
 
   @override
+  String get onboardingLocationEnable => 'Standort aktivieren';
+
+  @override
+  String get onboardingLocationGranted => 'Standortberechtigung erteilt';
+
+  @override
+  String get onboardingAcceptAllHint =>
+      'Bitte akzeptieren Sie alle obigen Bedingungen, um fortzufahren';
+
+  @override
   String get onboardingNotificationsTitle => 'SICHERHEITSWARNUNGEN';
 
   @override

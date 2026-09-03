@@ -52,7 +52,8 @@ class PlacementAdviceCard extends StatelessWidget {
     };
 
     return Semantics(
-      label: '${l10n.placementTitle}. $headline${detail == null ? '' : ' $detail'}',
+      label:
+          '${l10n.placementTitle}. $headline${detail == null ? '' : ' $detail'}',
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

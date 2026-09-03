@@ -444,9 +444,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
               decoration: BoxDecoration(
                 color: Colors.orange.withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: Colors.orange.withValues(alpha: 0.3),
-                ),
+                border: Border.all(color: Colors.orange.withValues(alpha: 0.3)),
               ),
               child: Row(
                 children: [

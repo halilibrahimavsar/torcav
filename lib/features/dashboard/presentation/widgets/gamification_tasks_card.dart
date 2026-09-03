@@ -82,15 +82,9 @@ class GamificationTasksCard extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: color.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          color: color.withValues(alpha: 0.3),
-                        ),
+                        border: Border.all(color: color.withValues(alpha: 0.3)),
                       ),
-                      child: Icon(
-                        _taskIcon(task.type),
-                        color: color,
-                        size: 20,
-                      ),
+                      child: Icon(_taskIcon(task.type), color: color, size: 20),
                     ),
                     const SizedBox(width: 16),
                     Expanded(

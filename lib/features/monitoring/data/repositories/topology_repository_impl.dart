@@ -170,7 +170,10 @@ class TopologyRepositoryImpl implements TopologyRepository {
         if (host != ip) return Right(host);
       }
       return const Left(
-        ServerFailure('Hostname not found', messageKey: 'failureHostnameNotFound'),
+        ServerFailure(
+          'Hostname not found',
+          messageKey: 'failureHostnameNotFound',
+        ),
       );
     } catch (e) {
       return Left(ServerFailure(e.toString()));

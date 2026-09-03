@@ -29,9 +29,7 @@ void main() {
     expect(report.score, lessThan(40));
     expect(report.status, SecurityStatus.critical);
     expect(
-      report.findings.any(
-        (v) => v.severity == VulnerabilitySeverity.critical,
-      ),
+      report.findings.any((v) => v.severity == VulnerabilitySeverity.critical),
       true,
     );
   });
@@ -161,9 +159,7 @@ void main() {
 
     test('unknown context preserves legacy behaviour', () {
       final legacy = analyzer.assess(wpsNetwork);
-      final explicit = analyzer.assess(
-        wpsNetwork,
-      );
+      final explicit = analyzer.assess(wpsNetwork);
       expect(legacy.score, explicit.score);
     });
   });

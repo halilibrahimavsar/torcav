@@ -7,17 +7,17 @@ import 'package:torcav/features/network_scan/domain/services/new_device_detector
 class _MockHiveStorage extends Mock implements HiveStorageService {}
 
 HostScanResult _host(String mac) => HostScanResult(
-      ip: '192.168.1.${mac.codeUnitAt(0)}',
-      mac: mac,
-      vendor: 'Vendor',
-      hostName: '',
-      osGuess: '',
-      latency: 0,
-      services: const [],
-      exposureFindings: const [],
-      exposureScore: 0,
-      deviceType: 'device',
-    );
+  ip: '192.168.1.${mac.codeUnitAt(0)}',
+  mac: mac,
+  vendor: 'Vendor',
+  hostName: '',
+  osGuess: '',
+  latency: 0,
+  services: const [],
+  exposureFindings: const [],
+  exposureScore: 0,
+  deviceType: 'device',
+);
 
 void main() {
   late _MockHiveStorage storage;
@@ -30,7 +30,10 @@ void main() {
   setUp(() {
     storage = _MockHiveStorage();
     when(
-      () => storage.get<List<dynamic>>(any(), defaultValue: any(named: 'defaultValue')),
+      () => storage.get<List<dynamic>>(
+        any(),
+        defaultValue: any(named: 'defaultValue'),
+      ),
     ).thenReturn(null);
     when(() => storage.save(any(), any())).thenAnswer((_) async {});
     detector = NewDeviceDetector(storage);
@@ -46,7 +49,10 @@ void main() {
 
   test('filters out hosts whose MAC is already known', () {
     when(
-      () => storage.get<List<dynamic>>(any(), defaultValue: any(named: 'defaultValue')),
+      () => storage.get<List<dynamic>>(
+        any(),
+        defaultValue: any(named: 'defaultValue'),
+      ),
     ).thenReturn(['AA']);
 
     final result = detector.detectNew([_host('AA'), _host('CC')]);
@@ -55,7 +61,10 @@ void main() {
 
   test('returns empty list and skips save when no new devices', () {
     when(
-      () => storage.get<List<dynamic>>(any(), defaultValue: any(named: 'defaultValue')),
+      () => storage.get<List<dynamic>>(
+        any(),
+        defaultValue: any(named: 'defaultValue'),
+      ),
     ).thenReturn(['AA', 'BB']);
 
     final result = detector.detectNew([_host('AA'), _host('BB')]);
@@ -65,15 +74,19 @@ void main() {
 
   test('persists union of known + new MACs', () {
     when(
-      () => storage.get<List<dynamic>>(any(), defaultValue: any(named: 'defaultValue')),
+      () => storage.get<List<dynamic>>(
+        any(),
+        defaultValue: any(named: 'defaultValue'),
+      ),
     ).thenReturn(['AA']);
 
     detector.detectNew([_host('AA'), _host('BB'), _host('CC')]);
 
     final captured =
-        verify(() => storage.save('known_mac_addresses', captureAny()))
-            .captured
-            .single as List<dynamic>;
+        verify(
+              () => storage.save('known_mac_addresses', captureAny()),
+            ).captured.single
+            as List<dynamic>;
     expect(captured.toSet(), {'AA', 'BB', 'CC'});
   });
 }

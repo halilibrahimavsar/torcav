@@ -160,9 +160,10 @@ class _StaticHeatmapPainter extends CustomPainter {
 
     // Center dot'lar tüm bloom'ların üstüne — ayrı geçiş bu sıralamayı garanti
     // eder (merge edilirse A'nın dot'u B'nin bloom'unun altında kalabilir).
-    final dotPaint = Paint()
-      ..color = theme.colorScheme.onSurface.withValues(alpha: 0.8)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2);
+    final dotPaint =
+        Paint()
+          ..color = theme.colorScheme.onSurface.withValues(alpha: 0.8)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2);
     for (final centre in centres) {
       canvas.drawCircle(centre, 2.4, dotPaint);
     }

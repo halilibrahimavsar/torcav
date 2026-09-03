@@ -37,14 +37,8 @@ void main() {
         pointValue: 25,
         deepLinkRoute: 'router-hardening',
       ),
-      const GamificationTask(
-        titleKey: 'optimize_channel',
-        pointValue: 10,
-      ),
-      const GamificationTask(
-        titleKey: 'harden_router',
-        pointValue: 5,
-      ),
+      const GamificationTask(titleKey: 'optimize_channel', pointValue: 10),
+      const GamificationTask(titleKey: 'harden_router', pointValue: 5),
     ];
     GamificationTask? tapped;
 
@@ -93,9 +87,7 @@ void main() {
       await pumpAppWidget(
         tester,
         GamificationTasksCard(
-          tasks: [
-            GamificationTask(titleKey: key, pointValue: 20),
-          ],
+          tasks: [GamificationTask(titleKey: key, pointValue: 20)],
           onTapTask: (_) {},
         ),
         surfaceSize: const Size(800, 400),

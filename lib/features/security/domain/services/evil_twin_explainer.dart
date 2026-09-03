@@ -27,9 +27,10 @@ class EvilTwinExplainer {
     }
     final c = assessment.confidence;
     return EvilTwinExplanation(
-      confidenceLabel: c >= 0.75
-          ? 'High'
-          : c >= 0.6
+      confidenceLabel:
+          c >= 0.75
+              ? 'High'
+              : c >= 0.6
               ? 'Medium'
               : 'Low',
     );

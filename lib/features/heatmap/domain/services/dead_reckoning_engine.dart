@@ -117,7 +117,8 @@ class DeadReckoningEngine {
     // Track gravity with a low-pass filter rather than assuming 9.8: the
     // device is held at an angle during a survey, so the resting magnitude
     // drifts and a fixed constant would either miss steps or invent them.
-    _baselineMag = (_baselineMag * (1 - _baselineAlpha)) + (magnitude * _baselineAlpha);
+    _baselineMag =
+        (_baselineMag * (1 - _baselineAlpha)) + (magnitude * _baselineAlpha);
     final dynamicMag = (magnitude - _baselineMag).abs();
 
     if (dynamicMag > stepDynamicThreshold &&

@@ -32,8 +32,9 @@ void main() {
     });
 
     test('unknown risk string falls back to info', () {
-      final finding =
-          LanExposureFinding.fromJson(const {'risk': 'apocalyptic'});
+      final finding = LanExposureFinding.fromJson(const {
+        'risk': 'apocalyptic',
+      });
       expect(finding.risk, VulnerabilityRisk.info);
     });
   });

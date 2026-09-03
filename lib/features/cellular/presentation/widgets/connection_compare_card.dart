@@ -269,9 +269,7 @@ class _SignalBars extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(1),
               color:
-                  i < level
-                      ? color
-                      : scheme.onSurface.withValues(alpha: 0.15),
+                  i < level ? color : scheme.onSurface.withValues(alpha: 0.15),
             ),
           ),
       ],
@@ -290,22 +288,13 @@ class _VerdictLine extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     final (text, color) = switch (state.verdict) {
-      ConnectionVerdict.wifi => (
-        l10n.connCompareWifiStronger,
-        scheme.primary,
-      ),
+      ConnectionVerdict.wifi => (l10n.connCompareWifiStronger, scheme.primary),
       ConnectionVerdict.cellular => (
         l10n.connCompareCellStronger,
         scheme.secondary,
       ),
-      ConnectionVerdict.bothWeak => (
-        l10n.connCompareBothWeak,
-        scheme.error,
-      ),
-      ConnectionVerdict.even => (
-        l10n.connCompareEven,
-        scheme.onSurfaceVariant,
-      ),
+      ConnectionVerdict.bothWeak => (l10n.connCompareBothWeak, scheme.error),
+      ConnectionVerdict.even => (l10n.connCompareEven, scheme.onSurfaceVariant),
       ConnectionVerdict.unknown => (null, scheme.onSurfaceVariant),
     };
     if (text == null) return const SizedBox.shrink();

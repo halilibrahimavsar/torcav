@@ -44,9 +44,7 @@ class IspEvidenceComposer {
       // Background probes have no upload leg (uploadMbps == 0); listing a
       // zero would misread as "upload broken", so it's skipped.
       final upload =
-          sample.uploadMbps > 0
-              ? '↑ ${_mbps(sample.uploadMbps)} Mbps / '
-              : '';
+          sample.uploadMbps > 0 ? '↑ ${_mbps(sample.uploadMbps)} Mbps / ' : '';
       buffer.writeln(
         '- ${_stamp(sample.recordedAt)} — '
         '↓ ${_mbps(sample.downloadMbps)} Mbps / '

@@ -37,10 +37,7 @@ void main() {
       ssid: 'MyHomeNet',
       bssidPrefix: 'AABBCCDDEE',
       radios: [
-        buildWifiNetwork(
-          ssid: 'MyHomeNet',
-          bssid: 'AA:BB:CC:DD:EE:01',
-        ),
+        buildWifiNetwork(ssid: 'MyHomeNet', bssid: 'AA:BB:CC:DD:EE:01'),
         buildWifiNetwork(
           ssid: 'MyHomeNet',
           bssid: 'AA:BB:CC:DD:EE:11',
@@ -66,10 +63,7 @@ void main() {
       ssid: 'HomeNet',
       bssidPrefix: 'AABBCCDDEE',
       radios: [
-        buildWifiNetwork(
-          ssid: 'HomeNet',
-          bssid: 'AA:BB:CC:DD:EE:01',
-        ),
+        buildWifiNetwork(ssid: 'HomeNet', bssid: 'AA:BB:CC:DD:EE:01'),
         buildWifiNetwork(
           ssid: 'HomeNet',
           bssid: 'AA:BB:CC:DD:EE:11',

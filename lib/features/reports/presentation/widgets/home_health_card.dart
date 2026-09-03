@@ -125,12 +125,13 @@ class _Body extends StatelessWidget {
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    for (final entry in {
-                      HealthDial.wifi: report.wifiScore,
-                      HealthDial.security: report.securityScore,
-                      HealthDial.internet: report.internetScore,
-                      HealthDial.lanExposure: report.lanScore,
-                    }.entries) ...[
+                    for (final entry
+                        in {
+                          HealthDial.wifi: report.wifiScore,
+                          HealthDial.security: report.securityScore,
+                          HealthDial.internet: report.internetScore,
+                          HealthDial.lanExposure: report.lanScore,
+                        }.entries) ...[
                       Expanded(
                         child: _Dial(
                           label: HomeHealthLabels.dial(l10n, entry.key),
@@ -181,17 +182,26 @@ class _Body extends StatelessWidget {
   /// Plain text, matching `IspEvidenceComposer`'s reasoning: every support
   /// channel accepts it and the user can read exactly what leaves the device.
   String _asText(AppLocalizations l10n, HomeHealthReport r) {
-    final buffer = StringBuffer()
-      ..writeln(l10n.healthReportTitle)
-      ..writeln('${r.overallScore} / 100')
-      ..writeln()
-      ..writeln(HomeHealthLabels.headline(l10n, r))
-      ..writeln()
-      ..writeln('${HomeHealthLabels.dial(l10n, HealthDial.wifi)}: ${r.wifiScore}')
-      ..writeln('${HomeHealthLabels.dial(l10n, HealthDial.security)}: ${r.securityScore}')
-      ..writeln('${HomeHealthLabels.dial(l10n, HealthDial.internet)}: ${r.internetScore}')
-      ..writeln('${HomeHealthLabels.dial(l10n, HealthDial.lanExposure)}: ${r.lanScore}')
-      ..writeln();
+    final buffer =
+        StringBuffer()
+          ..writeln(l10n.healthReportTitle)
+          ..writeln('${r.overallScore} / 100')
+          ..writeln()
+          ..writeln(HomeHealthLabels.headline(l10n, r))
+          ..writeln()
+          ..writeln(
+            '${HomeHealthLabels.dial(l10n, HealthDial.wifi)}: ${r.wifiScore}',
+          )
+          ..writeln(
+            '${HomeHealthLabels.dial(l10n, HealthDial.security)}: ${r.securityScore}',
+          )
+          ..writeln(
+            '${HomeHealthLabels.dial(l10n, HealthDial.internet)}: ${r.internetScore}',
+          )
+          ..writeln(
+            '${HomeHealthLabels.dial(l10n, HealthDial.lanExposure)}: ${r.lanScore}',
+          )
+          ..writeln();
     for (final action in r.topActions) {
       final text = HomeHealthLabels.action(l10n, action);
       if (text != null) buffer.writeln('- $text');

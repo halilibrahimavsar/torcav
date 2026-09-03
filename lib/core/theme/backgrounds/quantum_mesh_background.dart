@@ -175,11 +175,8 @@ class _QuantumMeshPainter extends CustomPainter {
           parallax +
           n.driftAmp * math.sin(t * n.driftSpeed + n.driftPhase);
       final dy =
-          n.y +
-          n.driftAmp * math.cos(t * n.driftSpeed * 0.8 + n.driftPhase);
-      positions.add(
-        Offset((dx % 1.0) * size.width, (dy % 1.0) * size.height),
-      );
+          n.y + n.driftAmp * math.cos(t * n.driftSpeed * 0.8 + n.driftPhase);
+      positions.add(Offset((dx % 1.0) * size.width, (dy % 1.0) * size.height));
     }
 
     // Links between nearby nodes.
@@ -203,10 +200,11 @@ class _QuantumMeshPainter extends CustomPainter {
           b,
           Paint()
             ..strokeWidth = 0.7
-            ..color =
-                Color.lerp(linkBase, accent, closeness * 0.6)!.withValues(
-                  alpha: alpha,
-                ),
+            ..color = Color.lerp(
+              linkBase,
+              accent,
+              closeness * 0.6,
+            )!.withValues(alpha: alpha),
         );
       }
     }
@@ -215,8 +213,7 @@ class _QuantumMeshPainter extends CustomPainter {
     for (int i = 0; i < nodes.length; i++) {
       final n = nodes[i];
       final pos = positions[i];
-      final localBreath =
-          0.5 + 0.5 * math.sin(t * n.driftSpeed + n.driftPhase);
+      final localBreath = 0.5 + 0.5 * math.sin(t * n.driftSpeed + n.driftPhase);
       final r = (0.8 + n.depth * 1.8) * (0.7 + 0.3 * localBreath);
       final coreColor = isLight ? AppColors.inkCyan : AppColors.softWhite;
 

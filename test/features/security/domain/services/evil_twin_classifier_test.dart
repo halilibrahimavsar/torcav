@@ -80,9 +80,7 @@ void main() {
 
   group('genuine evil-twin patterns', () {
     test('flags vendor mismatch + security downgrade as high confidence', () {
-      final target = net(
-        
-      );
+      final target = net();
       final peer = net(
         bssid: '11:22:33:44:55:66',
         security: SecurityType.open,
@@ -97,9 +95,7 @@ void main() {
     });
 
     test('same band, far apart channel + width mismatch flagged', () {
-      final target = net(
-        channelWidthMhz: 80,
-      );
+      final target = net(channelWidthMhz: 80);
       final peer = net(
         bssid: '11:22:33:44:55:66',
         channel: 161,
@@ -121,13 +117,8 @@ void main() {
       // Same OUI prefix → no ouiMismatch. Same security → no downgrade.
       // Same band, channels are 4 apart so channel-drift doesn't fire either.
       // Only the hiddenVsVisible signal (0.20) is below threshold (0.50).
-      final target = net(
-        
-      );
-      final peer = net(
-        bssid: 'AA:BB:CC:99:88:77',
-        isHidden: true,
-      );
+      final target = net();
+      final peer = net(bssid: 'AA:BB:CC:99:88:77', isHidden: true);
       final result = classifier.assess(target, peer);
       expect(result.isCandidate, isFalse);
       expect(result.suspicions, contains(EvilTwinSignal.hiddenVsVisible));
@@ -136,9 +127,7 @@ void main() {
 
   group('confidence scaling', () {
     test('downgrade alone with same OUI falls below threshold', () {
-      final target = net(
-        
-      );
+      final target = net();
       // Pure downgrade with same OUI prefix should sit below threshold.
       final samePrefix = net(
         bssid: 'AA:BB:CC:99:88:77',
@@ -155,10 +144,7 @@ void main() {
     });
 
     test('high confidence pair triggers candidate flag', () {
-      final target = net(
-        channelWidthMhz: 80,
-        hasWps: false,
-      );
+      final target = net(channelWidthMhz: 80, hasWps: false);
       final peer = net(
         bssid: '11:22:33:44:55:66',
         security: SecurityType.open,

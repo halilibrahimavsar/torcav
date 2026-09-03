@@ -7,7 +7,6 @@ import 'package:sensors_plus/sensors_plus.dart';
 
 import '../../domain/entities/floor_reading.dart';
 
-
 @LazySingleton(as: BarometerDataSource)
 class BarometerDataSourceImpl implements BarometerDataSource {
   // 1 floor ≈ 3 m ≈ 1.05 hPa pressure difference (standard atmosphere).

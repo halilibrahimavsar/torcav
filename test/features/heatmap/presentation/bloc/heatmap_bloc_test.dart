@@ -262,9 +262,7 @@ void main() {
       await _flush();
       expect(bloc.state.currentSession?.points, hasLength(1));
 
-      signalController.add(
-        const SignalState(targetBssid: 'AA:BB:CC:DD:EE:FF'),
-      );
+      signalController.add(const SignalState(targetBssid: 'AA:BB:CC:DD:EE:FF'));
       gateController.add(SurveyGate.noConnectedBssid);
       await _flush();
 

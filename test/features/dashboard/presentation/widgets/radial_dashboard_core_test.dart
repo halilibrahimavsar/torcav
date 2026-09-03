@@ -54,10 +54,7 @@ void main() {
 
   testWidgets('tapping health gauge fires onTapHealth', (tester) async {
     var taps = 0;
-    await pumpAppWidget(
-      tester,
-      buildSubject(onTapHealth: () => taps++),
-    );
+    await pumpAppWidget(tester, buildSubject(onTapHealth: () => taps++));
     await tester.pump(const Duration(milliseconds: 16));
 
     await tester.tap(find.byIcon(Icons.health_and_safety_rounded));
@@ -66,10 +63,7 @@ void main() {
 
   testWidgets('tapping wifi gauge fires onTapSignal', (tester) async {
     var taps = 0;
-    await pumpAppWidget(
-      tester,
-      buildSubject(onTapSignal: () => taps++),
-    );
+    await pumpAppWidget(tester, buildSubject(onTapSignal: () => taps++));
     await tester.pump(const Duration(milliseconds: 16));
 
     await tester.tap(find.byIcon(Icons.wifi_rounded));
@@ -78,10 +72,7 @@ void main() {
 
   testWidgets('tapping warning gauge fires onTapThreats', (tester) async {
     var taps = 0;
-    await pumpAppWidget(
-      tester,
-      buildSubject(onTapThreats: () => taps++),
-    );
+    await pumpAppWidget(tester, buildSubject(onTapThreats: () => taps++));
     await tester.pump(const Duration(milliseconds: 16));
 
     await tester.tap(find.byIcon(Icons.warning_amber_rounded));
@@ -90,10 +81,7 @@ void main() {
 
   testWidgets('tapping devices gauge fires onTapDevices', (tester) async {
     var taps = 0;
-    await pumpAppWidget(
-      tester,
-      buildSubject(onTapDevices: () => taps++),
-    );
+    await pumpAppWidget(tester, buildSubject(onTapDevices: () => taps++));
     await tester.pump(const Duration(milliseconds: 16));
 
     await tester.tap(find.byIcon(Icons.devices_other_rounded));

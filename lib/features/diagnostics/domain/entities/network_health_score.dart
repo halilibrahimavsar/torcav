@@ -29,6 +29,10 @@ class NetworkHealthScore extends Equatable {
   });
 
   @override
-  List<Object?> get props =>
-      [totalScore, securityScore, performanceScore, recommendedTasks];
+  List<Object?> get props => [
+    totalScore,
+    securityScore,
+    performanceScore,
+    recommendedTasks,
+  ];
 }

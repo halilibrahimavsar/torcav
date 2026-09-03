@@ -86,11 +86,11 @@ class LinuxWifiDataSource implements WifiDataSource {
 
   Future<List<WifiNetwork>> _scanWithNmcli(ScanRequest request) async {
     // Request a rescan first (may be ignored if too frequent)
-    await Process.run(
-      'nmcli',
-      ['device', 'wifi', 'rescan'],
-      environment: _cLocaleEnv,
-    ).catchError((_) => ProcessResult(0, 0, '', ''));
+    await Process.run('nmcli', [
+      'device',
+      'wifi',
+      'rescan',
+    ], environment: _cLocaleEnv).catchError((_) => ProcessResult(0, 0, '', ''));
 
     final result = await Process.run(
       'nmcli',

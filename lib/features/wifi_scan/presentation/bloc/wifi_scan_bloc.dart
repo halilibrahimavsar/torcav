@@ -33,14 +33,14 @@ class WifiScanBloc extends Bloc<WifiScanEvent, WifiScanState> {
     if (isClosed) return;
 
     result.fold(
-      (failure) => emit(
-        WifiScanError(failure.message, messageKey: failure.messageKey),
-      ),
+      (failure) =>
+          emit(WifiScanError(failure.message, messageKey: failure.messageKey)),
       (snapshot) {
-      final sortedSnapshot = _sortSnapshot(snapshot);
-      _sessionStore.add(sortedSnapshot);
-      emit(WifiScanLoaded(sortedSnapshot, pinnedBssids: _favorites.pinned));
-    });
+        final sortedSnapshot = _sortSnapshot(snapshot);
+        _sessionStore.add(sortedSnapshot);
+        emit(WifiScanLoaded(sortedSnapshot, pinnedBssids: _favorites.pinned));
+      },
+    );
   }
 
   Future<void> _onRefreshed(
@@ -58,19 +58,14 @@ class WifiScanBloc extends Bloc<WifiScanEvent, WifiScanState> {
     if (isClosed) return;
 
     result.fold(
-      (failure) => emit(
-        WifiScanError(failure.message, messageKey: failure.messageKey),
-      ),
+      (failure) =>
+          emit(WifiScanError(failure.message, messageKey: failure.messageKey)),
       (snapshot) {
-      final sortedSnapshot = _sortSnapshot(snapshot);
-      _sessionStore.add(sortedSnapshot);
-      emit(
-        WifiScanLoaded(
-          sortedSnapshot,
-          pinnedBssids: _favorites.pinned,
-        ),
-      );
-    });
+        final sortedSnapshot = _sortSnapshot(snapshot);
+        _sessionStore.add(sortedSnapshot);
+        emit(WifiScanLoaded(sortedSnapshot, pinnedBssids: _favorites.pinned));
+      },
+    );
   }
 
   void _onToggleFavorite(

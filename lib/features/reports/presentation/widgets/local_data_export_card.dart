@@ -47,7 +47,9 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
 
     final l10n = context.l10n;
     final noDataMsg =
-        _selected != null ? l10n.exportNoDataYet(DataCategoryLabels.resolve(l10n, _selected!)) : '';
+        _selected != null
+            ? l10n.exportNoDataYet(DataCategoryLabels.resolve(l10n, _selected!))
+            : '';
     final subjectMsg = l10n.exportSubject;
     final failPrefix = l10n.exportFailedError('');
 

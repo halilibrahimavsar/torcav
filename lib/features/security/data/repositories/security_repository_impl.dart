@@ -399,8 +399,7 @@ class SecurityRepositoryImpl implements SecurityRepository {
                 'was not checked for DNS hijacking.',
             evidence:
                 'DNS resolution was unreachable or timed out during the scan.',
-            recommendation:
-                'Re-run the scan once the connection is stable.',
+            recommendation: 'Re-run the scan once the connection is stable.',
             timestamp: DateTime.now(),
           ),
         );

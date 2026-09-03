@@ -834,12 +834,8 @@ class _BarView extends StatelessWidget {
                       ),
                 ),
               ),
-              topTitles: const AxisTitles(
-                
-              ),
-              rightTitles: const AxisTitles(
-                
-              ),
+              topTitles: const AxisTitles(),
+              rightTitles: const AxisTitles(),
             ),
             barTouchData: BarTouchData(
               touchTooltipData: BarTouchTooltipData(
@@ -976,10 +972,8 @@ class _LineView extends StatelessWidget {
             dotData: FlDotData(
               show: isConnected || isHighlighted,
               getDotPainter:
-                  (spot, _, __, ___) => FlDotCirclePainter(
-                    radius: dotRadius,
-                    color: color,
-                  ),
+                  (spot, _, __, ___) =>
+                      FlDotCirclePainter(radius: dotRadius, color: color),
             ),
             belowBarData: BarAreaData(
               show: isHighlighted && highlighted.length == 1,
@@ -1068,12 +1062,8 @@ class _LineView extends StatelessWidget {
                   },
                 ),
               ),
-              topTitles: const AxisTitles(
-                
-              ),
-              rightTitles: const AxisTitles(
-                
-              ),
+              topTitles: const AxisTitles(),
+              rightTitles: const AxisTitles(),
             ),
             lineTouchData: LineTouchData(
               touchTooltipData: LineTouchTooltipData(
@@ -1256,23 +1246,23 @@ class _HeatmapView extends StatelessWidget {
                     channels.length,
                   ),
                   child: ExcludeSemantics(
-                  child: SizedBox(
-                  width: totalGridW,
-                  height: totalGridH,
-                  child: CustomPaint(
-                    painter: _HeatmapPainter(
-                      channels: channels,
-                      buckets: buckets,
-                      highlighted: highlighted,
-                      connectedChannel: connectedChannel,
-                      cellW: cellW,
-                      cellH: cellH,
-                      labelW: labelW,
-                      textColor: onSurface,
-                      isDark: isDark,
+                    child: SizedBox(
+                      width: totalGridW,
+                      height: totalGridH,
+                      child: CustomPaint(
+                        painter: _HeatmapPainter(
+                          channels: channels,
+                          buckets: buckets,
+                          highlighted: highlighted,
+                          connectedChannel: connectedChannel,
+                          cellW: cellW,
+                          cellH: cellH,
+                          labelW: labelW,
+                          textColor: onSurface,
+                          isDark: isDark,
+                        ),
+                      ),
                     ),
-                  ),
-                  ),
                   ),
                 ),
               ],

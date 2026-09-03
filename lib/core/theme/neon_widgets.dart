@@ -27,14 +27,21 @@ class InfoIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
-    return GestureDetector(
-      onTap: () => _showInfoSheet(context, effectiveColor),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Icon(
-          Icons.info_outline_rounded,
-          size: 16,
-          color: effectiveColor.withValues(alpha: 0.7),
+    return Semantics(
+      button: true,
+      label: title,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _showInfoSheet(context, effectiveColor),
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          alignment: Alignment.center,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          child: Icon(
+            Icons.info_outline_rounded,
+            size: 18,
+            color: effectiveColor.withValues(alpha: 0.8),
+          ),
         ),
       ),
     );
@@ -288,9 +295,7 @@ class NeonCard extends StatelessWidget {
                 ? AppColors.darkSurface.withValues(alpha: 0.8)
                 : Theme.of(context).colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(
-          color: effectiveGlowColor.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: effectiveGlowColor.withValues(alpha: 0.2)),
         boxShadow:
             isDark
                 ? AppColors.glowTiers[GlowTier.low]!(effectiveGlowColor)
@@ -1001,9 +1006,7 @@ class HolographicCard extends StatelessWidget {
           context,
         ).colorScheme.surfaceContainer.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: effectiveColor.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: effectiveColor.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
             color: effectiveColor.withValues(alpha: 0.1),
@@ -1048,7 +1051,6 @@ class ScanlinePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-
 
 // ── Pulse Animation ──────────────────────────────────────────────────
 
@@ -1149,7 +1151,6 @@ class _PulseAnimationState extends State<PulseAnimation>
     );
   }
 }
-
 
 class FoldableNeonSection extends StatefulWidget {
   final String label;

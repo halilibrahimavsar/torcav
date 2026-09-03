@@ -73,10 +73,11 @@ void main() {
         final result = await dataSource.getRecentScores();
 
         expect(result.map((r) => r.score).toList(), [60, 70, 80]);
-        expect(
-          result.map((r) => r.at.millisecondsSinceEpoch).toList(),
-          [1000, 2000, 3000],
-        );
+        expect(result.map((r) => r.at.millisecondsSinceEpoch).toList(), [
+          1000,
+          2000,
+          3000,
+        ]);
       },
     );
 

@@ -1835,6 +1835,16 @@ class AppLocalizationsKu extends AppLocalizations {
       'Android ji bo tarandina torên Wi-Fi destûra Cih hewce dike. Ji bo nîşandana nexşeyên germahiyê yên sînyalê, em senzorên çalakiyê jî bikar tînin. Hemû dane li ser cîhaza we dimîne û qet nayê barkirin. Cihê we tenê ji bo xwendina sînyalên Wi-Fi yên nêzîk tê bikaranîn.';
 
   @override
+  String get onboardingLocationEnable => 'Cihê çalak bike';
+
+  @override
+  String get onboardingLocationGranted => 'Destûra cihê hat dayîn';
+
+  @override
+  String get onboardingAcceptAllHint =>
+      'Ji kerema xwe ji bo berdewamiyê hemû şertan bipejirînin';
+
+  @override
   String get onboardingNotificationsTitle => 'HIŞYARÎYÊN EWLEHIYÊ';
 
   @override

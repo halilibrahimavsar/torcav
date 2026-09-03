@@ -100,9 +100,7 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
             onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
           ),
           const _DiscoveryTabPage(),
-          OperationsHubPage(
-            onNavigate: _navigateTo,
-          ),
+          OperationsHubPage(onNavigate: _navigateTo),
         ],
       ),
       extendBody: true,
@@ -152,9 +150,9 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
           ),
         );
       case 'performance':
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const SpeedHubPage()),
-        );
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (context) => const SpeedHubPage()));
       case 'heatmap':
         Navigator.of(
           context,
@@ -172,11 +170,9 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
           context,
         ).push(MaterialPageRoute(builder: (context) => const SettingsPage()));
       case 'profile':
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => const ProfileHubPage(),
-          ),
-        );
+        Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (context) => const ProfileHubPage()));
       case 'ping_stabilizer':
         Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => const PingStabilizerPage()),

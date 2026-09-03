@@ -27,9 +27,7 @@ void main() {
     mockWiFiScan = MockWiFiScan();
 
     // Default settings
-    when(
-      () => mockSettingsStore.value,
-    ).thenReturn(const AppSettings());
+    when(() => mockSettingsStore.value).thenReturn(const AppSettings());
   });
 
   group('AndroidWifiDataSource Safety Enforcement', () {

@@ -313,10 +313,7 @@ class SecurityAnalyzer {
         ),
       );
       riskFactors.add(
-        RiskFactor(
-          'riskFactorChannelCongested',
-          detail: '${network.channel}',
-        ),
+        RiskFactor('riskFactorChannelCongested', detail: '${network.channel}'),
       );
       score -= adjust(5, 'wifi.high_channel_congestion');
     }
@@ -383,10 +380,7 @@ class SecurityAnalyzer {
           ),
         );
         riskFactors.add(
-          RiskFactor(
-            'riskFactorFingerprintDrift',
-            detail: drift.join(', '),
-          ),
+          RiskFactor('riskFactorFingerprintDrift', detail: drift.join(', ')),
         );
         score -= adjust(
           severity == VulnerabilitySeverity.high ? 25 : 12,
@@ -413,10 +407,7 @@ class SecurityAnalyzer {
         ),
       );
       riskFactors.add(
-        RiskFactor(
-          'riskFactorKnownVulnerability',
-          detail: vulnerable.model,
-        ),
+        RiskFactor('riskFactorKnownVulnerability', detail: vulnerable.model),
       );
       score -= adjust(
         _scoreDeductionForSeverity(severity),

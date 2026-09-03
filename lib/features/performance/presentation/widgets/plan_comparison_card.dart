@@ -218,18 +218,18 @@ class _ComparisonBody extends StatelessWidget {
                 comparison.planMbps.toStringAsFixed(0),
               ),
               child: SizedBox(
-              height: 44,
-              width: double.infinity,
-              child: CustomPaint(
-                painter: _TrendSparklinePainter(
-                  samples: comparison.recentDownloadsMbps,
-                  planMbps: comparison.planMbps,
-                  lineColor: verdictColor,
-                  planLineColor: scheme.onSurfaceVariant.withValues(
-                    alpha: 0.5,
+                height: 44,
+                width: double.infinity,
+                child: CustomPaint(
+                  painter: _TrendSparklinePainter(
+                    samples: comparison.recentDownloadsMbps,
+                    planMbps: comparison.planMbps,
+                    lineColor: verdictColor,
+                    planLineColor: scheme.onSurfaceVariant.withValues(
+                      alpha: 0.5,
+                    ),
                   ),
                 ),
-              ),
               ),
             ),
           ],
@@ -315,13 +315,12 @@ class _ComparisonBody extends StatelessWidget {
     }
   }
 
-  static Color _verdictColor(PlanVerdict v, ColorScheme scheme) =>
-      switch (v) {
-        PlanVerdict.delivering => scheme.primary,
-        PlanVerdict.acceptable => const Color(0xFFFFB300),
-        PlanVerdict.underDelivering => scheme.error,
-        PlanVerdict.noData => scheme.onSurfaceVariant,
-      };
+  static Color _verdictColor(PlanVerdict v, ColorScheme scheme) => switch (v) {
+    PlanVerdict.delivering => scheme.primary,
+    PlanVerdict.acceptable => const Color(0xFFFFB300),
+    PlanVerdict.underDelivering => scheme.error,
+    PlanVerdict.noData => scheme.onSurfaceVariant,
+  };
 
   static IconData _verdictIcon(PlanVerdict v) => switch (v) {
     PlanVerdict.delivering => Icons.check_circle_rounded,
@@ -415,8 +414,7 @@ class _TrendSparklinePainter extends CustomPainter {
     if (maxValue <= 0) return;
     maxValue *= 1.1;
 
-    double yFor(double value) =>
-        size.height - (value / maxValue * size.height);
+    double yFor(double value) => size.height - (value / maxValue * size.height);
 
     // Dashed plan reference line.
     final planY = yFor(planMbps);
@@ -428,8 +426,11 @@ class _TrendSparklinePainter extends CustomPainter {
     const gap = 4.0;
     var x = 0.0;
     while (x < size.width) {
-      canvas.drawLine(Offset(x, planY), Offset(x + dashWidth, planY),
-          dashPaint,);
+      canvas.drawLine(
+        Offset(x, planY),
+        Offset(x + dashWidth, planY),
+        dashPaint,
+      );
       x += dashWidth + gap;
     }
 
@@ -498,9 +499,7 @@ class _PlanSpeedSheetState extends State<_PlanSpeedSheet> {
     text:
         widget.current == null
             ? ''
-            : widget.current!.toStringAsFixed(
-              widget.current! % 1 == 0 ? 0 : 1,
-            ),
+            : widget.current!.toStringAsFixed(widget.current! % 1 == 0 ? 0 : 1),
   );
 
   @override

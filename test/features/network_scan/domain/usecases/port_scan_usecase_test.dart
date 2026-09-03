@@ -23,8 +23,9 @@ void main() {
   });
 
   test('call() delegates to repository.scanPorts', () async {
-    when(() => repo.scanPorts('192.168.1.4'))
-        .thenAnswer((_) async => const Right(<ServiceFingerprint>[]));
+    when(
+      () => repo.scanPorts('192.168.1.4'),
+    ).thenAnswer((_) async => const Right(<ServiceFingerprint>[]));
 
     final result = await usecase('192.168.1.4');
     expect(result.isRight(), isTrue);
@@ -32,9 +33,9 @@ void main() {
   });
 
   test('call() propagates Left failures', () async {
-    when(() => repo.scanPorts(any())).thenAnswer(
-      (_) async => const Left(ScanFailure('denied')),
-    );
+    when(
+      () => repo.scanPorts(any()),
+    ).thenAnswer((_) async => const Left(ScanFailure('denied')));
 
     final result = await usecase('192.168.1.4');
     expect(result.isLeft(), isTrue);

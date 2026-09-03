@@ -14,7 +14,9 @@ class _FakeKeystore {
   int writeCount = 0;
 
   void bind(_MockSecureStorage mock) {
-    when(() => mock.read(key: any(named: 'key'))).thenAnswer((invocation) async {
+    when(() => mock.read(key: any(named: 'key'))).thenAnswer((
+      invocation,
+    ) async {
       return values[invocation.namedArguments[#key] as String];
     });
     when(

@@ -9,7 +9,6 @@ import 'package:torcav/core/logging/app_logger.dart';
 import '../../domain/entities/position_update.dart';
 import '../../domain/services/dead_reckoning_engine.dart';
 
-
 @LazySingleton(as: PositionDataSource)
 class PositionDataSourceImpl implements PositionDataSource {
   /// All the fusion maths lives here — pure, unit-tested, no plugins. This

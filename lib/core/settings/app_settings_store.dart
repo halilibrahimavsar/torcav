@@ -41,7 +41,9 @@ class AppSettingsStore {
     _changes.close();
   }
 
-  static Future<AppSettings> _loadInitialValue(HiveStorageService storage) async {
+  static Future<AppSettings> _loadInitialValue(
+    HiveStorageService storage,
+  ) async {
     final raw = storage.get<String>(_settingsKey);
     if (raw == null || raw.isEmpty) {
       return const AppSettings();

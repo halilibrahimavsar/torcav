@@ -91,7 +91,14 @@ void main() {
     });
 
     test('malformed addresses are refused, not assumed safe', () {
-      for (final ip in ['', 'localhost', '192.168.1', '192.168.1.1.1', '999.1.1.1', '192.168.a.1']) {
+      for (final ip in [
+        '',
+        'localhost',
+        '192.168.1',
+        '192.168.1.1.1',
+        '999.1.1.1',
+        '192.168.a.1',
+      ]) {
         expect(NetworkScanPolicy.isPrivateAddress(ip), isFalse, reason: ip);
       }
     });

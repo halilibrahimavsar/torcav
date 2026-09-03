@@ -23,9 +23,9 @@ void main() {
         edges: const [],
         timestamp: DateTime(2026),
       );
-      when(() => repo.getTopologyStream()).thenAnswer(
-        (_) => Stream.value(Right(topology)),
-      );
+      when(
+        () => repo.getTopologyStream(),
+      ).thenAnswer((_) => Stream.value(Right(topology)));
 
       final usecase = GetTopologyUseCase(repo);
       final result = await usecase().first;
@@ -35,9 +35,9 @@ void main() {
     });
 
     test('passes through Left failures', () async {
-      when(() => repo.getTopologyStream()).thenAnswer(
-        (_) => Stream.value(const Left(ServerFailure('boom'))),
-      );
+      when(
+        () => repo.getTopologyStream(),
+      ).thenAnswer((_) => Stream.value(const Left(ServerFailure('boom'))));
 
       final result = await GetTopologyUseCase(repo)().first;
       expect(result.isLeft(), isTrue);
@@ -46,8 +46,9 @@ void main() {
 
   group('PingNodeUseCase', () {
     test('returns repository latency on success', () async {
-      when(() => repo.pingNode('192.168.1.1'))
-          .thenAnswer((_) async => const Right(42));
+      when(
+        () => repo.pingNode('192.168.1.1'),
+      ).thenAnswer((_) async => const Right(42));
 
       final result = await PingNodeUseCase(repo)('192.168.1.1');
 
@@ -56,9 +57,9 @@ void main() {
     });
 
     test('propagates failures from repository', () async {
-      when(() => repo.pingNode(any())).thenAnswer(
-        (_) async => const Left(ServerFailure('unreachable')),
-      );
+      when(
+        () => repo.pingNode(any()),
+      ).thenAnswer((_) async => const Left(ServerFailure('unreachable')));
 
       final result = await PingNodeUseCase(repo)('10.0.0.1');
       expect(result.isLeft(), isTrue);

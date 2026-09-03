@@ -93,7 +93,7 @@ class SecurityLocalDataSourceImpl implements SecurityLocalDataSource {
         'first_seen': profile.trustedAt.toIso8601String(),
         'last_seen': profile.lastConfirmedAt.toIso8601String(),
         'seen_count': 100, // Trusted profiles are considered highly seen/stable
-      }, conflictAlgorithm: ConflictAlgorithm.replace,);
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     });
   }
 
@@ -207,13 +207,17 @@ class SecurityLocalDataSourceImpl implements SecurityLocalDataSource {
     };
 
     try {
-      sessionMap['wifiFindings'] = jsonDecode(row['wifi_findings_json'] as String? ?? '[]');
+      sessionMap['wifiFindings'] = jsonDecode(
+        row['wifi_findings_json'] as String? ?? '[]',
+      );
     } catch (_) {
       sessionMap['wifiFindings'] = [];
     }
 
     try {
-      sessionMap['lanFindings'] = jsonDecode(row['lan_findings_json'] as String? ?? '[]');
+      sessionMap['lanFindings'] = jsonDecode(
+        row['lan_findings_json'] as String? ?? '[]',
+      );
     } catch (_) {
       sessionMap['lanFindings'] = [];
     }
@@ -247,7 +251,7 @@ class SecurityLocalDataSourceImpl implements SecurityLocalDataSource {
               ? null
               : jsonEncode(session.dnsResult!.toJson()),
       'trusted_profile_count': session.trustedProfileCount,
-    }, conflictAlgorithm: ConflictAlgorithm.replace,);
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   @override

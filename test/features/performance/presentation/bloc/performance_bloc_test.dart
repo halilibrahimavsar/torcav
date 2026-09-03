@@ -44,15 +44,19 @@ void main() {
         return build();
       },
       act: (bloc) => bloc.add(StartSpeedTest()),
-      expect: () => [
-        const PerformanceRunning(SpeedTestProgress.idle()),
-        const PerformanceRunning(
-          SpeedTestProgress(phase: SpeedTestPhase.latency, latencyMs: 10),
-        ),
-        const PerformanceRunning(
-          SpeedTestProgress(phase: SpeedTestPhase.download, downloadMbps: 50),
-        ),
-      ],
+      expect:
+          () => [
+            const PerformanceRunning(SpeedTestProgress.idle()),
+            const PerformanceRunning(
+              SpeedTestProgress(phase: SpeedTestPhase.latency, latencyMs: 10),
+            ),
+            const PerformanceRunning(
+              SpeedTestProgress(
+                phase: SpeedTestPhase.download,
+                downloadMbps: 50,
+              ),
+            ),
+          ],
     );
 
     blocTest<PerformanceBloc, PerformanceState>(
@@ -71,14 +75,15 @@ void main() {
         return build();
       },
       act: (bloc) => bloc.add(StartSpeedTest()),
-      expect: () => [
-        const PerformanceRunning(SpeedTestProgress.idle()),
-        isA<PerformanceSuccess>().having(
-          (s) => s.result.downloadMbps,
-          'downloadMbps',
-          120,
-        ),
-      ],
+      expect:
+          () => [
+            const PerformanceRunning(SpeedTestProgress.idle()),
+            isA<PerformanceSuccess>().having(
+              (s) => s.result.downloadMbps,
+              'downloadMbps',
+              120,
+            ),
+          ],
     );
 
     blocTest<PerformanceBloc, PerformanceState>(
@@ -137,14 +142,15 @@ void main() {
         return build();
       },
       act: (bloc) => bloc.add(StartSpeedTest()),
-      expect: () => [
-        const PerformanceRunning(SpeedTestProgress.idle()),
-        isA<PerformanceFailure>().having(
-          (f) => f.message,
-          'message',
-          contains('network down'),
-        ),
-      ],
+      expect:
+          () => [
+            const PerformanceRunning(SpeedTestProgress.idle()),
+            isA<PerformanceFailure>().having(
+              (f) => f.message,
+              'message',
+              contains('network down'),
+            ),
+          ],
     );
 
     blocTest<PerformanceBloc, PerformanceState>(
@@ -189,10 +195,11 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 5));
         bloc.add(StopSpeedTest());
       },
-      expect: () => [
-        const PerformanceRunning(SpeedTestProgress.idle()),
-        isA<PerformanceInitial>(),
-      ],
+      expect:
+          () => [
+            const PerformanceRunning(SpeedTestProgress.idle()),
+            isA<PerformanceInitial>(),
+          ],
     );
   });
 }

@@ -11,25 +11,15 @@ void main() {
 
     test('skips hidden / empty-SSID networks', () {
       final groups = groupDualBandRouters([
-        buildWifiNetwork(
-          ssid: '',
-          bssid: 'AA:BB:CC:DD:EE:01',
-        ),
-        buildWifiNetwork(
-          ssid: '',
-          bssid: 'AA:BB:CC:DD:EE:11',
-          frequency: 5180,
-        ),
+        buildWifiNetwork(ssid: '', bssid: 'AA:BB:CC:DD:EE:01'),
+        buildWifiNetwork(ssid: '', bssid: 'AA:BB:CC:DD:EE:11', frequency: 5180),
       ]);
       expect(groups, isEmpty);
     });
 
     test('skips single-band SSID groups', () {
       final groups = groupDualBandRouters([
-        buildWifiNetwork(
-          ssid: 'Home',
-          bssid: 'AA:BB:CC:DD:EE:01',
-        ),
+        buildWifiNetwork(ssid: 'Home', bssid: 'AA:BB:CC:DD:EE:01'),
         buildWifiNetwork(
           ssid: 'Home',
           bssid: 'AA:BB:CC:DD:EE:02',
@@ -41,10 +31,7 @@ void main() {
 
     test('groups dual-band networks sharing SSID + BSSID prefix', () {
       final groups = groupDualBandRouters([
-        buildWifiNetwork(
-          ssid: 'Home',
-          bssid: 'AA:BB:CC:DD:EE:01',
-        ),
+        buildWifiNetwork(ssid: 'Home', bssid: 'AA:BB:CC:DD:EE:01'),
         buildWifiNetwork(
           ssid: 'Home',
           bssid: 'AA:BB:CC:DD:EE:11',
@@ -124,10 +111,7 @@ void main() {
     });
 
     test('returns siblings that share SSID + prefix but differ in band', () {
-      final target = buildWifiNetwork(
-        ssid: 'Home',
-        bssid: 'AA:BB:CC:DD:EE:01',
-      );
+      final target = buildWifiNetwork(ssid: 'Home', bssid: 'AA:BB:CC:DD:EE:01');
       final all = [
         target,
         buildWifiNetwork(
@@ -148,10 +132,7 @@ void main() {
     });
 
     test('excludes targets with different BSSID prefix', () {
-      final target = buildWifiNetwork(
-        ssid: 'Home',
-        bssid: 'AA:BB:CC:DD:EE:01',
-      );
+      final target = buildWifiNetwork(ssid: 'Home', bssid: 'AA:BB:CC:DD:EE:01');
       final candidate = buildWifiNetwork(
         ssid: 'Home',
         bssid: '11:22:33:44:55:11', // different prefix

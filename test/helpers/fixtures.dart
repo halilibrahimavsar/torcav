@@ -43,9 +43,8 @@ ScanSnapshot buildScanSnapshot({
     timestamp: timestamp ?? DateTime(2026, 5, 25, 12),
     backendUsed: 'android',
     interfaceName: 'wlan0',
-    networks: networks
-        .map((n) => WifiObservation.fromSingleNetwork(n))
-        .toList(),
+    networks:
+        networks.map((n) => WifiObservation.fromSingleNetwork(n)).toList(),
     channelStats: const [],
     bandStats: const [],
   );

@@ -58,7 +58,10 @@ class SecurityLocalizationHelper {
   }
 
   /// Translates security finding description strings by parsing their internal format.
-  static String translateDescription(AppLocalizations l10n, String description) {
+  static String translateDescription(
+    AppLocalizations l10n,
+    String description,
+  ) {
     if (description.isEmpty) return '';
 
     if (description.startsWith('Active scanning identified ') &&

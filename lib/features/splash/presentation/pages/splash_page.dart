@@ -141,18 +141,17 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     // subsequent runs go straight to the shell. The flag is set by
     // [OnboardingPage._finish].
     final hasOnboarded =
-        getIt<HiveStorageService>().get<bool>(
-          OnboardingPage.completionKey,
-        ) ??
+        getIt<HiveStorageService>().get<bool>(OnboardingPage.completionKey) ??
         false;
     unawaited(
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
-          pageBuilder: (_, __, ___) => hasOnboarded
-              ? const AppShellPage()
-              : const OnboardingPage(),
-          transitionsBuilder: (_, animation, __, child) =>
-              FadeTransition(opacity: animation, child: child),
+          pageBuilder:
+              (_, __, ___) =>
+                  hasOnboarded ? const AppShellPage() : const OnboardingPage(),
+          transitionsBuilder:
+              (_, animation, __, child) =>
+                  FadeTransition(opacity: animation, child: child),
           transitionDuration: const Duration(milliseconds: 600),
         ),
       ),

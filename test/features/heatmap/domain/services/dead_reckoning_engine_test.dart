@@ -119,10 +119,7 @@ void main() {
   group('step detection', () {
     test('a still device takes no steps', () {
       for (var i = 0; i < 100; i++) {
-        expect(
-          engine.onAccelerometer(_still, i * 20),
-          ReckoningChange.none,
-        );
+        expect(engine.onAccelerometer(_still, i * 20), ReckoningChange.none);
       }
       expect(engine.x, 0);
       expect(engine.y, 0);

@@ -168,9 +168,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: riskColor.withValues(alpha: 0.1),
-                    border: Border.all(
-                      color: riskColor.withValues(alpha: 0.2),
-                    ),
+                    border: Border.all(color: riskColor.withValues(alpha: 0.2)),
                   ),
                   child: Icon(_deviceIcon, color: riskColor, size: 20),
                 ),

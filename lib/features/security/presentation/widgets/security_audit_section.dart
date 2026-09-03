@@ -269,8 +269,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                         ? l10n.vulnLabFoundCount(totalFindings)
                         : l10n.vulnLabAllClear,
                     style: GoogleFonts.orbitron(
-                      color:
-                          totalFindings > 0 ? scheme.error : scheme.tertiary,
+                      color: totalFindings > 0 ? scheme.error : scheme.tertiary,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),

@@ -125,7 +125,9 @@ class HiveStorageService {
       final value = box.get(key, defaultValue: defaultValue);
       if (value == null) return null;
       if (value is! T) {
-        AppLogger.w('Hive type mismatch for key $key: expected $T, got ${value.runtimeType}');
+        AppLogger.w(
+          'Hive type mismatch for key $key: expected $T, got ${value.runtimeType}',
+        );
         return defaultValue;
       }
       return value;

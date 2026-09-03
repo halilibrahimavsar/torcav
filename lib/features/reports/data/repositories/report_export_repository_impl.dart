@@ -136,11 +136,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
       final bold = await PdfGoogleFonts.notoSansBold();
       final italic = await PdfGoogleFonts.notoSansItalic();
       final document = pw.Document(
-        theme: pw.ThemeData.withFont(
-          base: base,
-          bold: bold,
-          italic: italic,
-        ),
+        theme: pw.ThemeData.withFont(base: base, bold: bold, italic: italic),
       );
       document.addPage(
         pw.Page(

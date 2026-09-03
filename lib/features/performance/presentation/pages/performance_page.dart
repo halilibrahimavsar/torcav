@@ -16,19 +16,21 @@ import '../../domain/entities/speed_test_result.dart';
 import '../../domain/repositories/speed_test_history_repository.dart';
 
 class PerformancePage extends StatelessWidget {
-  const PerformancePage({super.key});
+  final bool showAppBar;
+  const PerformancePage({super.key, this.showAppBar = true});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => getIt<PerformanceBloc>(),
-      child: const _PerformanceView(),
+      child: _PerformanceView(showAppBar: showAppBar),
     );
   }
 }
 
 class _PerformanceView extends StatefulWidget {
-  const _PerformanceView();
+  final bool showAppBar;
+  const _PerformanceView({this.showAppBar = true});
 
   @override
   State<_PerformanceView> createState() => _PerformanceViewState();
@@ -86,79 +88,87 @@ class _PerformanceViewState extends State<_PerformanceView> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final content = BlocBuilder<PerformanceBloc, PerformanceState>(
+      builder: (context, state) {
+        final progress = _getProgressFromState(state);
+        final isRunning = state is PerformanceRunning;
+
+        return Column(
+          children: [
+            // ── Header (only shown when not embedded) ──
+            if (widget.showAppBar) _buildHeader(context),
+
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  children: [
+                    // ── Main Gauge (tap to start/stop) ──
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 40),
+                      child: SpeedometerArc(
+                        download: progress.downloadMbps,
+                        upload: progress.uploadMbps,
+                        phase: progress.phase,
+                        maxSpeed: _autoScale(progress),
+                        onTap:
+                            isRunning
+                                ? () => context.read<PerformanceBloc>().add(
+                                  StopSpeedTest(),
+                                )
+                                : _startTestWithWarning,
+                      ),
+                    ),
+
+                    // ── Phase Indicator ──
+                    _buildPhaseIndicator(context, progress, isDark, scheme),
+
+                    const SizedBox(height: 32),
+
+                    // ── Stats Grid ──
+                    _buildStatsGrid(context, progress),
+
+                    const SizedBox(height: 24),
+
+                    // ── Interpretation Cards ──
+                    if (state is PerformanceSuccess)
+                      _InterpretationSection(result: progress),
+
+                    const SizedBox(height: 24),
+
+                    // ── Disclaimer ──
+                    if (state is PerformanceSuccess) _DisclaimerCard(),
+
+                    const SizedBox(height: 32),
+
+                    // ── Speed Test History ──
+                    _SpeedTestHistorySection(
+                      refreshKey: state is PerformanceSuccess,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (!widget.showAppBar) {
+      return content;
+    }
+
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: SafeArea(
-        child: BlocBuilder<PerformanceBloc, PerformanceState>(
-          builder: (context, state) {
-            final progress = _getProgressFromState(state);
-            final isRunning = state is PerformanceRunning;
-
-            return Column(
-              children: [
-                // ── Header ──
-                _buildHeader(context),
-
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      children: [
-                        // ── Main Gauge (tap to start/stop) ──
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: 40),
-                          child: SpeedometerArc(
-                            download: progress.downloadMbps,
-                            upload: progress.uploadMbps,
-                            phase: progress.phase,
-                            maxSpeed: _autoScale(progress),
-                            onTap:
-                                isRunning
-                                    ? () => context.read<PerformanceBloc>().add(
-                                      StopSpeedTest(),
-                                    )
-                                    : _startTestWithWarning,
-                          ),
-                        ),
-
-                        // ── Phase Indicator ──
-                        _buildPhaseIndicator(context, progress),
-
-                        const SizedBox(height: 32),
-
-                        // ── Stats Grid ──
-                        _buildStatsGrid(context, progress),
-
-                        const SizedBox(height: 24),
-
-                        // ── Interpretation Cards ──
-                        if (state is PerformanceSuccess)
-                          _InterpretationSection(result: progress),
-
-                        const SizedBox(height: 24),
-
-                        // ── Disclaimer ──
-                        if (state is PerformanceSuccess) _DisclaimerCard(),
-
-                        const SizedBox(height: 32),
-
-                        // ── Speed Test History ──
-                        _SpeedTestHistorySection(
-                          refreshKey: state is PerformanceSuccess,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
+      body: SafeArea(child: content),
     );
   }
 
   Widget _buildHeader(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
       child: Row(
@@ -169,7 +179,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
               fontSize: 20,
               fontWeight: FontWeight.w900,
               letterSpacing: 2,
-              color: Colors.white,
+              color: scheme.onSurface,
             ),
           ),
           const SizedBox(width: 8),
@@ -181,6 +191,8 @@ class _PerformanceViewState extends State<_PerformanceView> {
   Widget _buildPhaseIndicator(
     BuildContext context,
     SpeedTestProgress progress,
+    bool isDark,
+    ColorScheme scheme,
   ) {
     final phaseText = _getPhaseText(context, progress.phase);
     return Container(
@@ -203,7 +215,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                 valueColor: AlwaysStoppedAnimation<Color>(
                   progress.phase.index > 0
                       ? AppColors.neonCyan
-                      : Colors.white24,
+                      : (isDark ? Colors.white24 : scheme.outlineVariant),
                 ),
               ),
             ),
@@ -214,7 +226,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
             style: GoogleFonts.orbitron(
               fontSize: 10,
               fontWeight: FontWeight.bold,
-              color: Colors.white70,
+              color: scheme.onSurfaceVariant,
               letterSpacing: 1,
             ),
           ),
@@ -749,7 +761,7 @@ class _DisclaimerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NeonCard(
-      glowColor: Colors.white24,
+      glowColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
       glowIntensity: 0.02,
       padding: const EdgeInsets.all(14),
       child: Row(

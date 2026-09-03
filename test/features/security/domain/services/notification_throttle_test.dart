@@ -72,8 +72,14 @@ void main() {
   });
 
   test('two calls in the same instant do not both pass', () {
-    expect(throttle.allow(SecurityEventType.evilTwinDetected, 'AA:BB', t0), isTrue);
-    expect(throttle.allow(SecurityEventType.evilTwinDetected, 'AA:BB', t0), isFalse);
+    expect(
+      throttle.allow(SecurityEventType.evilTwinDetected, 'AA:BB', t0),
+      isTrue,
+    );
+    expect(
+      throttle.allow(SecurityEventType.evilTwinDetected, 'AA:BB', t0),
+      isFalse,
+    );
   });
 
   test('reset lets a dismissed finding alert again', () {

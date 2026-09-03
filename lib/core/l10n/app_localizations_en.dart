@@ -1840,6 +1840,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Android requires Location permission to scan for Wi-Fi networks. To show signal heatmaps, we also use activity sensors. All data stays on your device and is never uploaded. Your location is only used to read nearby Wi-Fi signals.';
 
   @override
+  String get onboardingLocationEnable => 'Enable location';
+
+  @override
+  String get onboardingLocationGranted => 'Location permission granted';
+
+  @override
+  String get onboardingAcceptAllHint =>
+      'Please accept all terms above to continue';
+
+  @override
   String get onboardingNotificationsTitle => 'SECURITY ALERTS';
 
   @override

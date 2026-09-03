@@ -25,12 +25,9 @@ class BreachDataSource {
     final prefix = digest.substring(0, 5);
     final suffix = digest.substring(5);
 
-    final client =
-        HttpClient()..connectionTimeout = const Duration(seconds: 8);
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
     try {
-      final request = await client.getUrl(
-        Uri.https(_host, '/range/$prefix'),
-      );
+      final request = await client.getUrl(Uri.https(_host, '/range/$prefix'));
       // Opt into the padded response so the prefix's result-count is not
       // observable from the response size.
       request.headers.set('Add-Padding', 'true');

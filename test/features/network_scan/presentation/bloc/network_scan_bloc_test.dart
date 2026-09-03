@@ -31,9 +31,7 @@ void main() {
     mockSettingsStore = MockAppSettingsStore();
 
     // Default mock setup
-    when(
-      () => mockSettingsStore.value,
-    ).thenReturn(const AppSettings());
+    when(() => mockSettingsStore.value).thenReturn(const AppSettings());
 
     bloc = NetworkScanBloc(mockRepository, mockDetector, mockSettingsStore);
   });

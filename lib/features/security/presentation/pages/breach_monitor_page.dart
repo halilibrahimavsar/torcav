@@ -49,7 +49,6 @@ class _BreachMonitorLocked extends StatelessWidget {
     final l10n = context.l10n;
     return Scaffold(
       backgroundColor: Colors.transparent,
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -146,7 +145,6 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -169,10 +167,7 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
             icon: Icons.help_outline_rounded,
             color: scheme.secondary,
             title: l10n.breachWhatTitle,
-            child: Text(
-              l10n.breachWhatBody,
-              style: _bodyStyle(scheme),
-            ),
+            child: Text(l10n.breachWhatBody, style: _bodyStyle(scheme)),
           ),
           const SizedBox(height: 14),
 
@@ -286,11 +281,11 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
   }
 
   TextStyle _bodyStyle(ColorScheme scheme) => GoogleFonts.rajdhani(
-        color: scheme.onSurfaceVariant,
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-        height: 1.45,
-      );
+    color: scheme.onSurfaceVariant,
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+    height: 1.45,
+  );
 }
 
 /// A titled card used for the explainer sections.
@@ -358,9 +353,7 @@ class _NumberedStep extends StatelessWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: scheme.secondary.withValues(alpha: 0.15),
-            border: Border.all(
-              color: scheme.secondary.withValues(alpha: 0.4),
-            ),
+            border: Border.all(color: scheme.secondary.withValues(alpha: 0.4)),
           ),
           child: Text(
             '$index',

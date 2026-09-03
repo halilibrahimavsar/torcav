@@ -182,15 +182,9 @@ class _SignalChart extends StatelessWidget {
                     ),
               ),
               titlesData: FlTitlesData(
-                rightTitles: const AxisTitles(
-                  
-                ),
-                topTitles: const AxisTitles(
-                  
-                ),
-                bottomTitles: const AxisTitles(
-                  
-                ),
+                rightTitles: const AxisTitles(),
+                topTitles: const AxisTitles(),
+                bottomTitles: const AxisTitles(),
                 leftTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: true,
@@ -241,9 +235,7 @@ class _SignalChart extends StatelessWidget {
           );
         } else if (state is MonitoringFailure) {
           return Center(
-            child: Text(
-              FailureLabels.forKey(context.l10n, state.messageKey),
-            ),
+            child: Text(FailureLabels.forKey(context.l10n, state.messageKey)),
           );
         }
         return Center(child: Text(context.l10n.waitingForData));

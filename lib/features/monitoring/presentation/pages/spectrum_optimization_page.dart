@@ -300,9 +300,7 @@ class _SpectrumViewState extends State<_SpectrumView> {
                   connectedBssid: _connectedBssid,
                   region: region,
                 ),
-              _HistoryTab(
-                connectedBssid: _connectedBssid,
-              ),
+              _HistoryTab(connectedBssid: _connectedBssid),
             ],
           ),
         ),
@@ -434,9 +432,7 @@ class _ScanningPlaceholder extends StatelessWidget {
 class _HistoryTab extends StatefulWidget {
   final String? connectedBssid;
 
-  const _HistoryTab({
-    this.connectedBssid,
-  });
+  const _HistoryTab({this.connectedBssid});
 
   @override
   State<_HistoryTab> createState() => _HistoryTabState();
@@ -1996,18 +1992,18 @@ class _CurrentChannelBanner extends StatelessWidget {
                 child: Text(
                   isSibling
                       ? l10n.dualBandSiblingBanner(
-                          bandLabel,
-                          l10n.channelWithRating(
-                            current.channel,
-                            current.rating.toStringAsFixed(1),
-                          ),
-                        )
-                      : l10n.currentChannelBannerYouAreOn(
-                          l10n.channelWithRating(
-                            current.channel,
-                            current.rating.toStringAsFixed(1),
-                          ),
+                        bandLabel,
+                        l10n.channelWithRating(
+                          current.channel,
+                          current.rating.toStringAsFixed(1),
                         ),
+                      )
+                      : l10n.currentChannelBannerYouAreOn(
+                        l10n.channelWithRating(
+                          current.channel,
+                          current.rating.toStringAsFixed(1),
+                        ),
+                      ),
                   style: GoogleFonts.orbitron(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,

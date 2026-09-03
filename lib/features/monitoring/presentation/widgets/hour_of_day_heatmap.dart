@@ -65,21 +65,21 @@ class HourOfDayHeatmap extends StatelessWidget {
                   ? l10n.a11yHourlyChartEmpty
                   : l10n.a11yHourlyChart(samples.length, channels.length),
           child: ExcludeSemantics(
-          child: SizedBox(
-          height: totalH,
-          width: totalW,
-          child: CustomPaint(
-            painter: _HourlyPainter(
-              channels: channels,
-              byChannelHour: byChannelHour,
-              cellW: cellW,
-              cellH: cellH,
-              labelW: labelW,
-              textColor: onSurface,
-              isDark: isDark,
+            child: SizedBox(
+              height: totalH,
+              width: totalW,
+              child: CustomPaint(
+                painter: _HourlyPainter(
+                  channels: channels,
+                  byChannelHour: byChannelHour,
+                  cellW: cellW,
+                  cellH: cellH,
+                  labelW: labelW,
+                  textColor: onSurface,
+                  isDark: isDark,
+                ),
+              ),
             ),
-          ),
-          ),
           ),
         );
       },

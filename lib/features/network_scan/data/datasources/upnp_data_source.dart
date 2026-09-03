@@ -26,10 +26,7 @@ class UpnpDataSource {
     RawDatagramSocket? socket;
 
     try {
-      socket = await RawDatagramSocket.bind(
-        InternetAddress.anyIPv4,
-        0,
-      );
+      socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
       socket.broadcastEnabled = true;
       socket.send(
         utf8.encode(searchRequest),

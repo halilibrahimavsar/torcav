@@ -46,7 +46,9 @@ void main() {
       () => networkInfo.getWifiBSSID(),
     ).thenAnswer((_) async => 'AA:BB:CC:DD:EE:FF');
     when(() => networkScanRepository.scanNetwork(any())).thenAnswer(
-      (_) => Stream.value(const Right<Failure, List<NetworkDevice>>([_mobileNode])),
+      (_) => Stream.value(
+        const Right<Failure, List<NetworkDevice>>([_mobileNode]),
+      ),
     );
 
     await _configureDependencies(networkInfo, networkScanRepository);

@@ -134,9 +134,8 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
                             final renderObject = context.findRenderObject();
                             if (renderObject is! RenderBox) return;
 
-                            final Offset localOffset = renderObject.globalToLocal(
-                              details.globalPosition,
-                            );
+                            final Offset localOffset = renderObject
+                                .globalToLocal(details.globalPosition);
                             final Matrix4 matrix =
                                 _transformationController.value;
 
@@ -150,7 +149,9 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
                                   inverse,
                                   localOffset,
                                 );
-                            widget.onTap?.call(viewport.canvasToWorld(transformed));
+                            widget.onTap?.call(
+                              viewport.canvasToWorld(transformed),
+                            );
                           },
                   child: Semantics(
                     // The map itself cannot be read aloud; its census can, and
@@ -161,45 +162,45 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
                       points.where((p) => p.rssi <= -75).length,
                     ),
                     child: ExcludeSemantics(
-                    child: Stack(
-                    children: [
-                      // ── Static layer: grid, walls, heatmap, path, HUD overlays ──
-                      // RepaintBoundary isolates this from position/heading updates.
-                      RepaintBoundary(
-                        child: CustomPaint(
-                          painter: _StaticHeatmapPainter(
-                            theme: Theme.of(context),
-                            points: points,
-                            viewport: viewport,
-                            showPath: widget.showPath,
-                            minRssi: effectiveMinRssi,
-                            maxRssi: effectiveMaxRssi,
-                            isMiniMap: widget.isMiniMap,
-                            coverageScore: widget.coverageScore,
-                            sparseRegion: widget.sparseRegion,
-                          ),
-                          child: const SizedBox.expand(),
-                        ),
-                      ),
-
-                      // ── Dynamic layer: current-position dot + heading arrow ──
-                      // Repaints only when position/heading changes; keeps static
-                      // layer untouched (no expensive blur re-computation).
-                      if (widget.currentPosition != null)
-                        RepaintBoundary(
-                          child: CustomPaint(
-                            painter: _PositionPainter(
-                              theme: Theme.of(context),
-                              position: widget.currentPosition!,
-                              heading: widget.currentHeading ?? 0.0,
-                              viewport: viewport,
+                      child: Stack(
+                        children: [
+                          // ── Static layer: grid, walls, heatmap, path, HUD overlays ──
+                          // RepaintBoundary isolates this from position/heading updates.
+                          RepaintBoundary(
+                            child: CustomPaint(
+                              painter: _StaticHeatmapPainter(
+                                theme: Theme.of(context),
+                                points: points,
+                                viewport: viewport,
+                                showPath: widget.showPath,
+                                minRssi: effectiveMinRssi,
+                                maxRssi: effectiveMaxRssi,
+                                isMiniMap: widget.isMiniMap,
+                                coverageScore: widget.coverageScore,
+                                sparseRegion: widget.sparseRegion,
+                              ),
+                              child: const SizedBox.expand(),
                             ),
-                            child: const SizedBox.expand(),
                           ),
-                        ),
-                    ],
-                  ),
-                  ),
+
+                          // ── Dynamic layer: current-position dot + heading arrow ──
+                          // Repaints only when position/heading changes; keeps static
+                          // layer untouched (no expensive blur re-computation).
+                          if (widget.currentPosition != null)
+                            RepaintBoundary(
+                              child: CustomPaint(
+                                painter: _PositionPainter(
+                                  theme: Theme.of(context),
+                                  position: widget.currentPosition!,
+                                  heading: widget.currentHeading ?? 0.0,
+                                  viewport: viewport,
+                                ),
+                                child: const SizedBox.expand(),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),

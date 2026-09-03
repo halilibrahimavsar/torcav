@@ -35,10 +35,7 @@ void main() {
 
   group('signalTierColor', () {
     test('returns the neon palette for dark brightness (default)', () {
-      expect(
-        signalTierColor(SignalTier.excellent),
-        AppColors.neonGreen,
-      );
+      expect(signalTierColor(SignalTier.excellent), AppColors.neonGreen);
       expect(signalTierColor(SignalTier.fair), AppColors.neonYellow);
       expect(signalTierColor(SignalTier.poor), AppColors.neonRed);
     });

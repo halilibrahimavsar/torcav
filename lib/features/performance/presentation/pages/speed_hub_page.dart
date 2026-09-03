@@ -64,7 +64,7 @@ class _SpeedHubPageState extends State<SpeedHubPage> {
             child: IndexedStack(
               index: _diagnose ? 1 : 0,
               children: const [
-                PerformancePage(),
+                PerformancePage(showAppBar: false),
                 SpeedDoctorPage(showAppBar: false),
               ],
             ),

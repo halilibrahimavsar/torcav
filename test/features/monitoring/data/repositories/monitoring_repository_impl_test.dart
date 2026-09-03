@@ -24,9 +24,10 @@ void main() {
       final networks = [buildWifiNetwork(bssid: '00:11:22:33:44:55')];
       when(() => wifi.scanNetworks()).thenAnswer((_) async => Right(networks));
 
-      final result = await repo
-          .monitorNetworks(interval: const Duration(milliseconds: 1))
-          .first;
+      final result =
+          await repo
+              .monitorNetworks(interval: const Duration(milliseconds: 1))
+              .first;
 
       expect(result.isRight(), isTrue);
       result.fold((_) => fail('should be Right'), (list) {
@@ -40,9 +41,10 @@ void main() {
         () => wifi.scanNetworks(),
       ).thenAnswer((_) async => const Left(ScanFailure('denied')));
 
-      final result = await repo
-          .monitorNetworks(interval: const Duration(milliseconds: 1))
-          .first;
+      final result =
+          await repo
+              .monitorNetworks(interval: const Duration(milliseconds: 1))
+              .first;
       expect(result.isLeft(), isTrue);
     });
   });
@@ -56,12 +58,13 @@ void main() {
         ]),
       );
 
-      final result = await repo
-          .monitorNetwork(
-            'AA:BB:CC:DD:EE:FF',
-            interval: const Duration(milliseconds: 1),
-          )
-          .first;
+      final result =
+          await repo
+              .monitorNetwork(
+                'AA:BB:CC:DD:EE:FF',
+                interval: const Duration(milliseconds: 1),
+              )
+              .first;
 
       expect(result.isRight(), isTrue);
       result.fold((_) => fail('should be Right'), (n) {
@@ -76,12 +79,13 @@ void main() {
         ]),
       );
 
-      final result = await repo
-          .monitorNetwork(
-            'AA:BB:CC:DD:EE:FF',
-            interval: const Duration(milliseconds: 1),
-          )
-          .first;
+      final result =
+          await repo
+              .monitorNetwork(
+                'AA:BB:CC:DD:EE:FF',
+                interval: const Duration(milliseconds: 1),
+              )
+              .first;
 
       expect(result.isLeft(), isTrue);
       result.fold(
@@ -95,12 +99,13 @@ void main() {
         () => wifi.scanNetworks(),
       ).thenAnswer((_) async => const Left(ScanFailure('boom')));
 
-      final result = await repo
-          .monitorNetwork(
-            'AA:BB:CC:DD:EE:FF',
-            interval: const Duration(milliseconds: 1),
-          )
-          .first;
+      final result =
+          await repo
+              .monitorNetwork(
+                'AA:BB:CC:DD:EE:FF',
+                interval: const Duration(milliseconds: 1),
+              )
+              .first;
       expect(result.isLeft(), isTrue);
     });
   });

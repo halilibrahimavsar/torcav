@@ -50,7 +50,10 @@ void main() {
     expect(text, contains('Plan: 100 Mbps'));
     expect(text, contains('Average: 42.3 Mbps (42% of plan)'));
     expect(text, contains('Best: 55.1 Mbps'));
-    expect(text, contains('- 2026-07-07 14:20 — ↓ 41.2 Mbps / ↑ 8.1 Mbps / 32 ms'));
+    expect(
+      text,
+      contains('- 2026-07-07 14:20 — ↓ 41.2 Mbps / ↑ 8.1 Mbps / 32 ms'),
+    );
     expect(text, contains('Note: measured over Wi-Fi.'));
   });
 }

@@ -20,7 +20,8 @@ class _MockTopologyRepository extends Mock implements TopologyRepository {}
 
 NetworkTopology _topology({List<TopologyNode>? nodes}) {
   return NetworkTopology(
-    nodes: nodes ??
+    nodes:
+        nodes ??
         [
           buildTopologyNode(id: 'current', isCurrentDevice: true),
           buildTopologyNode(id: 'device_192.168.1.42', ip: '192.168.1.42'),
@@ -52,8 +53,9 @@ void main() {
       'emits Loading then Loaded on success',
       build: buildBloc,
       setUp: () {
-        when(() => getTopology())
-            .thenAnswer((_) => Stream.value(Right(_topology())));
+        when(
+          () => getTopology(),
+        ).thenAnswer((_) => Stream.value(Right(_topology())));
       },
       act: (bloc) => bloc.add(const LoadTopologyEvent()),
       verify: (bloc) {
@@ -65,9 +67,9 @@ void main() {
       'emits Error when stream yields Left and no prior topology',
       build: buildBloc,
       setUp: () {
-        when(() => getTopology()).thenAnswer(
-          (_) => Stream.value(const Left(ServerFailure('boom'))),
-        );
+        when(
+          () => getTopology(),
+        ).thenAnswer((_) => Stream.value(const Left(ServerFailure('boom'))));
       },
       act: (bloc) => bloc.add(const LoadTopologyEvent()),
       verify: (bloc) {
@@ -98,12 +100,13 @@ void main() {
       'emits Loaded when build succeeds',
       build: buildBloc,
       setUp: () {
-        when(() => repo.buildFromDevices(any()))
-            .thenAnswer((_) async => Right(_topology()));
+        when(
+          () => repo.buildFromDevices(any()),
+        ).thenAnswer((_) async => Right(_topology()));
       },
-      act: (bloc) => bloc.add(BuildTopologyFromScanEvent(
-        [buildNetworkDevice()],
-      ),),
+      act:
+          (bloc) =>
+              bloc.add(BuildTopologyFromScanEvent([buildNetworkDevice()])),
       verify: (bloc) {
         expect(bloc.state, isA<TopologyLoaded>());
       },
@@ -113,12 +116,13 @@ void main() {
       'emits Error on first failure with no prior topology',
       build: buildBloc,
       setUp: () {
-        when(() => repo.buildFromDevices(any())).thenAnswer(
-          (_) async => const Left(ScanFailure('build failed')),
-        );
+        when(
+          () => repo.buildFromDevices(any()),
+        ).thenAnswer((_) async => const Left(ScanFailure('build failed')));
       },
-      act: (bloc) =>
-          bloc.add(const BuildTopologyFromScanEvent(<NetworkDevice>[])),
+      act:
+          (bloc) =>
+              bloc.add(const BuildTopologyFromScanEvent(<NetworkDevice>[])),
       verify: (bloc) {
         expect(bloc.state, isA<TopologyError>());
       },
@@ -129,9 +133,7 @@ void main() {
     blocTest<TopologyBloc, TopologyState>(
       'ignored when state is not Loaded',
       build: buildBloc,
-      act: (bloc) => bloc.add(
-        const PingNodeEvent(nodeId: 'x', ip: '1.2.3.4'),
-      ),
+      act: (bloc) => bloc.add(const PingNodeEvent(nodeId: 'x', ip: '1.2.3.4')),
       expect: () => <TopologyState>[],
     );
 
@@ -140,16 +142,22 @@ void main() {
       build: buildBloc,
       seed: () => TopologyLoaded(topology: _topology()),
       setUp: () {
-        when(() => pingNode('192.168.1.42'))
-            .thenAnswer((_) async => const Right(7));
+        when(
+          () => pingNode('192.168.1.42'),
+        ).thenAnswer((_) async => const Right(7));
       },
-      act: (bloc) => bloc.add(
-        const PingNodeEvent(nodeId: 'device_192.168.1.42', ip: '192.168.1.42'),
-      ),
+      act:
+          (bloc) => bloc.add(
+            const PingNodeEvent(
+              nodeId: 'device_192.168.1.42',
+              ip: '192.168.1.42',
+            ),
+          ),
       verify: (bloc) {
         final state = bloc.state as TopologyLoaded;
-        final pinged = state.topology.nodes
-            .firstWhere((n) => n.id == 'device_192.168.1.42');
+        final pinged = state.topology.nodes.firstWhere(
+          (n) => n.id == 'device_192.168.1.42',
+        );
         expect(pinged.latencyMs, 7);
         expect(state.pingingNodeId, isNull);
         expect(state.lastErrorMessage, isNull);
@@ -165,9 +173,13 @@ void main() {
           (_) async => const Left(ServerFailure('Host Unreachable')),
         );
       },
-      act: (bloc) => bloc.add(
-        const PingNodeEvent(nodeId: 'device_192.168.1.42', ip: '192.168.1.42'),
-      ),
+      act:
+          (bloc) => bloc.add(
+            const PingNodeEvent(
+              nodeId: 'device_192.168.1.42',
+              ip: '192.168.1.42',
+            ),
+          ),
       verify: (bloc) {
         final state = bloc.state as TopologyLoaded;
         expect(state.lastErrorMessage, 'Host Unreachable');
@@ -182,15 +194,17 @@ void main() {
       build: buildBloc,
       seed: () => TopologyLoaded(topology: _topology()),
       setUp: () {
-        when(() => repo.reverseLookup('192.168.1.42'))
-            .thenAnswer((_) async => const Right('nas.local'));
+        when(
+          () => repo.reverseLookup('192.168.1.42'),
+        ).thenAnswer((_) async => const Right('nas.local'));
       },
-      act: (bloc) => bloc.add(
-        const LookupHostnameEvent(
-          nodeId: 'device_192.168.1.42',
-          ip: '192.168.1.42',
-        ),
-      ),
+      act:
+          (bloc) => bloc.add(
+            const LookupHostnameEvent(
+              nodeId: 'device_192.168.1.42',
+              ip: '192.168.1.42',
+            ),
+          ),
       verify: (bloc) {
         final state = bloc.state as TopologyLoaded;
         expect(state.hostname, 'nas.local');
@@ -207,12 +221,13 @@ void main() {
           (_) async => const Left(ServerFailure('Hostname not found')),
         );
       },
-      act: (bloc) => bloc.add(
-        const LookupHostnameEvent(
-          nodeId: 'device_192.168.1.42',
-          ip: '192.168.1.42',
-        ),
-      ),
+      act:
+          (bloc) => bloc.add(
+            const LookupHostnameEvent(
+              nodeId: 'device_192.168.1.42',
+              ip: '192.168.1.42',
+            ),
+          ),
       verify: (bloc) {
         final state = bloc.state as TopologyLoaded;
         expect(state.lastErrorMessage, 'Hostname not found');
@@ -227,15 +242,17 @@ void main() {
       build: buildBloc,
       seed: () => TopologyLoaded(topology: _topology()),
       setUp: () {
-        when(() => repo.detectOsFromTtl('192.168.1.42'))
-            .thenAnswer((_) async => const Right('osLinuxMacOS'));
+        when(
+          () => repo.detectOsFromTtl('192.168.1.42'),
+        ).thenAnswer((_) async => const Right('osLinuxMacOS'));
       },
-      act: (bloc) => bloc.add(
-        const DetectOsEvent(
-          nodeId: 'device_192.168.1.42',
-          ip: '192.168.1.42',
-        ),
-      ),
+      act:
+          (bloc) => bloc.add(
+            const DetectOsEvent(
+              nodeId: 'device_192.168.1.42',
+              ip: '192.168.1.42',
+            ),
+          ),
       verify: (bloc) {
         final state = bloc.state as TopologyLoaded;
         expect(state.osHint, 'osLinuxMacOS');

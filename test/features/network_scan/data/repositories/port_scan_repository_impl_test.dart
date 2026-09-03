@@ -28,8 +28,9 @@ void main() {
         protocol: 'tcp',
         serviceName: 'http',
       );
-      when(() => ds.scanPorts('192.168.1.1'))
-          .thenAnswer((_) async => [fingerprint]);
+      when(
+        () => ds.scanPorts('192.168.1.1'),
+      ).thenAnswer((_) async => [fingerprint]);
 
       final result = await repo.scanPorts('192.168.1.1');
       expect(result.isRight(), isTrue);

@@ -111,7 +111,6 @@ class _RouterHardeningWizardPageState extends State<RouterHardeningWizardPage> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,

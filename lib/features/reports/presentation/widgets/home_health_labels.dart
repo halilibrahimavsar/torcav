@@ -30,18 +30,18 @@ class HomeHealthLabels {
 
   /// Null for an unregistered key, so the caller drops the bullet rather than
   /// printing an identifier at the user.
-  static String? action(AppLocalizations l10n, HealthAction a) =>
-      switch (a.key) {
-        'healthActionMonthlyRecheck' => l10n.healthActionMonthlyRecheck,
-        'healthActionWifi' => l10n.healthActionWifi,
-        'healthActionSecurity' => l10n.healthActionSecurity,
-        'healthActionInternet' => l10n.healthActionInternet,
-        'healthActionLanRisky' => l10n.healthActionLanRisky(
-          a.deviceIp ?? '',
-          a.deviceVendor ?? '',
-        ),
-        'healthActionLanCaution' => l10n.healthActionLanCaution,
-        'healthActionShare' => l10n.healthActionShare,
-        _ => null,
-      };
+  static String? action(AppLocalizations l10n, HealthAction a) => switch (a
+      .key) {
+    'healthActionMonthlyRecheck' => l10n.healthActionMonthlyRecheck,
+    'healthActionWifi' => l10n.healthActionWifi,
+    'healthActionSecurity' => l10n.healthActionSecurity,
+    'healthActionInternet' => l10n.healthActionInternet,
+    'healthActionLanRisky' => l10n.healthActionLanRisky(
+      a.deviceIp ?? '',
+      a.deviceVendor ?? '',
+    ),
+    'healthActionLanCaution' => l10n.healthActionLanCaution,
+    'healthActionShare' => l10n.healthActionShare,
+    _ => null,
+  };
 }

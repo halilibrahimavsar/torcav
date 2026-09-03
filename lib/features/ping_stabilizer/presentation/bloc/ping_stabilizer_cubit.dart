@@ -365,7 +365,11 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     // maintain the in-app recommendation cards.
     final recs = _evaluateRecommendations(updated);
     emit(
-      state.copyWith(stats: updated, recommendations: recs, activeDns: activeDns),
+      state.copyWith(
+        stats: updated,
+        recommendations: recs,
+        activeDns: activeDns,
+      ),
     );
   }
 

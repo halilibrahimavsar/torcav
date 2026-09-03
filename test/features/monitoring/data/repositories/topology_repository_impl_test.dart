@@ -35,26 +35,23 @@ void main() {
       TopologyBuilder(),
     );
 
-    when(() => networkInfo.getWifiIP())
-        .thenAnswer((_) async => '192.168.1.10');
-    when(() => networkInfo.getWifiGatewayIP())
-        .thenAnswer((_) async => '192.168.1.1');
+    when(() => networkInfo.getWifiIP()).thenAnswer((_) async => '192.168.1.10');
+    when(
+      () => networkInfo.getWifiGatewayIP(),
+    ).thenAnswer((_) async => '192.168.1.1');
     when(() => networkInfo.getWifiName()).thenAnswer((_) async => '"Lab AP"');
-    when(() => networkInfo.getWifiBSSID())
-        .thenAnswer((_) async => 'AA:BB:CC:DD:EE:FF');
+    when(
+      () => networkInfo.getWifiBSSID(),
+    ).thenAnswer((_) async => 'AA:BB:CC:DD:EE:FF');
 
     when(() => scanStore.latest).thenReturn(null);
   });
 
   group('getTopologyStream', () {
     test('yields topology built from LAN scan results', () async {
-      when(() => scanStore.latest).thenReturn(
-        buildScanSnapshot(
-          networks: [
-            buildWifiNetwork(),
-          ],
-        ),
-      );
+      when(
+        () => scanStore.latest,
+      ).thenReturn(buildScanSnapshot(networks: [buildWifiNetwork()]));
       when(() => scanRepo.scanNetwork(any())).thenAnswer(
         (_) => Stream.value(
           Right<Failure, List<NetworkDevice>>([
@@ -98,39 +95,26 @@ void main() {
 
     test('strips quotes from SSID', () async {
       when(() => networkInfo.getWifiName()).thenAnswer((_) async => '"Q"');
-      when(() => scanStore.latest).thenReturn(
-        buildScanSnapshot(
-          networks: [
-            buildWifiNetwork(ssid: 'Q'),
-          ],
-        ),
-      );
+      when(
+        () => scanStore.latest,
+      ).thenReturn(buildScanSnapshot(networks: [buildWifiNetwork(ssid: 'Q')]));
       when(() => scanRepo.scanNetwork(any())).thenAnswer(
-        (_) => Stream.value(
-          const Right<Failure, List<NetworkDevice>>([]),
-        ),
+        (_) => Stream.value(const Right<Failure, List<NetworkDevice>>([])),
       );
 
       final result = await repo.getTopologyStream().first;
       result.fold((_) => fail('expected Right'), (topology) {
         // AP labeled by stripped SSID; original quoted form should not appear.
-        expect(
-          topology.nodes.where((n) => n.label == 'Q'),
-          isNotEmpty,
-        );
+        expect(topology.nodes.where((n) => n.label == 'Q'), isNotEmpty);
       });
     });
   });
 
   group('buildFromDevices', () {
     test('returns Right(topology) built from supplied devices', () async {
-      when(() => scanStore.latest).thenReturn(
-        buildScanSnapshot(
-          networks: [
-            buildWifiNetwork(),
-          ],
-        ),
-      );
+      when(
+        () => scanStore.latest,
+      ).thenReturn(buildScanSnapshot(networks: [buildWifiNetwork()]));
 
       final result = await repo.buildFromDevices([
         buildNetworkDevice(ip: '192.168.1.42'),

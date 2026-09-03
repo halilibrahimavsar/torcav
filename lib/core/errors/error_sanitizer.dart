@@ -22,9 +22,7 @@ class ErrorSanitizer {
     // Debug: kısa, sanitize edilmiş repr ver.
     final raw = error.toString();
     return _truncate(
-      raw
-          .replaceAll(_pathPattern, '<path>')
-          .replaceFirst(_exceptionPrefix, ''),
+      raw.replaceAll(_pathPattern, '<path>').replaceFirst(_exceptionPrefix, ''),
     );
   }
 
@@ -47,7 +45,9 @@ class ErrorSanitizer {
   static final RegExp _pathPattern = RegExp(r'(/[\w.\-]+)+\.dart');
 
   /// `Exception: ` / `_TypeError: ` gibi başlangıç prefix'lerini siler.
-  static final RegExp _exceptionPrefix = RegExp(r'^_?\w+(?:Error|Exception):\s*');
+  static final RegExp _exceptionPrefix = RegExp(
+    r'^_?\w+(?:Error|Exception):\s*',
+  );
 
   static String _truncate(String s, [int max = 150]) =>
       s.length <= max ? s : '${s.substring(0, max - 3)}...';

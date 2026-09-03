@@ -82,9 +82,7 @@ void main() {
     });
 
     test('fromJson coerces num scan interval (e.g. doubles) to int', () {
-      final result = AppSettings.fromJson(const {
-        'scanIntervalSeconds': 45.9,
-      });
+      final result = AppSettings.fromJson(const {'scanIntervalSeconds': 45.9});
       // 45.9.round() == 46
       expect(result.scanIntervalSeconds, 46);
     });
