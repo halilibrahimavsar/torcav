@@ -84,8 +84,8 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
         }),
       );
 
-      await for (final mbps in _measureDownload(client)) {
-        downloadMbps = mbps;
+      await for (final sample in _measureDownload(client)) {
+        downloadMbps = sample.mbps;
         if (loadedSamples.isNotEmpty) {
           loadedSamples.sort();
           loadedLatencyMs = loadedSamples[loadedSamples.length ~/ 2];
@@ -97,6 +97,7 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
           packetLoss: packetLoss,
           downloadMbps: downloadMbps,
           loadedLatencyMs: loadedLatencyMs,
+          phaseProgress: sample.fraction,
         );
       }
 
@@ -114,8 +115,8 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
       );
 
       var uploadMbps = 0.0;
-      await for (final mbps in _measureUpload(client)) {
-        uploadMbps = mbps;
+      await for (final sample in _measureUpload(client)) {
+        uploadMbps = sample.mbps;
         yield SpeedTestProgress(
           phase: SpeedTestPhase.upload,
           latencyMs: latencyMs,
@@ -124,6 +125,7 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
           downloadMbps: downloadMbps,
           uploadMbps: uploadMbps,
           loadedLatencyMs: loadedLatencyMs,
+          phaseProgress: sample.fraction,
         );
       }
 
@@ -135,6 +137,7 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
         downloadMbps: downloadMbps,
         uploadMbps: uploadMbps,
         loadedLatencyMs: loadedLatencyMs,
+        phaseProgress: 1,
       );
     } finally {
       client.close(force: true);
@@ -197,7 +200,7 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
 
   static const _kDownloadStreams = 4;
 
-  Stream<double> _measureDownload(HttpClient client) async* {
+  Stream<_ThroughputSample> _measureDownload(HttpClient client) async* {
     final sw = Stopwatch()..start();
     var totalBytes = 0;
     final controller = StreamController<int>();
@@ -219,12 +222,15 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
       final elapsedMs = sw.elapsedMilliseconds;
       if (elapsedMs > 500 && elapsedMs - lastReportMs >= 200) {
         lastReportMs = elapsedMs;
-        yield _mbps(totalBytes, elapsedMs);
+        yield _ThroughputSample(
+          _mbps(totalBytes, elapsedMs),
+          _fraction(elapsedMs, _kDownloadDuration),
+        );
       }
     }
 
     if (totalBytes > 0 && sw.elapsedMilliseconds > 0) {
-      yield _mbps(totalBytes, sw.elapsedMilliseconds);
+      yield _ThroughputSample(_mbps(totalBytes, sw.elapsedMilliseconds), 1);
     }
   }
 
@@ -262,7 +268,7 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
   //   - slow link (1 Mbps)  : 2 MB ≈ 16 s  → one round, slight overshoot, but
   //                           we still get a valid measurement.
 
-  Stream<double> _measureUpload(HttpClient client) async* {
+  Stream<_ThroughputSample> _measureUpload(HttpClient client) async* {
     final payload = List<int>.filled(_kUploadChunkBytes, 0x41);
     var totalBytes = 0;
     final sw = Stopwatch()..start();
@@ -299,7 +305,10 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
           totalBytes += _kUploadChunkBytes;
           final elapsedMs = sw.elapsedMilliseconds;
           if (elapsedMs > 0) {
-            yield _mbps(totalBytes, elapsedMs);
+            yield _ThroughputSample(
+              _mbps(totalBytes, elapsedMs),
+              _fraction(elapsedMs, _kUploadDuration),
+            );
           }
         }
         // Non-2xx response: skip this round and try again (rate-limit etc.).
@@ -315,14 +324,30 @@ class SpeedTestRepositoryImpl implements SpeedTestRepository {
     // Emit final computed value even if the last round slightly overshot the
     // budget (slow-link case where one round > 10 s).
     if (totalBytes > 0 && sw.elapsedMilliseconds > 0) {
-      yield _mbps(totalBytes, sw.elapsedMilliseconds);
+      yield _ThroughputSample(_mbps(totalBytes, sw.elapsedMilliseconds), 1);
     }
   }
 
   // ── Helpers ───────────────────────────────────────────────────────────────
 
+  /// Elapsed share of a phase's fixed time budget, clamped to 0..1. A slow
+  /// link can overshoot the budget on its last round; reporting >1 would drive
+  /// the bar past the phase's slice.
+  static double _fraction(int elapsedMs, Duration budget) =>
+      (elapsedMs / budget.inMilliseconds).clamp(0.0, 1.0);
+
   static double _mbps(int bytes, int elapsedMs) {
     if (elapsedMs <= 0) return 0;
     return (bytes * 8) / (elapsedMs / 1000.0 * 1_000_000);
   }
+}
+
+/// One throughput reading plus how far through its phase's time budget the
+/// measurement is — the two things a caller needs to draw a live gauge and a
+/// moving progress bar from the same event.
+class _ThroughputSample {
+  const _ThroughputSample(this.mbps, this.fraction);
+
+  final double mbps;
+  final double fraction;
 }

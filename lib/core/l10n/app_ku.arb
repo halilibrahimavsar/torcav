@@ -4927,6 +4927,65 @@
     "@diagStepFinalizing": {
         "description": "Label for diagStepFinalizing"
     },
+    "diagStopLabel": "Rawestîne",
+    "@diagStopLabel": {
+        "description": "Button that aborts a running diagnosis."
+    },
+    "diagRemainingSeconds": "~{seconds} ç. maye",
+    "@diagRemainingSeconds": {
+        "description": "Estimated time left in a running diagnosis.",
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
+    },
+    "diagStepSkippedNoScan": "hate derbaskirin — daneya şopandinê tune",
+    "@diagStepSkippedNoScan": {
+        "description": "Shown on the channel step when no Wi-Fi scan data was available to analyse."
+    },
+    "diagFindingSignal": "{rssi} dBm",
+    "@diagFindingSignal": {
+        "description": "Inline signal finding on the diagnosis progress list.",
+        "placeholders": {
+            "rssi": {
+                "type": "int"
+            }
+        }
+    },
+    "diagFindingChannel": "K{channel} · {count} cîran",
+    "@diagFindingChannel": {
+        "description": "Inline channel finding: channel number and co-channel neighbour count.",
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "diagFindingDns": "{name} · {ms} ms",
+    "@diagFindingDns": {
+        "description": "Inline DNS finding: winning resolver and its latency.",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "ms": {
+                "type": "int"
+            }
+        }
+    },
+    "diagFindingLoadedLatency": "di bin barî de {ms} ms",
+    "@diagFindingLoadedLatency": {
+        "description": "Inline latency-under-load reading during the speed step.",
+        "placeholders": {
+            "ms": {
+                "type": "int"
+            }
+        }
+    },
     "heatmapPageTitle": "PLANA MALÊ + NEXŞEYA GERMAHIYÊ YA WIFI",
     "@heatmapPageTitle": {
         "description": "Label for heatmapPageTitle"

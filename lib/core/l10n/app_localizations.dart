@@ -6912,6 +6912,48 @@ abstract class AppLocalizations {
   /// **'Finalising diagnosis'**
   String get diagStepFinalizing;
 
+  /// Button that aborts a running diagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get diagStopLabel;
+
+  /// Estimated time left in a running diagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'~{seconds}s left'**
+  String diagRemainingSeconds(int seconds);
+
+  /// Shown on the channel step when no Wi-Fi scan data was available to analyse.
+  ///
+  /// In en, this message translates to:
+  /// **'skipped — no scan data'**
+  String get diagStepSkippedNoScan;
+
+  /// Inline signal finding on the diagnosis progress list.
+  ///
+  /// In en, this message translates to:
+  /// **'{rssi} dBm'**
+  String diagFindingSignal(int rssi);
+
+  /// Inline channel finding: channel number and co-channel neighbour count.
+  ///
+  /// In en, this message translates to:
+  /// **'CH{channel} · {count} neighbours'**
+  String diagFindingChannel(int channel, int count);
+
+  /// Inline DNS finding: winning resolver and its latency.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {ms} ms'**
+  String diagFindingDns(String name, int ms);
+
+  /// Inline latency-under-load reading during the speed step.
+  ///
+  /// In en, this message translates to:
+  /// **'{ms} ms under load'**
+  String diagFindingLoadedLatency(int ms);
+
   /// Label for heatmapPageTitle
   ///
   /// In en, this message translates to:

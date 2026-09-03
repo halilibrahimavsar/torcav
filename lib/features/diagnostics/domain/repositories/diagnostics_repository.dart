@@ -1,3 +1,5 @@
+import '../../../performance/domain/entities/speed_test_progress.dart';
+import '../entities/diagnostic_findings.dart';
 import '../entities/diagnosis_inputs.dart';
 
 /// Progress label emitted as the repository walks through its probes.
@@ -8,10 +10,22 @@ class DiagnosticsProgress {
   final double progress; // 0..1
   final DiagnosisInputs? partialInputs;
 
+  /// Findings from every step completed so far.
+  final DiagnosticFindings findings;
+
+  /// Live speed-test metrics while [step] is [DiagnosticsStep.speedTest].
+  ///
+  /// The speed test streams a fresh reading every 200 ms; passing it through
+  /// lets the diagnosis screen show throughput and loaded latency as they are
+  /// measured rather than discarding them and re-showing them at the end.
+  final SpeedTestProgress? speedSample;
+
   const DiagnosticsProgress({
     required this.step,
     required this.progress,
     this.partialInputs,
+    this.findings = const DiagnosticFindings(),
+    this.speedSample,
   });
 }
 

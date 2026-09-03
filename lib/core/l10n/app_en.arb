@@ -4927,6 +4927,65 @@
     "@diagStepFinalizing": {
         "description": "Label for diagStepFinalizing"
     },
+    "diagStopLabel": "Stop",
+    "@diagStopLabel": {
+        "description": "Button that aborts a running diagnosis."
+    },
+    "diagRemainingSeconds": "~{seconds}s left",
+    "@diagRemainingSeconds": {
+        "description": "Estimated time left in a running diagnosis.",
+        "placeholders": {
+            "seconds": {
+                "type": "int"
+            }
+        }
+    },
+    "diagStepSkippedNoScan": "skipped — no scan data",
+    "@diagStepSkippedNoScan": {
+        "description": "Shown on the channel step when no Wi-Fi scan data was available to analyse."
+    },
+    "diagFindingSignal": "{rssi} dBm",
+    "@diagFindingSignal": {
+        "description": "Inline signal finding on the diagnosis progress list.",
+        "placeholders": {
+            "rssi": {
+                "type": "int"
+            }
+        }
+    },
+    "diagFindingChannel": "CH{channel} · {count} neighbours",
+    "@diagFindingChannel": {
+        "description": "Inline channel finding: channel number and co-channel neighbour count.",
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "diagFindingDns": "{name} · {ms} ms",
+    "@diagFindingDns": {
+        "description": "Inline DNS finding: winning resolver and its latency.",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "ms": {
+                "type": "int"
+            }
+        }
+    },
+    "diagFindingLoadedLatency": "{ms} ms under load",
+    "@diagFindingLoadedLatency": {
+        "description": "Inline latency-under-load reading during the speed step.",
+        "placeholders": {
+            "ms": {
+                "type": "int"
+            }
+        }
+    },
     "heatmapPageTitle": "HOME PLAN + WIFI HEATMAP",
     "@heatmapPageTitle": {
         "description": "Label for heatmapPageTitle"

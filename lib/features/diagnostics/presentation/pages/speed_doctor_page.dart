@@ -76,7 +76,13 @@ class _SpeedDoctorView extends StatelessWidget {
                   const _AboutSection(),
                 ],
                 if (state.status == DiagnosticsStatus.running)
-                  _RunningBody(state: state),
+                  _RunningBody(
+                    state: state,
+                    onStop:
+                        () => context.read<DiagnosticsBloc>().add(
+                          const DiagnosticsStopped(),
+                        ),
+                  ),
                 if (state.status == DiagnosticsStatus.ready &&
                     state.result != null)
                   _ResultBody(
@@ -174,15 +180,19 @@ class _IdleBody extends StatelessWidget {
 }
 
 class _RunningBody extends StatelessWidget {
-  const _RunningBody({required this.state});
+  const _RunningBody({required this.state, required this.onStop});
 
   final DiagnosticsState state;
+  final VoidCallback onStop;
 
   @override
   Widget build(BuildContext context) {
     return ProgressSteps(
       currentStep: state.currentStep,
       progress: state.progress,
+      findings: state.findings,
+      speedSample: state.speedSample,
+      onStop: onStop,
     );
   }
 }

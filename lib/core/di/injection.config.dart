@@ -781,17 +781,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i305.ChannelRatingLocalDataSource>(),
       ),
     );
-    gh.lazySingleton<_i13.DiagnosticsRepository>(
-      () => _i901.DiagnosticsRepositoryImpl(
-        gh<_i510.RunSpeedTestUseCase>(),
-        gh<_i991.DnsDataSource>(),
-        gh<_i192.ConnectedSignalService>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i640.NetworkContextResolver>(),
-        gh<_i534.PingNodeUseCase>(),
-        gh<_i846.NetworkInfo>(),
-      ),
-    );
     gh.factory<_i931.HeatmapBloc>(
       () => _i931.HeatmapBloc(
         gh<_i716.GetHeatmapSessionsUsecase>(),
@@ -815,15 +804,20 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i544.PingStabilizerSettingsStore>(),
       ),
     );
-    gh.factory<_i516.DiagnosticsBloc>(
-      () => _i516.DiagnosticsBloc(
-        gh<_i13.DiagnosticsRepository>(),
-        gh<_i350.DiagnoseUseCase>(),
-        gh<_i972.DiagnosisExplainer>(),
-      ),
-    );
     gh.lazySingleton<_i519.GetBestHistoricalChannel>(
       () => _i519.GetBestHistoricalChannel(gh<_i332.ChannelRatingRepository>()),
+    );
+    gh.lazySingleton<_i13.DiagnosticsRepository>(
+      () => _i901.DiagnosticsRepositoryImpl(
+        gh<_i510.RunSpeedTestUseCase>(),
+        gh<_i991.DnsDataSource>(),
+        gh<_i192.ConnectedSignalService>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i534.PingNodeUseCase>(),
+        gh<_i846.NetworkInfo>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+      ),
     );
     gh.factory<_i95.TopologyBloc>(
       () => _i95.TopologyBloc(
@@ -865,6 +859,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i332.ChannelRatingRepository>(),
         gh<_i519.GetBestHistoricalChannel>(),
         gh<_i578.SecurityRepository>(),
+      ),
+    );
+    gh.factory<_i516.DiagnosticsBloc>(
+      () => _i516.DiagnosticsBloc(
+        gh<_i13.DiagnosticsRepository>(),
+        gh<_i350.DiagnoseUseCase>(),
+        gh<_i972.DiagnosisExplainer>(),
       ),
     );
     return this;

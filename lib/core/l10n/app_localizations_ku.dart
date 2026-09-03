@@ -3915,6 +3915,38 @@ class AppLocalizationsKu extends AppLocalizations {
   String get diagStepFinalizing => 'Teşhîs tê qedandin';
 
   @override
+  String get diagStopLabel => 'Rawestîne';
+
+  @override
+  String diagRemainingSeconds(int seconds) {
+    return '~$seconds ç. maye';
+  }
+
+  @override
+  String get diagStepSkippedNoScan =>
+      'hate derbaskirin — daneya şopandinê tune';
+
+  @override
+  String diagFindingSignal(int rssi) {
+    return '$rssi dBm';
+  }
+
+  @override
+  String diagFindingChannel(int channel, int count) {
+    return 'K$channel · $count cîran';
+  }
+
+  @override
+  String diagFindingDns(String name, int ms) {
+    return '$name · $ms ms';
+  }
+
+  @override
+  String diagFindingLoadedLatency(int ms) {
+    return 'di bin barî de $ms ms';
+  }
+
+  @override
   String get heatmapPageTitle => 'PLANA MALÊ + NEXŞEYA GERMAHIYÊ YA WIFI';
 
   @override

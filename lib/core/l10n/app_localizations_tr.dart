@@ -3922,6 +3922,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get diagStepFinalizing => 'Teşhis tamamlanıyor';
 
   @override
+  String get diagStopLabel => 'Durdur';
+
+  @override
+  String diagRemainingSeconds(int seconds) {
+    return '~$seconds sn kaldı';
+  }
+
+  @override
+  String get diagStepSkippedNoScan => 'atlandı — tarama verisi yok';
+
+  @override
+  String diagFindingSignal(int rssi) {
+    return '$rssi dBm';
+  }
+
+  @override
+  String diagFindingChannel(int channel, int count) {
+    return 'K$channel · $count komşu';
+  }
+
+  @override
+  String diagFindingDns(String name, int ms) {
+    return '$name · $ms ms';
+  }
+
+  @override
+  String diagFindingLoadedLatency(int ms) {
+    return 'yük altında $ms ms';
+  }
+
+  @override
   String get heatmapPageTitle => 'EV PLANI + WIFI ISI HARİTASI';
 
   @override

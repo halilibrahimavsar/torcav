@@ -3913,6 +3913,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diagStepFinalizing => 'Finalising diagnosis';
 
   @override
+  String get diagStopLabel => 'Stop';
+
+  @override
+  String diagRemainingSeconds(int seconds) {
+    return '~${seconds}s left';
+  }
+
+  @override
+  String get diagStepSkippedNoScan => 'skipped — no scan data';
+
+  @override
+  String diagFindingSignal(int rssi) {
+    return '$rssi dBm';
+  }
+
+  @override
+  String diagFindingChannel(int channel, int count) {
+    return 'CH$channel · $count neighbours';
+  }
+
+  @override
+  String diagFindingDns(String name, int ms) {
+    return '$name · $ms ms';
+  }
+
+  @override
+  String diagFindingLoadedLatency(int ms) {
+    return '$ms ms under load';
+  }
+
+  @override
   String get heatmapPageTitle => 'HOME PLAN + WIFI HEATMAP';
 
   @override

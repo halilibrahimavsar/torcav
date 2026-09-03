@@ -12,6 +12,14 @@ class SpeedTestProgress extends Equatable {
   final double packetLoss;
   final double loadedLatencyMs;
 
+  /// How far the *current* [phase] has progressed, 0..1.
+  ///
+  /// The download and upload phases each run on a fixed ~10 s budget, so a
+  /// caller that only watches [phase] sees nothing move for ten seconds at a
+  /// time. This carries the within-phase fraction so a progress bar can
+  /// advance continuously. Phases without a time budget report 0.
+  final double phaseProgress;
+
   const SpeedTestProgress({
     required this.phase,
     this.latencyMs = 0,
@@ -20,6 +28,7 @@ class SpeedTestProgress extends Equatable {
     this.uploadMbps = 0,
     this.packetLoss = 0,
     this.loadedLatencyMs = 0,
+    this.phaseProgress = 0,
   });
 
   const SpeedTestProgress.idle()
@@ -29,7 +38,8 @@ class SpeedTestProgress extends Equatable {
       downloadMbps = 0,
       uploadMbps = 0,
       packetLoss = 0,
-      loadedLatencyMs = 0;
+      loadedLatencyMs = 0,
+      phaseProgress = 0;
 
   SpeedTestProgress copyWith({
     SpeedTestPhase? phase,
@@ -39,6 +49,7 @@ class SpeedTestProgress extends Equatable {
     double? uploadMbps,
     double? packetLoss,
     double? loadedLatencyMs,
+    double? phaseProgress,
   }) {
     return SpeedTestProgress(
       phase: phase ?? this.phase,
@@ -48,6 +59,7 @@ class SpeedTestProgress extends Equatable {
       uploadMbps: uploadMbps ?? this.uploadMbps,
       packetLoss: packetLoss ?? this.packetLoss,
       loadedLatencyMs: loadedLatencyMs ?? this.loadedLatencyMs,
+      phaseProgress: phaseProgress ?? this.phaseProgress,
     );
   }
 
@@ -60,5 +72,6 @@ class SpeedTestProgress extends Equatable {
     uploadMbps,
     packetLoss,
     loadedLatencyMs,
+    phaseProgress,
   ];
 }
