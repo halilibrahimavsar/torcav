@@ -15,6 +15,7 @@ import 'package:torcav/core/network/network_context_type.dart';
 import '../../../security/domain/services/network_context_resolver.dart';
 import '../../../wifi_scan/domain/entities/wifi_network.dart';
 import '../../../wifi_scan/domain/services/scan_session_store.dart';
+import '../../../wifi_scan/domain/usecases/scan_wifi.dart';
 import '../../domain/entities/diagnostic_findings.dart';
 import '../../domain/entities/diagnosis_inputs.dart';
 import '../../domain/repositories/diagnostics_repository.dart';
@@ -29,6 +30,7 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
   final PingNodeUseCase _pingNode;
   final NetworkInfo _networkInfo;
   final SpeedTestHistoryRepository _speedHistory;
+  final ScanWifi _scanWifi;
 
   DiagnosticsRepositoryImpl(
     this._runSpeedTest,
@@ -39,6 +41,7 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
     this._pingNode,
     this._networkInfo,
     this._speedHistory,
+    this._scanWifi,
   );
 
   @override
@@ -49,16 +52,32 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
       progress: 0.05,
     );
 
-    final visible =
-        _scanStore.latest?.toLegacyNetworks() ?? const <WifiNetwork>[];
+    // The scan and the live signal read are independent, so pay for the slower
+    // one rather than both. The channel step needs each of them.
+    final scanFuture = _freshScan();
     final connectedSignal = await _connectedSignal.getConnectedSignal();
-    final connected = _resolveConnectedNetwork(visible, connectedSignal);
-
-    var findings = _initialFindings(connected, visible);
 
     yield DiagnosticsProgress(
       step: DiagnosticsStep.channel,
-      progress: 0.15,
+      progress: 0.12,
+      findings: DiagnosticFindings(
+        ssid:
+            connectedSignal?.ssid.isEmpty ?? true
+                ? null
+                : connectedSignal!.ssid,
+        rssi: connectedSignal?.rssi,
+      ),
+    );
+
+    final scan = await scanFuture;
+    final visible = scan.networks;
+    final connected = _resolveConnectedNetwork(visible, connectedSignal);
+
+    var findings = _initialFindings(connected, visible, scan.ageSeconds);
+
+    yield DiagnosticsProgress(
+      step: DiagnosticsStep.speedTest,
+      progress: 0.2,
       findings: findings,
       partialInputs: DiagnosisInputs(
         connectedNetwork: connected,
@@ -74,12 +93,6 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
     final dnsFuture = _safeDnsBenchmark();
     final contextFuture = _safeContext(connected);
     final gatewayPingFuture = _safeGatewayPing();
-
-    yield DiagnosticsProgress(
-      step: DiagnosticsStep.speedTest,
-      progress: 0.25,
-      findings: findings,
-    );
 
     SpeedTestResult? speedTest;
     await for (final progress in _safeSpeedTestStream()) {
@@ -153,9 +166,13 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
   DiagnosticFindings _initialFindings(
     WifiNetwork? connected,
     List<WifiNetwork> visible,
+    int? scanAgeSeconds,
   ) {
     if (connected == null) {
-      return DiagnosticFindings(channelDataAvailable: visible.isNotEmpty);
+      return DiagnosticFindings(
+        channelDataAvailable: visible.isNotEmpty,
+        scanAgeSeconds: scanAgeSeconds,
+      );
     }
     final channel = connected.channel > 0 ? connected.channel : null;
     return DiagnosticFindings(
@@ -173,7 +190,41 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
                   )
                   .length,
       channelDataAvailable: visible.isNotEmpty,
+      scanAgeSeconds: scanAgeSeconds,
     );
+  }
+
+  /// Networks to analyse, refreshed when the last scan is no longer current.
+  ///
+  /// The channel evidence used to be computed from whatever the session store
+  /// happened to hold — possibly a snapshot restored from days-old history —
+  /// and presented as a current reading. Now the diagnosis runs its own scan
+  /// and, when that is refused or fails, falls back to the cached sample while
+  /// reporting how old it is.
+  Future<_ScanData> _freshScan() async {
+    final cached = _scanStore.latest;
+    final cachedAge =
+        cached == null ? null : DateTime.now().difference(cached.timestamp);
+
+    if (cached != null && cachedAge! <= kDiagnosticsScanFreshness) {
+      return _ScanData(cached.toLegacyNetworks(), cachedAge.inSeconds);
+    }
+
+    final fallback =
+        cached == null
+            ? const _ScanData(<WifiNetwork>[], null)
+            : _ScanData(cached.toLegacyNetworks(), cachedAge!.inSeconds);
+
+    try {
+      final result = await _scanWifi();
+      return result.fold((_) => fallback, (snapshot) {
+        final sorted = snapshot.sortedBySignal();
+        _scanStore.add(sorted);
+        return _ScanData(sorted.toLegacyNetworks(), 0);
+      });
+    } catch (_) {
+      return fallback;
+    }
   }
 
   /// Best-effort persistence: a storage error must not fail a diagnosis whose
@@ -278,4 +329,13 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
         return 1.0;
     }
   }
+}
+
+/// Networks the diagnosis will analyse, plus how old that sample is in
+/// seconds (0 for a scan taken just now, null when there is no sample at all).
+class _ScanData {
+  const _ScanData(this.networks, this.ageSeconds);
+
+  final List<WifiNetwork> networks;
+  final int? ageSeconds;
 }

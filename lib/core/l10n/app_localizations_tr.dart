@@ -3943,6 +3943,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String diagFindingChannelAged(int channel, int count, int minutes) {
+    return 'K$channel · $count komşu · $minutes dk önce';
+  }
+
+  @override
   String diagFindingDns(String name, int ms) {
     return '$name · $ms ms';
   }

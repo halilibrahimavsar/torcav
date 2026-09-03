@@ -3937,6 +3937,11 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
+  String diagFindingChannelAged(int channel, int count, int minutes) {
+    return 'K$channel · $count cîran · $minutes xl. berê';
+  }
+
+  @override
   String diagFindingDns(String name, int ms) {
     return '$name · $ms ms';
   }

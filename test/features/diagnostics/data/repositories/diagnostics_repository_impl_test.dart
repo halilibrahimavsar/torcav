@@ -16,8 +16,11 @@ import 'package:torcav/features/performance/domain/usecases/run_speed_test_useca
 import 'package:torcav/features/security/data/datasources/dns_test_data_source.dart';
 import 'package:torcav/features/security/domain/entities/dns_test_result.dart';
 import 'package:torcav/features/security/domain/services/network_context_resolver.dart';
+import 'package:torcav/features/wifi_scan/domain/entities/scan_request.dart';
+import 'package:torcav/features/wifi_scan/domain/entities/scan_snapshot.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/wifi_network.dart';
 import 'package:torcav/features/wifi_scan/domain/services/scan_session_store.dart';
+import 'package:torcav/features/wifi_scan/domain/usecases/scan_wifi.dart';
 
 import '../../../../helpers/fixtures.dart';
 
@@ -37,9 +40,15 @@ class _MockNetworkInfo extends Mock implements NetworkInfo {}
 
 class _MockSpeedHistory extends Mock implements SpeedTestHistoryRepository {}
 
+class _MockScanWifi extends Mock implements ScanWifi {}
+
 class _FakeWifiNetwork extends Fake implements WifiNetwork {}
 
 class _FakeSpeedTestResult extends Fake implements SpeedTestResult {}
+
+class _FakeScanRequest extends Fake implements ScanRequest {}
+
+class _FakeScanSnapshot extends Fake implements ScanSnapshot {}
 
 void main() {
   late _MockRunSpeedTest runSpeedTest;
@@ -50,10 +59,13 @@ void main() {
   late _MockPingNode pingNode;
   late _MockNetworkInfo networkInfo;
   late _MockSpeedHistory speedHistory;
+  late _MockScanWifi scanWifi;
 
   setUpAll(() {
     registerFallbackValue(_FakeWifiNetwork());
     registerFallbackValue(_FakeSpeedTestResult());
+    registerFallbackValue(_FakeScanRequest());
+    registerFallbackValue(_FakeScanSnapshot());
   });
 
   setUp(() {
@@ -65,9 +77,19 @@ void main() {
     pingNode = _MockPingNode();
     networkInfo = _MockNetworkInfo();
     speedHistory = _MockSpeedHistory();
+    scanWifi = _MockScanWifi();
 
     // Neutral defaults; individual tests override what they care about.
     when(() => scanStore.latest).thenReturn(null);
+    when(() => scanStore.add(any())).thenReturn(null);
+    // Default: the refresh is refused, so tests exercise the fallback path
+    // unless they say otherwise.
+    when(
+      () => scanWifi(request: any(named: 'request')),
+    ).thenAnswer((_) async => const Left(ScanFailure('scan refused')));
+    when(
+      () => scanWifi(),
+    ).thenAnswer((_) async => const Left(ScanFailure('scan refused')));
     when(() => connectedSignal.getConnectedSignal()).thenAnswer(
       (_) async => ConnectedSignal(
         ssid: 'Lab AP',
@@ -103,6 +125,7 @@ void main() {
     pingNode,
     networkInfo,
     speedHistory,
+    scanWifi,
   );
 
   group('progress', () {
@@ -188,20 +211,24 @@ void main() {
     });
   });
 
-  group('findings', () {
-    test('reports signal and channel from the latest scan', () async {
-      when(() => scanStore.latest).thenReturn(
+  group('scan freshness', () {
+    ScanSnapshot snapshotAt(DateTime at, {int channel = 11}) =>
         buildScanSnapshot(
+          timestamp: at,
           networks: [
             // Default fixture BSSID — the AP the setUp signal reports as
             // connected.
-            buildWifiNetwork(channel: 11),
-            buildWifiNetwork(bssid: '11:22:33:44:55:66', channel: 11),
-            buildWifiNetwork(bssid: '22:33:44:55:66:77', channel: 11),
+            buildWifiNetwork(channel: channel),
+            buildWifiNetwork(bssid: '11:22:33:44:55:66', channel: channel),
+            buildWifiNetwork(bssid: '22:33:44:55:66:77', channel: channel),
             buildWifiNetwork(bssid: '33:44:55:66:77:88', channel: 1),
           ],
-        ),
-      );
+        );
+
+    test('runs its own scan and reports the result as current', () async {
+      final fresh = snapshotAt(DateTime.now());
+      when(() => scanStore.latest).thenReturn(null);
+      when(() => scanWifi()).thenAnswer((_) async => Right(fresh));
 
       final events = await build().collectInputs().toList();
       final findings = events.last.findings;
@@ -213,11 +240,37 @@ void main() {
         2,
         reason: 'co-channel neighbours exclude the connected AP itself',
       );
+      expect(findings.scanAgeSeconds, 0);
       expect(findings.channelDataAvailable, isTrue);
+      verify(() => scanStore.add(any())).called(1);
+    });
+
+    test('reuses a scan taken moments ago instead of re-scanning', () async {
+      when(() => scanStore.latest).thenReturn(snapshotAt(DateTime.now()));
+
+      final events = await build().collectInputs().toList();
+
+      expect(events.last.findings.channel, 11);
+      verifyNever(() => scanWifi());
+    });
+
+    test('falls back to the stale sample and reports how old it is', () async {
+      // Older than the freshness window, and the refresh is refused — the
+      // path that used to present days-old data as a current reading.
+      when(() => scanStore.latest).thenReturn(
+        snapshotAt(DateTime.now().subtract(const Duration(hours: 30))),
+      );
+
+      final events = await build().collectInputs().toList();
+      final findings = events.last.findings;
+
+      expect(findings.channel, 11);
+      expect(findings.channelDataAvailable, isTrue);
+      expect(findings.scanAgeSeconds, greaterThan(3600));
     });
 
     test(
-      'marks channel data unavailable when no scan has been recorded',
+      'marks channel data unavailable when nothing could be scanned',
       () async {
         when(() => scanStore.latest).thenReturn(null);
 
@@ -225,9 +278,20 @@ void main() {
 
         expect(events.last.findings.channelDataAvailable, isFalse);
         expect(events.last.findings.channel, isNull);
+        expect(events.last.findings.scanAgeSeconds, isNull);
       },
     );
 
+    test('a throwing scan does not fail the diagnosis', () async {
+      when(() => scanWifi()).thenThrow(StateError('platform channel died'));
+
+      final events = await build().collectInputs().toList();
+
+      expect(events.last.step, DiagnosticsStep.finalize);
+    });
+  });
+
+  group('findings', () {
     test('reports the winning resolver once the benchmark lands', () async {
       when(() => dns.runBenchmarkWithDnssec()).thenAnswer(
         (_) async => DnsBenchmarkResultGroup(

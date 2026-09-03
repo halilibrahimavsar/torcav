@@ -6942,6 +6942,12 @@ abstract class AppLocalizations {
   /// **'CH{channel} · {count} neighbours'**
   String diagFindingChannel(int channel, int count);
 
+  /// Inline channel finding when the scan could not be refreshed, so its age is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'CH{channel} · {count} neighbours · {minutes} min ago'**
+  String diagFindingChannelAged(int channel, int count, int minutes);
+
   /// Inline DNS finding: winning resolver and its latency.
   ///
   /// In en, this message translates to:

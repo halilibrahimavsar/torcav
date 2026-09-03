@@ -189,6 +189,15 @@ class _ProgressStepsState extends State<ProgressSteps>
       case DiagnosticsStep.channel:
         if (_isSkipped(step)) return l10n.diagStepSkippedNoScan;
         if (f.channel == null || f.neighbourCount == null) return null;
+        // A sample the diagnosis could not refresh says how old it is instead
+        // of reading as a measurement taken just now.
+        if (f.isScanStale) {
+          return l10n.diagFindingChannelAged(
+            f.channel!,
+            f.neighbourCount!,
+            (f.scanAgeSeconds! / 60).round(),
+          );
+        }
         return l10n.diagFindingChannel(f.channel!, f.neighbourCount!);
 
       case DiagnosticsStep.speedTest:

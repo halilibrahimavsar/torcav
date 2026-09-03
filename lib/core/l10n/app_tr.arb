@@ -4965,6 +4965,21 @@
             }
         }
     },
+    "diagFindingChannelAged": "K{channel} · {count} komşu · {minutes} dk önce",
+    "@diagFindingChannelAged": {
+        "description": "Inline channel finding when the scan could not be refreshed, so its age is shown.",
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            },
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
     "diagFindingDns": "{name} · {ms} ms",
     "@diagFindingDns": {
         "description": "Inline DNS finding: winning resolver and its latency.",

@@ -28,6 +28,24 @@ class ScanSnapshot extends Equatable {
     return networks.map((entry) => entry.toWifiNetwork()).toList();
   }
 
+  /// Strongest first — the order every producer stores snapshots in, so
+  /// consumers of [ScanSessionStore] see one consistent ordering regardless of
+  /// which feature ran the scan.
+  ScanSnapshot sortedBySignal() {
+    final sorted =
+        networks.toList()
+          ..sort((a, b) => b.avgSignalDbm.compareTo(a.avgSignalDbm));
+    return ScanSnapshot(
+      timestamp: timestamp,
+      backendUsed: backendUsed,
+      interfaceName: interfaceName,
+      networks: sorted,
+      channelStats: channelStats,
+      bandStats: bandStats,
+      isFromCache: isFromCache,
+    );
+  }
+
   @override
   List<Object?> get props => [
     timestamp,

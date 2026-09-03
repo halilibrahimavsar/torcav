@@ -115,4 +115,38 @@ void main() {
 
     expect(find.textContaining('left'), findsOneWidget);
   });
+
+  testWidgets('a scan that could not be refreshed shows its age', (
+    tester,
+  ) async {
+    await pumpAppWidget(
+      tester,
+      _steps(
+        findings: const DiagnosticFindings(
+          channel: 11,
+          neighbourCount: 7,
+          channelDataAvailable: true,
+          scanAgeSeconds: 1800,
+        ),
+      ),
+    );
+
+    expect(find.text('CH11 · 7 neighbours · 30 min ago'), findsOneWidget);
+  });
+
+  testWidgets('a scan taken moments ago carries no age caveat', (tester) async {
+    await pumpAppWidget(
+      tester,
+      _steps(
+        findings: const DiagnosticFindings(
+          channel: 11,
+          neighbourCount: 7,
+          channelDataAvailable: true,
+          scanAgeSeconds: 0,
+        ),
+      ),
+    );
+
+    expect(find.text('CH11 · 7 neighbours'), findsOneWidget);
+  });
 }

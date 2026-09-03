@@ -807,18 +807,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i519.GetBestHistoricalChannel>(
       () => _i519.GetBestHistoricalChannel(gh<_i332.ChannelRatingRepository>()),
     );
-    gh.lazySingleton<_i13.DiagnosticsRepository>(
-      () => _i901.DiagnosticsRepositoryImpl(
-        gh<_i510.RunSpeedTestUseCase>(),
-        gh<_i991.DnsDataSource>(),
-        gh<_i192.ConnectedSignalService>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i640.NetworkContextResolver>(),
-        gh<_i534.PingNodeUseCase>(),
-        gh<_i846.NetworkInfo>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-      ),
-    );
     gh.factory<_i95.TopologyBloc>(
       () => _i95.TopologyBloc(
         gh<_i422.GetTopologyUseCase>(),
@@ -850,6 +838,19 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i361.WifiDetailsBloc>(
       () => _i361.WifiDetailsBloc(gh<_i578.SecurityRepository>()),
+    );
+    gh.lazySingleton<_i13.DiagnosticsRepository>(
+      () => _i901.DiagnosticsRepositoryImpl(
+        gh<_i510.RunSpeedTestUseCase>(),
+        gh<_i991.DnsDataSource>(),
+        gh<_i192.ConnectedSignalService>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i534.PingNodeUseCase>(),
+        gh<_i846.NetworkInfo>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i451.ScanWifi>(),
+      ),
     );
     gh.factory<_i613.MonitoringBloc>(
       () => _i613.MonitoringBloc(

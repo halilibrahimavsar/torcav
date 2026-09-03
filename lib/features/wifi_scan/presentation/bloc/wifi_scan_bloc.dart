@@ -36,7 +36,7 @@ class WifiScanBloc extends Bloc<WifiScanEvent, WifiScanState> {
       (failure) =>
           emit(WifiScanError(failure.message, messageKey: failure.messageKey)),
       (snapshot) {
-        final sortedSnapshot = _sortSnapshot(snapshot);
+        final sortedSnapshot = snapshot.sortedBySignal();
         _sessionStore.add(sortedSnapshot);
         emit(WifiScanLoaded(sortedSnapshot, pinnedBssids: _favorites.pinned));
       },
@@ -61,7 +61,7 @@ class WifiScanBloc extends Bloc<WifiScanEvent, WifiScanState> {
       (failure) =>
           emit(WifiScanError(failure.message, messageKey: failure.messageKey)),
       (snapshot) {
-        final sortedSnapshot = _sortSnapshot(snapshot);
+        final sortedSnapshot = snapshot.sortedBySignal();
         _sessionStore.add(sortedSnapshot);
         emit(WifiScanLoaded(sortedSnapshot, pinnedBssids: _favorites.pinned));
       },
@@ -83,21 +83,5 @@ class WifiScanBloc extends Bloc<WifiScanEvent, WifiScanState> {
         ),
       );
     }
-  }
-
-  ScanSnapshot _sortSnapshot(ScanSnapshot snapshot) {
-    final sortedNetworks =
-        snapshot.networks.toList()
-          ..sort((a, b) => b.avgSignalDbm.compareTo(a.avgSignalDbm));
-
-    return ScanSnapshot(
-      timestamp: snapshot.timestamp,
-      backendUsed: snapshot.backendUsed,
-      interfaceName: snapshot.interfaceName,
-      networks: sortedNetworks,
-      channelStats: snapshot.channelStats,
-      bandStats: snapshot.bandStats,
-      isFromCache: snapshot.isFromCache,
-    );
   }
 }
