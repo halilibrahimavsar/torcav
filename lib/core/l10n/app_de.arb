@@ -3317,7 +3317,7 @@
     "@privacyConfigRetentionTitle": {
         "description": "Label for privacyConfigRetentionTitle"
     },
-    "privacyConfigRetentionBody": "Einstellungen → Datenschutz erlaubt Aufbewahrungsfenster (7–365 Tage) für Scan-Verlauf, Speedtests und Sicherheitsereignisse. Standard: 30 Tage. Alte Einträge werden automatisch entfernt.",
+    "privacyConfigRetentionBody": "Einstellungen → Datenschutz erlaubt Aufbewahrungsfenster (7-365 Tage) für Scanverlauf, Geschwindigkeitstests (einschließlich Diagnoseeinträgen) und Sicherheitsereignisse. Standard sind 30 Tage. Ältere Einträge werden automatisch gelöscht.",
     "@privacyConfigRetentionBody": {
         "description": "Label for privacyConfigRetentionBody"
     },

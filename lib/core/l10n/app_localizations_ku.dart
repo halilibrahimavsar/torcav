@@ -2600,7 +2600,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyConfigRetentionBody =>
-      'Mîheng → Nepenîtî dihêle hûn dema hilanînê (7-365 roj) ji bo dîroka tarandinê, testên lez, û bûyerên ewlehiyê saz bikin. Standard 30 roj e. Tomarên kevn bixweber têne rakirin.';
+      'Sazkarî → Nihêniya rê dide te ku pencereyên hilgirtinê (7-365 roj) ji bo dîroka şopandinê, testên lezê (bi tomarên teşhîsê re) û bûyerên ewlehiyê saz bikî. Ya berdest 30 roj e. Tomarên kevntir bixweber tên jêbirin.';
 
   @override
   String get privacyWipeLocalDataTitle => 'Hemû Daneyên Herêmî Jê Bibe';

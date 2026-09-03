@@ -4635,7 +4635,7 @@ abstract class AppLocalizations {
   /// Label for privacyConfigRetentionBody
   ///
   /// In en, this message translates to:
-  /// **'Settings → Privacy lets you set retention windows (7-365 days) for scan history, speed tests, and security events. Default is 30 days. Old records prune automatically.'**
+  /// **'Settings → Privacy lets you set retention windows (7-365 days) for scan history, speed tests (including diagnosis records) and security events. The default is 30 days. Older records are pruned automatically.'**
   String get privacyConfigRetentionBody;
 
   /// Label for privacyWipeLocalDataTitle

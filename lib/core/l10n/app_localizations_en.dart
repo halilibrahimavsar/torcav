@@ -2601,7 +2601,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyConfigRetentionBody =>
-      'Settings → Privacy lets you set retention windows (7-365 days) for scan history, speed tests, and security events. Default is 30 days. Old records prune automatically.';
+      'Settings → Privacy lets you set retention windows (7-365 days) for scan history, speed tests (including diagnosis records) and security events. The default is 30 days. Older records are pruned automatically.';
 
   @override
   String get privacyWipeLocalDataTitle => 'Wipe All Local Data';

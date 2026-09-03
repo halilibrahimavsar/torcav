@@ -2608,7 +2608,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyConfigRetentionBody =>
-      'Einstellungen → Datenschutz erlaubt Aufbewahrungsfenster (7–365 Tage) für Scan-Verlauf, Speedtests und Sicherheitsereignisse. Standard: 30 Tage. Alte Einträge werden automatisch entfernt.';
+      'Einstellungen → Datenschutz erlaubt Aufbewahrungsfenster (7-365 Tage) für Scanverlauf, Geschwindigkeitstests (einschließlich Diagnoseeinträgen) und Sicherheitsereignisse. Standard sind 30 Tage. Ältere Einträge werden automatisch gelöscht.';
 
   @override
   String get privacyWipeLocalDataTitle => 'Alle lokalen Daten löschen';

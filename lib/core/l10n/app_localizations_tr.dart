@@ -2599,7 +2599,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyConfigRetentionBody =>
-      'Ayarlar → Gizlilik, tarama geçmişi, hız testleri ve güvenlik olayları için saklama pencereleri (7-365 gün) ayarlamanıza olanak tanır. Varsayılan değer 30 gündür. Eski kayıtlar otomatik olarak budanır.';
+      'Ayarlar → Gizlilik, tarama geçmişi, hız testleri (teşhis kayıtları dahil) ve güvenlik olayları için saklama pencereleri (7-365 gün) ayarlamanıza olanak tanır. Varsayılan değer 30 gündür. Eski kayıtlar otomatik olarak budanır.';
 
   @override
   String get privacyWipeLocalDataTitle => 'Tüm Yerel Verileri Temizle';

@@ -3317,7 +3317,7 @@
     "@privacyConfigRetentionTitle": {
         "description": "Label for privacyConfigRetentionTitle"
     },
-    "privacyConfigRetentionBody": "Settings → Privacy lets you set retention windows (7-365 days) for scan history, speed tests, and security events. Default is 30 days. Old records prune automatically.",
+    "privacyConfigRetentionBody": "Settings → Privacy lets you set retention windows (7-365 days) for scan history, speed tests (including diagnosis records) and security events. The default is 30 days. Older records are pruned automatically.",
     "@privacyConfigRetentionBody": {
         "description": "Label for privacyConfigRetentionBody"
     },

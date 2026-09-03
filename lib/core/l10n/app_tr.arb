@@ -3317,7 +3317,7 @@
     "@privacyConfigRetentionTitle": {
         "description": "Label for privacyConfigRetentionTitle"
     },
-    "privacyConfigRetentionBody": "Ayarlar → Gizlilik, tarama geçmişi, hız testleri ve güvenlik olayları için saklama pencereleri (7-365 gün) ayarlamanıza olanak tanır. Varsayılan değer 30 gündür. Eski kayıtlar otomatik olarak budanır.",
+    "privacyConfigRetentionBody": "Ayarlar → Gizlilik, tarama geçmişi, hız testleri (teşhis kayıtları dahil) ve güvenlik olayları için saklama pencereleri (7-365 gün) ayarlamanıza olanak tanır. Varsayılan değer 30 gündür. Eski kayıtlar otomatik olarak budanır.",
     "@privacyConfigRetentionBody": {
         "description": "Label for privacyConfigRetentionBody"
     },
