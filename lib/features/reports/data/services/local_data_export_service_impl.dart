@@ -12,6 +12,8 @@ import 'package:torcav/features/network_scan/domain/repositories/lan_scan_histor
 import 'package:torcav/features/network_scan/domain/entities/host_scan_result.dart';
 import 'package:torcav/features/network_scan/domain/entities/lan_exposure_finding.dart';
 import 'package:torcav/features/network_scan/domain/entities/lan_scan_session.dart';
+import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
+import 'package:torcav/features/diagnostics/domain/repositories/diagnosis_history_repository.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
 import 'package:torcav/features/security/data/datasources/security_local_data_source.dart';
 import 'package:torcav/features/security/domain/entities/security_event.dart';
@@ -29,6 +31,7 @@ class LocalDataExportServiceImpl implements LocalDataExportService {
   LocalDataExportServiceImpl(
     this._wifiHistory,
     this._speedTestHistory,
+    this._diagnoses,
     this._security,
     this._channelRatings,
     this._heatmap,
@@ -41,6 +44,7 @@ class LocalDataExportServiceImpl implements LocalDataExportService {
 
   final WifiScanHistoryLocalDataSource _wifiHistory;
   final SpeedTestHistoryRepository _speedTestHistory;
+  final DiagnosisHistoryRepository _diagnoses;
   final SecurityLocalDataSource _security;
   final ChannelRatingLocalDataSource _channelRatings;
   final HeatmapLocalDataSource _heatmap;
@@ -323,6 +327,29 @@ class LocalDataExportServiceImpl implements LocalDataExportService {
                 'upload_mbps': r.uploadMbps,
                 'packet_loss': r.packetLoss,
                 'loaded_latency_ms': r.loadedLatencyMs,
+              },
+            )
+            .toList();
+
+      case UserDataCategory.diagnosisHistory:
+        final runs = await _diagnoses.getRecent(limit: 10000);
+        return runs
+            .map(
+              (r) => {
+                'recorded_at': r.recordedAt.toIso8601String(),
+                'primary_cause': r.primaryCause.storageKey,
+                'primary_severity': r.primarySeverity,
+                'evidence': r.evidence.map((e) => e.toJson()).toList(),
+                'ssid': r.ssid == null ? null : _maskSsid(r.ssid!, anonymize),
+                'rssi': r.rssi,
+                'channel': r.channel,
+                'neighbour_count': r.neighbourCount,
+                'download_mbps': r.downloadMbps,
+                'upload_mbps': r.uploadMbps,
+                'latency_ms': r.latencyMs,
+                'loaded_latency_ms': r.loadedLatencyMs,
+                'dns_name': r.dnsName,
+                'dns_latency_ms': r.dnsLatencyMs,
               },
             )
             .toList();

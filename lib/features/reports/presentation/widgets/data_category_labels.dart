@@ -13,6 +13,7 @@ class DataCategoryLabels {
       switch (category.labelKey) {
         'dataCatWifiScanHistory' => l10n.dataCatWifiScanHistory,
         'dataCatSpeedTests' => l10n.dataCatSpeedTests,
+        'dataCatDiagnoses' => l10n.dataCatDiagnoses,
         'dataCatSecurityEvents' => l10n.dataCatSecurityEvents,
         'dataCatKnownNetworks' => l10n.dataCatKnownNetworks,
         'dataCatChannelRatings' => l10n.dataCatChannelRatings,

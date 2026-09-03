@@ -3926,6 +3926,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get diagStopLabel => 'Anhalten';
 
   @override
+  String get diagLastRunTitle => 'LETZTE DIAGNOSE';
+
+  @override
+  String diagLastRunAgeMinutes(int minutes) {
+    return 'vor $minutes Min.';
+  }
+
+  @override
+  String diagLastRunAgeHours(int hours) {
+    return 'vor $hours Std.';
+  }
+
+  @override
+  String diagLastRunAgeDays(int days) {
+    return 'vor $days Tg.';
+  }
+
+  @override
   String diagRemainingSeconds(int seconds) {
     return 'noch ~$seconds s';
   }
@@ -5829,6 +5847,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dataCatSpeedTests => 'Speedtest-Ergebnisse';
+
+  @override
+  String get dataCatDiagnoses => 'Diagnoseverlauf';
+
+  @override
+  String get categoryDiagnosisHistory => 'Diagnoseverlauf';
 
   @override
   String get dataCatSecurityEvents => 'Sicherheitsereignisse';

@@ -2,6 +2,7 @@ import 'package:injectable/injectable.dart';
 import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/features/ai/data/stores/device_label_override_store.dart';
 import 'package:torcav/features/dashboard/data/datasources/score_history_local_data_source.dart';
+import 'package:torcav/features/diagnostics/domain/repositories/diagnosis_history_repository.dart';
 import 'package:torcav/features/heatmap/data/datasources/heatmap_local_data_source.dart';
 import 'package:torcav/features/network_scan/domain/repositories/lan_scan_history_repository.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
@@ -38,6 +39,7 @@ class DataRetentionService {
     this._scoreHistory,
     this._networkContexts,
     this._routerHardening,
+    this._diagnoses,
   );
 
   final AppDatabase _database;
@@ -54,6 +56,7 @@ class DataRetentionService {
   final ScoreHistoryLocalDataSource _scoreHistory;
   final NetworkContextOverrideStore _networkContexts;
   final RouterHardeningStore _routerHardening;
+  final DiagnosisHistoryRepository _diagnoses;
 
   /// Deletes every record the user has accumulated, in memory and on disk.
   ///
@@ -73,6 +76,7 @@ class DataRetentionService {
       _scoreHistory.deleteAll(),
       _networkContexts.clearAll(),
       _routerHardening.clearAll(),
+      _diagnoses.deleteAll(),
     ]);
   }
 
@@ -138,6 +142,15 @@ class DataRetentionService {
       tasks.add(
         db.delete(
           'speed_test_results',
+          where: 'recorded_at < ?',
+          whereArgs: [cutoff],
+        ),
+      );
+      // A stored diagnosis is a measurement like any other and ages out on the
+      // same clock as the speed test it was built from.
+      tasks.add(
+        db.delete(
+          'diagnosis_results',
           where: 'recorded_at < ?',
           whereArgs: [cutoff],
         ),

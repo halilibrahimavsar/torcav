@@ -4931,6 +4931,37 @@
     "@diagStopLabel": {
         "description": "Button that aborts a running diagnosis."
     },
+    "diagLastRunTitle": "TEŞHÎSA DAWÎ",
+    "@diagLastRunTitle": {
+        "description": "Header of the card showing the previously stored diagnosis."
+    },
+    "diagLastRunAgeMinutes": "{minutes} xl. berê",
+    "@diagLastRunAgeMinutes": {
+        "description": "Age of the last diagnosis, in minutes.",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "diagLastRunAgeHours": "{hours} st. berê",
+    "@diagLastRunAgeHours": {
+        "description": "Age of the last diagnosis, in hours.",
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "diagLastRunAgeDays": "{days} roj berê",
+    "@diagLastRunAgeDays": {
+        "description": "Age of the last diagnosis, in days.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
     "diagRemainingSeconds": "~{seconds} ç. maye",
     "@diagRemainingSeconds": {
         "description": "Estimated time left in a running diagnosis.",
@@ -7264,6 +7295,14 @@
     "dataCatSpeedTests": "Encamên testa lezê",
     "@dataCatSpeedTests": {
         "description": "Local data category name"
+    },
+    "dataCatDiagnoses": "Dîroka teşhîsê",
+    "@dataCatDiagnoses": {
+        "description": "Data category name for stored diagnosis runs, interpolated into sentences."
+    },
+    "categoryDiagnosisHistory": "Dîroka Teşhîsê",
+    "@categoryDiagnosisHistory": {
+        "description": "Export category label for stored diagnosis runs."
     },
     "dataCatSecurityEvents": "Bûyerên ewlehiyê",
     "@dataCatSecurityEvents": {

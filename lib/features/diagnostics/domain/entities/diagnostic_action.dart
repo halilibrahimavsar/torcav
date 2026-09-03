@@ -11,6 +11,17 @@ class DiagnosticAction extends Equatable {
 
   const DiagnosticAction({required this.labelKey, this.deepLinkRoute});
 
+  factory DiagnosticAction.fromJson(Map<String, dynamic> json) =>
+      DiagnosticAction(
+        labelKey: json['labelKey'] as String? ?? '',
+        deepLinkRoute: json['deepLinkRoute'] as String?,
+      );
+
+  Map<String, dynamic> toJson() => {
+    'labelKey': labelKey,
+    if (deepLinkRoute != null) 'deepLinkRoute': deepLinkRoute,
+  };
+
   @override
   List<Object?> get props => [labelKey, deepLinkRoute];
 }

@@ -4931,6 +4931,37 @@
     "@diagStopLabel": {
         "description": "Button that aborts a running diagnosis."
     },
+    "diagLastRunTitle": "SON TEŞHİS",
+    "@diagLastRunTitle": {
+        "description": "Header of the card showing the previously stored diagnosis."
+    },
+    "diagLastRunAgeMinutes": "{minutes} dk önce",
+    "@diagLastRunAgeMinutes": {
+        "description": "Age of the last diagnosis, in minutes.",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "diagLastRunAgeHours": "{hours} sa önce",
+    "@diagLastRunAgeHours": {
+        "description": "Age of the last diagnosis, in hours.",
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "diagLastRunAgeDays": "{days} gün önce",
+    "@diagLastRunAgeDays": {
+        "description": "Age of the last diagnosis, in days.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
     "diagRemainingSeconds": "~{seconds} sn kaldı",
     "@diagRemainingSeconds": {
         "description": "Estimated time left in a running diagnosis.",
@@ -7264,6 +7295,14 @@
     "dataCatSpeedTests": "Hız testi sonuçları",
     "@dataCatSpeedTests": {
         "description": "Local data category name"
+    },
+    "dataCatDiagnoses": "Teşhis geçmişi",
+    "@dataCatDiagnoses": {
+        "description": "Data category name for stored diagnosis runs, interpolated into sentences."
+    },
+    "categoryDiagnosisHistory": "Teşhis Geçmişi",
+    "@categoryDiagnosisHistory": {
+        "description": "Export category label for stored diagnosis runs."
     },
     "dataCatSecurityEvents": "Güvenlik olayları",
     "@dataCatSecurityEvents": {

@@ -100,7 +100,7 @@ class AppDatabase {
       return databaseFactoryFfi.openDatabase(
         dbPath,
         options: OpenDatabaseOptions(
-          version: 9,
+          version: 10,
           onCreate: _onCreate,
           onUpgrade: _onUpgrade,
           onConfigure: (db) async {
@@ -117,7 +117,7 @@ class AppDatabase {
     return openDatabase(
       dbPath,
       password: password, // Enable encryption via sqflite_sqlcipher on mobile
-      version: 9,
+      version: 10,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async {
@@ -179,6 +179,7 @@ class AppDatabase {
 
     await _createSpeedTestTable(db);
     await _createScoreHistoryTable(db);
+    await _createDiagnosisHistoryTable(db);
   }
 
   Future<void> _createScoreHistoryTable(Database db) async {
@@ -202,6 +203,28 @@ class AppDatabase {
         upload_mbps REAL NOT NULL,
         packet_loss REAL NOT NULL DEFAULT 0,
         loaded_latency_ms REAL NOT NULL DEFAULT 0
+      )
+    ''');
+  }
+
+  Future<void> _createDiagnosisHistoryTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE diagnosis_results (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        recorded_at TEXT NOT NULL,
+        primary_cause TEXT NOT NULL,
+        primary_severity REAL NOT NULL,
+        evidence_json TEXT NOT NULL,
+        ssid TEXT,
+        rssi INTEGER,
+        channel INTEGER,
+        neighbour_count INTEGER,
+        download_mbps REAL,
+        upload_mbps REAL,
+        latency_ms REAL,
+        loaded_latency_ms REAL,
+        dns_name TEXT,
+        dns_latency_ms INTEGER
       )
     ''');
   }
@@ -363,6 +386,11 @@ class AppDatabase {
           timestamp TEXT NOT NULL
         )
       ''');
+    }
+    if (oldVersion < 10) {
+      // Additive only — v9 shipped to production, so existing rows must
+      // survive every migration from here on.
+      await _createDiagnosisHistoryTable(db);
     }
   }
 

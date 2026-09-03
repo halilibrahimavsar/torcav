@@ -6,6 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../diagnostics/domain/entities/diagnosis_result.dart';
 import '../../../diagnostics/domain/entities/root_cause_category.dart';
+import '../../../diagnostics/presentation/extensions/root_cause_labels.dart';
 
 /// First-screen hero: health score + ONE plain-language verdict + ONE action.
 ///
@@ -202,7 +203,7 @@ class _SecondaryIssueChip extends StatelessWidget {
             Icon(_VerdictRow._causeIcon(category), size: 13, color: color),
             const SizedBox(width: 6),
             Text(
-              _VerdictRow._causeTitle(context, category),
+              category.title(context.l10n),
               style: GoogleFonts.rajdhani(
                 color: scheme.onSurface,
                 fontSize: 12,
@@ -276,7 +277,7 @@ class _VerdictRow extends StatelessWidget {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      _causeTitle(context, category),
+                      category.title(context.l10n),
                       style: GoogleFonts.orbitron(
                         color: causeColor,
                         fontSize: 12,
@@ -289,7 +290,7 @@ class _VerdictRow extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                _causeDesc(context, category),
+                category.description(context.l10n),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.rajdhani(
@@ -313,30 +314,6 @@ class _VerdictRow extends StatelessWidget {
     RootCauseCategory.slowDns => Icons.dns_rounded,
     RootCauseCategory.healthy => Icons.check_circle_rounded,
   };
-
-  static String _causeTitle(BuildContext context, RootCauseCategory c) {
-    final l10n = context.l10n;
-    return switch (c) {
-      RootCauseCategory.weakSignal => l10n.primaryCauseWeakSignalTitle,
-      RootCauseCategory.crowdedChannel => l10n.primaryCauseCrowdedChannelTitle,
-      RootCauseCategory.bufferbloat => l10n.primaryCauseBufferbloatTitle,
-      RootCauseCategory.ispSlow => l10n.primaryCauseIspSlowTitle,
-      RootCauseCategory.slowDns => l10n.primaryCauseSlowDnsTitle,
-      RootCauseCategory.healthy => l10n.primaryCauseHealthyTitle,
-    };
-  }
-
-  static String _causeDesc(BuildContext context, RootCauseCategory c) {
-    final l10n = context.l10n;
-    return switch (c) {
-      RootCauseCategory.weakSignal => l10n.primaryCauseWeakSignalDesc,
-      RootCauseCategory.crowdedChannel => l10n.primaryCauseCrowdedChannelDesc,
-      RootCauseCategory.bufferbloat => l10n.primaryCauseBufferbloatDesc,
-      RootCauseCategory.ispSlow => l10n.primaryCauseIspSlowDesc,
-      RootCauseCategory.slowDns => l10n.primaryCauseSlowDnsDesc,
-      RootCauseCategory.healthy => l10n.primaryCauseHealthyDesc,
-    };
-  }
 }
 
 class _ActionButton extends StatelessWidget {

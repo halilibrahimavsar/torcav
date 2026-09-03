@@ -27,8 +27,12 @@ import '../../features/dashboard/data/datasources/score_history_local_data_sourc
     as _i955;
 import '../../features/dashboard/presentation/bloc/dashboard_cubit.dart'
     as _i58;
+import '../../features/diagnostics/data/repositories/diagnosis_history_repository_impl.dart'
+    as _i565;
 import '../../features/diagnostics/data/repositories/diagnostics_repository_impl.dart'
     as _i901;
+import '../../features/diagnostics/domain/repositories/diagnosis_history_repository.dart'
+    as _i394;
 import '../../features/diagnostics/domain/repositories/diagnostics_repository.dart'
     as _i13;
 import '../../features/diagnostics/domain/services/diagnosis_explainer.dart'
@@ -663,6 +667,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i863.IspEvidenceComposer>(),
       ),
     );
+    gh.lazySingleton<_i394.DiagnosisHistoryRepository>(
+      () => _i565.DiagnosisHistoryRepositoryImpl(gh<_i690.AppDatabase>()),
+    );
     gh.factory<_i58.PerformanceBloc>(
       () => _i58.PerformanceBloc(
         gh<_i510.RunSpeedTestUseCase>(),
@@ -697,6 +704,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i731.LocalDataExportServiceImpl(
         gh<_i239.WifiScanHistoryLocalDataSource>(),
         gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i394.DiagnosisHistoryRepository>(),
         gh<_i499.SecurityLocalDataSource>(),
         gh<_i305.ChannelRatingLocalDataSource>(),
         gh<_i652.HeatmapLocalDataSource>(),
@@ -705,24 +713,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i391.DeviceLabelOverrideStore>(),
         gh<_i696.FavoritesStore>(),
         gh<_i131.HiveStorageService>(),
-      ),
-    );
-    gh.lazySingleton<_i533.DataRetentionService>(
-      () => _i533.DataRetentionService(
-        gh<_i690.AppDatabase>(),
-        gh<_i6.AppSettingsStore>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-        gh<_i499.SecurityLocalDataSource>(),
-        gh<_i305.ChannelRatingLocalDataSource>(),
-        gh<_i239.WifiScanHistoryLocalDataSource>(),
-        gh<_i652.HeatmapLocalDataSource>(),
-        gh<_i512.LanScanHistoryRepository>(),
-        gh<_i391.DeviceLabelOverrideStore>(),
-        gh<_i696.FavoritesStore>(),
-        gh<_i955.ScoreHistoryLocalDataSource>(),
-        gh<_i256.NetworkContextOverrideStore>(),
-        gh<_i172.RouterHardeningStore>(),
       ),
     );
     gh.lazySingleton<_i578.SecurityRepository>(
@@ -759,6 +749,25 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i104.PositionTracker>(),
         gh<_i747.HeatmapRepository>(),
         gh<_i233.BarometerDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i533.DataRetentionService>(
+      () => _i533.DataRetentionService(
+        gh<_i690.AppDatabase>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i499.SecurityLocalDataSource>(),
+        gh<_i305.ChannelRatingLocalDataSource>(),
+        gh<_i239.WifiScanHistoryLocalDataSource>(),
+        gh<_i652.HeatmapLocalDataSource>(),
+        gh<_i512.LanScanHistoryRepository>(),
+        gh<_i391.DeviceLabelOverrideStore>(),
+        gh<_i696.FavoritesStore>(),
+        gh<_i955.ScoreHistoryLocalDataSource>(),
+        gh<_i256.NetworkContextOverrideStore>(),
+        gh<_i172.RouterHardeningStore>(),
+        gh<_i394.DiagnosisHistoryRepository>(),
       ),
     );
     gh.factory<_i58.DashboardCubit>(
@@ -852,6 +861,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i451.ScanWifi>(),
       ),
     );
+    gh.factory<_i516.DiagnosticsBloc>(
+      () => _i516.DiagnosticsBloc(
+        gh<_i13.DiagnosticsRepository>(),
+        gh<_i350.DiagnoseUseCase>(),
+        gh<_i972.DiagnosisExplainer>(),
+        gh<_i394.DiagnosisHistoryRepository>(),
+      ),
+    );
     gh.factory<_i613.MonitoringBloc>(
       () => _i613.MonitoringBloc(
         gh<_i365.MonitoringRepository>(),
@@ -860,13 +877,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i332.ChannelRatingRepository>(),
         gh<_i519.GetBestHistoricalChannel>(),
         gh<_i578.SecurityRepository>(),
-      ),
-    );
-    gh.factory<_i516.DiagnosticsBloc>(
-      () => _i516.DiagnosticsBloc(
-        gh<_i13.DiagnosticsRepository>(),
-        gh<_i350.DiagnoseUseCase>(),
-        gh<_i972.DiagnosisExplainer>(),
       ),
     );
     return this;

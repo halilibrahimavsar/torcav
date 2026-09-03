@@ -3918,6 +3918,24 @@ class AppLocalizationsKu extends AppLocalizations {
   String get diagStopLabel => 'Rawestîne';
 
   @override
+  String get diagLastRunTitle => 'TEŞHÎSA DAWÎ';
+
+  @override
+  String diagLastRunAgeMinutes(int minutes) {
+    return '$minutes xl. berê';
+  }
+
+  @override
+  String diagLastRunAgeHours(int hours) {
+    return '$hours st. berê';
+  }
+
+  @override
+  String diagLastRunAgeDays(int days) {
+    return '$days roj berê';
+  }
+
+  @override
   String diagRemainingSeconds(int seconds) {
     return '~$seconds ç. maye';
   }
@@ -5819,6 +5837,12 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get dataCatSpeedTests => 'Encamên testa lezê';
+
+  @override
+  String get dataCatDiagnoses => 'Dîroka teşhîsê';
+
+  @override
+  String get categoryDiagnosisHistory => 'Dîroka Teşhîsê';
 
   @override
   String get dataCatSecurityEvents => 'Bûyerên ewlehiyê';

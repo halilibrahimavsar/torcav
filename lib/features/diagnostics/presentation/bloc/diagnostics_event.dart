@@ -12,6 +12,11 @@ class DiagnosticsStarted extends DiagnosticsEvent {
   const DiagnosticsStarted();
 }
 
+/// Loads the most recent stored run so the idle screen can show it.
+class DiagnosticsHistoryRequested extends DiagnosticsEvent {
+  const DiagnosticsHistoryRequested();
+}
+
 /// User abandoned the run. The diagnosis costs ~23 seconds and a few hundred
 /// megabytes, so stopping it has to be their call, not only the back button's.
 class DiagnosticsStopped extends DiagnosticsEvent {

@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import '../../../performance/domain/entities/speed_test_progress.dart';
 import '../../domain/entities/category_explanation.dart';
 import '../../domain/entities/diagnostic_findings.dart';
+import '../../domain/entities/diagnosis_record.dart';
 import '../../domain/entities/diagnosis_result.dart';
 import '../../domain/entities/root_cause_category.dart';
 import '../../domain/repositories/diagnostics_repository.dart';
@@ -25,6 +26,11 @@ class DiagnosticsState extends Equatable {
   /// measured throughput stays on screen for the remaining steps.
   final SpeedTestProgress? speedSample;
 
+  /// Most recent stored run, loaded when the page opens. Lets the idle screen
+  /// answer "what did it say last time?" without spending another 25 seconds
+  /// and a few hundred megabytes.
+  final DiagnosisRecord? lastRecord;
+
   const DiagnosticsState({
     this.status = DiagnosticsStatus.idle,
     this.progress = 0,
@@ -34,6 +40,7 @@ class DiagnosticsState extends Equatable {
     this.errorMessage,
     this.findings = const DiagnosticFindings(),
     this.speedSample,
+    this.lastRecord,
   });
 
   DiagnosticsState copyWith({
@@ -45,6 +52,7 @@ class DiagnosticsState extends Equatable {
     String? errorMessage,
     DiagnosticFindings? findings,
     SpeedTestProgress? speedSample,
+    DiagnosisRecord? lastRecord,
   }) {
     return DiagnosticsState(
       status: status ?? this.status,
@@ -55,6 +63,7 @@ class DiagnosticsState extends Equatable {
       errorMessage: errorMessage ?? this.errorMessage,
       findings: findings ?? this.findings,
       speedSample: speedSample ?? this.speedSample,
+      lastRecord: lastRecord ?? this.lastRecord,
     );
   }
 
@@ -68,5 +77,6 @@ class DiagnosticsState extends Equatable {
     errorMessage,
     findings,
     speedSample,
+    lastRecord,
   ];
 }

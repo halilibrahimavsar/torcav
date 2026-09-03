@@ -10,6 +10,7 @@ import '../bloc/diagnostics_bloc.dart';
 import '../bloc/diagnostics_event.dart';
 import '../bloc/diagnostics_state.dart';
 import '../widgets/evidence_card.dart';
+import '../widgets/last_diagnosis_card.dart';
 import '../widgets/primary_cause_card.dart';
 import '../widgets/progress_steps.dart';
 
@@ -25,7 +26,10 @@ class SpeedDoctorPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<DiagnosticsBloc>(),
+      create:
+          (_) =>
+              getIt<DiagnosticsBloc>()
+                ..add(const DiagnosticsHistoryRequested()),
       child: _SpeedDoctorView(showAppBar: showAppBar),
     );
   }
@@ -66,6 +70,10 @@ class _SpeedDoctorView extends StatelessWidget {
                 _Header(theme: theme),
                 const SizedBox(height: 20),
                 if (state.status == DiagnosticsStatus.idle) ...[
+                  if (state.lastRecord != null) ...[
+                    LastDiagnosisCard(record: state.lastRecord!),
+                    const SizedBox(height: 16),
+                  ],
                   _IdleBody(
                     onStart:
                         () => context.read<DiagnosticsBloc>().add(

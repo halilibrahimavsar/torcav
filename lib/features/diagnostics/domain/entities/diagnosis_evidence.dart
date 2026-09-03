@@ -36,6 +36,38 @@ class DiagnosisEvidence extends Equatable {
     this.actions = const [],
   });
 
+  factory DiagnosisEvidence.fromJson(
+    Map<String, dynamic> json,
+  ) => DiagnosisEvidence(
+    category: rootCauseFromStorageKey(json['category'] as String?),
+    severity: (json['severity'] as num?)?.toDouble() ?? 0,
+    metricLabel: json['metricLabel'] as String? ?? '',
+    thresholdLabel: json['thresholdLabel'] as String? ?? '',
+    metricKey: json['metricKey'] as String?,
+    metricParams: (json['metricParams'] as Map?)?.cast<String, dynamic>(),
+    thresholdKey: json['thresholdKey'] as String?,
+    thresholdParams: (json['thresholdParams'] as Map?)?.cast<String, dynamic>(),
+    actions:
+        (json['actions'] as List<dynamic>? ?? const [])
+            .map(
+              (e) =>
+                  DiagnosticAction.fromJson((e as Map).cast<String, dynamic>()),
+            )
+            .toList(),
+  );
+
+  Map<String, dynamic> toJson() => {
+    'category': category.storageKey,
+    'severity': severity,
+    if (metricLabel.isNotEmpty) 'metricLabel': metricLabel,
+    if (thresholdLabel.isNotEmpty) 'thresholdLabel': thresholdLabel,
+    if (metricKey != null) 'metricKey': metricKey,
+    if (metricParams != null) 'metricParams': metricParams,
+    if (thresholdKey != null) 'thresholdKey': thresholdKey,
+    if (thresholdParams != null) 'thresholdParams': thresholdParams,
+    if (actions.isNotEmpty) 'actions': actions.map((a) => a.toJson()).toList(),
+  };
+
   @override
   List<Object?> get props => [
     category,

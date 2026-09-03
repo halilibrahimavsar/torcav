@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/diagnosis_evidence.dart';
 import '../../domain/entities/diagnosis_result.dart';
 import '../../domain/entities/root_cause_category.dart';
+import '../extensions/root_cause_labels.dart';
 
 class PrimaryCauseCard extends StatelessWidget {
   const PrimaryCauseCard({super.key, required this.result});
@@ -15,9 +15,9 @@ class PrimaryCauseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = result.primaryCause;
-    final palette = _palette(category);
+    final palette = category.accent;
     final theme = Theme.of(context);
-    final headline = _headline(context, category);
+    final headline = category.title(context.l10n);
     final detail = _detail(context, category);
 
     return Container(
@@ -47,7 +47,7 @@ class PrimaryCauseCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: palette),
                 ),
-                child: Icon(_icon(category), color: palette),
+                child: Icon(category.icon, color: palette),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -114,36 +114,6 @@ class PrimaryCauseCard extends StatelessWidget {
         params?['latency'] ?? 0,
       ),
       _ => ev.metricLabel,
-    };
-  }
-
-  IconData _icon(RootCauseCategory c) => switch (c) {
-    RootCauseCategory.weakSignal => Icons.signal_wifi_bad_rounded,
-    RootCauseCategory.crowdedChannel => Icons.graphic_eq_rounded,
-    RootCauseCategory.bufferbloat => Icons.network_check_rounded,
-    RootCauseCategory.ispSlow => Icons.cloud_off_rounded,
-    RootCauseCategory.slowDns => Icons.dns_rounded,
-    RootCauseCategory.healthy => Icons.check_circle_rounded,
-  };
-
-  Color _palette(RootCauseCategory c) => switch (c) {
-    RootCauseCategory.weakSignal => Colors.orangeAccent,
-    RootCauseCategory.crowdedChannel => AppColors.neonPurple,
-    RootCauseCategory.bufferbloat => Colors.redAccent,
-    RootCauseCategory.ispSlow => Colors.indigoAccent,
-    RootCauseCategory.slowDns => Colors.cyanAccent,
-    RootCauseCategory.healthy => Colors.greenAccent,
-  };
-
-  String _headline(BuildContext context, RootCauseCategory c) {
-    final l10n = context.l10n;
-    return switch (c) {
-      RootCauseCategory.weakSignal => l10n.primaryCauseWeakSignalTitle,
-      RootCauseCategory.crowdedChannel => l10n.primaryCauseCrowdedChannelTitle,
-      RootCauseCategory.bufferbloat => l10n.primaryCauseBufferbloatTitle,
-      RootCauseCategory.ispSlow => l10n.primaryCauseIspSlowTitle,
-      RootCauseCategory.slowDns => l10n.primaryCauseSlowDnsTitle,
-      RootCauseCategory.healthy => l10n.primaryCauseHealthyTitle,
     };
   }
 

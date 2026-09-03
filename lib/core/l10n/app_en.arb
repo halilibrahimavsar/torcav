@@ -4931,6 +4931,37 @@
     "@diagStopLabel": {
         "description": "Button that aborts a running diagnosis."
     },
+    "diagLastRunTitle": "LAST DIAGNOSIS",
+    "@diagLastRunTitle": {
+        "description": "Header of the card showing the previously stored diagnosis."
+    },
+    "diagLastRunAgeMinutes": "{minutes} min ago",
+    "@diagLastRunAgeMinutes": {
+        "description": "Age of the last diagnosis, in minutes.",
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "diagLastRunAgeHours": "{hours} h ago",
+    "@diagLastRunAgeHours": {
+        "description": "Age of the last diagnosis, in hours.",
+        "placeholders": {
+            "hours": {
+                "type": "int"
+            }
+        }
+    },
+    "diagLastRunAgeDays": "{days} d ago",
+    "@diagLastRunAgeDays": {
+        "description": "Age of the last diagnosis, in days.",
+        "placeholders": {
+            "days": {
+                "type": "int"
+            }
+        }
+    },
     "diagRemainingSeconds": "~{seconds}s left",
     "@diagRemainingSeconds": {
         "description": "Estimated time left in a running diagnosis.",
@@ -7371,6 +7402,14 @@
     "dataCatSpeedTests": "Speed test results",
     "@dataCatSpeedTests": {
         "description": "Local data category name"
+    },
+    "dataCatDiagnoses": "Diagnosis history",
+    "@dataCatDiagnoses": {
+        "description": "Data category name for stored diagnosis runs, interpolated into sentences."
+    },
+    "categoryDiagnosisHistory": "Diagnosis History",
+    "@categoryDiagnosisHistory": {
+        "description": "Export category label for stored diagnosis runs."
     },
     "dataCatSecurityEvents": "Security events",
     "@dataCatSecurityEvents": {

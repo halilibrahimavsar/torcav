@@ -3925,6 +3925,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get diagStopLabel => 'Durdur';
 
   @override
+  String get diagLastRunTitle => 'SON TEŞHİS';
+
+  @override
+  String diagLastRunAgeMinutes(int minutes) {
+    return '$minutes dk önce';
+  }
+
+  @override
+  String diagLastRunAgeHours(int hours) {
+    return '$hours sa önce';
+  }
+
+  @override
+  String diagLastRunAgeDays(int days) {
+    return '$days gün önce';
+  }
+
+  @override
   String diagRemainingSeconds(int seconds) {
     return '~$seconds sn kaldı';
   }
@@ -5822,6 +5840,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dataCatSpeedTests => 'Hız testi sonuçları';
+
+  @override
+  String get dataCatDiagnoses => 'Teşhis geçmişi';
+
+  @override
+  String get categoryDiagnosisHistory => 'Teşhis Geçmişi';
 
   @override
   String get dataCatSecurityEvents => 'Güvenlik olayları';

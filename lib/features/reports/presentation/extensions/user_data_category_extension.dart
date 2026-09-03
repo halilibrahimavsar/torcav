@@ -10,6 +10,8 @@ extension UserDataCategoryPresentationX on UserDataCategory {
         return l10n.categoryWifiScanHistory;
       case UserDataCategory.speedTestResults:
         return l10n.categorySpeedTestResults;
+      case UserDataCategory.diagnosisHistory:
+        return l10n.categoryDiagnosisHistory;
       case UserDataCategory.securityEvents:
         return l10n.categorySecurityEvents;
       case UserDataCategory.knownAndTrustedNetworks:

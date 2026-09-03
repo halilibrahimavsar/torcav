@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 enum UserDataCategory {
   wifiScanHistory,
   speedTestResults,
+  diagnosisHistory,
   securityEvents,
   knownAndTrustedNetworks,
   channelRatingsHistory,
@@ -28,6 +29,7 @@ extension UserDataCategoryX on UserDataCategory {
   String get labelKey => switch (this) {
     UserDataCategory.wifiScanHistory => 'dataCatWifiScanHistory',
     UserDataCategory.speedTestResults => 'dataCatSpeedTests',
+    UserDataCategory.diagnosisHistory => 'dataCatDiagnoses',
     UserDataCategory.securityEvents => 'dataCatSecurityEvents',
     UserDataCategory.knownAndTrustedNetworks => 'dataCatKnownNetworks',
     UserDataCategory.channelRatingsHistory => 'dataCatChannelRatings',
@@ -45,6 +47,7 @@ extension UserDataCategoryX on UserDataCategory {
   String get jsonKey => switch (this) {
     UserDataCategory.wifiScanHistory => 'wifi_scan_history',
     UserDataCategory.speedTestResults => 'speed_test_results',
+    UserDataCategory.diagnosisHistory => 'diagnosis_results',
     UserDataCategory.securityEvents => 'security_events',
     UserDataCategory.knownAndTrustedNetworks => 'known_and_trusted_networks',
     UserDataCategory.channelRatingsHistory => 'channel_ratings_history',
@@ -60,6 +63,7 @@ extension UserDataCategoryX on UserDataCategory {
   IconData get icon => switch (this) {
     UserDataCategory.wifiScanHistory => Icons.wifi_rounded,
     UserDataCategory.speedTestResults => Icons.speed_rounded,
+    UserDataCategory.diagnosisHistory => Icons.medical_services_rounded,
     UserDataCategory.securityEvents => Icons.gpp_maybe_rounded,
     UserDataCategory.knownAndTrustedNetworks => Icons.verified_user_rounded,
     UserDataCategory.channelRatingsHistory => Icons.tune_rounded,
@@ -84,6 +88,7 @@ extension UserDataCategoryX on UserDataCategory {
     UserDataCategory.pinnedNetworks => true,
     UserDataCategory.networkContextOverrides => true,
     UserDataCategory.routerHardeningProgress => true,
+    UserDataCategory.diagnosisHistory => true,
     UserDataCategory.speedTestResults => false,
     UserDataCategory.channelRatingsHistory => false,
     UserDataCategory.scoreHistory => false,

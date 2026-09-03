@@ -6918,6 +6918,30 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get diagStopLabel;
 
+  /// Header of the card showing the previously stored diagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'LAST DIAGNOSIS'**
+  String get diagLastRunTitle;
+
+  /// Age of the last diagnosis, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String diagLastRunAgeMinutes(int minutes);
+
+  /// Age of the last diagnosis, in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h ago'**
+  String diagLastRunAgeHours(int hours);
+
+  /// Age of the last diagnosis, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} d ago'**
+  String diagLastRunAgeDays(int days);
+
   /// Estimated time left in a running diagnosis.
   ///
   /// In en, this message translates to:
@@ -9868,6 +9892,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speed test results'**
   String get dataCatSpeedTests;
+
+  /// Data category name for stored diagnosis runs, interpolated into sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis history'**
+  String get dataCatDiagnoses;
+
+  /// Export category label for stored diagnosis runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis History'**
+  String get categoryDiagnosisHistory;
 
   /// Local data category name
   ///
