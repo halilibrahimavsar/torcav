@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/semantic_colors.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../bloc/performance_bloc.dart';
 import '../widgets/speedometer_arc.dart';
@@ -52,7 +53,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
               style: GoogleFonts.orbitron(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                color: AppColors.neonOrange,
+                color: ctx.semantic.warning,
                 letterSpacing: 1,
               ),
             ),
@@ -74,7 +75,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                   l10n.continueAction,
                   style: GoogleFonts.orbitron(
                     fontSize: 10,
-                    color: AppColors.neonCyan,
+                    color: Theme.of(ctx).colorScheme.primary,
                   ),
                 ),
               ),
@@ -214,7 +215,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                 strokeWidth: 1.5,
                 valueColor: AlwaysStoppedAnimation<Color>(
                   progress.phase.index > 0
-                      ? AppColors.neonCyan
+                      ? scheme.primary
                       : (isDark ? Colors.white24 : scheme.outlineVariant),
                 ),
               ),
@@ -247,7 +248,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                   label: context.l10n.latencyLabel,
                   value: '${progress.latencyMs.toStringAsFixed(0)} MS',
                   icon: Icons.timer_outlined,
-                  color: AppColors.neonCyan,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
               const SizedBox(width: 12),
@@ -256,7 +257,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                   label: context.l10n.jitterLabel,
                   value: '${progress.jitterMs.toStringAsFixed(1)} MS',
                   icon: Icons.grain_rounded,
-                  color: AppColors.neonPurple,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
             ],
@@ -273,10 +274,9 @@ class _PerformanceViewState extends State<_PerformanceView> {
                   value: '${progress.packetLoss.toStringAsFixed(1)} %',
                   icon:
                       Icons.signal_cellular_connected_no_internet_4_bar_rounded,
-                  color:
-                      progress.packetLoss > 1
-                          ? AppColors.neonRed
-                          : AppColors.neonGreen,
+                  color: context.semantic.of(
+                    _packetLossTone(progress.packetLoss),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -288,7 +288,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                           ? '${progress.loadedLatencyMs.toStringAsFixed(0)} MS'
                           : '--',
                   icon: Icons.speed_rounded,
-                  color: AppColors.neonOrange,
+                  color: Theme.of(context).colorScheme.tertiary,
                 ),
               ),
             ],
@@ -350,7 +350,7 @@ class _InterpretationSection extends StatelessWidget {
           child: NeonSectionHeader(
             label: context.l10n.whatThisMeans,
             icon: Icons.lightbulb_outline_rounded,
-            color: AppColors.neonCyan,
+            color: Theme.of(context).colorScheme.primary,
           ),
         ),
         ...cards.map(
@@ -364,39 +364,41 @@ class _InterpretationSection extends StatelessWidget {
     return [
       _InterpretationCard(
         icon: Icons.timer_outlined,
-        color: _latencyColor(result.latencyMs),
+        color: context.semantic.of(_latencyTone(result.latencyMs)),
         title: _latencyTitle(context, result.latencyMs),
         body: _latencyBody(context, result.latencyMs),
       ),
       if (result.jitterMs > 0)
         _InterpretationCard(
           icon: Icons.grain_rounded,
-          color: _jitterColor(result.jitterMs),
+          color: context.semantic.of(_jitterTone(result.jitterMs)),
           title: _jitterTitle(context, result.jitterMs),
           body: _jitterBody(context, result.jitterMs),
         ),
       _InterpretationCard(
         icon: Icons.download_rounded,
-        color: _downloadColor(result.downloadMbps),
+        color: context.semantic.of(_downloadTone(result.downloadMbps)),
         title: _downloadTitle(context, result.downloadMbps),
         body: _downloadBody(context, result.downloadMbps),
       ),
       _InterpretationCard(
         icon: Icons.upload_rounded,
-        color: _uploadColor(result.uploadMbps),
+        color: context.semantic.of(_uploadTone(result.uploadMbps)),
         title: _uploadTitle(context, result.uploadMbps),
         body: _uploadBody(context, result.uploadMbps),
       ),
       _InterpretationCard(
         icon: Icons.signal_cellular_no_sim_rounded,
-        color: _packetLossColor(result.packetLoss),
+        color: context.semantic.of(_packetLossTone(result.packetLoss)),
         title: _packetLossTitle(context, result.packetLoss),
         body: _packetLossBody(context, result.packetLoss),
       ),
       if (result.loadedLatencyMs > 0) ...[
         _InterpretationCard(
           icon: Icons.speed_rounded,
-          color: _loadedLatencyColor(result.loadedLatencyMs, result.latencyMs),
+          color: context.semantic.of(
+            _loadedLatencyTone(result.loadedLatencyMs, result.latencyMs),
+          ),
           title: _loadedLatencyTitle(
             context,
             result.loadedLatencyMs,
@@ -417,12 +419,6 @@ class _InterpretationSection extends StatelessWidget {
   }
 
   // ── Latency ──
-  Color _latencyColor(double ms) {
-    if (ms <= 20) return AppColors.neonGreen;
-    if (ms <= 50) return AppColors.neonCyan;
-    if (ms <= 100) return Colors.orange;
-    return AppColors.neonRed;
-  }
 
   String _latencyTitle(BuildContext context, double ms) {
     final l10n = context.l10n;
@@ -442,12 +438,6 @@ class _InterpretationSection extends StatelessWidget {
   }
 
   // ── Jitter ──
-  Color _jitterColor(double ms) {
-    if (ms <= 5) return AppColors.neonGreen;
-    if (ms <= 15) return AppColors.neonCyan;
-    if (ms <= 30) return Colors.orange;
-    return AppColors.neonRed;
-  }
 
   String _jitterTitle(BuildContext context, double ms) {
     final l10n = context.l10n;
@@ -467,12 +457,6 @@ class _InterpretationSection extends StatelessWidget {
   }
 
   // ── Download ──
-  Color _downloadColor(double mbps) {
-    if (mbps >= 100) return AppColors.neonGreen;
-    if (mbps >= 25) return AppColors.neonCyan;
-    if (mbps >= 5) return Colors.orange;
-    return AppColors.neonRed;
-  }
 
   String _downloadTitle(BuildContext context, double mbps) {
     final l10n = context.l10n;
@@ -493,12 +477,6 @@ class _InterpretationSection extends StatelessWidget {
   }
 
   // ── Upload ──
-  Color _uploadColor(double mbps) {
-    if (mbps >= 20) return AppColors.neonGreen;
-    if (mbps >= 5) return AppColors.neonCyan;
-    if (mbps >= 1) return Colors.orange;
-    return AppColors.neonRed;
-  }
 
   String _uploadTitle(BuildContext context, double mbps) {
     final l10n = context.l10n;
@@ -518,12 +496,6 @@ class _InterpretationSection extends StatelessWidget {
   }
 
   // ── Packet Loss ──
-  Color _packetLossColor(double percent) {
-    if (percent == 0) return AppColors.neonGreen;
-    if (percent <= 1) return AppColors.neonCyan;
-    if (percent <= 2) return Colors.orange;
-    return AppColors.neonRed;
-  }
 
   String _packetLossTitle(BuildContext context, double percent) {
     final l10n = context.l10n;
@@ -542,13 +514,6 @@ class _InterpretationSection extends StatelessWidget {
   }
 
   // ── Loaded Latency (Bufferbloat) ──
-  Color _loadedLatencyColor(double loaded, double idle) {
-    final diff = loaded - idle;
-    if (diff <= 10) return AppColors.neonGreen;
-    if (diff <= 50) return AppColors.neonCyan;
-    if (diff <= 150) return Colors.orange;
-    return AppColors.neonRed;
-  }
 
   String _loadedLatencyTitle(BuildContext context, double loaded, double idle) {
     final l10n = context.l10n;
@@ -596,18 +561,18 @@ class _BufferbloatGradeCard extends StatelessWidget {
     return 'F';
   }
 
-  Color get _color {
+  SemanticTone get _tone {
     switch (_grade) {
       case 'A':
-        return AppColors.neonGreen;
+        return SemanticTone.good;
       case 'B':
-        return AppColors.neonCyan;
+        return SemanticTone.info;
       case 'C':
-        return Colors.orange;
+        return SemanticTone.warning;
       case 'D':
-        return Colors.deepOrange;
+        return SemanticTone.warning;
       default:
-        return AppColors.neonRed;
+        return SemanticTone.critical;
     }
   }
 
@@ -631,7 +596,7 @@ class _BufferbloatGradeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _color;
+    final color = context.semantic.of(_tone);
     return NeonCard(
       glowColor: color,
       glowIntensity: 0.08,
@@ -872,7 +837,7 @@ class _SpeedTestHistorySectionState extends State<_SpeedTestHistorySection> {
                   l10n.deleteAllAction,
                   style: GoogleFonts.orbitron(
                     fontSize: 10,
-                    color: AppColors.neonRed,
+                    color: Theme.of(ctx).colorScheme.error,
                   ),
                 ),
               ),
@@ -897,15 +862,15 @@ class _SpeedTestHistorySectionState extends State<_SpeedTestHistorySection> {
               child: NeonSectionHeader(
                 label: l10n.speedTestHistory,
                 icon: Icons.history_rounded,
-                color: AppColors.neonPurple,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ),
             if (_results.isNotEmpty)
               IconButton(
-                icon: const Icon(
+                icon: Icon(
                   Icons.delete_sweep_rounded,
                   size: 18,
-                  color: AppColors.neonRed,
+                  color: Theme.of(context).colorScheme.error,
                 ),
                 tooltip: l10n.clearHistoryTooltip,
                 onPressed: () => _deleteAll(context),
@@ -922,7 +887,7 @@ class _SpeedTestHistorySectionState extends State<_SpeedTestHistorySection> {
           )
         else if (_results.isEmpty)
           NeonCard(
-            glowColor: AppColors.neonPurple,
+            glowColor: Theme.of(context).colorScheme.secondary,
             glowIntensity: 0.03,
             padding: const EdgeInsets.all(20),
             child: Center(
@@ -964,7 +929,7 @@ class _HistoryRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: NeonCard(
-        glowColor: AppColors.neonPurple,
+        glowColor: scheme.secondary,
         glowIntensity: 0.04,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Row(
@@ -978,11 +943,11 @@ class _HistoryRow extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            _Stat('↓', result.downloadMbps, AppColors.neonCyan),
+            _Stat('↓', result.downloadMbps, scheme.primary),
             const SizedBox(width: 12),
-            _Stat('↑', result.uploadMbps, AppColors.neonPurple),
+            _Stat('↑', result.uploadMbps, scheme.secondary),
             const SizedBox(width: 12),
-            _Stat('ms', result.latencyMs, AppColors.neonGreen),
+            _Stat('ms', result.latencyMs, scheme.tertiary),
             if (onDelete != null) ...[
               const SizedBox(width: 8),
               GestureDetector(
@@ -990,7 +955,7 @@ class _HistoryRow extends StatelessWidget {
                 child: Icon(
                   Icons.delete_outline_rounded,
                   size: 16,
-                  color: AppColors.neonRed.withValues(alpha: 0.6),
+                  color: scheme.error.withValues(alpha: 0.7),
                 ),
               ),
             ],
@@ -1032,4 +997,53 @@ class _Stat extends StatelessWidget {
       ],
     );
   }
+}
+
+// ── Verdict thresholds ──────────────────────────────────────────────────────
+//
+// Pure and top-level: the running view and the interpretation cards both read
+// them, and a tone carries no colour of its own — the active theme resolves it
+// through `context.semantic`, so the same verdict is legible on either ground.
+
+SemanticTone _latencyTone(double ms) {
+  if (ms <= 20) return SemanticTone.good;
+  if (ms <= 50) return SemanticTone.info;
+  if (ms <= 100) return SemanticTone.warning;
+  return SemanticTone.critical;
+}
+
+SemanticTone _jitterTone(double ms) {
+  if (ms <= 5) return SemanticTone.good;
+  if (ms <= 15) return SemanticTone.info;
+  if (ms <= 30) return SemanticTone.warning;
+  return SemanticTone.critical;
+}
+
+SemanticTone _downloadTone(double mbps) {
+  if (mbps >= 100) return SemanticTone.good;
+  if (mbps >= 25) return SemanticTone.info;
+  if (mbps >= 5) return SemanticTone.warning;
+  return SemanticTone.critical;
+}
+
+SemanticTone _uploadTone(double mbps) {
+  if (mbps >= 20) return SemanticTone.good;
+  if (mbps >= 5) return SemanticTone.info;
+  if (mbps >= 1) return SemanticTone.warning;
+  return SemanticTone.critical;
+}
+
+SemanticTone _packetLossTone(double percent) {
+  if (percent == 0) return SemanticTone.good;
+  if (percent <= 1) return SemanticTone.info;
+  if (percent <= 2) return SemanticTone.warning;
+  return SemanticTone.critical;
+}
+
+SemanticTone _loadedLatencyTone(double loaded, double idle) {
+  final diff = loaded - idle;
+  if (diff <= 10) return SemanticTone.good;
+  if (diff <= 50) return SemanticTone.info;
+  if (diff <= 150) return SemanticTone.warning;
+  return SemanticTone.critical;
 }

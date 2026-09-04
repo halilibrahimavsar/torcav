@@ -4,7 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/semantic_colors.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/presentation/widgets/cyber_neomorphic_button.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -67,7 +67,7 @@ class LiveMetricsBento extends StatelessWidget {
     final tiles = <Widget>[
       _MetricTile(
         delayMs: 0,
-        accent: AppColors.neonCyan,
+        accent: context.semantic.category(0),
         title: context.l10n.metricSignal,
         onTap: onTapSignal,
         semanticValue:
@@ -85,7 +85,7 @@ class LiveMetricsBento extends StatelessWidget {
       ),
       _MetricTile(
         delayMs: 80,
-        accent: AppColors.neonGreen,
+        accent: context.semantic.category(1),
         title: context.l10n.metricScoreTrend,
         onTap: onTapScore,
         semanticValue:
@@ -99,7 +99,7 @@ class LiveMetricsBento extends StatelessWidget {
       ),
       _MetricTile(
         delayMs: 160,
-        accent: AppColors.neonPurple,
+        accent: context.semantic.category(2),
         title: context.l10n.metricChannels,
         onTap: onTapChannels,
         semanticValue: _channelSummary(context),
@@ -107,7 +107,7 @@ class LiveMetricsBento extends StatelessWidget {
       ),
       _MetricTile(
         delayMs: 240,
-        accent: AppColors.neonOrange,
+        accent: context.semantic.category(3),
         title: context.l10n.metricNewDevices,
         onTap: onTapDevices,
         semanticValue: context.l10n.a11yNewDevices(newDeviceCount),
@@ -115,7 +115,7 @@ class LiveMetricsBento extends StatelessWidget {
       ),
       _MetricTile(
         delayMs: 320,
-        accent: AppColors.neonRed,
+        accent: context.semantic.category(4),
         title: context.l10n.metricThreats,
         onTap: onTapThreats,
         semanticValue: context.l10n.a11yThreatEvents(recentEvents.length),
@@ -123,7 +123,7 @@ class LiveMetricsBento extends StatelessWidget {
       ),
       _MetricTile(
         delayMs: 400,
-        accent: AppColors.neonBlue,
+        accent: context.semantic.category(5),
         title: context.l10n.metricSpeed,
         onTap: onTapSpeed,
         semanticValue:
@@ -279,12 +279,13 @@ class _SignalWaveform extends StatelessWidget {
               return FlSpot(e.key.toDouble(), mapped);
             }).toList();
 
-    final color =
-        (pct ?? 60) >= 60
-            ? AppColors.neonCyan
-            : (pct ?? 0) >= 40
-            ? const Color(0xFFFFB300)
-            : AppColors.neonRed;
+    final color = context.semantic.of(
+      (pct ?? 60) >= 60
+          ? SemanticTone.good
+          : (pct ?? 0) >= 40
+          ? SemanticTone.warning
+          : SemanticTone.critical,
+    );
 
     return Stack(
       children: [
@@ -340,10 +341,10 @@ class _ScoreSparkline extends StatelessWidget {
   final List<int> scores;
   const _ScoreSparkline({required this.scores});
 
-  Color _colorFor(int s) {
-    if (s >= 85) return AppColors.neonGreen;
-    if (s >= 60) return const Color(0xFFFFB300);
-    return AppColors.neonRed;
+  SemanticTone _toneFor(int s) {
+    if (s >= 85) return SemanticTone.good;
+    if (s >= 60) return SemanticTone.warning;
+    return SemanticTone.critical;
   }
 
   @override
@@ -374,7 +375,7 @@ class _ScoreSparkline extends StatelessWidget {
         ),
       );
     }
-    final color = _colorFor(scores.last);
+    final color = context.semantic.of(_toneFor(scores.last));
     final spots =
         scores
             .asMap()
@@ -430,7 +431,9 @@ class _ScoreSparkline extends StatelessWidget {
                 child: Text(
                   delta >= 0 ? '+$delta' : '$delta',
                   style: GoogleFonts.rajdhani(
-                    color: delta >= 0 ? AppColors.neonGreen : AppColors.neonRed,
+                    color: context.semantic.of(
+                      delta >= 0 ? SemanticTone.good : SemanticTone.critical,
+                    ),
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
@@ -483,12 +486,13 @@ class _ChannelBars extends StatelessWidget {
                   duration: const Duration(milliseconds: 800),
                   curve: Curves.easeOutCubic,
                   builder: (context, v, _) {
-                    final color =
-                        r.rating >= 7
-                            ? AppColors.neonGreen
-                            : r.rating >= 4
-                            ? AppColors.neonPurple
-                            : AppColors.neonRed;
+                    final color = context.semantic.of(
+                      r.rating >= 7
+                          ? SemanticTone.good
+                          : r.rating >= 4
+                          ? SemanticTone.warning
+                          : SemanticTone.critical,
+                    );
                     final h = constraints.maxHeight * 0.7 * v;
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -546,11 +550,11 @@ class _NewDeviceCounter extends StatelessWidget {
               return NeonText(
                 '${v.round()}',
                 style: GoogleFonts.orbitron(
-                  color: AppColors.neonOrange,
+                  color: context.semantic.warning,
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
                 ),
-                glowColor: AppColors.neonOrange,
+                glowColor: context.semantic.warning,
                 glowRadius: count > 0 ? 8 : 0,
               );
             },
@@ -592,22 +596,22 @@ class _ThreatSeverity extends StatelessWidget {
       (
         label: context.l10n.severityCrit,
         count: critical,
-        color: AppColors.neonRed,
+        color: context.semantic.critical,
       ),
       (
         label: context.l10n.severityHighShort,
         count: high,
-        color: AppColors.neonOrange,
+        color: context.semantic.warning,
       ),
       (
         label: context.l10n.severityMedShort,
         count: medium,
-        color: const Color(0xFFFFB300),
+        color: context.semantic.category(3),
       ),
       (
         label: context.l10n.severityInfoShort,
         count: other,
-        color: AppColors.neonCyan,
+        color: context.semantic.info,
       ),
     ];
 
@@ -618,7 +622,7 @@ class _ThreatSeverity extends StatelessWidget {
           children: [
             Icon(
               Icons.verified_rounded,
-              color: AppColors.neonGreen.withValues(alpha: 0.8),
+              color: context.semantic.good.withValues(alpha: 0.8),
               size: 24,
             ),
             const SizedBox(height: 4),
@@ -705,7 +709,7 @@ class _SpeedSnapshot extends StatelessWidget {
           children: [
             Icon(
               Icons.speed_rounded,
-              color: AppColors.neonBlue.withValues(alpha: 0.5),
+              color: context.semantic.category(5).withValues(alpha: 0.6),
               size: 22,
             ),
             const SizedBox(height: 4),
@@ -728,16 +732,12 @@ class _SpeedSnapshot extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const Icon(
-              Icons.arrow_downward_rounded,
-              size: 12,
-              color: AppColors.neonCyan,
-            ),
+            Icon(Icons.arrow_downward_rounded, size: 12, color: scheme.primary),
             const SizedBox(width: 2),
             Text(
               downloadMbps!.toStringAsFixed(1),
               style: GoogleFonts.orbitron(
-                color: AppColors.neonCyan,
+                color: scheme.primary,
                 fontSize: 16,
                 fontWeight: FontWeight.w900,
               ),
@@ -759,16 +759,12 @@ class _SpeedSnapshot extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const Icon(
-              Icons.arrow_upward_rounded,
-              size: 12,
-              color: AppColors.neonPurple,
-            ),
+            Icon(Icons.arrow_upward_rounded, size: 12, color: scheme.secondary),
             const SizedBox(width: 2),
             Text(
               (uploadMbps ?? 0).toStringAsFixed(1),
               style: GoogleFonts.orbitron(
-                color: AppColors.neonPurple,
+                color: scheme.secondary,
                 fontSize: 14,
                 fontWeight: FontWeight.w900,
               ),

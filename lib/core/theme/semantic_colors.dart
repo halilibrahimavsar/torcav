@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// What a measurement *means*, independent of what colour says it.
@@ -37,6 +38,7 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
     required this.critical,
     required this.info,
     required this.neutral,
+    required this.categorical,
   });
 
   final Color good;
@@ -44,6 +46,15 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
   final Color critical;
   final Color info;
   final Color neutral;
+
+  /// Distinct hues for telling *categories* apart — the six dashboard metric
+  /// tiles, chart series. Not a verdict: position in the list carries no
+  /// ranking, so callers pick by index and stay stable as data changes.
+  ///
+  /// Held to the 3:1 non-text bar (WCAG 1.4.11) rather than 4.5:1, because
+  /// these paint sparklines, icons and borders. Text drawn near them still
+  /// takes its colour from the scheme.
+  final List<Color> categorical;
 
   /// Dark theme. Neon where neon reads, adjusted where it did not: the stock
   /// `neonRed` sits at 4.29:1 on `darkSurfaceLight`, just under the bar.
@@ -53,6 +64,14 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
     critical: Color(0xFFFF5C7A),
     info: Color(0xFF00F5FF),
     neutral: Color(0xFF98A2B3),
+    categorical: [
+      Color(0xFF00F5FF), // cyan
+      Color(0xFF39FF14), // green
+      Color(0xFFBF40FF), // purple
+      Color(0xFFFF6E27), // orange
+      Color(0xFFFF5C7A), // red
+      Color(0xFF448AFF), // blue
+    ],
   );
 
   /// Light theme. The `ink*` family was written for exactly this and then
@@ -64,6 +83,14 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
     critical: Color(0xFF991B1B),
     info: Color(0xFF006064),
     neutral: Color(0xFF4B5563),
+    categorical: [
+      Color(0xFF006064), // cyan
+      Color(0xFF1B5E20), // green
+      Color(0xFF4A148C), // purple
+      Color(0xFF9A3412), // orange
+      Color(0xFF991B1B), // red
+      Color(0xFF0D47A1), // blue
+    ],
   );
 
   Color of(SemanticTone tone) => switch (tone) {
@@ -80,6 +107,9 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
   Color fillOf(SemanticTone tone, {double alpha = 0.12}) =>
       of(tone).withValues(alpha: alpha);
 
+  /// Category hue by index, wrapping so a longer series never runs out.
+  Color category(int index) => categorical[index % categorical.length];
+
   /// Border tint at the same hue.
   Color borderOf(SemanticTone tone, {double alpha = 0.3}) =>
       of(tone).withValues(alpha: alpha);
@@ -92,10 +122,18 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
           other.warning == warning &&
           other.critical == critical &&
           other.info == info &&
-          other.neutral == neutral;
+          other.neutral == neutral &&
+          listEquals(other.categorical, categorical);
 
   @override
-  int get hashCode => Object.hash(good, warning, critical, info, neutral);
+  int get hashCode => Object.hash(
+    good,
+    warning,
+    critical,
+    info,
+    neutral,
+    Object.hashAll(categorical),
+  );
 
   @override
   SemanticColors copyWith({
@@ -104,6 +142,7 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
     Color? critical,
     Color? info,
     Color? neutral,
+    List<Color>? categorical,
   }) {
     return SemanticColors(
       good: good ?? this.good,
@@ -111,6 +150,7 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
       critical: critical ?? this.critical,
       info: info ?? this.info,
       neutral: neutral ?? this.neutral,
+      categorical: categorical ?? this.categorical,
     );
   }
 
@@ -123,6 +163,10 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
       critical: Color.lerp(critical, other.critical, t)!,
       info: Color.lerp(info, other.info, t)!,
       neutral: Color.lerp(neutral, other.neutral, t)!,
+      categorical: [
+        for (var i = 0; i < categorical.length; i++)
+          Color.lerp(categorical[i], other.category(i), t)!,
+      ],
     );
   }
 }
