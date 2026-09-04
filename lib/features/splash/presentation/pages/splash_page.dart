@@ -16,6 +16,7 @@ import 'package:torcav/features/performance/domain/services/scheduled_speed_prob
 import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/features/wifi_scan/domain/services/scan_session_store.dart';
 import '../widgets/starfield_background.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 // ── Boot result bag — populated as init tasks complete ────────────────────────
 class _BootResult {
@@ -267,10 +268,8 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
                   // Boot time (always real)
                   Text(
                     r != null ? _formatBoot(r.bootTime) : '...',
-                    style: GoogleFonts.shareTechMono(
+                    style: context.type.data.copyWith(
                       color: AppColors.textMuted,
-                      fontSize: 11,
-                      letterSpacing: 1.5,
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -425,11 +424,7 @@ class _StatusRow extends StatelessWidget {
         const SizedBox(width: 10),
         Text(
           '$label  ',
-          style: GoogleFonts.orbitron(
-            color: AppColors.textMuted,
-            fontSize: 9,
-            letterSpacing: 2,
-          ),
+          style: context.type.label.copyWith(color: AppColors.textMuted),
         ),
         Text(
           value,
@@ -465,18 +460,13 @@ class _Telemetry extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.orbitron(
-            color: AppColors.textMuted,
-            fontSize: 8,
-            letterSpacing: 2,
-          ),
+          style: context.type.label.copyWith(color: AppColors.textMuted),
         ),
         const SizedBox(height: 4),
         Text(
           value,
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: color ?? AppColors.neonCyan,
-            fontSize: 10,
             fontWeight: FontWeight.w600,
           ),
         ),

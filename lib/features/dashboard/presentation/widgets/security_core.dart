@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
@@ -133,11 +134,9 @@ class _SecurityCoreState extends State<SecurityCore>
                   Text(
                     widget.label.toUpperCase(),
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: widget.statusColor,
-                      fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 2,
                     ),
                   ),
                   const SizedBox(height: 4),

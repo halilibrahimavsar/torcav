@@ -10,6 +10,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../../../features/wifi_scan/domain/entities/channel_rating_sample.dart';
 import '../../../../features/wifi_scan/domain/entities/wifi_band.dart';
 import 'spectrum_colors.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 // ── Duration options for time-range filter ────────────────────────────
 const _timeRanges = <Duration>[
@@ -466,11 +467,9 @@ class _ControlBar extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.orbitron(
-            fontSize: 10,
+          style: AppTypography.standard.label.copyWith(
             fontWeight: FontWeight.bold,
             color: isSelected ? color : color.withValues(alpha: 0.5),
-            letterSpacing: 1,
           ),
         ),
       ),
@@ -796,8 +795,7 @@ class _BarView extends StatelessWidget {
                     final color = colorForIndex(idx, channels.length);
                     final text = Text(
                       'CH${channels[idx]}',
-                      style: GoogleFonts.rajdhani(
-                        fontSize: 9,
+                      style: AppTypography.standard.caption.copyWith(
                         color: color,
                         fontWeight: FontWeight.bold,
                       ),
@@ -827,8 +825,7 @@ class _BarView extends StatelessWidget {
                   getTitlesWidget:
                       (v, _) => Text(
                         v.toInt().toString(),
-                        style: GoogleFonts.rajdhani(
-                          fontSize: 10,
+                        style: AppTypography.standard.caption.copyWith(
                           color: onSurface.withValues(alpha: 0.5),
                         ),
                       ),
@@ -1031,8 +1028,7 @@ class _LineView extends StatelessWidget {
                   getTitlesWidget:
                       (v, _) => Text(
                         v.toInt().toString(),
-                        style: GoogleFonts.rajdhani(
-                          fontSize: 10,
+                        style: AppTypography.standard.caption.copyWith(
                           color: onSurface.withValues(alpha: 0.5),
                         ),
                       ),
@@ -1053,8 +1049,7 @@ class _LineView extends StatelessWidget {
                       child: Text(
                         sessionLabel(idx),
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.rajdhani(
-                          fontSize: 9,
+                        style: AppTypography.standard.caption.copyWith(
                           color: onSurface.withValues(alpha: 0.5),
                         ),
                       ),
@@ -1226,10 +1221,12 @@ class _HeatmapView extends StatelessWidget {
                                       '${buckets[bi].centre.hour.toString().padLeft(2, '0')}:'
                                       '${buckets[bi].centre.minute.toString().padLeft(2, '0')}',
                                       textAlign: TextAlign.center,
-                                      style: GoogleFonts.rajdhani(
-                                        fontSize: 8,
-                                        color: onSurface.withValues(alpha: 0.5),
-                                      ),
+                                      style: AppTypography.standard.caption
+                                          .copyWith(
+                                            color: onSurface.withValues(
+                                              alpha: 0.5,
+                                            ),
+                                          ),
                                     )
                                     : const SizedBox.shrink(),
                           ),
@@ -1342,8 +1339,7 @@ class _HeatmapPainter extends CustomPainter {
       if (!dropEveryOther || ci.isEven || isConnected) {
         labelPainter.text = TextSpan(
           text: 'CH $ch',
-          style: GoogleFonts.rajdhani(
-            fontSize: 10,
+          style: AppTypography.standard.caption.copyWith(
             fontWeight: FontWeight.bold,
             color:
                 isConnected
@@ -1439,8 +1435,7 @@ class _HeatmapColorScale extends StatelessWidget {
       children: [
         Text(
           '0',
-          style: GoogleFonts.rajdhani(
-            fontSize: 10,
+          style: AppTypography.standard.caption.copyWith(
             color: textColor.withValues(alpha: 0.5),
           ),
         ),
@@ -1456,8 +1451,7 @@ class _HeatmapColorScale extends StatelessWidget {
         const SizedBox(width: 4),
         Text(
           '10',
-          style: GoogleFonts.rajdhani(
-            fontSize: 10,
+          style: AppTypography.standard.caption.copyWith(
             color: textColor.withValues(alpha: 0.5),
           ),
         ),

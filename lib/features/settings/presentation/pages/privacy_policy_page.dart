@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key});
@@ -178,8 +179,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                     children: [
                       Text(
                         l10n.privacyContactLabel,
-                        style: GoogleFonts.orbitron(
-                          fontSize: 10,
+                        style: context.type.label.copyWith(
                           fontWeight: FontWeight.bold,
                           color: colorScheme.primary,
                         ),
@@ -196,8 +196,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                       const SizedBox(height: 24),
                       Text(
                         l10n.privacyEffectiveDate,
-                        style: GoogleFonts.outfit(
-                          fontSize: 11,
+                        style: context.type.caption.copyWith(
                           color: colorScheme.onSurface.withValues(alpha: 0.5),
                         ),
                       ),

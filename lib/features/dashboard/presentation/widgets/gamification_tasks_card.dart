@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -126,9 +127,8 @@ class GamificationTasksCard extends StatelessWidget {
                         ),
                         Text(
                           l10n.ptsLabel,
-                          style: GoogleFonts.orbitron(
+                          style: context.type.label.copyWith(
                             color: scheme.onSurfaceVariant,
-                            fontSize: 8,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

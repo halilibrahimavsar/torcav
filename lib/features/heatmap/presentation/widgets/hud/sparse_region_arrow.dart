@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'hud_models.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Floating directional arrow with marching chevrons for sparse data coverage.
 class SparseRegionArrow extends StatelessWidget {
@@ -53,21 +53,17 @@ class SparseRegionArrow extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             label,
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color: Colors.white,
-              fontSize: 11,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.3,
             ),
           ),
           const SizedBox(width: 6),
           Text(
             '— SPARSE COVERAGE',
-            style: GoogleFonts.outfit(
+            style: context.type.caption.copyWith(
               color: color.withValues(alpha: 0.85),
-              fontSize: 10,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.8,
             ),
           ),
         ],

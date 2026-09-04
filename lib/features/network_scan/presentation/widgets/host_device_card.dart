@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/neon_widgets.dart';
@@ -238,12 +239,11 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                                     _customLabel ?? widget.host.deviceType,
                                   )
                                   .toUpperCase(),
-                              style: GoogleFonts.rajdhani(
+                              style: context.type.caption.copyWith(
                                 color:
                                     _customLabel != null
                                         ? scheme.tertiary
                                         : scheme.secondary,
-                                fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -353,8 +353,7 @@ class _Badge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.orbitron(
-          fontSize: 8,
+        style: context.type.label.copyWith(
           fontWeight: FontWeight.w900,
           color: color,
         ),
@@ -392,11 +391,9 @@ class _AiBadge extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               context.l10n.aiBadgeLabel.toUpperCase(),
-              style: GoogleFonts.orbitron(
-                fontSize: 8,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.w900,
                 color: tertiary,
-                letterSpacing: 0.5,
               ),
             ),
           ],
@@ -422,9 +419,8 @@ class _PortsCountBadge extends StatelessWidget {
       ),
       child: Text(
         context.l10n.portsCountLabel(count),
-        style: GoogleFonts.orbitron(
+        style: context.type.label.copyWith(
           color: color,
-          fontSize: 10,
           fontWeight: FontWeight.w900,
         ),
       ),
@@ -457,11 +453,9 @@ class _RiskIndicator extends StatelessWidget {
         ),
         Text(
           context.l10n.riskLabel,
-          style: GoogleFonts.rajdhani(
+          style: context.type.caption.copyWith(
             color: color.withValues(alpha: 0.7),
-            fontSize: 9,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1,
           ),
         ),
       ],

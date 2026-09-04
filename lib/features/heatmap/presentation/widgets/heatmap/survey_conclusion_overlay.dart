@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/theme/app_theme.dart';
@@ -256,11 +257,9 @@ class _MiniStat extends StatelessWidget {
             label.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-              fontSize: 8,
               fontWeight: FontWeight.w700,
-              letterSpacing: 0.8,
             ),
           ),
           const SizedBox(height: 4),

@@ -23,6 +23,7 @@ import '../bloc/reports_bloc.dart';
 import '../widgets/home_health_card.dart';
 import '../widgets/local_data_export_card.dart';
 import '../../../../core/di/injection.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class ReportsPage extends StatelessWidget {
   const ReportsPage({super.key});
@@ -212,11 +213,9 @@ class _ReportsViewState extends State<ReportsView> {
                           children: [
                             Text(
                               'ANONYMIZE BSSID',
-                              style: GoogleFonts.orbitron(
+                              style: context.type.label.copyWith(
                                 color: Theme.of(context).colorScheme.secondary,
-                                fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                letterSpacing: 1,
                               ),
                             ),
                             Text(
@@ -630,11 +629,9 @@ class _SummaryMetric extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               label,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontSize: 11,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 1,
               ),
             ),
           ],
@@ -972,10 +969,8 @@ class _PdfPasswordFieldState extends State<_PdfPasswordField> {
             const SizedBox(height: 8),
             Text(
               l10n.pdfPasswordWarning,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
-                fontSize: 11,
-                height: 1.4,
               ),
             ),
             const SizedBox(height: 12),

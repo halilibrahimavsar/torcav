@@ -8,6 +8,7 @@ import '../../../domain/services/signal_tier.dart';
 import '../../../domain/entities/survey_gate.dart';
 import '../../bloc/heatmap_bloc.dart';
 import 'hud_models.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Floating diagnostic data centered at the bottom of the AR view.
 class LiveSignalTag extends StatefulWidget {
@@ -75,20 +76,17 @@ class _LiveSignalTagState extends State<LiveSignalTag> {
                     ),
                     Text(
                       signalTierLabel(tier).toUpperCase(),
-                      style: GoogleFonts.outfit(
+                      style: context.type.caption.copyWith(
                         color: color,
-                        fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.2,
                       ),
                     ),
                     if (_expanded) ...[
                       const SizedBox(height: 4),
                       Text(
                         'STD ${slice.stdDev.toStringAsFixed(1)} · ${slice.sampleCount} samp · ${ageSeconds ?? '-'}s',
-                        style: GoogleFonts.outfit(
+                        style: context.type.caption.copyWith(
                           color: Colors.white60,
-                          fontSize: 9,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -147,9 +145,8 @@ class _ArStatusIndicator extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           'AR',
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: statusColor,
-            fontSize: 8,
             fontWeight: FontWeight.w800,
           ),
         ),

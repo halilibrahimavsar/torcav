@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../domain/entities/network_topology.dart';
 import 'topology_view_data.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class TopologyGraphPainter extends CustomPainter {
   final NetworkTopology topology;
@@ -285,8 +285,7 @@ class TopologyGraphPainter extends CustomPainter {
     final resolved = <_ResolvedLabel>[];
 
     for (final c in candidates) {
-      final style = GoogleFonts.orbitron(
-        fontSize: 10,
+      final style = AppTypography.standard.label.copyWith(
         fontWeight: FontWeight.bold,
         color: colorScheme.onSurface.withValues(alpha: c.opacity),
       );

@@ -8,6 +8,7 @@ import '../../../wifi_scan/domain/entities/wifi_band.dart';
 import '../../../wifi_scan/domain/entities/wifi_network.dart';
 import '../../domain/router_grouping.dart';
 import 'spectrum_colors.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Compact list of dual-band routers detected in the current scan.
 /// Each chip jumps to the relevant band tab when tapped.
@@ -55,11 +56,9 @@ class RouterGroupsCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.routerGroupsHeader,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.secondary,
-                    letterSpacing: 1,
                   ),
                 ),
               ),
@@ -189,11 +188,9 @@ class _BandChip extends StatelessWidget {
         ),
         child: Text(
           '$label CH ${radio.channel}$ratingText',
-          style: GoogleFonts.orbitron(
-            fontSize: 10,
+          style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: color,
-            letterSpacing: 0.5,
           ),
         ),
       ),

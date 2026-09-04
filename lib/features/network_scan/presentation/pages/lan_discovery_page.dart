@@ -15,6 +15,7 @@ import '../bloc/network_scan_bloc.dart';
 import '../widgets/network_scanner_radar.dart';
 import '../widgets/scan_profile_card.dart';
 import 'network_scan_page.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Unified LAN discovery shell.
 ///
@@ -236,10 +237,8 @@ class _LanScanBar extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     AppLocalizations.of(context)!.scanProfileLabel,
-                    style: GoogleFonts.orbitron(
-                      fontSize: 10,
+                    style: context.type.label.copyWith(
                       color: scheme.primary.withValues(alpha: 0.7),
-                      letterSpacing: 1,
                     ),
                   ),
                   const Spacer(),
@@ -453,10 +452,8 @@ class _Metric extends StatelessWidget {
       children: [
         Text(
           label.toUpperCase(),
-          style: GoogleFonts.orbitron(
-            fontSize: 7,
+          style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
-            letterSpacing: 0.5,
             color: color.withValues(alpha: 0.6),
           ),
         ),
@@ -566,10 +563,8 @@ class _ToggleSegment extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   label,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     fontWeight: selected ? FontWeight.bold : FontWeight.w500,
-                    letterSpacing: 1,
                     color: color,
                   ),
                 ),

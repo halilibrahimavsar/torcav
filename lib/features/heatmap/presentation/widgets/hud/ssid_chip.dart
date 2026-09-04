@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
@@ -8,6 +7,7 @@ import 'package:torcav/features/heatmap/domain/entities/survey_gate.dart';
 import 'package:torcav/features/heatmap/domain/services/signal_tier.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/heatmap_bloc.dart';
 import 'hud_models.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Top-left SSID/BSSID indicator with signal tier coloring.
 class SsidChip extends StatelessWidget {
@@ -49,11 +49,9 @@ class SsidChip extends StatelessWidget {
                           : slice.ssid.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: 11,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.1,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -61,11 +59,9 @@ class SsidChip extends StatelessWidget {
                       slice.bssid.isEmpty
                           ? signalTierLabel(tier)
                           : '${slice.locked ? context.l10n.ssidChipLock : context.l10n.ssidChipHold} ${compactBssid(slice.bssid)}',
-                      style: GoogleFonts.outfit(
+                      style: context.type.caption.copyWith(
                         color: color,
-                        fontSize: 10,
                         fontWeight: FontWeight.w600,
-                        letterSpacing: 0.8,
                       ),
                     ),
                   ],

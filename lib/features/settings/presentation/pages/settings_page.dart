@@ -21,6 +21,7 @@ import '../../../app_shell/presentation/pages/onboarding_page.dart';
 import 'privacy_policy_page.dart';
 import 'package:torcav/core/settings/app_settings.dart';
 import 'package:torcav/core/settings/app_settings_store.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -592,10 +593,8 @@ class _SettingsPageState extends State<SettingsPage> {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Text(
                       l10n.dataRetentionLabel,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        fontSize: 10,
-                        letterSpacing: 1.2,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -753,11 +752,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 children: [
                   Text(
                     l10n.legalDisclaimerTitle,
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: Theme.of(context).colorScheme.secondary,
-                      fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -849,8 +846,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(
                   l10n.cancel,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -859,8 +855,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   l10n.understandEnable,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.error,
                     fontWeight: FontWeight.bold,
                   ),
@@ -899,17 +894,13 @@ class _SettingsPageState extends State<SettingsPage> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(
-                  context.l10n.cancel,
-                  style: GoogleFonts.orbitron(fontSize: 10),
-                ),
+                child: Text(context.l10n.cancel, style: context.type.label),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   context.l10n.wipeAllAction,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 10,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.error,
                   ),
                 ),

@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../wifi_scan/domain/entities/channel_rating_sample.dart';
 import 'spectrum_colors.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// 24h × channel grid that aggregates the rating history into the average
 /// score each channel had during each hour of the day. Useful to spot
@@ -133,8 +134,7 @@ class _HourlyPainter extends CustomPainter {
     for (var h = 0; h < 24; h += 3) {
       tp.text = TextSpan(
         text: '$h',
-        style: GoogleFonts.rajdhani(
-          fontSize: 9,
+        style: AppTypography.standard.caption.copyWith(
           color: textColor.withValues(alpha: 0.5),
         ),
       );
@@ -153,8 +153,7 @@ class _HourlyPainter extends CustomPainter {
       // Channel label
       tp.text = TextSpan(
         text: 'CH$ch',
-        style: GoogleFonts.rajdhani(
-          fontSize: 10,
+        style: AppTypography.standard.caption.copyWith(
           fontWeight: FontWeight.bold,
           color: textColor.withValues(alpha: 0.7),
         ),

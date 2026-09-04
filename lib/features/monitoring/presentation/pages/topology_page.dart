@@ -15,6 +15,7 @@ import '../bloc/topology_bloc.dart';
 import '../../../../core/di/injection.dart';
 import '../../domain/entities/network_topology.dart';
 import '../../../network_scan/presentation/widgets/port_scan_panel.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Route-level wrapper that owns the [TopologyBloc] lifetime.
 ///
@@ -231,12 +232,11 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
           ),
           child: Text(
             label,
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color:
                   isSelected
                       ? activeColor
                       : colorScheme.onSurface.withValues(alpha: 0.4),
-              fontSize: 9,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -326,9 +326,8 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
           const SizedBox(height: 4),
           Text(
             label,
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color: color.withValues(alpha: 0.5),
-              fontSize: 8,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -647,11 +646,10 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
         const SizedBox(width: 6),
         Text(
           label,
-          style: GoogleFonts.rajdhani(
+          style: context.type.caption.copyWith(
             color: Theme.of(
               context,
             ).colorScheme.onSurface.withValues(alpha: 0.7),
-            fontSize: 11,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -805,12 +803,11 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                     node.isCurrentDevice
                         ? l10n.authLocalSystem
                         : l10n.remoteNodeIdLabel(node.id.substring(0, 8)),
-                    style: GoogleFonts.shareTechMono(
+                    style: context.type.data.copyWith(
                       color: TopologyViewData.nodeColor(
                         node,
                         Theme.of(context).colorScheme,
                       ).withValues(alpha: 0.7),
-                      fontSize: 11,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -854,7 +851,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                     child: Chip(
                       avatar: const Icon(Icons.shuffle_rounded, size: 14),
                       label: Text(l10n.macRandomizedLabel),
-                      labelStyle: const TextStyle(fontSize: 11),
+                      labelStyle: context.type.caption,
                       visualDensity: VisualDensity.compact,
                       backgroundColor: Colors.orange.withValues(alpha: 0.15),
                       side: BorderSide(
@@ -916,10 +913,8 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
           Expanded(
             child: Text(
               message,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: color,
-                fontSize: 11,
-                height: 1.25,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -1035,11 +1030,10 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                 children: [
                   Text(
                     l10n.latencyLabel,
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: Theme.of(
                         context,
                       ).colorScheme.onSurface.withValues(alpha: 0.4),
-                      fontSize: 8,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -1067,11 +1061,10 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                   children: [
                     Text(
                       l10n.hostnameLabel,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: Theme.of(
                           context,
                         ).colorScheme.onSurface.withValues(alpha: 0.4),
-                        fontSize: 8,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -1095,11 +1088,10 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
               alignment: Alignment.centerLeft,
               child: Text(
                 l10n.osDetectedLabel,
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: Theme.of(
                     context,
                   ).colorScheme.onSurface.withValues(alpha: 0.4),
-                  fontSize: 8,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -1140,12 +1132,10 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
           const SizedBox(width: 12),
           Text(
             label,
-            style: GoogleFonts.shareTechMono(
+            style: context.type.data.copyWith(
               color: Theme.of(
                 context,
               ).colorScheme.onSurface.withValues(alpha: 0.4),
-              fontSize: 10,
-              letterSpacing: 1,
             ),
           ),
           const Spacer(),
@@ -1238,8 +1228,7 @@ class _NodeActionButton extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   softWrap: false,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 8,
+                  style: context.type.label.copyWith(
                     fontWeight: FontWeight.bold,
                     color: color,
                   ),

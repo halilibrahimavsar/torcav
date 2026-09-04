@@ -7,6 +7,7 @@ import '../../domain/entities/wifi_network.dart';
 import '../../domain/entities/wifi_observation.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../features/security/presentation/pages/wifi_details_page.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class WifiNetworkCard extends StatelessWidget {
   final WifiObservation network;
@@ -182,9 +183,8 @@ class WifiNetworkCard extends StatelessWidget {
                     ),
                     Text(
                       l10n.dbmLabel,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: signalColor.withValues(alpha: 0.7),
-                        fontSize: 10,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -248,9 +248,8 @@ class WifiNetworkCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     '${network.spatialStreams}x${network.spatialStreams}',
-                    style: GoogleFonts.rajdhani(
+                    style: context.type.caption.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 11,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -259,10 +258,8 @@ class WifiNetworkCard extends StatelessWidget {
                 const Spacer(),
                 Text(
                   l10n.signalStability(network.signalStdDev.toStringAsFixed(1)),
-                  style: GoogleFonts.rajdhani(
+                  style: context.type.caption.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    fontSize: 11,
-                    letterSpacing: 0.5,
                   ),
                 ),
               ],
@@ -301,9 +298,8 @@ class _MiniTechTag extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: GoogleFonts.rajdhani(
+            style: context.type.caption.copyWith(
               color: color,
-              fontSize: 11,
               fontWeight: FontWeight.bold,
             ),
           ),

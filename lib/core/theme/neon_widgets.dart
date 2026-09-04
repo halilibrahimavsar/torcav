@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/extensions/context_extensions.dart';
@@ -862,9 +863,8 @@ class BentoStatTile extends StatelessWidget {
                       subValue!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: effectiveColor.withValues(alpha: 0.5),
-                        fontSize: 10,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -885,13 +885,11 @@ class BentoStatTile extends StatelessWidget {
               label.toUpperCase(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color:
                     isLight
                         ? theme.colorScheme.onSurfaceVariant
                         : Colors.white70,
-                fontSize: 10,
-                letterSpacing: 1,
                 fontWeight: FontWeight.bold,
               ),
             ),

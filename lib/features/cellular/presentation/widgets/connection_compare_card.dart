@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -46,10 +47,8 @@ class _CardBody extends StatelessWidget {
                   Expanded(
                     child: Text(
                       l10n.connCompareTitle.toUpperCase(),
-                      style: GoogleFonts.orbitron(
-                        fontSize: 11,
+                      style: context.type.label.copyWith(
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
                         color: scheme.onSurfaceVariant,
                       ),
                     ),

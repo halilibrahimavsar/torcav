@@ -438,7 +438,7 @@ class AppTheme {
         final selected = states.contains(WidgetState.selected);
         return GoogleFonts.orbitron(
           color: selected ? scheme.primary : mutedText,
-          fontSize: 10,
+          fontSize: AppTypography.minimumSize,
           fontWeight: selected ? FontWeight.bold : FontWeight.w500,
           letterSpacing: 1,
         );
@@ -535,7 +535,7 @@ class AppTheme {
         letterSpacing: 2,
       ),
       labelSmall: GoogleFonts.outfit(
-        fontSize: 11,
+        fontSize: AppTypography.minimumSize,
         fontWeight: FontWeight.w600,
         color: mutedText,
         letterSpacing: 1,

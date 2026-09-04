@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
@@ -465,11 +466,9 @@ class _AboutBlock extends StatelessWidget {
       children: [
         Text(
           title.toUpperCase(),
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: theme.colorScheme.primary,
-            fontSize: 11,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
           ),
         ),
         if (body.isNotEmpty) ...[

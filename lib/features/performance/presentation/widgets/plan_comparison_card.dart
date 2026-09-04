@@ -10,6 +10,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/isp_evidence_labels.dart';
 import '../../domain/entities/plan_comparison.dart';
 import '../bloc/plan_comparison_cubit.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Paying-vs-getting card: declared ISP plan speed against the average of
 /// recent speed tests.
@@ -88,10 +89,8 @@ class _Title extends StatelessWidget {
         Expanded(
           child: Text(
             context.l10n.planSpeedTitle.toUpperCase(),
-            style: GoogleFonts.orbitron(
-              fontSize: 11,
+            style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.5,
               color: scheme.onSurfaceVariant,
             ),
           ),
@@ -361,10 +360,8 @@ class _SpeedValue extends StatelessWidget {
       children: [
         Text(
           label.toUpperCase(),
-          style: GoogleFonts.orbitron(
-            fontSize: 8,
+          style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.2,
             color: scheme.onSurfaceVariant,
           ),
         ),
@@ -380,9 +377,8 @@ class _SpeedValue extends StatelessWidget {
         if (caption != null)
           Text(
             caption!,
-            style: GoogleFonts.rajdhani(
+            style: context.type.caption.copyWith(
               color: scheme.onSurfaceVariant,
-              fontSize: 10,
             ),
           ),
       ],

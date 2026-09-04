@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/extensions/context_extensions.dart';
@@ -116,8 +117,7 @@ class ProminentDisclosureDialog extends StatelessWidget {
                       ),
                       child: Text(
                         context.l10n.notNowLabel,
-                        style: GoogleFonts.orbitron(
-                          fontSize: 11,
+                        style: context.type.label.copyWith(
                           fontWeight: FontWeight.bold,
                           color: onSurface.withValues(alpha: 0.5),
                         ),
@@ -141,8 +141,7 @@ class ProminentDisclosureDialog extends StatelessWidget {
                       ),
                       child: Text(
                         actionLabel.toUpperCase(),
-                        style: GoogleFonts.orbitron(
-                          fontSize: 11,
+                        style: context.type.label.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),

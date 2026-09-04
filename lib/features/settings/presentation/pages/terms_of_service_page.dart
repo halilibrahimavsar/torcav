@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class TermsOfServicePage extends StatelessWidget {
   const TermsOfServicePage({super.key});
@@ -82,8 +83,7 @@ class TermsOfServicePage extends StatelessWidget {
                 Center(
                   child: Text(
                     l10n.tosLastUpdated,
-                    style: GoogleFonts.outfit(
-                      fontSize: 11,
+                    style: context.type.caption.copyWith(
                       color: colorScheme.onSurface.withValues(alpha: 0.5),
                     ),
                   ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/di/injection.dart';
@@ -214,20 +215,17 @@ class _PortScanSection extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               context.l10n.portScanAction,
-              style: GoogleFonts.orbitron(
-                fontSize: 10,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
                 color: scheme.primary.withValues(alpha: 0.7),
-                letterSpacing: 1.5,
               ),
             ),
             const Spacer(),
             if (scanState == _PortScanState.scanning) ...[
               Text(
                 '$scannedPortCount / $totalPortsToScan',
-                style: GoogleFonts.sourceCodePro(
+                style: context.type.data.copyWith(
                   color: scheme.primary.withValues(alpha: 0.6),
-                  fontSize: 10,
                 ),
               ),
               const SizedBox(width: 8),
@@ -248,11 +246,7 @@ class _PortScanSection extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 context.l10n.phaseIdle,
-                style: GoogleFonts.orbitron(
-                  fontSize: 9,
-                  color: scheme.tertiary,
-                  letterSpacing: 1,
-                ),
+                style: context.type.label.copyWith(color: scheme.tertiary),
               ),
             ],
           ],
@@ -445,11 +439,9 @@ class _ScanButton extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               context.l10n.scanPortsCaps,
-              style: GoogleFonts.orbitron(
-                fontSize: 10,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
                 color: scheme.primary,
-                letterSpacing: 1,
               ),
             ),
           ],
@@ -482,11 +474,9 @@ class _StopButton extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               context.l10n.cancelLabel.toUpperCase(),
-              style: GoogleFonts.orbitron(
-                fontSize: 10,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
                 color: scheme.error,
-                letterSpacing: 1,
               ),
             ),
           ],
@@ -532,11 +522,9 @@ class _ModeTab extends StatelessWidget {
         ),
         child: Text(
           label.toUpperCase(),
-          style: GoogleFonts.orbitron(
-            fontSize: 9,
+          style: context.type.label.copyWith(
             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
             color: color,
-            letterSpacing: 0.5,
           ),
         ),
       ),
@@ -558,8 +546,7 @@ class _PortField extends StatelessWidget {
       children: [
         Text(
           label.toUpperCase(),
-          style: GoogleFonts.orbitron(
-            fontSize: 8,
+          style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: scheme.onSurface.withValues(alpha: 0.5),
           ),
@@ -699,8 +686,7 @@ class _ServiceChip extends StatelessWidget {
                 children: [
                   Text(
                     '${service.port}',
-                    style: GoogleFonts.sourceCodePro(
-                      fontSize: 11,
+                    style: context.type.data.copyWith(
                       fontWeight: FontWeight.bold,
                       color: color,
                     ),
@@ -708,8 +694,7 @@ class _ServiceChip extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     service.serviceName.toUpperCase(),
-                    style: GoogleFonts.rajdhani(
-                      fontSize: 11,
+                    style: context.type.caption.copyWith(
                       fontWeight: FontWeight.bold,
                       color: color.withValues(alpha: 0.8),
                     ),
@@ -727,8 +712,7 @@ class _ServiceChip extends StatelessWidget {
                       ),
                       child: Text(
                         riskLabel,
-                        style: GoogleFonts.orbitron(
-                          fontSize: 7,
+                        style: context.type.label.copyWith(
                           fontWeight: FontWeight.w900,
                           color: color,
                         ),
@@ -740,8 +724,7 @@ class _ServiceChip extends StatelessWidget {
               if (hasDetail)
                 Text(
                   service.product,
-                  style: GoogleFonts.sourceCodePro(
-                    fontSize: 9,
+                  style: context.type.data.copyWith(
                     color: color.withValues(alpha: 0.6),
                   ),
                   maxLines: 1,
@@ -786,11 +769,9 @@ class _CyberInfoBox extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: color.withValues(alpha: 0.9),
-                fontSize: 11,
                 fontWeight: FontWeight.w500,
-                letterSpacing: 0.3,
               ),
             ),
           ),

@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../wifi_scan/domain/entities/wifi_network.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Classic Wi-Fi-Analyzer-style spectrum view: each network is rendered as a
 /// trapezoidal bell over the frequency axis (centre = its frequency, width =
@@ -325,11 +326,9 @@ class _SpectrumPainter extends CustomPainter {
     final label = TextPainter(
       text: TextSpan(
         text: connectedLabel,
-        style: GoogleFonts.orbitron(
-          fontSize: 9,
+        style: AppTypography.standard.label.copyWith(
           fontWeight: FontWeight.bold,
           color: color,
-          letterSpacing: 1.2,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -365,8 +364,7 @@ class _SpectrumPainter extends CustomPainter {
       canvas.drawLine(Offset(padLeft, y), Offset(padLeft + w, y), gridPaint);
       tp.text = TextSpan(
         text: '$dbm',
-        style: GoogleFonts.rajdhani(
-          fontSize: 9,
+        style: AppTypography.standard.caption.copyWith(
           color: onSurface.withValues(alpha: 0.4),
         ),
       );
@@ -387,8 +385,7 @@ class _SpectrumPainter extends CustomPainter {
       );
       tp.text = TextSpan(
         text: 'CH$ch',
-        style: GoogleFonts.rajdhani(
-          fontSize: 9,
+        style: AppTypography.standard.caption.copyWith(
           color: onSurface.withValues(alpha: 0.5),
         ),
       );
@@ -480,8 +477,7 @@ class _SpectrumPainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: ssid,
-          style: GoogleFonts.rajdhani(
-            fontSize: 9,
+          style: AppTypography.standard.caption.copyWith(
             fontWeight: FontWeight.bold,
             color: color,
             fontStyle: isHidden ? FontStyle.italic : FontStyle.normal,
@@ -553,8 +549,7 @@ class _SelectedNetworkChip extends StatelessWidget {
                     network.ssid.isEmpty ? '<hidden>' : network.ssid,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: GoogleFonts.orbitron(
-                      fontSize: 10,
+                    style: AppTypography.standard.label.copyWith(
                       fontWeight: FontWeight.bold,
                       color: onSurface,
                     ),
@@ -562,8 +557,7 @@ class _SelectedNetworkChip extends StatelessWidget {
                   Text(
                     'CH ${network.channel} · ${network.frequency} MHz · '
                     '${width}MHz · ${network.signalStrength} dBm',
-                    style: GoogleFonts.rajdhani(
-                      fontSize: 10,
+                    style: AppTypography.standard.caption.copyWith(
                       color: onSurface.withValues(alpha: 0.7),
                     ),
                   ),

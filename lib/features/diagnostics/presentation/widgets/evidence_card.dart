@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -177,11 +178,9 @@ class _ExplanationPanel extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               context.l10n.howToFixSection,
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: theme.colorScheme.primary,
-                fontSize: 11,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
               ),
             ),
             const SizedBox(height: 6),
@@ -224,11 +223,9 @@ class _Section extends StatelessWidget {
       children: [
         Text(
           title.toUpperCase(),
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: theme.colorScheme.primary,
-            fontSize: 11,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
           ),
         ),
         const SizedBox(height: 4),
@@ -263,11 +260,9 @@ class _SeverityBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.orbitron(
+        style: context.type.label.copyWith(
           color: color,
-          fontSize: 10,
           fontWeight: FontWeight.w700,
-          letterSpacing: 1,
         ),
       ),
     );

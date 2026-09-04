@@ -27,6 +27,7 @@ import '../widgets/wifi_scan_error_view.dart';
 import '../widgets/wifi_scanner_radar.dart';
 import 'scan_comparison_page.dart';
 import '../../../../core/errors/failure_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Wrapper that provides the [WifiScanBloc] to the subtree.
 class WifiScanPage extends StatelessWidget {
@@ -307,15 +308,14 @@ class _SnapshotViewState extends State<_SnapshotView> {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(
                   context.l10n.cancelLabel,
-                  style: GoogleFonts.orbitron(fontSize: 10),
+                  style: context.type.label,
                 ),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   context.l10n.deleteAllLabel,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 10,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.error,
                   ),
                 ),
@@ -418,18 +418,15 @@ class _SnapshotViewState extends State<_SnapshotView> {
                     children: [
                       Text(
                         context.l10n.transparentSignalAnalysisTitle,
-                        style: GoogleFonts.orbitron(
+                        style: context.type.label.copyWith(
                           color: Theme.of(context).colorScheme.primary,
-                          fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
                         ),
                       ),
                       Text(
                         context.l10n.transparentSignalAnalysisDesc,
-                        style: GoogleFonts.rajdhani(
+                        style: context.type.caption.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontSize: 11,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -461,9 +458,8 @@ class _SnapshotViewState extends State<_SnapshotView> {
                   Expanded(
                     child: Text(
                       context.l10n.cachedResultsWarning,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: Colors.orange,
-                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -490,10 +486,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
                       icon: const Icon(Icons.compare_arrows_rounded, size: 16),
                       label: Text(
                         context.l10n.compareWithPreviousScan,
-                        style: GoogleFonts.orbitron(
-                          fontSize: 11,
-                          letterSpacing: 1,
-                        ),
+                        style: context.type.label,
                       ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Theme.of(context).colorScheme.primary,
@@ -570,15 +563,14 @@ class _SnapshotViewState extends State<_SnapshotView> {
                             onPressed: () => Navigator.pop(ctx, false),
                             child: Text(
                               context.l10n.cancelLabel,
-                              style: GoogleFonts.orbitron(fontSize: 10),
+                              style: context.type.label,
                             ),
                           ),
                           TextButton(
                             onPressed: () => Navigator.pop(ctx, true),
                             child: Text(
                               context.l10n.iAmAuthorized,
-                              style: GoogleFonts.orbitron(
-                                fontSize: 10,
+                              style: context.type.label.copyWith(
                                 color: Theme.of(ctx).colorScheme.error,
                               ),
                             ),

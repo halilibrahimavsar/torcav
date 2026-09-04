@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/di/injection.dart';
 import 'package:torcav/core/extensions/notification_context_extensions.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
@@ -272,15 +273,10 @@ class _DiscoveryTabPageState extends State<_DiscoveryTabPage>
               labelColor: Theme.of(context).colorScheme.primary,
               unselectedLabelColor:
                   Theme.of(context).colorScheme.onSurfaceVariant,
-              labelStyle: GoogleFonts.orbitron(
-                fontSize: 11,
+              labelStyle: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.5,
               ),
-              unselectedLabelStyle: GoogleFonts.orbitron(
-                fontSize: 11,
-                letterSpacing: 1,
-              ),
+              unselectedLabelStyle: context.type.label,
               tabs: [
                 Tab(
                   child: Row(
@@ -468,11 +464,9 @@ class _NeonBarButton extends StatelessWidget {
               const SizedBox(height: 4),
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 200),
-                style: GoogleFonts.outfit(
+                style: context.type.caption.copyWith(
                   color: color,
-                  fontSize: 10,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                  letterSpacing: 0.5,
                 ),
                 child: Text(label),
               ),

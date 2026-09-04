@@ -27,6 +27,7 @@ import '../widgets/spectrum_colors.dart';
 import '../widgets/spectrum_overlap_chart.dart';
 import '../../../wifi_scan/domain/entities/wifi_band.dart';
 import '../../../../core/errors/failure_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Operations Hub entry-point for the Spectrum / Channel Optimization tool.
 ///
@@ -411,9 +412,7 @@ class _ScanningPlaceholder extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 label,
-                style: GoogleFonts.orbitron(
-                  fontSize: 11,
-                  letterSpacing: 1.5,
+                style: context.type.label.copyWith(
                   color: Theme.of(
                     context,
                   ).colorScheme.onSurface.withValues(alpha: 0.7),
@@ -497,15 +496,14 @@ class _HistoryTabState extends State<_HistoryTab> {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(
                   l10n.cancel.toUpperCase(),
-                  style: GoogleFonts.orbitron(fontSize: 10),
+                  style: context.type.label,
                 ),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   l10n.deleteAllLabel,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 10,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.error,
                   ),
                 ),
@@ -546,8 +544,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   ),
                   label: Text(
                     context.l10n.clearHistoryAction,
-                    style: GoogleFonts.orbitron(
-                      fontSize: 9,
+                    style: context.type.label.copyWith(
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.error,
                     ),
@@ -1012,8 +1009,7 @@ class _HistoricalBestCard extends StatelessWidget {
                     Flexible(
                       child: Text(
                         l10n.consistentlyBestChannel,
-                        style: GoogleFonts.rajdhani(
-                          fontSize: 11,
+                        style: context.type.caption.copyWith(
                           color: accentColor.withValues(alpha: 0.7),
                           fontWeight: FontWeight.bold,
                         ),
@@ -1120,10 +1116,8 @@ class _RecommendationCard extends StatelessWidget {
                     Flexible(
                       child: Text(
                         l10n.recommendedChannel,
-                        style: GoogleFonts.rajdhani(
+                        style: context.type.caption.copyWith(
                           color: accentColor,
-                          fontSize: 11,
-                          letterSpacing: 1.5,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -1351,11 +1345,9 @@ class _ChannelTileState extends State<_ChannelTile> {
                                     ),
                                     child: Text(
                                       l10n.channelIllegalBadge,
-                                      style: GoogleFonts.orbitron(
-                                        fontSize: 8,
+                                      style: context.type.label.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: Colors.redAccent,
-                                        letterSpacing: 0.5,
                                       ),
                                     ),
                                   ),
@@ -1367,8 +1359,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                                   padding: const EdgeInsets.only(right: 6),
                                   child: Text(
                                     '${widget.networksOnChannel.length}×',
-                                    style: GoogleFonts.rajdhani(
-                                      fontSize: 11,
+                                    style: context.type.caption.copyWith(
                                       color: onSurface.withValues(alpha: 0.55),
                                       fontWeight: FontWeight.w600,
                                     ),
@@ -1466,10 +1457,8 @@ class _ChannelDrilldown extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 6, top: 2),
             child: Text(
               l10n.channelDrilldownHeader.toUpperCase(),
-              style: GoogleFonts.orbitron(
-                fontSize: 9,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1,
                 color: accentColor.withValues(alpha: 0.9),
               ),
             ),
@@ -1560,8 +1549,7 @@ class _NetworkRow extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 '${network.signalStrength} dBm',
-                style: GoogleFonts.firaCode(
-                  fontSize: 10,
+                style: context.type.data.copyWith(
                   fontWeight: FontWeight.bold,
                   color: _signalColor(network.signalStrength),
                 ),
@@ -1584,8 +1572,7 @@ class _NetworkRow extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: GoogleFonts.orbitron(
-          fontSize: 8,
+        style: AppTypography.standard.label.copyWith(
           fontWeight: FontWeight.bold,
           color: color,
         ),
@@ -1738,8 +1725,7 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                     ),
                     child: Text(
                       l10n.bandwidthLabel(width),
-                      style: GoogleFonts.orbitron(
-                        fontSize: 11,
+                      style: context.type.label.copyWith(
                         fontWeight: FontWeight.bold,
                         color: widget.accentColor,
                       ),
@@ -1803,11 +1789,9 @@ class _DensityTrendChip extends StatelessWidget {
               label,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.rajdhani(
-                fontSize: 10,
+              style: context.type.caption.copyWith(
                 fontWeight: FontWeight.bold,
                 color: color,
-                letterSpacing: 0.4,
               ),
             ),
           ),
@@ -1913,11 +1897,9 @@ class _InfoChip extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: GoogleFonts.orbitron(
-                  fontSize: 11,
+                style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
                   color: color,
-                  letterSpacing: 0.8,
                 ),
               ),
             ),
@@ -2004,11 +1986,9 @@ class _CurrentChannelBanner extends StatelessWidget {
                           current.rating.toStringAsFixed(1),
                         ),
                       ),
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     fontWeight: FontWeight.bold,
                     color: color,
-                    letterSpacing: 0.8,
                   ),
                 ),
               ),
@@ -2089,11 +2069,9 @@ class _PulsingNowBadgeState extends State<_PulsingNowBadge>
             ),
             child: Text(
               widget.label,
-              style: GoogleFonts.orbitron(
-                fontSize: 9,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.neonCyan,
-                letterSpacing: 0.5,
               ),
             ),
           );
@@ -2153,8 +2131,7 @@ class _CrossBandSiblingHint extends StatelessWidget {
                     ratingText,
                   ),
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.rajdhani(
-                    fontSize: 11,
+                  style: context.type.caption.copyWith(
                     fontWeight: FontWeight.w600,
                     color: onSurface.withValues(alpha: 0.7),
                   ),
@@ -2197,11 +2174,9 @@ class _DfsBadge extends StatelessWidget {
             children: [
               Text(
                 l10n.dfsBadgeLabel,
-                style: GoogleFonts.orbitron(
-                  fontSize: 9,
+                style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.orangeAccent,
-                  letterSpacing: 0.5,
                 ),
               ),
               const SizedBox(width: 3),

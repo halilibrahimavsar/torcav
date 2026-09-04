@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -258,11 +259,10 @@ class _HeatmapViewState extends State<_HeatmapView> {
                           ),
                           Text(
                             copy.pageSubtitle,
-                            style: GoogleFonts.outfit(
+                            style: context.type.caption.copyWith(
                               color: theme.colorScheme.onSurface.withValues(
                                 alpha: 0.6,
                               ),
-                              fontSize: 11,
                             ),
                           ),
                         ],

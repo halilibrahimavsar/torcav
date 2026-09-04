@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/core/network/network_context_type.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Surfaces a short safe-use checklist when the connected network resolves to
 /// a `public` or `guest` context. Plain-language: VPN, HTTPS, sensitive data,
@@ -131,11 +132,9 @@ class _Tip extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: scheme.onSurface,
-                        fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.2,
                       ),
                     ),
                     const SizedBox(height: 2),

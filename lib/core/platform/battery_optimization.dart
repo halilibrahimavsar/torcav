@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -64,8 +65,7 @@ class BatteryOptimization {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(
                   l10n.batteryOptimizationLater,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -74,8 +74,7 @@ class BatteryOptimization {
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   l10n.batteryOptimizationAction,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.primary,
                     fontWeight: FontWeight.bold,
                   ),

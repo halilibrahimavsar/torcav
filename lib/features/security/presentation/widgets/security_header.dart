@@ -7,6 +7,7 @@ import 'package:torcav/features/security/domain/entities/security_event.dart'
     as domain_event;
 import '../bloc/security_bloc.dart';
 import 'security_status_radar.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class SecurityCenterBentoHeader extends StatelessWidget {
   final SecurityState state;
@@ -78,11 +79,9 @@ class SecurityCenterBentoHeader extends StatelessWidget {
                                     state is SecurityLoading
                                         ? context.l10n.scanningAllCaps
                                         : context.l10n.systemStatusLabel,
-                                    style: GoogleFonts.firaCode(
-                                      fontSize: 9,
+                                    style: context.type.data.copyWith(
                                       fontWeight: FontWeight.w900,
                                       color: activeColor,
-                                      letterSpacing: 1.2,
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -108,11 +107,9 @@ class SecurityCenterBentoHeader extends StatelessWidget {
                               children: [
                                 Text(
                                   context.l10n.securityScoreLabel,
-                                  style: GoogleFonts.rajdhani(
-                                    fontSize: 11,
+                                  style: context.type.caption.copyWith(
                                     fontWeight: FontWeight.w800,
                                     color: activeColor.withValues(alpha: 0.6),
-                                    letterSpacing: 2,
                                   ),
                                 ),
                                 Row(
@@ -356,11 +353,9 @@ class _BottomStat extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.rajdhani(
-              fontSize: 10,
+            style: context.type.caption.copyWith(
               fontWeight: FontWeight.w800,
               color: color.withValues(alpha: 0.6),
-              letterSpacing: 1.5,
             ),
           ),
           const SizedBox(height: 2),

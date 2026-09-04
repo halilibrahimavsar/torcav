@@ -4,6 +4,7 @@ import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import '../../domain/entities/security_event.dart' as domain_event;
+import 'package:torcav/core/theme/app_typography.dart';
 
 class SecurityTimelineView extends StatelessWidget {
   final List<domain_event.SecurityEvent> events;
@@ -196,20 +197,17 @@ class SecurityEventCard extends StatelessWidget {
                     children: [
                       NeonText(
                         l10n.securityEventType(event.type.name).toUpperCase(),
-                        style: GoogleFonts.orbitron(
+                        style: context.type.label.copyWith(
                           color: sevColor,
-                          fontSize: 11,
                           fontWeight: FontWeight.w900,
-                          letterSpacing: 1,
                         ),
                         glowRadius: 4,
                       ),
                       const SizedBox(height: 2),
                       Text(
                         '${event.timestamp.hour.toString().padLeft(2, '0')}:${event.timestamp.minute.toString().padLeft(2, '0')}:${event.timestamp.second.toString().padLeft(2, '0')} • ${context.l10n.logIdLabel(event.id.hashCode.toRadixString(16).toUpperCase())}',
-                        style: GoogleFonts.firaCode(
+                        style: context.type.data.copyWith(
                           color: scheme.onSurfaceVariant.withValues(alpha: 0.6),
-                          fontSize: 9,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -236,19 +234,16 @@ class SecurityEventCard extends StatelessWidget {
                     context.l10n.targetLabel(
                       event.ssid.isEmpty ? l10n.hiddenNetwork : event.ssid,
                     ),
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: scheme.onSurface,
-                      fontSize: 11,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 1,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     context.l10n.bssidLabel(event.bssid),
-                    style: GoogleFonts.firaCode(
+                    style: context.type.data.copyWith(
                       color: scheme.onSurfaceVariant,
-                      fontSize: 10,
                     ),
                   ),
                   const SizedBox(height: 8),

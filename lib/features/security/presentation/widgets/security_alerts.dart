@@ -6,6 +6,7 @@ import 'package:torcav/features/security/domain/entities/security_event.dart'
     as domain_event;
 import 'package:torcav/features/security/presentation/pages/evil_twin_detail_page.dart';
 import '../bloc/security_bloc.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class EvilTwinAlertBanner extends StatelessWidget {
   final SecurityLoaded state;
@@ -218,11 +219,9 @@ class _AlertBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.firaCode(
+        style: context.type.data.copyWith(
           color: color,
           fontWeight: FontWeight.w900,
-          fontSize: 9,
-          letterSpacing: 0.5,
         ),
       ),
     );

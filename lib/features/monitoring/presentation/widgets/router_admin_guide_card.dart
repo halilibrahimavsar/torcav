@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
 import '../../../../core/utils/oui_lookup.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Auto-detected, vendor-aware "How do I change my Wi-Fi channel?" guide.
 ///
@@ -134,8 +135,7 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 l10n.howToChangeChannelSubtitle,
-                style: GoogleFonts.rajdhani(
-                  fontSize: 11,
+                style: context.type.caption.copyWith(
                   color: onSurface.withValues(alpha: 0.55),
                 ),
               ),
@@ -312,8 +312,7 @@ class _DetectedHeader extends StatelessWidget {
           child: Text(
             value,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.orbitron(
-              fontSize: 11,
+            style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: onSurface.withValues(alpha: 0.9),
             ),
@@ -345,11 +344,9 @@ class _StepBlock extends StatelessWidget {
       children: [
         Text(
           stepLabel,
-          style: GoogleFonts.orbitron(
-            fontSize: 11,
+          style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: color,
-            letterSpacing: 1,
           ),
         ),
         const SizedBox(height: 6),
@@ -434,11 +431,7 @@ class _AdminAddressRow extends StatelessWidget {
             icon: const Icon(Icons.open_in_new_rounded, size: 14),
             label: Text(
               l10n.guideOpenInBrowser.toUpperCase(),
-              style: GoogleFonts.orbitron(
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-              ),
+              style: context.type.label.copyWith(fontWeight: FontWeight.bold),
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: color,
@@ -504,11 +497,9 @@ class _CredentialsSubSectionState extends State<_CredentialsSubSection> {
                   Expanded(
                     child: Text(
                       widget.title,
-                      style: GoogleFonts.orbitron(
-                        fontSize: 10.5,
+                      style: context.type.label.copyWith(
                         fontWeight: FontWeight.bold,
                         color: widget.color.withValues(alpha: 0.9),
-                        letterSpacing: 0.8,
                       ),
                     ),
                   ),
@@ -567,11 +558,9 @@ class _MenuPathRow extends StatelessWidget {
         children: [
           Text(
             pathLabel.toUpperCase(),
-            style: GoogleFonts.orbitron(
-              fontSize: 9,
+            style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: color.withValues(alpha: 0.7),
-              letterSpacing: 1.2,
             ),
           ),
           const SizedBox(height: 4),
@@ -632,11 +621,9 @@ class _CollapsibleNoteState extends State<_CollapsibleNote> {
                   Expanded(
                     child: Text(
                       widget.title,
-                      style: GoogleFonts.orbitron(
-                        fontSize: 11,
+                      style: context.type.label.copyWith(
                         fontWeight: FontWeight.bold,
                         color: widget.color,
-                        letterSpacing: 1,
                       ),
                     ),
                   ),

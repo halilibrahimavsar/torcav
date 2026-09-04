@@ -1,6 +1,7 @@
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Explains, in plain language, what the on-device Ping Stabilizer does
 /// and the trade-offs the user should understand before turning it on.
@@ -42,7 +43,9 @@ class StabilizerExplainer extends StatelessWidget {
           ),
           subtitle: Text(
             l10n.stabilizerExplainerSubtitle,
-            style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant),
+            style: context.type.caption.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
           ),
           children: [
             _ExplainerSection(

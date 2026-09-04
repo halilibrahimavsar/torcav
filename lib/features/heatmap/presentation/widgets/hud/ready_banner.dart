@@ -6,6 +6,7 @@ import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/heatmap_bloc.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Celebration banner shown when survey conditions are fully met.
 class ReadyBanner extends StatelessWidget {
@@ -85,12 +86,11 @@ class ReadyBanner extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           context.l10n.readyBannerTapFinish,
-                          style: GoogleFonts.outfit(
+                          style: context.type.caption.copyWith(
                             color:
                                 isLight
                                     ? theme.colorScheme.onSurface
                                     : Colors.white,
-                            fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
                         ),

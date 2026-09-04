@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -108,8 +109,7 @@ class NotificationSheet extends StatelessWidget {
                         ),
                         label: Text(
                           context.l10n.markAllRead,
-                          style: GoogleFonts.orbitron(
-                            fontSize: 9,
+                          style: context.type.label.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.primary,
                           ),
@@ -136,8 +136,7 @@ class NotificationSheet extends StatelessWidget {
                         ),
                         label: Text(
                           context.l10n.clearAll,
-                          style: GoogleFonts.orbitron(
-                            fontSize: 9,
+                          style: context.type.label.copyWith(
                             fontWeight: FontWeight.bold,
                             color: Theme.of(context).colorScheme.error,
                           ),
@@ -156,11 +155,10 @@ class NotificationSheet extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     context.l10n.eventsRetentionInfo,
-                    style: GoogleFonts.rajdhani(
+                    style: context.type.caption.copyWith(
                       color: Theme.of(
                         context,
                       ).colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                      fontSize: 11,
                     ),
                   ),
                 ],
@@ -289,11 +287,9 @@ class NotificationTile extends StatelessWidget {
                   const SizedBox(width: 10),
                   Text(
                     _getTypeLabel(context, event.type),
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: color,
-                      fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
                     ),
                   ),
                 ],
@@ -333,13 +329,11 @@ class NotificationTile extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               context.l10n.heuristicDetectionNote,
-              style: GoogleFonts.outfit(
+              style: context.type.caption.copyWith(
                 color: Theme.of(
                   context,
                 ).colorScheme.onSurface.withValues(alpha: 0.45),
-                fontSize: 11,
                 fontStyle: FontStyle.italic,
-                height: 1.4,
               ),
             ),
           ],
@@ -350,9 +344,8 @@ class NotificationTile extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.markAsRead,
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: Theme.of(context).colorScheme.primary,
-                    fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

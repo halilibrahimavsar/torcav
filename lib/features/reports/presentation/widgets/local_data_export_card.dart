@@ -14,6 +14,7 @@ import '../../domain/entities/user_data_category.dart';
 import '../../domain/services/local_data_export_service.dart';
 import '../extensions/user_data_category_extension.dart';
 import 'data_category_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// "Export Local Data" section on the Reports page.
 ///
@@ -302,8 +303,7 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
               _supportsAnonymise
                   ? l10n.anonymizeIdentifiersDesc
                   : l10n.noIdentifiersToMaskDesc,
-              style: GoogleFonts.rajdhani(
-                fontSize: 11,
+              style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
             ),
@@ -353,10 +353,8 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
               Expanded(
                 child: Text(
                   l10n.exportPrivacyNote,
-                  style: GoogleFonts.rajdhani(
+                  style: context.type.caption.copyWith(
                     color: scheme.onSurfaceVariant,
-                    fontSize: 11,
-                    height: 1.3,
                   ),
                 ),
               ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/features/heatmap/domain/services/survey_guidance_service.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/hud/hud_models.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// A compact, top-center pill that displays the current survey stage and mood.
 class GuidancePill extends StatelessWidget {
@@ -45,11 +45,9 @@ class GuidancePill extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             (customInstruction ?? _getStageLabel(context, stage)).toUpperCase(),
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color: color,
-              fontSize: 10,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
             ),
           ),
         ],

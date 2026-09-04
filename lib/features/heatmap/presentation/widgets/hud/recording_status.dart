@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/heatmap_bloc.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Top bar indicator with pulsing "REC" and the current point count.
 class RecordingStatus extends StatefulWidget {
@@ -70,11 +70,9 @@ class _RecordingStatusState extends State<RecordingStatus>
                 const SizedBox(width: 8),
                 Text(
                   'REC',
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: Theme.of(context).colorScheme.onSurface,
-                    fontSize: 10,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -88,20 +86,18 @@ class _RecordingStatusState extends State<RecordingStatus>
                 const SizedBox(width: 8),
                 Text(
                   '$count',
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: primaryColor,
-                    fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(width: 4),
                 Text(
                   'PTS',
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: Theme.of(
                       context,
                     ).colorScheme.onSurface.withValues(alpha: 0.54),
-                    fontSize: 8,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

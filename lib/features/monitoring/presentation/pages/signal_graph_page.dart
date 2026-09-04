@@ -9,6 +9,7 @@ import '../../../../features/wifi_scan/domain/entities/wifi_network.dart';
 import 'package:torcav/features/heatmap/presentation/pages/heatmap_page.dart';
 import '../bloc/monitoring_bloc.dart';
 import '../../../../core/errors/failure_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class SignalGraphPage extends StatelessWidget {
   final WifiNetwork network;
@@ -191,9 +192,8 @@ class _SignalChart extends StatelessWidget {
                     getTitlesWidget: (value, meta) {
                       return Text(
                         '${value.toInt()}',
-                        style: TextStyle(
+                        style: context.type.caption.copyWith(
                           color: onSurface.withValues(alpha: 0.72),
-                          fontSize: 10,
                         ),
                       );
                     },

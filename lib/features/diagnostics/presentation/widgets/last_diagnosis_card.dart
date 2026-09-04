@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -39,11 +40,9 @@ class LastDiagnosisCard extends StatelessWidget {
             children: [
               Text(
                 l10n.diagLastRunTitle,
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
-                  fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.3,
                 ),
               ),
               const Spacer(),

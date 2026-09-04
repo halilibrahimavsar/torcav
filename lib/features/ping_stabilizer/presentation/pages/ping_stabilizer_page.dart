@@ -13,6 +13,7 @@ import '../widgets/profile_picker_section.dart';
 import '../widgets/recommendation_banner.dart';
 import '../widgets/stabilizer_explainer.dart';
 import '../widgets/stabilizer_toggle_card.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class PingStabilizerPage extends StatelessWidget {
   const PingStabilizerPage({super.key});
@@ -113,8 +114,7 @@ class _PingStabilizerView extends StatelessWidget {
                             icon: const Icon(Icons.settings_rounded, size: 16),
                             label: Text(
                               context.l10n.openSettingsLabel,
-                              style: GoogleFonts.orbitron(
-                                fontSize: 11,
+                              style: context.type.label.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),

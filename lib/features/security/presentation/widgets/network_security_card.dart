@@ -7,6 +7,7 @@ import 'package:torcav/core/theme/neon_widgets.dart';
 import '../bloc/security_bloc.dart';
 import '../../domain/entities/known_network.dart';
 import '../../domain/entities/trusted_network_profile.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class NetworkSecurityCard extends StatelessWidget {
   final List<KnownNetwork> knownNetworks;
@@ -157,11 +158,10 @@ class NetworkCard extends StatelessWidget {
                             context.l10n.bssidLabel(
                               network.bssid.toUpperCase(),
                             ),
-                            style: GoogleFonts.firaCode(
+                            style: context.type.data.copyWith(
                               color: scheme.onSurfaceVariant.withValues(
                                 alpha: 0.7,
                               ),
-                              fontSize: 10,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -182,11 +182,10 @@ class NetworkCard extends StatelessWidget {
                               network.gateway?.toUpperCase() ??
                                   l10n.notAvailableCaps,
                             ),
-                            style: GoogleFonts.firaCode(
+                            style: context.type.data.copyWith(
                               color: scheme.onSurfaceVariant.withValues(
                                 alpha: 0.7,
                               ),
-                              fontSize: 10,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -265,9 +264,8 @@ class TrustedProfileCard extends StatelessWidget {
                       context.l10n.authEstablishedLabel(
                         '${profile.trustedAt.day}.${profile.trustedAt.month}.${profile.trustedAt.year}',
                       ),
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: scheme.onSurfaceVariant,
-                        fontSize: 11,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -347,11 +345,9 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: GoogleFonts.orbitron(
-          fontSize: 9,
+        style: context.type.label.copyWith(
           fontWeight: FontWeight.w900,
           color: color,
-          letterSpacing: 0.5,
         ),
       ),
     );

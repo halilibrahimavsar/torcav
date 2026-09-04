@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/network_scan_profile.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Compact card that explains what the currently selected [NetworkScanProfile]
 /// actually does — estimated duration, sweep parallelism and probe depth — so
@@ -87,11 +88,9 @@ class ScanProfileCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   profile.name.toUpperCase(),
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: color,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.5,
                   ),
                 ),
                 const Spacer(),
@@ -137,9 +136,8 @@ class _Metric extends StatelessWidget {
         const SizedBox(width: 3),
         Text(
           value,
-          style: GoogleFonts.sourceCodePro(
+          style: context.type.data.copyWith(
             color: color,
-            fontSize: 11,
             fontWeight: FontWeight.bold,
           ),
         ),

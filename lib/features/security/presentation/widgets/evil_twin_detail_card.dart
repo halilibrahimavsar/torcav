@@ -4,6 +4,7 @@ import 'package:torcav/core/extensions/context_extensions.dart';
 
 import '../../domain/entities/evil_twin_assessment.dart';
 import '../../domain/services/evil_twin_explainer.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Self-contained explainer card for an [EvilTwinAssessment].
 ///
@@ -111,11 +112,9 @@ class EvilTwinDetailCard extends StatelessWidget {
                       context.l10n.evilTwinPrefix(
                         exp.confidenceLabel.toUpperCase(),
                       ),
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: palette,
-                        fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.4,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -266,11 +265,9 @@ class _Section extends StatelessWidget {
       children: [
         Text(
           title.toUpperCase(),
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: theme.colorScheme.primary,
-            fontSize: 11,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.2,
           ),
         ),
         const SizedBox(height: 4),
@@ -312,11 +309,9 @@ class _BulletBlock extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               title.toUpperCase(),
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: titleColor,
-                fontSize: 11,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.2,
               ),
             ),
           ],

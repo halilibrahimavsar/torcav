@@ -385,9 +385,8 @@ class _StaticHeatmapPainter extends CustomPainter {
       canvas,
       '$barMeters m',
       Offset((left + right) / 2, bottom - 12),
-      GoogleFonts.outfit(
+      AppTypography.standard.caption.copyWith(
         color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
-        fontSize: 10,
         fontWeight: FontWeight.w600,
       ),
       centerX: true,
@@ -463,9 +462,8 @@ class _StaticHeatmapPainter extends CustomPainter {
         ..strokeWidth = 0.8,
     );
 
-    final labelStyle = GoogleFonts.outfit(
+    final labelStyle = AppTypography.standard.caption.copyWith(
       color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
-      fontSize: 9,
       fontWeight: FontWeight.w500,
     );
 

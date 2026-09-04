@@ -15,6 +15,7 @@ import '../widgets/speedometer_arc.dart';
 import '../../domain/entities/speed_test_progress.dart';
 import '../../domain/entities/speed_test_result.dart';
 import '../../domain/repositories/speed_test_history_repository.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class PerformancePage extends StatelessWidget {
   final bool showAppBar;
@@ -64,17 +65,13 @@ class _PerformanceViewState extends State<_PerformanceView> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(
-                  l10n.cancel,
-                  style: GoogleFonts.orbitron(fontSize: 10),
-                ),
+                child: Text(l10n.cancel, style: context.type.label),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   l10n.continueAction,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 10,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.primary,
                   ),
                 ),
@@ -224,11 +221,9 @@ class _PerformanceViewState extends State<_PerformanceView> {
           ],
           Text(
             phaseText.toUpperCase(),
-            style: GoogleFonts.orbitron(
-              fontSize: 10,
+            style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: scheme.onSurfaceVariant,
-              letterSpacing: 1,
             ),
           ),
         ],
@@ -629,11 +624,9 @@ class _BufferbloatGradeCard extends StatelessWidget {
               children: [
                 Text(
                   context.l10n.bufferbloatGradeLabel,
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: color,
-                    fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -693,11 +686,9 @@ class _InterpretationCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: color,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -826,17 +817,13 @@ class _SpeedTestHistorySectionState extends State<_SpeedTestHistorySection> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(
-                  l10n.cancel,
-                  style: GoogleFonts.orbitron(fontSize: 10),
-                ),
+                child: Text(l10n.cancel, style: context.type.label),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   l10n.deleteAllAction,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 10,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.error,
                   ),
                 ),
@@ -936,10 +923,8 @@ class _HistoryRow extends StatelessWidget {
           children: [
             Text(
               label,
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 9,
-                letterSpacing: 0.5,
               ),
             ),
             const Spacer(),
@@ -979,9 +964,8 @@ class _Stat extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: color.withValues(alpha: 0.6),
-            fontSize: 8,
           ),
         ),
         Text(

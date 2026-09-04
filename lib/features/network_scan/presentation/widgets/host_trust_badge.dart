@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/host_trust_assessment.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Compact pill (green / amber / red) showing a host's trust verdict.
 ///
@@ -33,11 +34,9 @@ class HostTrustBadge extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               _label(context, assessment.level),
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: palette,
-                fontSize: 9,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
               ),
             ),
           ],
@@ -173,11 +172,9 @@ class _HostTrustSheet extends StatelessWidget {
                             const SizedBox(height: 6),
                             Text(
                               context.l10n.whatToDoLabel,
-                              style: GoogleFonts.orbitron(
+                              style: context.type.label.copyWith(
                                 color: theme.colorScheme.primary,
-                                fontSize: 10,
                                 fontWeight: FontWeight.w800,
-                                letterSpacing: 1,
                               ),
                             ),
                             const SizedBox(height: 4),

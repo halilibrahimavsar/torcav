@@ -11,6 +11,7 @@ import '../../domain/entities/vulnerability.dart';
 import '../../domain/usecases/dns_leak_test_usecase.dart';
 import '../../domain/usecases/security_analyzer.dart';
 import '../extensions/vulnerability_extensions.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// On-demand deep security audit, embedded inside the Security Center.
 ///
@@ -228,9 +229,8 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                         const SizedBox(width: 12),
                         Text(
                           l10n.vulnLabRunning,
-                          style: GoogleFonts.orbitron(
+                          style: context.type.label.copyWith(
                             color: scheme.primary.withValues(alpha: 0.6),
-                            fontSize: 11,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -392,9 +392,8 @@ class _VulnerabilityCard extends StatelessWidget {
                 ),
                 child: Text(
                   vulnerability.severity.localized(context),
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: color,
-                    fontSize: 8,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -403,9 +402,8 @@ class _VulnerabilityCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   vulnerability.localizedTitle(context),
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: color,
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

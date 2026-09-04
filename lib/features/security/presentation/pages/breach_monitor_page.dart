@@ -8,6 +8,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../bloc/breach_monitor_cubit.dart';
 import '../bloc/breach_monitor_state.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Gating seam for premium entitlement. The Breach Monitor ships free for
 /// now; when billing lands this should resolve from the entitlement layer
@@ -266,9 +267,8 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
               Expanded(
                 child: Text(
                   l10n.breachPrivacyNote,
-                  style: GoogleFonts.rajdhani(
+                  style: context.type.caption.copyWith(
                     color: scheme.onSurfaceVariant,
-                    fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -357,8 +357,7 @@ class _NumberedStep extends StatelessWidget {
           ),
           child: Text(
             '$index',
-            style: GoogleFonts.orbitron(
-              fontSize: 11,
+            style: context.type.label.copyWith(
               fontWeight: FontWeight.w900,
               color: scheme.secondary,
             ),
@@ -447,8 +446,7 @@ class _TransparencyReadout extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 l10n.breachTransparencyLabel.toUpperCase(),
-                style: GoogleFonts.orbitron(
-                  fontSize: 9,
+                style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
                   color: scheme.primary,
                 ),
@@ -503,11 +501,9 @@ class _TransparencyReadout extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.breachTransparencyHint,
-            style: GoogleFonts.rajdhani(
+            style: context.type.caption.copyWith(
               color: scheme.onSurfaceVariant,
-              fontSize: 11,
               fontWeight: FontWeight.w500,
-              height: 1.35,
             ),
           ),
         ],

@@ -6,6 +6,7 @@ import '../../../cellular/presentation/widgets/connection_compare_card.dart';
 import '../../../diagnostics/presentation/pages/speed_doctor_page.dart';
 import '../widgets/plan_comparison_card.dart';
 import 'performance_page.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Unified Speed hub.
 ///
@@ -261,10 +262,8 @@ class _Segment extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   label,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 11,
+                  style: context.type.label.copyWith(
                     fontWeight: selected ? FontWeight.bold : FontWeight.w500,
-                    letterSpacing: 1,
                     color: color,
                   ),
                 ),

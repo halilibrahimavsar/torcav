@@ -7,6 +7,7 @@ import '../../domain/entities/scan_snapshot.dart';
 import '../../domain/entities/wifi_network.dart';
 import '../../domain/entities/wifi_band.dart';
 import 'wifi_scanner_radar.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class WifiBentoHeader extends StatelessWidget {
   final ScanSnapshot snapshot;
@@ -144,9 +145,8 @@ class WifiBentoHeader extends StatelessWidget {
                             children: [
                               Text(
                                 band.label,
-                                style: GoogleFonts.orbitron(
+                                style: context.type.label.copyWith(
                                   color: _getBandColor(context, band.band),
-                                  fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),

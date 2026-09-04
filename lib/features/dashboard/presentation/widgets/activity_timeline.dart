@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -231,11 +232,9 @@ class _TimelineCard extends StatelessWidget {
                               item.when,
                               AppLocalizations.of(context)!,
                             ),
-                            style: GoogleFonts.orbitron(
+                            style: context.type.label.copyWith(
                               color: item.accent.withValues(alpha: 0.9),
-                              fontSize: 9,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1,
                             ),
                           ),
                         ),
@@ -309,11 +308,9 @@ class _EmptyTimeline extends StatelessWidget {
                 children: [
                   Text(
                     l10n.noActivityYet,
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: scheme.primary.withValues(alpha: 0.7),
-                      fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
                     ),
                   ),
                   const SizedBox(height: 4),

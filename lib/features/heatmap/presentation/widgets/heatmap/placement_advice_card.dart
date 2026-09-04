@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/extensions/context_extensions.dart';
@@ -73,11 +74,9 @@ class PlacementAdviceCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.placementTitle.toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: accent,
-                        fontSize: 10,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.4,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -108,9 +107,8 @@ class PlacementAdviceCard extends StatelessWidget {
                           suggestion.totalPoints,
                           suggestion.deadZoneCount,
                         ),
-                        style: GoogleFonts.shareTechMono(
+                        style: context.type.data.copyWith(
                           color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
-                          fontSize: 11,
                         ),
                       ),
                     ],

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 import '../../../domain/entities/survey_gate.dart';
 import '../../bloc/heatmap_bloc.dart';
 import 'hud_models.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Critical status banner shown at the bottom when recording is blocked by a gate.
 class MeasurementLockBanner extends StatelessWidget {
@@ -113,24 +113,20 @@ class MeasurementLockBanner extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: color,
-                        fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.1,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       body,
-                      style: GoogleFonts.outfit(
+                      style: context.type.caption.copyWith(
                         color:
                             isLight
                                 ? theme.colorScheme.onSurface
                                 : Colors.white,
-                        fontSize: 11,
                         fontWeight: FontWeight.w500,
-                        height: 1.3,
                       ),
                     ),
                   ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
@@ -231,11 +232,9 @@ class _RunDnsButton extends StatelessWidget {
           ),
           child: Text(
             (isLoading ? l10n.dnsTesting : l10n.dnsTestNow).toUpperCase(),
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color: color,
-              fontSize: 10,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1,
             ),
           ),
         ),
@@ -270,11 +269,9 @@ class _DnsDetailRow extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           label.toUpperCase(),
-          style: GoogleFonts.rajdhani(
+          style: context.type.caption.copyWith(
             color: scheme.onSurfaceVariant,
-            fontSize: 10,
             fontWeight: FontWeight.w700,
-            letterSpacing: 0.5,
           ),
         ),
         if (infoTitle != null && infoBody != null)
@@ -283,9 +280,8 @@ class _DnsDetailRow extends StatelessWidget {
         Flexible(
           child: Text(
             value,
-            style: GoogleFonts.sourceCodePro(
+            style: context.type.data.copyWith(
               color: scheme.onSurface,
-              fontSize: 11,
               fontWeight: FontWeight.w500,
             ),
             textAlign: TextAlign.end,
@@ -325,8 +321,7 @@ class _DnsEvidenceTerminal extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 l10n.dnsEvidenceTitle.toUpperCase(),
-                style: GoogleFonts.orbitron(
-                  fontSize: 9,
+                style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
                   color: color,
                 ),
@@ -336,10 +331,8 @@ class _DnsEvidenceTerminal extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             evidence,
-            style: GoogleFonts.sourceCodePro(
-              fontSize: 10,
+            style: context.type.data.copyWith(
               color: color.withValues(alpha: 0.8),
-              height: 1.4,
             ),
           ),
         ],
@@ -478,8 +471,7 @@ class _BenchmarkItem extends StatelessWidget {
                             ),
                             child: Text(
                               l10n.dnsRecommended.toUpperCase(),
-                              style: GoogleFonts.orbitron(
-                                fontSize: 8,
+                              style: context.type.label.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: color,
                               ),
@@ -491,8 +483,7 @@ class _BenchmarkItem extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       benchmark.primaryIp,
-                      style: GoogleFonts.sourceCodePro(
-                        fontSize: 10,
+                      style: context.type.data.copyWith(
                         color: scheme.onSurfaceVariant,
                       ),
                     ),
@@ -512,8 +503,7 @@ class _BenchmarkItem extends StatelessWidget {
                   ),
                   Text(
                     benchmark.features.take(2).join(' • '),
-                    style: GoogleFonts.rajdhani(
-                      fontSize: 10,
+                    style: context.type.caption.copyWith(
                       fontWeight: FontWeight.w500,
                       color: scheme.onSurfaceVariant,
                     ),
@@ -602,11 +592,9 @@ class _DnsProtocolSection extends StatelessWidget {
                       children: [
                         Text(
                           l10n.dnsProtocol.toUpperCase(),
-                          style: GoogleFonts.rajdhani(
+                          style: context.type.caption.copyWith(
                             color: scheme.onSurfaceVariant,
-                            fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
                           ),
                         ),
                         InfoIconButton(
@@ -643,11 +631,9 @@ class _DnsProtocolSection extends StatelessWidget {
                       children: [
                         Text(
                           l10n.dnsSsec.toUpperCase(),
-                          style: GoogleFonts.rajdhani(
+                          style: context.type.caption.copyWith(
                             color: scheme.onSurfaceVariant,
-                            fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
                           ),
                         ),
                         InfoIconButton(
@@ -672,8 +658,7 @@ class _DnsProtocolSection extends StatelessWidget {
                           dnssec
                               ? l10n.dnsStatusEnabled
                               : l10n.dnsStatusDisabled,
-                          style: GoogleFonts.orbitron(
-                            fontSize: 10,
+                          style: context.type.label.copyWith(
                             fontWeight: FontWeight.w800,
                             color: dnssec ? color : scheme.onSurfaceVariant,
                           ),
@@ -721,9 +706,8 @@ class _DnsProtocolSection extends StatelessWidget {
                   Expanded(
                     child: Text(
                       l10n.dnsEncryptedBlocked,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: scheme.error,
-                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -766,11 +750,9 @@ class _TransportStatus extends StatelessWidget {
           children: [
             Text(
               label.toUpperCase(),
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 10,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
               ),
             ),
             InfoIconButton(title: infoTitle, body: infoBody, color: color),
@@ -787,8 +769,7 @@ class _TransportStatus extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               reachable ? l10n.dnsReachable : l10n.dnsBlocked,
-              style: GoogleFonts.orbitron(
-                fontSize: 10,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.w800,
                 color: statusColor,
               ),

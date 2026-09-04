@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/theme/app_theme.dart';
@@ -55,14 +56,12 @@ class StatBrick extends StatelessWidget {
         children: [
           Text(
             label.toUpperCase(),
-            style: GoogleFonts.orbitron(
+            style: context.type.label.copyWith(
               color:
                   isLight
                       ? AppColors.ink.withValues(alpha: 0.6)
                       : onSurface.withValues(alpha: 0.5),
-              fontSize: 9,
               fontWeight: FontWeight.bold,
-              letterSpacing: 1.2,
             ),
           ),
           const SizedBox(height: 6),
@@ -123,10 +122,8 @@ class InfoBanner extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: color,
-                    fontSize: 11,
-                    letterSpacing: 1.1,
                     fontWeight: FontWeight.w700,
                   ),
                 ),

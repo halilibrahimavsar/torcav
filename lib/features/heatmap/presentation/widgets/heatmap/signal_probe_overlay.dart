@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
@@ -121,10 +122,9 @@ class SignalProbeOverlay extends StatelessWidget {
                                 if (apName.isNotEmpty)
                                   Text(
                                     apName.toUpperCase(),
-                                    style: GoogleFonts.outfit(
+                                    style: context.type.caption.copyWith(
                                       color: theme.colorScheme.onSurface
                                           .withValues(alpha: 0.5),
-                                      fontSize: 11,
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -236,10 +236,8 @@ class ProbeDetailRow extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-            fontSize: 9,
-            letterSpacing: 1.1,
           ),
         ),
         const SizedBox(width: 8),

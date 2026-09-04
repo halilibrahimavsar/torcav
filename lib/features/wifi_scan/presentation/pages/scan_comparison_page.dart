@@ -6,6 +6,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/wifi_observation.dart';
 import '../../domain/services/scan_comparison_service.dart';
 import '../../domain/services/scan_session_store.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class ScanComparisonPage extends StatelessWidget {
   const ScanComparisonPage({super.key});
@@ -197,8 +198,7 @@ class _NetworkRow extends StatelessWidget {
           ),
           Text(
             trailing,
-            style: GoogleFonts.orbitron(
-              fontSize: 11,
+            style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: accentColor,
             ),

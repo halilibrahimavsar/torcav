@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/l10n/app_localizations.dart';
@@ -129,9 +130,8 @@ class _TutorialStep extends StatelessWidget {
           child: Center(
             child: Text(
               number,
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: theme.colorScheme.primary,
-                fontSize: 11,
                 fontWeight: FontWeight.bold,
               ),
             ),

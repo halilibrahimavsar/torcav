@@ -3,6 +3,7 @@ import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Expandable info panel that explains "What is the spectrum optimization?",
 /// "What is it for?" and "How does it work?" — written for users who have
@@ -80,10 +81,8 @@ class AboutSpectrumPanel extends StatelessWidget {
               // ── Advanced topics ────────────────────────────────────
               Text(
                 l10n.advancedTopicsHeader.toUpperCase(),
-                style: GoogleFonts.orbitron(
-                  fontSize: 10,
+                style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
                   color: onSurface.withValues(alpha: 0.5),
                 ),
               ),
@@ -162,11 +161,9 @@ class _AdvancedTileState extends State<_AdvancedTile> {
                   Expanded(
                     child: Text(
                       widget.title,
-                      style: GoogleFonts.orbitron(
-                        fontSize: 10.5,
+                      style: context.type.label.copyWith(
                         fontWeight: FontWeight.bold,
                         color: widget.color.withValues(alpha: 0.9),
-                        letterSpacing: 0.8,
                       ),
                     ),
                   ),
@@ -225,11 +222,9 @@ class _Section extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               header,
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: color,
-                fontSize: 11,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1,
               ),
             ),
           ],

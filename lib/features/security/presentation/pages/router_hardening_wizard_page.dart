@@ -11,6 +11,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../data/stores/router_hardening_store.dart';
 import '../../domain/entities/hardening_check.dart';
 import '../extensions/hardening_extension.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Vendor-agnostic step-by-step wizard that walks the user through tightening
 /// their router configuration. Items persist per-BSSID, so progress carries
@@ -220,11 +221,9 @@ class _ProgressHeader extends StatelessWidget {
             children: [
               NeonText(
                 context.l10n.progressLabel,
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: accent,
-                  fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.6,
                 ),
                 glowColor: accent,
                 glowRadius: 5,
@@ -300,9 +299,8 @@ class _ProgressHeader extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       context.l10n.tapToCopy,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
-                        fontSize: 10,
                       ),
                     ),
                   ],
@@ -367,9 +365,8 @@ class _OpenAdminButton extends StatelessWidget {
                   enabled
                       ? context.l10n.hardeningOpenAdminDesc
                       : context.l10n.hardeningConnectWifiRequired,
-                  style: GoogleFonts.rajdhani(
+                  style: context.type.caption.copyWith(
                     color: accent.withValues(alpha: 0.8),
-                    fontSize: 11,
                   ),
                 ),
               ],
@@ -514,11 +511,9 @@ class _CheckTile extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 4),
                       child: Text(
                         context.l10n.hardeningCriticalBadge,
-                        style: GoogleFonts.orbitron(
+                        style: context.type.label.copyWith(
                           color: scheme.error,
-                          fontSize: 9,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1.2,
                         ),
                       ),
                     )
@@ -539,11 +534,9 @@ class _CheckTile extends StatelessWidget {
                   children: [
                     Text(
                       context.l10n.whyThisMattersLabel,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: scheme.onSurfaceVariant,
-                        fontSize: 9,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.4,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -567,11 +560,9 @@ class _CheckTile extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     context.l10n.hardeningStepsTitle,
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: accent,
-                      fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.4,
                     ),
                   ),
                 ],
@@ -589,11 +580,9 @@ class _CheckTile extends StatelessWidget {
                 const SizedBox(height: 14),
                 Text(
                   context.l10n.hardeningMenuHintsTitle,
-                  style: GoogleFonts.orbitron(
+                  style: context.type.label.copyWith(
                     color: scheme.onSurfaceVariant,
-                    fontSize: 9,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1.4,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -616,9 +605,8 @@ class _CheckTile extends StatelessWidget {
                         ),
                         child: Text(
                           hint,
-                          style: GoogleFonts.firaCode(
+                          style: context.type.data.copyWith(
                             color: scheme.primary,
-                            fontSize: 11,
                           ),
                         ),
                       ),
@@ -642,10 +630,8 @@ class _CheckTile extends StatelessWidget {
                     completed
                         ? context.l10n.markAsTodoLabel
                         : context.l10n.hardeningMarkDone,
-                    style: GoogleFonts.orbitron(
-                      fontSize: 11,
+                    style: context.type.label.copyWith(
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.4,
                     ),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -697,9 +683,8 @@ class _StepRow extends StatelessWidget {
             alignment: Alignment.center,
             child: Text(
               '$index',
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: accent,
-                fontSize: 10,
                 fontWeight: FontWeight.w900,
               ),
             ),

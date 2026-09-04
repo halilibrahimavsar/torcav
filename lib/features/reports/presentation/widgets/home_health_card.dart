@@ -9,6 +9,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/home_health_report.dart';
 import '../bloc/home_health_cubit.dart';
 import 'home_health_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// One page that rolls Wi-Fi, security, internet and LAN exposure into four
 /// dials plus the single thing worth doing about the worst one.
@@ -266,9 +267,8 @@ class _Dial extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.rajdhani(
+                style: context.type.caption.copyWith(
                   color: scheme.onSurfaceVariant,
-                  fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
               ),

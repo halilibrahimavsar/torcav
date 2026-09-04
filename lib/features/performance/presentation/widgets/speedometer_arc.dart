@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/speed_test_progress.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class SpeedometerArc extends StatefulWidget {
   final double download;
@@ -213,11 +214,9 @@ class _SpeedometerArcState extends State<SpeedometerArc>
         ),
         Text(
           'MBPS $centerLabel',
-          style: GoogleFonts.orbitron(
-            fontSize: 10,
+          style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: centerColor.withValues(alpha: 0.8),
-            letterSpacing: 2,
           ),
         ),
         if (!isDone) ...[
@@ -226,13 +225,11 @@ class _SpeedometerArcState extends State<SpeedometerArc>
           const SizedBox(height: 12),
           Text(
             context.l10n.tapToStop,
-            style: GoogleFonts.orbitron(
-              fontSize: 9,
+            style: context.type.label.copyWith(
               color:
                   isDark
                       ? Colors.white.withValues(alpha: 0.35)
                       : scheme.onSurfaceVariant,
-              letterSpacing: 2,
             ),
           ),
         ],
@@ -267,10 +264,8 @@ class _SpeedometerArcState extends State<SpeedometerArc>
       children: [
         Text(
           label,
-          style: GoogleFonts.orbitron(
-            fontSize: 8,
+          style: context.type.label.copyWith(
             color: color.withValues(alpha: 0.6),
-            letterSpacing: 1,
           ),
         ),
         Text(

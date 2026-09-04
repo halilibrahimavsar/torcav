@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class TopologyInfoSheet extends StatelessWidget {
   const TopologyInfoSheet({super.key});
@@ -240,9 +241,8 @@ class TopologyInfoSheet extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 label,
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: color,
-                  fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -251,11 +251,10 @@ class TopologyInfoSheet extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             desc,
-            style: GoogleFonts.rajdhani(
+            style: context.type.caption.copyWith(
               color: Theme.of(
                 context,
               ).colorScheme.onSurface.withValues(alpha: 0.5),
-              fontSize: 10,
             ),
           ),
         ],

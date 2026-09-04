@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -78,11 +79,9 @@ class HealthHeroCard extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               context.l10n.dashHeroTopAction.toUpperCase(),
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 8,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.5,
               ),
             ),
             const SizedBox(height: 8),
@@ -96,11 +95,9 @@ class HealthHeroCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 context.l10n.dashHeroOtherIssues.toUpperCase(),
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: scheme.onSurfaceVariant,
-                  fontSize: 8,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
                 ),
               ),
               const SizedBox(height: 6),

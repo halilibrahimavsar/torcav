@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../features/wifi_scan/domain/entities/channel_rating.dart';
 import 'spectrum_colors.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class ChannelSpectralChart extends StatelessWidget {
   final List<ChannelRating> ratings;
@@ -95,9 +95,8 @@ class ChannelSpectralChart extends StatelessWidget {
                         alignment: Alignment.topCenter,
                         child: Text(
                           label,
-                          style: GoogleFonts.rajdhani(
+                          style: context.type.caption.copyWith(
                             color: color,
-                            fontSize: 10,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -108,9 +107,8 @@ class ChannelSpectralChart extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 6.0),
                     child: Text(
                       label,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: color,
-                        fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -126,9 +124,8 @@ class ChannelSpectralChart extends StatelessWidget {
                 getTitlesWidget:
                     (value, _) => Text(
                       value.toInt().toString(),
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: onSurface.withValues(alpha: 0.45),
-                        fontSize: 10,
                       ),
                     ),
               ),

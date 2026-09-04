@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import '../bloc/security_bloc.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class ScanOverviewCard extends StatelessWidget {
   final SecurityScanSummary summary;
@@ -96,11 +97,9 @@ class _MiniStatChip extends StatelessWidget {
                 ),
                 child: Text(
                   label,
-                  style: GoogleFonts.rajdhani(
+                  style: context.type.caption.copyWith(
                     color: color.withValues(alpha: 0.8),
-                    fontSize: 10,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
                   ),
                 ),
               ),

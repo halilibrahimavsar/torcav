@@ -10,6 +10,7 @@ import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
 import 'package:torcav/features/heatmap/domain/services/survey_guidance_service.dart';
 import 'heatmap_compass.dart';
 import '../../../../core/extensions/context_extensions.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Renders signal-strength data as a 2D heatmap.
 part 'heatmap_canvas_painters.dart';

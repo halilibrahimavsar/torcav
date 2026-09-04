@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap_canvas.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap_compass.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// A compact, premium version of the heatmap map for AR HUD display.
 class MiniHeatmapMap extends StatefulWidget {
@@ -181,11 +181,9 @@ class _MiniHeatmapMapState extends State<MiniHeatmapMap>
                         const SizedBox(width: 5),
                         Text(
                           context.l10n.liveLabel,
-                          style: GoogleFonts.orbitron(
+                          style: context.type.label.copyWith(
                             color: theme.colorScheme.onSurface,
-                            fontSize: 7.5,
                             fontWeight: FontWeight.w800,
-                            letterSpacing: 1.0,
                           ),
                         ),
                       ],

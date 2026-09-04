@@ -8,6 +8,7 @@ import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import '../../../domain/services/survey_guidance_service.dart';
 import 'hud_models.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 /// Top-right status card showing survey stage, progress metrics, and feed status.
 class SurveyPilotCard extends StatelessWidget {
@@ -39,11 +40,9 @@ class SurveyPilotCard extends StatelessWidget {
                           .toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.orbitron(
+                      style: context.type.label.copyWith(
                         color: accent,
-                        fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        letterSpacing: 1.0,
                       ),
                     ),
                   ),
@@ -73,11 +72,9 @@ class SurveyPilotCard extends StatelessWidget {
                         context.l10n.surveyComplete,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.orbitron(
+                        style: context.type.label.copyWith(
                           color: accent.withValues(alpha: 0.7),
-                          fontSize: 9,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 1.2,
                         ),
                       ),
                     ),
@@ -183,9 +180,8 @@ class _MiniRing extends StatelessWidget {
             child: Center(
               child: Text(
                 '${(value.clamp(0, 1) * 100).round()}',
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: color,
-                  fontSize: 10,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -195,11 +191,9 @@ class _MiniRing extends StatelessWidget {
         const SizedBox(height: 3),
         Text(
           label,
-          style: GoogleFonts.outfit(
+          style: context.type.caption.copyWith(
             color: color.withValues(alpha: 0.85),
-            fontSize: 8,
             fontWeight: FontWeight.w700,
-            letterSpacing: 0.8,
           ),
         ),
       ],
@@ -271,9 +265,8 @@ class _FeedDot extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           label,
-          style: GoogleFonts.orbitron(
+          style: context.type.label.copyWith(
             color: color.withValues(alpha: 0.8),
-            fontSize: 7,
             fontWeight: FontWeight.w700,
           ),
         ),

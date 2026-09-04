@@ -17,6 +17,7 @@ import '../widgets/host_device_card.dart';
 import '../../../../core/theme/prominent_disclosure_dialog.dart';
 import 'package:torcav/features/network_scan/domain/repositories/lan_scan_history_repository.dart';
 import '../../../../core/errors/failure_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class NetworkScanPage extends StatelessWidget {
   /// The list view of the shared LAN discovery shell. A [NetworkScanBloc] must
@@ -97,15 +98,14 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(
                   context.l10n.cancelLabel,
-                  style: GoogleFonts.orbitron(fontSize: 10),
+                  style: context.type.label,
                 ),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: Text(
                   context.l10n.deleteAllLabel,
-                  style: GoogleFonts.orbitron(
-                    fontSize: 10,
+                  style: context.type.label.copyWith(
                     color: Theme.of(ctx).colorScheme.error,
                   ),
                 ),

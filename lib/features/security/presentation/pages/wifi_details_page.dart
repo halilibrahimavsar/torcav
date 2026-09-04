@@ -14,6 +14,7 @@ import '../../domain/entities/vulnerability.dart';
 import '../bloc/wifi_details_bloc.dart';
 import '../extensions/vulnerability_extensions.dart';
 import '../extensions/risk_factor_labels.dart';
+import 'package:torcav/core/theme/app_typography.dart';
 
 class WifiDetailsPage extends StatelessWidget {
   final WifiNetwork network;
@@ -282,8 +283,7 @@ class WifiDetailsPage extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         context.l10n.trustedBaselineBadge.toUpperCase(),
-                        style: GoogleFonts.orbitron(
-                          fontSize: 10,
+                        style: context.type.label.copyWith(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.tertiary,
                         ),
