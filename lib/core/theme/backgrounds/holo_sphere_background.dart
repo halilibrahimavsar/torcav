@@ -452,5 +452,13 @@ class _HoloSpherePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _HoloSpherePainter old) => true;
+  bool shouldRepaint(covariant _HoloSpherePainter old) =>
+      ambientProgressAdvanced(
+        old.progress,
+        progress,
+        const Duration(seconds: 30),
+      ) ||
+      old.velocity != velocity ||
+      old.accent != accent ||
+      old.isLight != isLight;
 }

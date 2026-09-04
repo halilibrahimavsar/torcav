@@ -267,5 +267,13 @@ class _SignalTopographyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SignalTopographyPainter old) => true;
+  bool shouldRepaint(covariant _SignalTopographyPainter old) =>
+      ambientProgressAdvanced(
+        old.progress,
+        progress,
+        const Duration(seconds: 32),
+      ) ||
+      old.velocity != velocity ||
+      old.accent != accent ||
+      old.isLight != isLight;
 }

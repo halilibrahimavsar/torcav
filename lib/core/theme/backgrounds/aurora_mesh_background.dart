@@ -503,5 +503,13 @@ class _AuroraMeshPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _AuroraMeshPainter old) => true;
+  bool shouldRepaint(covariant _AuroraMeshPainter old) =>
+      ambientProgressAdvanced(
+        old.progress,
+        progress,
+        const Duration(seconds: 20),
+      ) ||
+      old.velocity != velocity ||
+      old.accent != accent ||
+      old.isLight != isLight;
 }

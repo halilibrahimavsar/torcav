@@ -135,9 +135,8 @@ class _ShaderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _ShaderPainter oldDelegate) {
-    return oldDelegate.time != time ||
-        oldDelegate.velocity != velocity ||
-        oldDelegate.isLight != isLight;
-  }
+  bool shouldRepaint(covariant _ShaderPainter old) =>
+      ambientProgressAdvanced(old.time, time, const Duration(seconds: 60)) ||
+      old.velocity != velocity ||
+      old.isLight != isLight;
 }

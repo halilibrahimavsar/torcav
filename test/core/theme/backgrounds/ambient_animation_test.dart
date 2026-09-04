@@ -120,4 +120,86 @@ void main() {
           '— mix in AmbientAnimation and expose ambientController',
     );
   });
+
+  group('repaint throttling', () {
+    test('a step apart is worth redrawing, a fraction of one is not', () {
+      // 28-second loop at 10 fps = 280 steps; anything finer than 1/280 of
+      // the loop is invisible and the paint is skipped.
+      const loop = Duration(seconds: 28);
+      const step = 1 / 280;
+
+      expect(ambientProgressAdvanced(0, step, loop), isTrue);
+      expect(ambientProgressAdvanced(0, step / 4, loop), isFalse);
+      expect(ambientProgressAdvanced(0.5, 0.5 + step, loop), isTrue);
+    });
+
+    test('an unchanged value never repaints', () {
+      expect(
+        ambientProgressAdvanced(0.42, 0.42, const Duration(seconds: 20)),
+        isFalse,
+      );
+    });
+
+    test('the threshold is wall-clock time, not raw progress', () {
+      // Progress runs 0..1 over the loop, so the same delta means different
+      // amounts of time on different loops: 1/200 of a 10-second loop is
+      // 50 ms (below the 100 ms ambient frame, skip) while 1/200 of a
+      // 60-second loop is 300 ms (three frames' worth, draw).
+      const delta = 1 / 200;
+
+      expect(
+        ambientProgressAdvanced(0, delta, const Duration(seconds: 10)),
+        isFalse,
+      );
+      expect(
+        ambientProgressAdvanced(0, delta, const Duration(seconds: 60)),
+        isTrue,
+      );
+    });
+
+    test('one ambient frame of movement always draws, on any loop', () {
+      for (final seconds in [10, 20, 28, 60]) {
+        final loop = Duration(seconds: seconds);
+        final oneFrame = 1 / (seconds * kAmbientFramesPerSecond);
+        expect(
+          ambientProgressAdvanced(0, oneFrame, loop),
+          isTrue,
+          reason: 'a ${seconds}s loop must redraw once per ambient frame',
+        );
+      }
+    });
+
+    test('a zero-length loop falls back to plain inequality', () {
+      expect(ambientProgressAdvanced(0, 0.1, Duration.zero), isTrue);
+      expect(ambientProgressAdvanced(0.1, 0.1, Duration.zero), isFalse);
+    });
+
+    test('the ambient rate is well below the display rate', () {
+      // The whole point: a movement that takes half a minute does not need
+      // sixty frames a second.
+      expect(kAmbientFramesPerSecond, lessThan(30));
+      expect(kAmbientFramesPerSecond, greaterThan(0));
+    });
+
+    test('every ambient painter throttles rather than always repainting', () {
+      final offenders = <String>[];
+      for (final entity in Directory('lib/core/theme/backgrounds').listSync()) {
+        if (entity is! File || !entity.path.endsWith('_background.dart')) {
+          continue;
+        }
+        final source = entity.readAsStringSync();
+        if (!source.contains('CustomPainter')) continue;
+        if (!source.contains('ambientProgressAdvanced')) {
+          offenders.add(entity.path);
+        }
+      }
+      expect(
+        offenders,
+        isEmpty,
+        reason:
+            'these repaint on every frame — call ambientProgressAdvanced from '
+            'shouldRepaint with the loop duration',
+      );
+    });
+  });
 }

@@ -245,5 +245,13 @@ class _QuantumMeshPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _QuantumMeshPainter old) => true;
+  bool shouldRepaint(covariant _QuantumMeshPainter old) =>
+      ambientProgressAdvanced(
+        old.progress,
+        progress,
+        const Duration(seconds: 26),
+      ) ||
+      old.velocity != velocity ||
+      old.accent != accent ||
+      old.isLight != isLight;
 }

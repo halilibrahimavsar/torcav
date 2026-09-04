@@ -353,5 +353,13 @@ class _AegisShieldPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _AegisShieldPainter old) => true;
+  bool shouldRepaint(covariant _AegisShieldPainter old) =>
+      ambientProgressAdvanced(
+        old.progress,
+        progress,
+        const Duration(seconds: 28),
+      ) ||
+      old.velocity != velocity ||
+      old.accent != accent ||
+      old.isLight != isLight;
 }

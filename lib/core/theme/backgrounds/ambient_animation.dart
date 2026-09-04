@@ -37,3 +37,27 @@ mixin AmbientAnimation<T extends StatefulWidget> on State<T> {
     }
   }
 }
+
+/// How often an ambient background is actually redrawn, per second.
+///
+/// The loops run 10 to 60 seconds. Repainting them at the display's rate
+/// spends 60 frames a second on a movement that takes half a minute — the
+/// default background redraws 60 objects that often, behind every screen, for
+/// as long as the app is open. At this rate the motion is indistinguishable
+/// and five sixths of the painting never happens.
+const kAmbientFramesPerSecond = 10;
+
+/// Whether an ambient painter has moved far enough to be worth redrawing.
+///
+/// Call from `shouldRepaint`, passing the loop's own duration: a 28-second
+/// loop advances 1/280 of its progress between frames at
+/// [kAmbientFramesPerSecond], so anything finer than that is invisible.
+bool ambientProgressAdvanced(
+  double oldProgress,
+  double newProgress,
+  Duration loop,
+) {
+  final steps = (loop.inMilliseconds * kAmbientFramesPerSecond / 1000).round();
+  if (steps <= 0) return oldProgress != newProgress;
+  return (oldProgress * steps).floor() != (newProgress * steps).floor();
+}

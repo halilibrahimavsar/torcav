@@ -339,5 +339,13 @@ class _PremiumGridPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _PremiumGridPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _PremiumGridPainter old) =>
+      ambientProgressAdvanced(
+        old.progress,
+        progress,
+        const Duration(seconds: 10),
+      ) ||
+      old.velocity != velocity ||
+      old.color != color ||
+      old.isLight != isLight;
 }
