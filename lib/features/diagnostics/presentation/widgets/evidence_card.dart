@@ -9,6 +9,7 @@ import '../../domain/entities/category_explanation.dart';
 import '../../domain/entities/diagnosis_evidence.dart';
 import '../../domain/entities/diagnostic_action.dart';
 import '../../domain/entities/root_cause_category.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class EvidenceCard extends StatefulWidget {
   const EvidenceCard({super.key, required this.evidence, this.explanation});
@@ -250,7 +251,7 @@ class _SeverityBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _color(severity);
+    final color = context.semantic.of(_tone(severity));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -268,10 +269,10 @@ class _SeverityBadge extends StatelessWidget {
     );
   }
 
-  Color _color(double s) {
-    if (s >= 0.7) return Colors.redAccent;
-    if (s >= 0.4) return Colors.orangeAccent;
-    return Colors.greenAccent;
+  SemanticTone _tone(double s) {
+    if (s >= 0.7) return SemanticTone.critical;
+    if (s >= 0.4) return SemanticTone.warning;
+    return SemanticTone.good;
   }
 }
 
@@ -482,16 +483,18 @@ class _ImprovementBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.greenAccent.withValues(alpha: 0.10),
+        color: context.semantic.good.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.greenAccent.withValues(alpha: 0.45)),
+        border: Border.all(
+          color: context.semantic.good.withValues(alpha: 0.45),
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
+          Icon(
             Icons.trending_up_rounded,
-            color: Colors.greenAccent,
+            color: context.semantic.good,
             size: 18,
           ),
           const SizedBox(width: 8),

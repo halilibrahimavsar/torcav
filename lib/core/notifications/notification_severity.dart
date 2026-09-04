@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:torcav/core/theme/app_theme.dart';
+
+import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Severity classifier for [AppNotifier] snackbars. Drives background color,
 /// default duration, and icon. Kept as an enum (not a class) so it can be used
@@ -8,14 +9,33 @@ import 'package:torcav/core/theme/app_theme.dart';
 enum NotificationSeverity { error, warning, success, info }
 
 extension NotificationSeverityX on NotificationSeverity {
-  Color backgroundColor() => switch (this) {
-    NotificationSeverity.error => AppColors.neonRed.withValues(alpha: 0.92),
-    NotificationSeverity.warning => AppColors.neonOrange.withValues(
-      alpha: 0.92,
-    ),
-    NotificationSeverity.success => AppColors.neonGreen.withValues(alpha: 0.92),
-    NotificationSeverity.info => AppColors.neonCyan.withValues(alpha: 0.92),
+  SemanticTone get tone => switch (this) {
+    NotificationSeverity.error => SemanticTone.critical,
+    NotificationSeverity.warning => SemanticTone.warning,
+    NotificationSeverity.success => SemanticTone.good,
+    NotificationSeverity.info => SemanticTone.info,
   };
+
+  Color backgroundColor(SemanticColors semantic) =>
+      semantic.of(tone).withValues(alpha: 0.94);
+
+  /// Whichever of black or white actually reads on [background].
+  ///
+  /// These snackbars are a *filled* surface, so the pairing that matters is
+  /// text against the fill — not fill against the page. White was hard-coded
+  /// on every one of them, which put it on the bright neon green and cyan at
+  /// 1.36:1 and 1.35:1.
+  ///
+  /// Measured rather than estimated: `ThemeData.estimateBrightnessForColor`
+  /// calls the critical tone a dark background and picks white, which lands
+  /// at 3.31:1 — under the bar. Comparing the two candidates directly cannot
+  /// be wrong, and costs two luminance calculations.
+  static Color foregroundOn(Color background) {
+    final luminance = background.computeLuminance();
+    final onWhite = 1.05 / (luminance + 0.05);
+    final onBlack = (luminance + 0.05) / 0.05;
+    return onBlack >= onWhite ? Colors.black : Colors.white;
+  }
 
   Duration defaultDuration() => switch (this) {
     NotificationSeverity.error => const Duration(seconds: 6),
@@ -31,10 +51,10 @@ extension NotificationSeverityX on NotificationSeverity {
     NotificationSeverity.info => Icons.info_outline,
   };
 
-  TextStyle textStyle() => GoogleFonts.rajdhani(
-    color: Colors.white,
-    fontWeight: FontWeight.w600,
-    fontSize: 13,
-    letterSpacing: 0.3,
-  );
+  TextStyle textStyle(Color foreground) =>
+      AppTypography.standard.bodySmall.copyWith(
+        color: foreground,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.3,
+      );
 }

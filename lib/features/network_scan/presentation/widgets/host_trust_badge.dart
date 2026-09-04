@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/host_trust_assessment.dart';
 import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Compact pill (green / amber / red) showing a host's trust verdict.
 ///
@@ -16,7 +17,7 @@ class HostTrustBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = _palette(assessment.level);
+    final palette = context.semantic.of(_tone(assessment.level));
     return InkWell(
       onTap: () => _showDetails(context),
       borderRadius: BorderRadius.circular(8),
@@ -54,10 +55,10 @@ class HostTrustBadge extends StatelessWidget {
     );
   }
 
-  Color _palette(HostTrustLevel l) => switch (l) {
-    HostTrustLevel.safe => Colors.greenAccent,
-    HostTrustLevel.caution => Colors.orangeAccent,
-    HostTrustLevel.risky => Colors.redAccent,
+  SemanticTone _tone(HostTrustLevel l) => switch (l) {
+    HostTrustLevel.safe => SemanticTone.good,
+    HostTrustLevel.caution => SemanticTone.warning,
+    HostTrustLevel.risky => SemanticTone.critical,
   };
 
   IconData _icon(HostTrustLevel l) => switch (l) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:torcav/core/logging/app_logger.dart';
 import 'package:torcav/core/notifications/notification_severity.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Merkezi in-app snackbar/toast servisi. Mevcut 22 ad-hoc
 /// `ScaffoldMessenger.of(context).showSnackBar(...)` çağrısının yerini alır;
@@ -73,10 +74,21 @@ class AppNotifier {
       return;
     }
 
+    // The snackbar has no BuildContext of its own; the messenger's is the
+    // one the app is actually painting with.
+    final context = messengerKey.currentContext;
+    final semantic =
+        context == null
+            ? SemanticColors.dark
+            : Theme.of(context).extension<SemanticColors>() ??
+                SemanticColors.dark;
+    final background = severity.backgroundColor(semantic);
+    final foreground = NotificationSeverityX.foregroundOn(background);
+
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        backgroundColor: severity.backgroundColor(),
+        backgroundColor: background,
         duration: duration ?? severity.defaultDuration(),
         action: action,
         behavior: SnackBarBehavior.floating,
@@ -85,9 +97,11 @@ class AppNotifier {
         content: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(severity.icon(), color: Colors.white, size: 18),
+            Icon(severity.icon(), color: foreground, size: 18),
             const SizedBox(width: 10),
-            Expanded(child: Text(message, style: severity.textStyle())),
+            Expanded(
+              child: Text(message, style: severity.textStyle(foreground)),
+            ),
           ],
         ),
       ),

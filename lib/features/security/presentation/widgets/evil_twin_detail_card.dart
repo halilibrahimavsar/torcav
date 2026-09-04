@@ -5,6 +5,7 @@ import 'package:torcav/core/extensions/context_extensions.dart';
 import '../../domain/entities/evil_twin_assessment.dart';
 import '../../domain/services/evil_twin_explainer.dart';
 import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Self-contained explainer card for an [EvilTwinAssessment].
 ///
@@ -26,7 +27,7 @@ class EvilTwinDetailCard extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final exp = explainer.explain(assessment);
-    final palette = _palette(exp.confidenceLabel);
+    final palette = context.semantic.of(_tone(exp.confidenceLabel));
 
     // Determine localized headline and phrase based on assessment
     String headline;
@@ -158,7 +159,7 @@ class EvilTwinDetailCard extends StatelessWidget {
             const SizedBox(height: 12),
             _BulletBlock(
               title: context.l10n.whatWeObservedTitle,
-              titleColor: Colors.orangeAccent,
+              titleColor: context.semantic.warning,
               icon: Icons.warning_amber_rounded,
               items:
                   assessment.suspicions
@@ -170,7 +171,7 @@ class EvilTwinDetailCard extends StatelessWidget {
             const SizedBox(height: 12),
             _BulletBlock(
               title: context.l10n.whatLookedLegitimateTitle,
-              titleColor: Colors.greenAccent,
+              titleColor: context.semantic.good,
               icon: Icons.verified_user_rounded,
               items:
                   assessment.mitigations
@@ -220,18 +221,20 @@ class EvilTwinDetailCard extends StatelessWidget {
     }
   }
 
-  Color _palette(String label) {
+  /// Five risk labels onto four tones: Medium and Low both read as "worth
+  /// knowing, not urgent", and drawing them in two near-identical ambers
+  /// ranked nothing while claiming to.
+  SemanticTone _tone(String label) {
     switch (label) {
       case 'High':
-        return Colors.redAccent;
+        return SemanticTone.critical;
       case 'Medium':
-        return Colors.orangeAccent;
       case 'Low':
-        return Colors.amberAccent;
+        return SemanticTone.warning;
       case 'Safe':
-        return Colors.greenAccent;
+        return SemanticTone.good;
       default:
-        return Colors.cyanAccent;
+        return SemanticTone.info;
     }
   }
 

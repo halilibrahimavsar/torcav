@@ -5,6 +5,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/stabilizer_recommendation.dart';
 import '../bloc/ping_stabilizer_cubit.dart';
 import '../bloc/ping_stabilizer_state.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class RecommendationBanner extends StatelessWidget {
   const RecommendationBanner({super.key});
@@ -18,9 +19,9 @@ class RecommendationBanner extends StatelessWidget {
           children:
               state.recommendations.map((r) {
                 final color = switch (r.severity) {
-                  RecommendationSeverity.info => Colors.blueAccent,
-                  RecommendationSeverity.warning => Colors.orangeAccent,
-                  RecommendationSeverity.critical => Colors.redAccent,
+                  RecommendationSeverity.info => context.semantic.info,
+                  RecommendationSeverity.warning => context.semantic.warning,
+                  RecommendationSeverity.critical => context.semantic.critical,
                 };
                 return Card(
                   color: color.withValues(alpha: 0.1),
