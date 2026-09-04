@@ -9,6 +9,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/port_scan_event.dart';
 import '../../domain/entities/service_fingerprint.dart';
 import '../../domain/usecases/port_scan_usecase.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 enum _PortScanState { idle, scanning, done }
 
@@ -599,16 +600,16 @@ class _ServiceChip extends StatelessWidget {
       return scheme.secondary;
     }
     if (port == 53) {
-      return Colors.cyanAccent;
+      return context.semantic.info;
     }
     if (port == 3306 || port == 5432 || port == 1433 || port == 27017) {
-      return Colors.orangeAccent;
+      return context.semantic.warning;
     }
     if (port == 3389 || port == 5900) {
       return scheme.error;
     }
     if (port == 6379) {
-      return Colors.redAccent;
+      return context.semantic.critical;
     }
     return scheme.outline;
   }

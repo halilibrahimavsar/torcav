@@ -17,6 +17,7 @@ import '../../../security/presentation/pages/security_center_page.dart';
 import '../../../settings/presentation/pages/settings_page.dart';
 import '../bloc/operations_status_cubit.dart';
 import 'profile_hub_page.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Operations hub — every command center grouped by the question it answers,
 /// so the user can find a feature by its purpose rather than scan a flat grid.
@@ -74,7 +75,7 @@ class _OperationsHubView extends StatelessWidget {
                       _alertStatus(l10n, status) ?? l10n.opsSecuritySubtitle,
                   highlighted: (status.unreadAlerts ?? 0) > 0,
                   icon: Icons.security_rounded,
-                  color: Colors.indigoAccent,
+                  color: context.semantic.category(2),
                   onTap: () => _push(context, const SecurityCenterPage()),
                   delay: nextDelay(),
                 ),
@@ -113,7 +114,7 @@ class _OperationsHubView extends StatelessWidget {
                   title: l10n.heatmapTooltip,
                   subtitle: l10n.opsHeatmapSubtitle,
                   icon: Icons.map_rounded,
-                  color: Colors.cyanAccent,
+                  color: context.semantic.category(0),
                   onTap: () => _push(context, const HeatmapPage()),
                   delay: nextDelay(),
                 ),

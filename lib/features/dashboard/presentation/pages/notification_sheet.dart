@@ -373,7 +373,7 @@ class NotificationTile extends StatelessWidget {
       case SecurityEventSeverity.critical:
         return context.semantic.critical;
       case SecurityEventSeverity.high:
-        return Colors.orangeAccent;
+        return context.semantic.warning;
       case SecurityEventSeverity.medium:
         return Theme.of(context).colorScheme.primary;
       case SecurityEventSeverity.low:
@@ -381,7 +381,7 @@ class NotificationTile extends StatelessWidget {
       case SecurityEventSeverity.info:
         return Theme.of(context).colorScheme.tertiary;
       case SecurityEventSeverity.warning:
-        return Colors.yellowAccent;
+        return context.semantic.category(3);
     }
   }
 

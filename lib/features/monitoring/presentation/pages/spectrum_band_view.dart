@@ -272,9 +272,9 @@ class _BandViewState extends State<_BandView> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              color: Colors.orangeAccent.withValues(alpha: 0.08),
+              color: context.semantic.warning.withValues(alpha: 0.08),
               border: Border.all(
-                color: Colors.orangeAccent.withValues(alpha: 0.35),
+                color: context.semantic.warning.withValues(alpha: 0.35),
               ),
             ),
             child: Text(
@@ -599,7 +599,9 @@ class _DeltaLine extends StatelessWidget {
         Icon(
           improved ? Icons.trending_up_rounded : Icons.trending_down_rounded,
           size: 14,
-          color: improved ? AppColors.neonGreen : Colors.redAccent,
+          color: context.semantic.of(
+            improved ? SemanticTone.good : SemanticTone.critical,
+          ),
         ),
         const SizedBox(width: 4),
         Flexible(
@@ -608,7 +610,9 @@ class _DeltaLine extends StatelessWidget {
             style: GoogleFonts.rajdhani(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: improved ? AppColors.neonGreen : Colors.redAccent,
+              color: context.semantic.of(
+                improved ? SemanticTone.good : SemanticTone.critical,
+              ),
             ),
           ),
         ),

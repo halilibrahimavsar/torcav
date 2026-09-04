@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/heatmap_bloc.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_page_models.dart';
 import 'package:torcav/core/theme/prominent_disclosure_dialog.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class NewSessionDialog extends StatefulWidget {
   const NewSessionDialog({super.key, required this.bloc, required this.copy});
@@ -69,10 +69,7 @@ class _NewSessionDialogState extends State<NewSessionDialog> {
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           style: TextButton.styleFrom(
-            foregroundColor:
-                Theme.of(context).brightness == Brightness.light
-                    ? AppColors.inkRed
-                    : AppColors.neonRed,
+            foregroundColor: context.semantic.critical,
           ),
           child: Text(widget.copy.cancel),
         ),
@@ -115,19 +112,12 @@ class _NewSessionDialogState extends State<NewSessionDialog> {
             }
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor:
-                Theme.of(context).brightness == Brightness.light
-                    ? AppColors.inkBlue.withValues(alpha: 0.1)
-                    : AppColors.neonBlue.withValues(alpha: 0.1),
-            foregroundColor:
-                Theme.of(context).brightness == Brightness.light
-                    ? AppColors.inkBlue
-                    : AppColors.neonBlue,
+            backgroundColor: context.semantic
+                .category(5)
+                .withValues(alpha: 0.1),
+            foregroundColor: context.semantic.category(5),
             side: BorderSide(
-              color:
-                  Theme.of(context).brightness == Brightness.light
-                      ? AppColors.inkBlue.withValues(alpha: 0.4)
-                      : AppColors.neonBlue.withValues(alpha: 0.4),
+              color: context.semantic.category(5).withValues(alpha: 0.4),
             ),
           ),
           child: Text(widget.copy.startNow),

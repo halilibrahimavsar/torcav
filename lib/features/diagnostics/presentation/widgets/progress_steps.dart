@@ -7,6 +7,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../performance/domain/entities/speed_test_progress.dart';
 import '../../domain/entities/diagnostic_findings.dart';
 import '../../domain/repositories/diagnostics_repository.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Nominal wall-clock length of a full run: ~1.5 s latency + 10 s download +
 /// 10 s upload plus the cheap steps around them. Used only to show a "~N s
@@ -286,7 +287,7 @@ class _StepRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            _icon(theme),
+            _icon(theme, context.semantic),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -337,7 +338,7 @@ class _StepRow extends StatelessWidget {
     );
   }
 
-  Widget _icon(ThemeData theme) {
+  Widget _icon(ThemeData theme, SemanticColors semantic) {
     if (isSkipped) {
       return Icon(
         Icons.remove_circle_outline_rounded,
@@ -360,8 +361,7 @@ class _StepRow extends StatelessWidget {
           ? Icons.check_circle_rounded
           : Icons.radio_button_unchecked_rounded,
       size: 18,
-      color:
-          isComplete ? Colors.greenAccent : theme.colorScheme.onSurfaceVariant,
+      color: isComplete ? semantic.good : theme.colorScheme.onSurfaceVariant,
     );
   }
 }

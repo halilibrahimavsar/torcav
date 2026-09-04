@@ -165,7 +165,9 @@ class _DensityTrendChip extends StatelessWidget {
         volatile
             ? l10n.densityTrendVolatile(maxAbsDelta.toStringAsFixed(1))
             : l10n.densityTrendStable;
-    final color = volatile ? Colors.orangeAccent : AppColors.neonGreen;
+    final color = context.semantic.of(
+      volatile ? SemanticTone.warning : SemanticTone.good,
+    );
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -561,10 +563,10 @@ class _DfsBadge extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.orangeAccent.withValues(alpha: 0.15),
+            color: context.semantic.warning.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(4),
             border: Border.all(
-              color: Colors.orangeAccent.withValues(alpha: 0.5),
+              color: context.semantic.warning.withValues(alpha: 0.5),
             ),
           ),
           child: Row(
@@ -574,14 +576,14 @@ class _DfsBadge extends StatelessWidget {
                 l10n.dfsBadgeLabel,
                 style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: Colors.orangeAccent,
+                  color: context.semantic.warning,
                 ),
               ),
               const SizedBox(width: 3),
               Icon(
                 Icons.info_outline_rounded,
                 size: 10,
-                color: Colors.orangeAccent.withValues(alpha: 0.85),
+                color: context.semantic.warning.withValues(alpha: 0.85),
               ),
             ],
           ),
@@ -600,7 +602,7 @@ class _DfsBadge extends StatelessWidget {
           (_) => GlassmorphicContainer(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-            borderColor: Colors.orangeAccent,
+            borderColor: context.semantic.warning,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -610,7 +612,7 @@ class _DfsBadge extends StatelessWidget {
                     width: 40,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: Colors.orangeAccent.withValues(alpha: 0.4),
+                      color: context.semantic.warning.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -618,9 +620,9 @@ class _DfsBadge extends StatelessWidget {
                 const SizedBox(height: 20),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.radar_rounded,
-                      color: Colors.orangeAccent,
+                      color: context.semantic.warning,
                       size: 22,
                     ),
                     const SizedBox(width: 10),
@@ -630,7 +632,7 @@ class _DfsBadge extends StatelessWidget {
                         style: GoogleFonts.orbitron(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Colors.orangeAccent,
+                          color: context.semantic.warning,
                           letterSpacing: 1,
                         ),
                       ),

@@ -32,6 +32,7 @@ import 'package:torcav/features/heatmap/presentation/widgets/heatmap/survey_conc
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap_canvas.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 import '../../domain/services/heatmap_placement_service.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class HeatmapPage extends StatefulWidget {
   const HeatmapPage({super.key});
@@ -207,10 +208,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
                                   ? l10n.discardAction
                                   : l10n.exitAction,
                               style: GoogleFonts.orbitron(
-                                color:
-                                    isLight
-                                        ? AppColors.inkRed
-                                        : AppColors.neonRed,
+                                color: context.semantic.critical,
                                 fontSize: 12,
                               ),
                             ),
@@ -247,10 +245,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
                           NeonText(
                             copy.pageTitle,
                             style: GoogleFonts.orbitron(
-                              color:
-                                  isLight
-                                      ? AppColors.inkCyan
-                                      : AppColors.neonCyan,
+                              color: context.semantic.info,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 1.6,

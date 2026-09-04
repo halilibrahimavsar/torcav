@@ -17,6 +17,7 @@ import '../widgets/security_audit_section.dart';
 import '../widgets/security_alerts.dart';
 import '../widgets/security_header.dart';
 import '../widgets/security_timeline_view.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class SecurityCenterPage extends StatelessWidget {
   const SecurityCenterPage({super.key});
@@ -288,16 +289,16 @@ class _SecurityCenterView extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.gpp_bad_rounded,
                     size: 64,
-                    color: Colors.redAccent,
+                    color: context.semantic.critical,
                   ),
                   const SizedBox(height: 16),
                   Text(
                     l10n.securityAssessmentFailed,
                     style: GoogleFonts.orbitron(
-                      color: Colors.redAccent,
+                      color: context.semantic.critical,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

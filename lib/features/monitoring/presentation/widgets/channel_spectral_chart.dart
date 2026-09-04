@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../../features/wifi_scan/domain/entities/channel_rating.dart';
 import 'spectrum_colors.dart';
 import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class ChannelSpectralChart extends StatelessWidget {
   final List<ChannelRating> ratings;
@@ -152,7 +153,9 @@ class ChannelSpectralChart extends StatelessWidget {
                   barRods: [
                     BarChartRodData(
                       toY: rating.rating,
-                      color: ratingScoreColor(rating.rating, accentColor),
+                      color: context.semantic.of(
+                        ratingScoreTone(rating.rating),
+                      ),
                       width: barWidth,
                       borderRadius: const BorderRadius.vertical(
                         top: Radius.circular(4),

@@ -37,9 +37,8 @@ class _ChannelTileState extends State<_ChannelTile> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final onSurface = Theme.of(context).colorScheme.onSurface;
-    final primary = Theme.of(context).colorScheme.primary;
     final rating = widget.rating;
-    final color = ratingScoreColor(rating.rating, primary);
+    final color = context.semantic.of(ratingScoreTone(rating.rating));
     final fraction = (rating.rating / 10).clamp(0.0, 1.0);
     final hasNetworks = widget.networksOnChannel.isNotEmpty;
 
@@ -125,21 +124,19 @@ class _ChannelTileState extends State<_ChannelTile> {
                                       vertical: 2,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.redAccent.withValues(
-                                        alpha: 0.12,
-                                      ),
+                                      color: context.semantic.critical
+                                          .withValues(alpha: 0.12),
                                       borderRadius: BorderRadius.circular(4),
                                       border: Border.all(
-                                        color: Colors.redAccent.withValues(
-                                          alpha: 0.5,
-                                        ),
+                                        color: context.semantic.critical
+                                            .withValues(alpha: 0.5),
                                       ),
                                     ),
                                     child: Text(
                                       l10n.channelIllegalBadge,
                                       style: context.type.label.copyWith(
                                         fontWeight: FontWeight.bold,
-                                        color: Colors.redAccent,
+                                        color: context.semantic.critical,
                                       ),
                                     ),
                                   ),
@@ -308,7 +305,7 @@ class _NetworkRow extends StatelessWidget {
               Icon(
                 Icons.wifi_rounded,
                 size: 13,
-                color: _signalColor(network.signalStrength),
+                color: context.semantic.of(_signalTone(network.signalStrength)),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -343,7 +340,9 @@ class _NetworkRow extends StatelessWidget {
                 '${network.signalStrength} dBm',
                 style: context.type.data.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: _signalColor(network.signalStrength),
+                  color: context.semantic.of(
+                    _signalTone(network.signalStrength),
+                  ),
                 ),
               ),
             ],
@@ -372,10 +371,10 @@ class _NetworkRow extends StatelessWidget {
     );
   }
 
-  Color _signalColor(int dbm) {
-    if (dbm >= -55) return AppColors.neonGreen;
-    if (dbm >= -75) return Colors.orangeAccent;
-    return Colors.redAccent;
+  SemanticTone _signalTone(int dbm) {
+    if (dbm >= -55) return SemanticTone.good;
+    if (dbm >= -75) return SemanticTone.warning;
+    return SemanticTone.critical;
   }
 
   String _securityLabel(BuildContext context, SecurityType s) {

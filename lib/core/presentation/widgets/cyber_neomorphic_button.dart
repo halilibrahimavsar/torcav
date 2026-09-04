@@ -95,14 +95,14 @@ class _CyberNeomorphicButtonState extends State<CyberNeomorphicButton>
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Neomorphic shadow palette constants
     final double baseHighlightAlpha = isDark ? 0.05 : 0.8; // Subtler highlights
     final double baseShadowAlpha = isDark ? 0.7 : 0.45; // Balanced depth
 
-    final Color highlightColor =
-        isDark ? AppColors.neonCyan : AppColors.softWhite;
+    final Color highlightColor = isDark ? scheme.primary : AppColors.softWhite;
     final Color shadowColor = isDark ? Colors.black : const Color(0xFFC0CCE0);
 
     return GestureDetector(

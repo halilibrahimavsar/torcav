@@ -14,6 +14,7 @@ import '../widgets/recommendation_banner.dart';
 import '../widgets/stabilizer_explainer.dart';
 import '../widgets/stabilizer_toggle_card.dart';
 import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class PingStabilizerPage extends StatelessWidget {
   const PingStabilizerPage({super.key});
@@ -70,16 +71,16 @@ class _PingStabilizerView extends StatelessWidget {
                   ),
                 if (state.notificationsBlocked)
                   NeonCard(
-                    glowColor: Colors.orangeAccent,
+                    glowColor: context.semantic.warning,
                     padding: const EdgeInsets.all(14),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.notifications_off_rounded,
-                              color: Colors.orangeAccent,
+                              color: context.semantic.warning,
                             ),
                             const SizedBox(width: 8),
                             Expanded(

@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_page_models.dart';
 import 'placement_advice_card.dart';
 import '../../../domain/entities/placement_suggestion.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class SurveyConclusionOverlay extends StatelessWidget {
   const SurveyConclusionOverlay({
@@ -199,9 +199,7 @@ class SurveyConclusionOverlay extends StatelessWidget {
                         value: summary.weakZoneCount.toString(),
                         color:
                             summary.weakZoneCount > 0
-                                ? (isLight
-                                    ? AppColors.inkRed
-                                    : AppColors.neonRed)
+                                ? (context.semantic.critical)
                                 : null,
                       ),
                     ),

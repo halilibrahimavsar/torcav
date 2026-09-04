@@ -16,6 +16,7 @@ import '../../../../core/di/injection.dart';
 import '../../domain/entities/network_topology.dart';
 import '../../../network_scan/presentation/widgets/port_scan_panel.dart';
 import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Route-level wrapper that owns the [TopologyBloc] lifetime.
 ///
@@ -962,7 +963,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
               child: _NodeActionButton(
                 label: l10n.hostnameLookupAction,
                 icon: Icons.badge_rounded,
-                color: Colors.blueAccent,
+                color: context.semantic.category(5),
                 isLoading: isLookingUp,
                 onTap: () {
                   context.read<TopologyBloc>().add(
@@ -976,7 +977,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
               child: _NodeActionButton(
                 label: l10n.osDetectAction,
                 icon: Icons.computer_rounded,
-                color: Colors.tealAccent,
+                color: context.semantic.info,
                 isLoading:
                     blocState is TopologyLoaded &&
                     blocState.detectingOsNodeId == node.id &&
@@ -1044,8 +1045,8 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                       color:
                           node.latencyMs != null
                               ? (node.latencyMs! < 50
-                                  ? Colors.greenAccent
-                                  : Colors.orangeAccent)
+                                  ? context.semantic.good
+                                  : context.semantic.warning)
                               : Theme.of(
                                 context,
                               ).colorScheme.onSurface.withValues(alpha: 0.3),
@@ -1072,7 +1073,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                     Text(
                       hostname,
                       style: GoogleFonts.shareTechMono(
-                        color: Colors.blueAccent,
+                        color: context.semantic.category(5),
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                       ),
@@ -1101,13 +1102,13 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
               padding: const EdgeInsets.all(8),
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.tealAccent.withValues(alpha: 0.05),
+                color: context.semantic.info.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 context.translateOsHint(osHint),
                 style: GoogleFonts.shareTechMono(
-                  color: Colors.tealAccent.withValues(alpha: 0.9),
+                  color: context.semantic.info.withValues(alpha: 0.9),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/heatmap_bloc.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_page_models.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 class SessionPickerSheet extends StatelessWidget {
   const SessionPickerSheet({
@@ -90,10 +90,7 @@ class SessionPickerSheet extends StatelessWidget {
                   trailing: IconButton(
                     icon: Icon(
                       Icons.delete_outline_rounded,
-                      color:
-                          Theme.of(context).brightness == Brightness.light
-                              ? AppColors.inkRed
-                              : AppColors.neonRed,
+                      color: context.semantic.critical,
                     ),
                     tooltip: copy.deleteSurveyTooltip,
                     onPressed: () => bloc.deleteSession(session.id),

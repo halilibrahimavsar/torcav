@@ -2,20 +2,21 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 
 /// A dynamic, animated "Security Core" that represents the real-time
 /// security state with rotation, pulse, and glow effects.
 class SecurityCore extends StatefulWidget {
-  final Color statusColor;
+  final Color? statusColor;
   final String label;
   final String subLabel;
   final bool isLoading;
 
   const SecurityCore({
     super.key,
-    this.statusColor = AppColors.neonCyan,
+    // Null means "use the theme's primary" — a fixed neon default was
+    // unreadable on the light theme for any caller that did not pass one.
+    this.statusColor,
     required this.label,
     required this.subLabel,
     this.isLoading = false,
@@ -53,6 +54,7 @@ class _SecurityCoreState extends State<SecurityCore>
 
   @override
   Widget build(BuildContext context) {
+    final status = widget.statusColor ?? Theme.of(context).colorScheme.primary;
     return SizedBox(
       width: 280,
       height: 280,
@@ -70,7 +72,7 @@ class _SecurityCoreState extends State<SecurityCore>
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: widget.statusColor.withValues(
+                        color: status.withValues(
                           alpha: 0.1 * (1 - _pulseController.value),
                         ),
                         blurRadius: 40,
@@ -90,7 +92,7 @@ class _SecurityCoreState extends State<SecurityCore>
                   painter: _CorePainter(
                     rotation: _rotationController.value,
                     pulse: _pulseController.value,
-                    color: widget.statusColor,
+                    color: status,
                   ),
                 ),
           ),
@@ -100,7 +102,7 @@ class _SecurityCoreState extends State<SecurityCore>
             borderRadius: BorderRadius.circular(100),
             padding: EdgeInsets.zero,
             blurSigma: 15,
-            borderColor: widget.statusColor.withValues(alpha: 0.3),
+            borderColor: status.withValues(alpha: 0.3),
             backgroundColor: Theme.of(
               context,
             ).colorScheme.surfaceContainerHigh.withValues(alpha: 0.4),
@@ -110,10 +112,7 @@ class _SecurityCoreState extends State<SecurityCore>
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
-                  colors: [
-                    widget.statusColor.withValues(alpha: 0.15),
-                    Colors.transparent,
-                  ],
+                  colors: [status.withValues(alpha: 0.15), Colors.transparent],
                 ),
               ),
               child: Column(
@@ -125,17 +124,17 @@ class _SecurityCoreState extends State<SecurityCore>
                       height: 24,
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation(widget.statusColor),
+                        valueColor: AlwaysStoppedAnimation(status),
                       ),
                     )
                   else
-                    PulsingDot(color: widget.statusColor),
+                    PulsingDot(color: status),
                   const SizedBox(height: 12),
                   Text(
                     widget.label.toUpperCase(),
                     textAlign: TextAlign.center,
                     style: context.type.label.copyWith(
-                      color: widget.statusColor,
+                      color: status,
                       fontWeight: FontWeight.bold,
                     ),
                   ),

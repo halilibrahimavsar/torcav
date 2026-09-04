@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../wifi_scan/domain/entities/wifi_band.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Shared color helpers for the Spectrum / Channel feature. Keeping these in
 /// one place means the rating bar chart, history line chart, hour-of-day
@@ -17,12 +18,12 @@ Color bandAccentColor(WifiBand band) => switch (band) {
   WifiBand.ghz6 => _band6Color,
 };
 
-/// Bar/line color for a channel rating score (0..10). Threshold-based: green
-/// for clear (>=8), orange for marginal (>=5), red below.
-Color ratingScoreColor(double rating, Color highColor) {
-  if (rating >= 8) return highColor;
-  if (rating >= 5) return Colors.orangeAccent;
-  return Colors.redAccent;
+/// Verdict for a channel rating score (0..10): clear (>=8), marginal (>=5),
+/// crowded below.
+SemanticTone ratingScoreTone(double rating) {
+  if (rating >= 8) return SemanticTone.good;
+  if (rating >= 5) return SemanticTone.warning;
+  return SemanticTone.critical;
 }
 
 /// Continuous heatmap color for a rating in [0..10]. The mid stop is theme

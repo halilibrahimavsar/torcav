@@ -28,6 +28,7 @@ import '../widgets/spectrum_overlap_chart.dart';
 import '../../../wifi_scan/domain/entities/wifi_band.dart';
 import '../../../../core/errors/failure_labels.dart';
 import 'package:torcav/core/theme/app_typography.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Operations Hub entry-point for the Spectrum / Channel Optimization tool.
 ///
