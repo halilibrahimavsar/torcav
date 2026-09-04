@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../../../app_shell/presentation/pages/tab_scroll_inset.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -386,7 +387,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
         context.read<WifiScanBloc>().add(const WifiScanRefreshed());
       },
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, TabScrollInset.of(context)),
         children: [
           // ── Signal Analysis Disclosure Banner ──
           Container(

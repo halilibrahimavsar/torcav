@@ -3387,7 +3387,7 @@ abstract class AppLocalizations {
   /// Operations description in tour.
   ///
   /// In en, this message translates to:
-  /// **'Security analysis, speed tests, reports'**
+  /// **'Security, speed, coverage, reports and settings'**
   String get onboardingTourOperationsDesc;
 
   /// Network context question.

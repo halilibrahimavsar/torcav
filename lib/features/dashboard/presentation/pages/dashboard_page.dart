@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../app_shell/presentation/pages/tab_scroll_inset.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -133,7 +134,12 @@ class DashboardPage extends StatelessWidget {
               onRefresh: () => context.read<DashboardCubit>().load(),
               child: ListView(
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  8,
+                  16,
+                  TabScrollInset.of(context),
+                ),
                 children: [
                   if (state is DashboardLoading || state is DashboardInitial)
                     const Center(child: CircularProgressIndicator())

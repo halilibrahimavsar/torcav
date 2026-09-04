@@ -2428,7 +2428,7 @@
     "@onboardingTourDashboardDesc": {
         "description": "Dashboard description in tour."
     },
-    "onboardingTourDiscoveryLabel": "Entdecken",
+    "onboardingTourDiscoveryLabel": "Entdeckung",
     "@onboardingTourDiscoveryLabel": {
         "description": "Discovery label in tour."
     },
@@ -2440,7 +2440,7 @@
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Sicherheitsanalyse, Speedtests, Berichte",
+    "onboardingTourOperationsDesc": "Sicherheit, Tempo, Abdeckung, Berichte und Einstellungen",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },

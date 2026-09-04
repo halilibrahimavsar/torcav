@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'tab_scroll_inset.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
@@ -56,7 +57,12 @@ class _OperationsHubView extends StatelessWidget {
             backgroundColor: scheme.surfaceContainerHigh,
             onRefresh: () => context.read<OperationsStatusCubit>().load(),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
+              padding: EdgeInsets.fromLTRB(
+                20,
+                16,
+                20,
+                TabScrollInset.of(context),
+              ),
               children: [
                 _GroupHeader(
                   label: l10n.opsGroupSecurity,

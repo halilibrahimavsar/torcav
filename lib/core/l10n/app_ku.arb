@@ -2440,7 +2440,7 @@
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Analîza ewlehiyê, testên leza, raporan",
+    "onboardingTourOperationsDesc": "Ewlehî, lez, berfirehî, rapor û sazkarî",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },

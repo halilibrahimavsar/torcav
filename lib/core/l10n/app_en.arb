@@ -2440,7 +2440,7 @@
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Security analysis, speed tests, reports",
+    "onboardingTourOperationsDesc": "Security, speed, coverage, reports and settings",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },

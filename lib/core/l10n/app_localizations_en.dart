@@ -1881,7 +1881,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Security analysis, speed tests, reports';
+      'Security, speed, coverage, reports and settings';
 
   @override
   String get onboardingContextTitle => 'WHERE WILL YOU USE TORCAV?';

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../../../app_shell/presentation/pages/tab_scroll_inset.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
@@ -167,7 +168,12 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
         builder: (context, state) {
           // Scan control + profile live in the shared LAN discovery bar above.
           return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              16,
+              20,
+              TabScrollInset.of(context),
+            ),
             children: [
               if (Platform.isIOS)
                 _LanPlatformNotice(

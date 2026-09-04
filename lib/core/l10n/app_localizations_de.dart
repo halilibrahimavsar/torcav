@@ -1872,7 +1872,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Live-Überblick über Ihre Netzwerkgesundheit';
 
   @override
-  String get onboardingTourDiscoveryLabel => 'Entdecken';
+  String get onboardingTourDiscoveryLabel => 'Entdeckung';
 
   @override
   String get onboardingTourDiscoveryDesc =>
@@ -1883,7 +1883,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Sicherheitsanalyse, Speedtests, Berichte';
+      'Sicherheit, Tempo, Abdeckung, Berichte und Einstellungen';
 
   @override
   String get onboardingContextTitle => 'WO WERDEN SIE TORCAV NUTZEN?';

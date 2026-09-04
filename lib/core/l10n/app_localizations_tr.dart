@@ -1858,7 +1858,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingTourTitle => 'ÜÇ SEKME';
 
   @override
-  String get onboardingTourDashboardLabel => 'Panel';
+  String get onboardingTourDashboardLabel => 'Kontrol Paneli';
 
   @override
   String get onboardingTourDashboardDesc => 'Ağ durumunuzun canlı özeti';
@@ -1871,11 +1871,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Wi-Fi ağlarını ve LAN cihazlarını tara';
 
   @override
-  String get onboardingTourOperationsLabel => 'İşlemler';
+  String get onboardingTourOperationsLabel => 'Operasyonlar';
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Güvenlik analizi, hız testleri, raporlar';
+      'Güvenlik, hız, kapsama, raporlar ve ayarlar';
 
   @override
   String get onboardingContextTitle => 'TORCAV\'I NEREDE KULLANACAKSINIZ?';

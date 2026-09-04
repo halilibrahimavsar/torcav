@@ -1876,7 +1876,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Analîza ewlehiyê, testên leza, raporan';
+      'Ewlehî, lez, berfirehî, rapor û sazkarî';
 
   @override
   String get onboardingContextTitle => 'HÛN Ê LI KU DERÊ TORCAVÊ BIKAR TÎNIN?';

@@ -2420,7 +2420,7 @@
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
-    "onboardingTourDashboardLabel": "Panel",
+    "onboardingTourDashboardLabel": "Kontrol Paneli",
     "@onboardingTourDashboardLabel": {
         "description": "Dashboard label in tour."
     },
@@ -2436,11 +2436,11 @@
     "@onboardingTourDiscoveryDesc": {
         "description": "Discovery description in tour."
     },
-    "onboardingTourOperationsLabel": "İşlemler",
+    "onboardingTourOperationsLabel": "Operasyonlar",
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Güvenlik analizi, hız testleri, raporlar",
+    "onboardingTourOperationsDesc": "Güvenlik, hız, kapsama, raporlar ve ayarlar",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
