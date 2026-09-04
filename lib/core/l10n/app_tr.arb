@@ -4,10 +4,6 @@
     "@appName": {
         "description": "The name of the application."
     },
-    "subscriptionPremium": "Premium",
-    "@subscriptionPremium": {
-        "description": "Premium subscription label."
-    },
     "deviceTypeRouterGateway": "Yönlendirici / Ağ Geçidi",
     "@deviceTypeRouterGateway": {
         "description": "Device or OS label for deviceTypeRouterGateway"
@@ -2607,28 +2603,6 @@
     "eventTypeDnsHijacking": "DNS HIJACKING",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
-    },
-    "agentId": "AGENT-01",
-    "@agentId": {
-        "description": "Default agent ID."
-    },
-    "cyberneticId": "SİBERNETİK_KİMLİK: {id}",
-    "@cyberneticId": {
-        "description": "Cybernetic ID label.",
-        "placeholders": {
-            "id": {
-                "type": "String"
-            }
-        }
-    },
-    "subscriptionLabel": "Abonelik: {type}",
-    "@subscriptionLabel": {
-        "description": "Subscription status label.",
-        "placeholders": {
-            "type": {
-                "type": "String"
-            }
-        }
     },
     "deepScanSuppressed": "Derin tarama bastırıldı — {context} bir ağa bağlısınız. Geçersiz kılmak için Ayarlar'dan güvenlik korumasını kapatın.",
     "@deepScanSuppressed": {
@@ -6863,6 +6837,18 @@
     },
     "opsGroupCoverage": "KAPSAMA",
     "opsGroupReports": "RAPORLAR",
+    "opsGroupApp": "UYGULAMA",
+    "@opsGroupApp": {
+        "description": "Operations group holding the app-level destinations (profile, settings)."
+    },
+    "opsProfileSubtitle": "Cihaz, ağ ve izin durumu",
+    "@opsProfileSubtitle": {
+        "description": "Operations row subtitle for the profile hub."
+    },
+    "opsSettingsSubtitle": "Tema, saklama süresi ve gizlilik",
+    "@opsSettingsSubtitle": {
+        "description": "Operations row subtitle for settings."
+    },
     "opsSpeedSubtitle": "Hız testi ve yavaş internet teşhisi",
     "opsSecuritySubtitle": "Tehditler, şifreleme ve derin denetim",
     "opsHeatmapSubtitle": "Kapsamı haritalayın, ölü bölgeleri bulun",

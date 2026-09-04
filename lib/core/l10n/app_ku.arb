@@ -4,10 +4,6 @@
     "@appName": {
         "description": "The name of the application."
     },
-    "subscriptionPremium": "Premium",
-    "@subscriptionPremium": {
-        "description": "Premium subscription label."
-    },
     "deviceTypeRouterGateway": "Router / Dergeh",
     "@deviceTypeRouterGateway": {
         "description": "Device or OS label for deviceTypeRouterGateway"
@@ -2607,28 +2603,6 @@
     "eventTypeDnsHijacking": "REVANDINA DNS",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
-    },
-    "agentId": "AGENT-01",
-    "@agentId": {
-        "description": "Default agent ID."
-    },
-    "cyberneticId": "SÎBERNETÎK_ID: {id}",
-    "@cyberneticId": {
-        "description": "Cybernetic ID label.",
-        "placeholders": {
-            "id": {
-                "type": "String"
-            }
-        }
-    },
-    "subscriptionLabel": "Bendewarî: {type}",
-    "@subscriptionLabel": {
-        "description": "Subscription status label.",
-        "placeholders": {
-            "type": {
-                "type": "String"
-            }
-        }
     },
     "deepScanSuppressed": "Tarandina kûr hat rawestandin — hûn bi torek {context} ve girêdayî ne. Ji bo derbaskirinê parastina ewlehiyê di Mîhengan de bigirin.",
     "@deepScanSuppressed": {
@@ -6863,6 +6837,18 @@
     },
     "opsGroupCoverage": "BERFIREHÎ",
     "opsGroupReports": "RAPOR",
+    "opsGroupApp": "SEPAN",
+    "@opsGroupApp": {
+        "description": "Operations group holding the app-level destinations (profile, settings)."
+    },
+    "opsProfileSubtitle": "Rewşa cîhaz, tor û destûran",
+    "@opsProfileSubtitle": {
+        "description": "Operations row subtitle for the profile hub."
+    },
+    "opsSettingsSubtitle": "Tema, dema hilgirtinê û nihênî",
+    "@opsSettingsSubtitle": {
+        "description": "Operations row subtitle for settings."
+    },
     "opsSpeedSubtitle": "Testa lezê û teşhîsa înterneta hêdî",
     "opsSecuritySubtitle": "Tehdîd, şîfrekirin û vekolîna kûr",
     "opsHeatmapSubtitle": "Berfirehiyê nexşe bike, deverên mirî bibîne",

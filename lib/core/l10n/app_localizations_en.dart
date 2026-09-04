@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'TORCAV';
 
   @override
-  String get subscriptionPremium => 'Premium';
-
-  @override
   String get deviceTypeRouterGateway => 'Router/Gateway';
 
   @override
@@ -2014,19 +2011,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeDnsHijacking => 'DNS HIJACKING';
-
-  @override
-  String get agentId => 'AGENT-01';
-
-  @override
-  String cyberneticId(String id) {
-    return 'CYBERNETIC_ID: $id';
-  }
-
-  @override
-  String subscriptionLabel(String type) {
-    return 'Sub: $type';
-  }
 
   @override
   String deepScanSuppressed(String context) {
@@ -5308,6 +5292,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get opsGroupReports => 'REPORTS';
+
+  @override
+  String get opsGroupApp => 'APP';
+
+  @override
+  String get opsProfileSubtitle => 'Device, network and permission state';
+
+  @override
+  String get opsSettingsSubtitle => 'Theme, retention and privacy';
 
   @override
   String get opsSpeedSubtitle => 'Speed test & slow-internet diagnosis';

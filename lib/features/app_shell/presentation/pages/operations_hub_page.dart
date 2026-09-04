@@ -13,7 +13,9 @@ import '../../../performance/presentation/pages/speed_hub_page.dart';
 import '../../../ping_stabilizer/presentation/pages/ping_stabilizer_page.dart';
 import '../../../reports/presentation/pages/reports_page.dart';
 import '../../../security/presentation/pages/security_center_page.dart';
+import '../../../settings/presentation/pages/settings_page.dart';
 import '../bloc/operations_status_cubit.dart';
+import 'profile_hub_page.dart';
 
 /// Operations hub — every command center grouped by the question it answers,
 /// so the user can find a feature by its purpose rather than scan a flat grid.
@@ -120,6 +122,30 @@ class _OperationsHubView extends StatelessWidget {
                   icon: Icons.analytics_outlined,
                   color: scheme.outline,
                   onTap: () => _push(context, const ReportsPage()),
+                  delay: nextDelay(),
+                ),
+
+                // Folded in from the side drawer: the app used to be reachable
+                // through four navigation surfaces, three of which led to the
+                // same handful of places.
+                _GroupHeader(
+                  label: l10n.opsGroupApp,
+                  color: scheme.onSurfaceVariant,
+                ),
+                _OperationRow(
+                  title: l10n.profileTitle,
+                  subtitle: l10n.opsProfileSubtitle,
+                  icon: Icons.badge_outlined,
+                  color: scheme.secondary,
+                  onTap: () => _push(context, const ProfileHubPage()),
+                  delay: nextDelay(),
+                ),
+                _OperationRow(
+                  title: l10n.settingsTitle,
+                  subtitle: l10n.opsSettingsSubtitle,
+                  icon: Icons.settings_outlined,
+                  color: scheme.onSurfaceVariant,
+                  onTap: () => _push(context, const SettingsPage()),
                   delay: nextDelay(),
                 ),
               ],

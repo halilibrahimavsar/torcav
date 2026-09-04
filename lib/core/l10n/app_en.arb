@@ -4,10 +4,6 @@
     "@appName": {
         "description": "The name of the application."
     },
-    "subscriptionPremium": "Premium",
-    "@subscriptionPremium": {
-        "description": "Premium subscription label."
-    },
     "deviceTypeRouterGateway": "Router/Gateway",
     "@deviceTypeRouterGateway": {
         "description": "Device or OS label for deviceTypeRouterGateway"
@@ -2607,28 +2603,6 @@
     "eventTypeDnsHijacking": "DNS HIJACKING",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
-    },
-    "agentId": "AGENT-01",
-    "@agentId": {
-        "description": "Default agent ID."
-    },
-    "cyberneticId": "CYBERNETIC_ID: {id}",
-    "@cyberneticId": {
-        "description": "Cybernetic ID label.",
-        "placeholders": {
-            "id": {
-                "type": "String"
-            }
-        }
-    },
-    "subscriptionLabel": "Sub: {type}",
-    "@subscriptionLabel": {
-        "description": "Subscription status label.",
-        "placeholders": {
-            "type": {
-                "type": "String"
-            }
-        }
     },
     "deepScanSuppressed": "Deep scan suppressed — connected to a {context} network. Disable the safety guard in Settings to override.",
     "@deepScanSuppressed": {
@@ -6863,6 +6837,18 @@
     },
     "opsGroupCoverage": "COVERAGE",
     "opsGroupReports": "REPORTS",
+    "opsGroupApp": "APP",
+    "@opsGroupApp": {
+        "description": "Operations group holding the app-level destinations (profile, settings)."
+    },
+    "opsProfileSubtitle": "Device, network and permission state",
+    "@opsProfileSubtitle": {
+        "description": "Operations row subtitle for the profile hub."
+    },
+    "opsSettingsSubtitle": "Theme, retention and privacy",
+    "@opsSettingsSubtitle": {
+        "description": "Operations row subtitle for settings."
+    },
     "opsSpeedSubtitle": "Speed test & slow-internet diagnosis",
     "opsSecuritySubtitle": "Threats, encryption & deep audit",
     "opsHeatmapSubtitle": "Map coverage, find dead zones",

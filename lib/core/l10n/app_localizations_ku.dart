@@ -12,9 +12,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get appName => 'TORCAV';
 
   @override
-  String get subscriptionPremium => 'Premium';
-
-  @override
   String get deviceTypeRouterGateway => 'Router / Dergeh';
 
   @override
@@ -2011,19 +2008,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get eventTypeDnsHijacking => 'REVANDINA DNS';
-
-  @override
-  String get agentId => 'AGENT-01';
-
-  @override
-  String cyberneticId(String id) {
-    return 'SÎBERNETÎK_ID: $id';
-  }
-
-  @override
-  String subscriptionLabel(String type) {
-    return 'Bendewarî: $type';
-  }
 
   @override
   String deepScanSuppressed(String context) {
@@ -5316,6 +5300,15 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get opsGroupReports => 'RAPOR';
+
+  @override
+  String get opsGroupApp => 'SEPAN';
+
+  @override
+  String get opsProfileSubtitle => 'Rewşa cîhaz, tor û destûran';
+
+  @override
+  String get opsSettingsSubtitle => 'Tema, dema hilgirtinê û nihênî';
 
   @override
   String get opsSpeedSubtitle => 'Testa lezê û teşhîsa înterneta hêdî';

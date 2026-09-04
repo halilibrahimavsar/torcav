@@ -36,9 +36,8 @@ import 'notification_sheet.dart';
 /// notifications) and animates value transitions.
 class DashboardPage extends StatelessWidget {
   final void Function(String destination) onNavigate;
-  final VoidCallback? onOpenDrawer;
 
-  const DashboardPage({super.key, required this.onNavigate, this.onOpenDrawer});
+  const DashboardPage({super.key, required this.onNavigate});
 
   @override
   Widget build(BuildContext context) {
@@ -67,26 +66,6 @@ class DashboardPage extends StatelessWidget {
             backgroundColor: Colors.transparent,
             appBar: AppBar(
               centerTitle: true,
-              leading: Builder(
-                builder:
-                    (context) => IconButton(
-                      tooltip: l10n.openMenuTooltip,
-                      icon: Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: scheme.primary.withValues(alpha: 0.3),
-                          ),
-                        ),
-                        child: const Icon(Icons.menu_rounded, size: 18),
-                      ),
-                      onPressed:
-                          onOpenDrawer ??
-                          () => Scaffold.of(context).openDrawer(),
-                    ),
-              ),
               title: NeonText(
                 l10n.appTitle,
                 style: GoogleFonts.orbitron(

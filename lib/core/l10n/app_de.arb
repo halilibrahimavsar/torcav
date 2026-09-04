@@ -4,10 +4,6 @@
     "@appName": {
         "description": "The name of the application."
     },
-    "subscriptionPremium": "Premium",
-    "@subscriptionPremium": {
-        "description": "Premium subscription label."
-    },
     "deviceTypeRouterGateway": "Router/Gateway",
     "@deviceTypeRouterGateway": {
         "description": "Device or OS label for deviceTypeRouterGateway"
@@ -2607,28 +2603,6 @@
     "eventTypeDnsHijacking": "DNS-HIJACKING",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
-    },
-    "agentId": "AGENT-01",
-    "@agentId": {
-        "description": "Default agent ID."
-    },
-    "cyberneticId": "KYBERNETISCHE_ID: {id}",
-    "@cyberneticId": {
-        "description": "Cybernetic ID label.",
-        "placeholders": {
-            "id": {
-                "type": "String"
-            }
-        }
-    },
-    "subscriptionLabel": "Abo: {type}",
-    "@subscriptionLabel": {
-        "description": "Subscription status label.",
-        "placeholders": {
-            "type": {
-                "type": "String"
-            }
-        }
     },
     "deepScanSuppressed": "Deep Scan unterdrückt — verbunden mit einem Netzwerk vom Typ „{context}“. Zum Überschreiben die Schutzsperre in den Einstellungen deaktivieren.",
     "@deepScanSuppressed": {
@@ -6863,6 +6837,18 @@
     },
     "opsGroupCoverage": "ABDECKUNG",
     "opsGroupReports": "BERICHTE",
+    "opsGroupApp": "APP",
+    "@opsGroupApp": {
+        "description": "Operations group holding the app-level destinations (profile, settings)."
+    },
+    "opsProfileSubtitle": "Geräte-, Netzwerk- und Berechtigungsstatus",
+    "@opsProfileSubtitle": {
+        "description": "Operations row subtitle for the profile hub."
+    },
+    "opsSettingsSubtitle": "Design, Aufbewahrung und Datenschutz",
+    "@opsSettingsSubtitle": {
+        "description": "Operations row subtitle for settings."
+    },
     "opsSpeedSubtitle": "Geschwindigkeitstest & Diagnose bei langsamem Internet",
     "opsSecuritySubtitle": "Bedrohungen, Verschlüsselung & Tiefenprüfung",
     "opsHeatmapSubtitle": "Abdeckung kartieren, Funklöcher finden",

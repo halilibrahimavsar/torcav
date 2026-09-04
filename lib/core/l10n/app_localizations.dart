@@ -108,12 +108,6 @@ abstract class AppLocalizations {
   /// **'TORCAV'**
   String get appName;
 
-  /// Premium subscription label.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium'**
-  String get subscriptionPremium;
-
   /// Device or OS label for deviceTypeRouterGateway
   ///
   /// In en, this message translates to:
@@ -3635,24 +3629,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DNS HIJACKING'**
   String get eventTypeDnsHijacking;
-
-  /// Default agent ID.
-  ///
-  /// In en, this message translates to:
-  /// **'AGENT-01'**
-  String get agentId;
-
-  /// Cybernetic ID label.
-  ///
-  /// In en, this message translates to:
-  /// **'CYBERNETIC_ID: {id}'**
-  String cyberneticId(String id);
-
-  /// Subscription status label.
-  ///
-  /// In en, this message translates to:
-  /// **'Sub: {type}'**
-  String subscriptionLabel(String type);
 
   /// Message shown when deep scan is skipped for safety.
   ///
@@ -9154,6 +9130,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'REPORTS'**
   String get opsGroupReports;
+
+  /// Operations group holding the app-level destinations (profile, settings).
+  ///
+  /// In en, this message translates to:
+  /// **'APP'**
+  String get opsGroupApp;
+
+  /// Operations row subtitle for the profile hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Device, network and permission state'**
+  String get opsProfileSubtitle;
+
+  /// Operations row subtitle for settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, retention and privacy'**
+  String get opsSettingsSubtitle;
 
   /// No description provided for @opsSpeedSubtitle.
   ///

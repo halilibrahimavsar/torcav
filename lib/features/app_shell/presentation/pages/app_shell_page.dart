@@ -20,7 +20,6 @@ import '../../../performance/presentation/pages/speed_hub_page.dart';
 import '../../../ping_stabilizer/presentation/pages/ping_stabilizer_page.dart';
 import '../../../heatmap/presentation/pages/heatmap_page.dart';
 import '../../../wifi_scan/presentation/pages/wifi_scan_page.dart';
-import '../widgets/cyber_drawer.dart';
 import 'operations_hub_page.dart';
 import 'profile_hub_page.dart';
 
@@ -39,7 +38,6 @@ class AppShellPage extends StatefulWidget {
 class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   final _index = RestorableInt(0);
   final PageController _pageController = PageController();
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   String get restorationId => 'app_shell';
@@ -87,18 +85,13 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      key: _scaffoldKey,
       restorationId: 'app_shell_scaffold',
       backgroundColor: Colors.transparent,
-      drawer: CyberDrawer(onNavigate: _navigateTo),
       body: PageView(
         controller: _pageController,
         physics: const NeverScrollableScrollPhysics(),
         children: [
-          DashboardPage(
-            onNavigate: _navigateTo,
-            onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
-          ),
+          DashboardPage(onNavigate: _navigateTo),
           const _DiscoveryTabPage(),
           const OperationsHubPage(),
         ],

@@ -35,14 +35,14 @@ void main() {
     await pumpAppWidget(
       tester,
       const OperationsHubPage(),
-      surfaceSize: const Size(600, 1400),
+      surfaceSize: const Size(600, 1800),
     );
     // Rows enter with StaggeredEntry delays up to ~340 ms.
-    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 800));
     return AppLocalizations.delegate.load(const Locale('en'));
   }
 
-  testWidgets('renders all four operation group headers', (tester) async {
+  testWidgets('renders every operation group header', (tester) async {
     final l10n = await pump(tester);
 
     // Some group labels collide with row titles (e.g. "SECURITY" is both the
@@ -51,6 +51,7 @@ void main() {
     expect(find.text(l10n.opsGroupSpeed), findsAtLeastNWidgets(1));
     expect(find.text(l10n.opsGroupCoverage), findsAtLeastNWidgets(1));
     expect(find.text(l10n.opsGroupReports), findsAtLeastNWidgets(1));
+    expect(find.text(l10n.opsGroupApp), findsAtLeastNWidgets(1));
   });
 
   testWidgets('renders one row per feature', (tester) async {
@@ -62,8 +63,11 @@ void main() {
     expect(find.byIcon(Icons.auto_graph_rounded), findsOneWidget);
     expect(find.byIcon(Icons.map_rounded), findsOneWidget);
     expect(find.byIcon(Icons.analytics_outlined), findsOneWidget);
+    // Profile and Settings moved here when the side drawer was removed.
+    expect(find.byIcon(Icons.badge_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     // Every row is a destination, so every row shows it leads somewhere.
-    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(6));
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(8));
   });
 
   testWidgets('falls back to the static subtitle while status is unknown', (
