@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_typography.dart';
 import 'tab_scroll_inset.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 
@@ -267,24 +267,19 @@ class _OperationRow extends StatelessWidget {
                       children: [
                         Text(
                           title,
-                          style: GoogleFonts.orbitron(
+                          style: context.type.section.copyWith(
                             color:
                                 Theme.of(context).brightness == Brightness.dark
                                     ? color.withValues(alpha: 0.95)
                                     : AppColors.textPrimaryLight,
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.6,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           subtitle,
-                          style: GoogleFonts.rajdhani(
+                          style: context.type.bodySmall.copyWith(
                             color:
                                 highlighted ? color : scheme.onSurfaceVariant,
-                            fontSize: 14,
-                            height: 1.25,
                             fontWeight:
                                 highlighted ? FontWeight.w700 : FontWeight.w600,
                           ),
