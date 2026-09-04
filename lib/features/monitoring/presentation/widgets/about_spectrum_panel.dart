@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 
 /// Expandable info panel that explains "What is the spectrum optimization?",
 /// "What is it for?" and "How does it work?" — written for users who have
@@ -13,7 +13,7 @@ class AboutSpectrumPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    const color = AppColors.neonPurple;
+    final color = Theme.of(context).colorScheme.secondary;
     final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Container(
@@ -42,11 +42,7 @@ class AboutSpectrumPanel extends StatelessWidget {
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             iconColor: color,
             collapsedIconColor: color.withValues(alpha: 0.7),
-            leading: const Icon(
-              Icons.info_outline_rounded,
-              color: color,
-              size: 22,
-            ),
+            leading: Icon(Icons.info_outline_rounded, color: color, size: 22),
             title: Text(
               l10n.aboutSpectrumTitle,
               style: GoogleFonts.orbitron(
@@ -69,7 +65,7 @@ class AboutSpectrumPanel extends StatelessWidget {
                 header: l10n.aboutSpectrumWhyHeader,
                 body: l10n.aboutSpectrumWhyBody,
                 icon: Icons.bolt_rounded,
-                color: AppColors.neonCyan,
+                color: context.semantic.category(0),
                 onSurface: onSurface,
               ),
               const SizedBox(height: 12),
@@ -77,7 +73,7 @@ class AboutSpectrumPanel extends StatelessWidget {
                 header: l10n.aboutSpectrumHowHeader,
                 body: l10n.aboutSpectrumHowBody,
                 icon: Icons.tune_rounded,
-                color: AppColors.neonGreen,
+                color: context.semantic.category(1),
                 onSurface: onSurface,
               ),
               const SizedBox(height: 16),
@@ -96,7 +92,7 @@ class AboutSpectrumPanel extends StatelessWidget {
                 icon: Icons.account_tree_rounded,
                 title: l10n.advancedMeshTitle,
                 body: l10n.advancedMeshBody,
-                color: AppColors.neonCyan,
+                color: context.semantic.category(0),
                 onSurface: onSurface,
               ),
               const SizedBox(height: 6),
@@ -104,7 +100,7 @@ class AboutSpectrumPanel extends StatelessWidget {
                 icon: Icons.swap_horiz_rounded,
                 title: l10n.advancedBandSteeringTitle,
                 body: l10n.advancedBandSteeringBody,
-                color: AppColors.neonPurple,
+                color: context.semantic.category(2),
                 onSurface: onSurface,
               ),
               const SizedBox(height: 6),
@@ -112,7 +108,7 @@ class AboutSpectrumPanel extends StatelessWidget {
                 icon: Icons.high_quality_rounded,
                 title: l10n.advancedWmmTitle,
                 body: l10n.advancedWmmBody,
-                color: AppColors.neonGreen,
+                color: context.semantic.category(1),
                 onSurface: onSurface,
               ),
             ],

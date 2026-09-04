@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/neon_widgets.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/task_label_helper.dart';
 import '../../../diagnostics/domain/entities/network_health_score.dart';
@@ -67,7 +67,7 @@ class GamificationTasksCard extends StatelessWidget {
         // decides how many tasks are worth showing. Slicing again meant
         // it computed five and two were silently discarded.
         ...tasks.map((task) {
-          final color = _severityColor(task.severity, scheme);
+          final color = _severityColor(task.severity, context.semantic);
           return Padding(
             padding: const EdgeInsets.only(bottom: 8.0),
             child: GestureDetector(
@@ -118,11 +118,11 @@ class GamificationTasksCard extends StatelessWidget {
                         NeonText(
                           '+${task.pointValue}',
                           style: GoogleFonts.orbitron(
-                            color: AppColors.neonCyan,
+                            color: Theme.of(context).colorScheme.primary,
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
                           ),
-                          glowColor: AppColors.neonCyan,
+                          glowColor: Theme.of(context).colorScheme.primary,
                         ),
                         Text(
                           l10n.ptsLabel,
@@ -144,16 +144,15 @@ class GamificationTasksCard extends StatelessWidget {
     );
   }
 
-  Color _severityColor(String severity, ColorScheme scheme) {
+  Color _severityColor(String severity, SemanticColors semantic) {
     switch (severity.toLowerCase()) {
       case 'critical':
-        return scheme.error;
+        return semantic.critical;
       case 'high':
-        return Colors.orange;
       case 'medium':
-        return const Color(0xFFFFB300);
+        return semantic.warning;
       default:
-        return AppColors.neonCyan;
+        return semantic.info;
     }
   }
 

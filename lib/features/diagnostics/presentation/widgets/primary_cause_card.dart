@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -15,7 +16,7 @@ class PrimaryCauseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = result.primaryCause;
-    final palette = category.accent;
+    final palette = category.accent(context.semantic);
     final theme = Theme.of(context);
     final headline = category.title(context.l10n);
     final detail = _detail(context, category);

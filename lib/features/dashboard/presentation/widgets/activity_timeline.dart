@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../security/domain/entities/security_event.dart';
 import '../../../wifi_scan/domain/entities/scan_snapshot.dart';
@@ -48,10 +48,10 @@ class _ActivityTimelineState extends State<ActivityTimeline> {
   List<_TimelineItem> _buildItems(AppLocalizations l10n) {
     final items = <_TimelineItem>[];
     for (final s in widget.snapshots.take(6)) {
-      items.add(_TimelineItem.scan(s, l10n));
+      items.add(_TimelineItem.scan(s, l10n, context.semantic));
     }
     for (final e in widget.events.take(8)) {
-      items.add(_TimelineItem.event(e, l10n));
+      items.add(_TimelineItem.event(e, l10n, context.semantic));
     }
     items.sort((a, b) => b.when.compareTo(a.when));
     return items.take(10).toList();
@@ -109,26 +109,37 @@ class _TimelineItem {
     required this.destination,
   });
 
-  factory _TimelineItem.scan(ScanSnapshot s, AppLocalizations l10n) {
+  factory _TimelineItem.scan(
+    ScanSnapshot s,
+    AppLocalizations l10n,
+    SemanticColors semantic,
+  ) {
     return _TimelineItem(
       when: s.timestamp,
       icon: Icons.radar_rounded,
-      accent: AppColors.neonCyan,
+      accent: semantic.info,
       headline: l10n.networksCount(s.networks.length),
       subline: l10n.scanVia(s.backendUsed),
       destination: 'wifi',
     );
   }
 
-  factory _TimelineItem.event(SecurityEvent e, AppLocalizations l10n) {
-    final color = switch (e.severity) {
-      SecurityEventSeverity.critical => AppColors.neonRed,
-      SecurityEventSeverity.high => AppColors.neonOrange,
-      SecurityEventSeverity.medium => const Color(0xFFFFB300),
-      SecurityEventSeverity.warning => const Color(0xFFFFB300),
-      SecurityEventSeverity.low => AppColors.neonCyan,
-      SecurityEventSeverity.info => AppColors.neonCyan,
-    };
+  factory _TimelineItem.event(
+    SecurityEvent e,
+    AppLocalizations l10n,
+    SemanticColors semantic,
+  ) {
+    // Six severities onto three verdicts: colour ranks urgency, the label
+    // carries the finer grade. Two adjacent levels drawn in near-identical
+    // hues rank nothing.
+    final color = semantic.of(switch (e.severity) {
+      SecurityEventSeverity.critical => SemanticTone.critical,
+      SecurityEventSeverity.high ||
+      SecurityEventSeverity.medium ||
+      SecurityEventSeverity.warning => SemanticTone.warning,
+      SecurityEventSeverity.low ||
+      SecurityEventSeverity.info => SemanticTone.info,
+    });
     return _TimelineItem(
       when: e.timestamp,
       icon: Icons.warning_amber_rounded,

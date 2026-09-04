@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_theme.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/wifi_network.dart';
 import '../../domain/entities/wifi_observation.dart';
@@ -23,12 +23,11 @@ class WifiNetworkCard extends StatelessWidget {
   });
 
   Color _getSignalColor(BuildContext context) {
-    if (network.avgSignalDbm > -55) return AppColors.neonGreen;
-    if (network.avgSignalDbm > -70) {
-      return Theme.of(context).colorScheme.primary;
-    }
-    if (network.avgSignalDbm > -85) return AppColors.neonOrange;
-    return AppColors.neonRed;
+    final semantic = context.semantic;
+    if (network.avgSignalDbm > -55) return semantic.good;
+    if (network.avgSignalDbm > -70) return semantic.info;
+    if (network.avgSignalDbm > -85) return semantic.warning;
+    return semantic.critical;
   }
 
   @override
@@ -129,9 +128,9 @@ class WifiNetworkCard extends StatelessWidget {
                             const SizedBox(width: 4),
                             Tooltip(
                               message: l10n.randomizedMacDetectedLabel,
-                              child: const Icon(
+                              child: Icon(
                                 Icons.privacy_tip_outlined,
-                                color: AppColors.neonOrange,
+                                color: context.semantic.warning,
                                 size: 14,
                               ),
                             ),
@@ -206,13 +205,13 @@ class WifiNetworkCard extends StatelessWidget {
                 _MiniTechTag(
                   label: l10n.frequencyLabel(network.frequency),
                   icon: Icons.waves_rounded,
-                  color: AppColors.neonPurple,
+                  color: context.semantic.category(2),
                 ),
                 if (network.wifiStandard != null)
                   _MiniTechTag(
                     label: context.translateWifiStandard(network.wifiStandard!),
                     icon: Icons.speed_rounded,
-                    color: AppColors.neonCyan,
+                    color: context.semantic.category(0),
                   ),
                 if (network.estimatedMaxThroughputMbps != null)
                   _MiniTechTag(
@@ -220,7 +219,7 @@ class WifiNetworkCard extends StatelessWidget {
                       network.estimatedMaxThroughputMbps!.round(),
                     ),
                     icon: Icons.bolt_rounded,
-                    color: AppColors.neonGreen,
+                    color: context.semantic.category(1),
                   ),
                 _MiniTechTag(
                   label: network.security.name.toUpperCase(),
@@ -229,12 +228,11 @@ class WifiNetworkCard extends StatelessWidget {
                     SecurityType.wep => Icons.lock_open_rounded,
                     _ => Icons.lock_rounded,
                   },
-                  color: switch (network.security) {
-                    SecurityType.wpa2 ||
-                    SecurityType.wpa3 => AppColors.neonGreen,
-                    SecurityType.wpa => Colors.amber,
-                    _ => AppColors.neonRed,
-                  },
+                  color: context.semantic.of(switch (network.security) {
+                    SecurityType.wpa2 || SecurityType.wpa3 => SemanticTone.good,
+                    SecurityType.wpa => SemanticTone.warning,
+                    _ => SemanticTone.critical,
+                  }),
                 ),
               ],
             ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/scan_snapshot.dart';
 import '../../domain/entities/wifi_network.dart';
@@ -71,7 +71,7 @@ class WifiBentoHeader extends StatelessWidget {
                                   value:
                                       '${snapshot.networks.where((n) => n.security != SecurityType.open).length}',
                                   icon: Icons.security_rounded,
-                                  color: AppColors.neonGreen,
+                                  color: context.semantic.category(1),
                                   subValue: context.l10n.openCount(
                                     snapshot.networks
                                         .where(
@@ -97,7 +97,7 @@ class WifiBentoHeader extends StatelessWidget {
                                           ? context.l10n.notAvailable
                                           : '${(snapshot.networks.map((n) => n.avgSignalDbm).reduce((a, b) => a + b) / snapshot.networks.length).round()}',
                                   icon: Icons.signal_wifi_4_bar_rounded,
-                                  color: AppColors.neonPurple,
+                                  color: context.semantic.category(2),
                                   subValue: context.l10n.dbmCaps,
                                 ),
                               ),
@@ -107,7 +107,7 @@ class WifiBentoHeader extends StatelessWidget {
                                   label: context.l10n.interfaceLabel,
                                   value: snapshot.interfaceName.toUpperCase(),
                                   icon: Icons.lan_rounded,
-                                  color: AppColors.neonOrange,
+                                  color: context.semantic.category(3),
                                 ),
                               ),
                             ],
@@ -175,8 +175,8 @@ class WifiBentoHeader extends StatelessWidget {
   Color _getBandColor(BuildContext context, WifiBand band) {
     return switch (band) {
       WifiBand.ghz24 => Theme.of(context).colorScheme.primary,
-      WifiBand.ghz5 => AppColors.neonPurple,
-      WifiBand.ghz6 => AppColors.neonGreen,
+      WifiBand.ghz5 => context.semantic.category(2),
+      WifiBand.ghz6 => context.semantic.category(1),
     };
   }
 }

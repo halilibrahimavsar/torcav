@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../wifi_scan/domain/entities/channel_rating.dart';
 import '../../../wifi_scan/domain/entities/wifi_band.dart';
@@ -35,17 +34,21 @@ class RouterGroupsCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: AppColors.neonPurple.withValues(alpha: 0.06),
-        border: Border.all(color: AppColors.neonPurple.withValues(alpha: 0.28)),
+        color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.06),
+        border: Border.all(
+          color: Theme.of(
+            context,
+          ).colorScheme.secondary.withValues(alpha: 0.28),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.router_outlined,
-                color: AppColors.neonPurple,
+                color: Theme.of(context).colorScheme.secondary,
                 size: 16,
               ),
               const SizedBox(width: 8),
@@ -55,7 +58,7 @@ class RouterGroupsCard extends StatelessWidget {
                   style: GoogleFonts.orbitron(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.neonPurple,
+                    color: Theme.of(context).colorScheme.secondary,
                     letterSpacing: 1,
                   ),
                 ),
@@ -63,7 +66,7 @@ class RouterGroupsCard extends StatelessWidget {
               InfoIconButton(
                 title: l10n.routerGroupsHeader,
                 body: l10n.routerGroupsInfoBody,
-                color: AppColors.neonPurple,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ],
           ),
@@ -105,10 +108,10 @@ class _GroupRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Icon(
+            Icon(
               Icons.wifi_tethering_rounded,
               size: 14,
-              color: AppColors.neonPurple,
+              color: Theme.of(context).colorScheme.secondary,
             ),
             const SizedBox(width: 6),
             Expanded(

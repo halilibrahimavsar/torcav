@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -22,7 +23,7 @@ class LastDiagnosisCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final accent = record.primaryCause.accent;
+    final accent = record.primaryCause.accent(context.semantic);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
