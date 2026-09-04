@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'semantic_colors.dart';
+
 // ── Glow Tiers ────────────────────────────────────────────────────────
 enum GlowTier { low, med, high }
 
@@ -164,6 +166,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       brightness: Brightness.dark,
+      extensions: const [SemanticColors.dark],
       scaffoldBackgroundColor: Colors.transparent,
       textTheme: _textTheme(scheme),
       fontFamily: GoogleFonts.outfit().fontFamily,
@@ -276,6 +279,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       brightness: Brightness.light,
+      extensions: const [SemanticColors.light],
       scaffoldBackgroundColor: Colors.transparent,
       textTheme: _textTheme(scheme),
       fontFamily: GoogleFonts.outfit().fontFamily,
