@@ -270,7 +270,7 @@ class _SpeedometerArcState extends State<SpeedometerArc>
         ),
         Text(
           value,
-          style: GoogleFonts.sourceCodePro(
+          style: GoogleFonts.shareTechMono(
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: color,

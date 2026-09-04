@@ -198,7 +198,7 @@ class _LanScanBar extends StatelessWidget {
                       child: TextField(
                         controller: controller,
                         enabled: !isScanning,
-                        style: GoogleFonts.sourceCodePro(
+                        style: GoogleFonts.shareTechMono(
                           color: scheme.onSurface,
                           fontSize: 13,
                         ),
@@ -460,7 +460,7 @@ class _Metric extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           value,
-          style: GoogleFonts.sourceCodePro(
+          style: GoogleFonts.shareTechMono(
             fontSize: 14,
             fontWeight: FontWeight.bold,
             color: color,

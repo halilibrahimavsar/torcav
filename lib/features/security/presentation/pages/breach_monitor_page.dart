@@ -219,7 +219,7 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
             autocorrect: false,
             enableSuggestions: false,
             onSubmitted: (_) => _runCheck(),
-            style: GoogleFonts.sourceCodePro(fontSize: 14),
+            style: GoogleFonts.shareTechMono(fontSize: 14),
             decoration: InputDecoration(
               labelText: l10n.breachInputLabel,
               prefixIcon: const Icon(Icons.password_rounded),
@@ -471,7 +471,7 @@ class _TransparencyReadout extends StatelessWidget {
                     ),
                     child: Text(
                       char,
-                      style: GoogleFonts.sourceCodePro(
+                      style: GoogleFonts.shareTechMono(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: scheme.primary,
@@ -482,7 +482,7 @@ class _TransparencyReadout extends StatelessWidget {
                 ],
                 Text(
                   '• • • • •',
-                  style: GoogleFonts.sourceCodePro(
+                  style: GoogleFonts.shareTechMono(
                     fontSize: 14,
                     color: scheme.onSurfaceVariant.withValues(alpha: 0.5),
                   ),

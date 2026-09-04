@@ -562,7 +562,7 @@ class _PortField extends StatelessWidget {
           child: TextField(
             controller: controller,
             keyboardType: TextInputType.number,
-            style: GoogleFonts.sourceCodePro(
+            style: GoogleFonts.shareTechMono(
               fontSize: 12,
               color: scheme.onSurface,
             ),

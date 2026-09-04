@@ -285,7 +285,7 @@ class _ProgressHeader extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       gateway!,
-                      style: GoogleFonts.firaCode(
+                      style: GoogleFonts.shareTechMono(
                         color: scheme.secondary,
                         fontSize: 13,
                       ),

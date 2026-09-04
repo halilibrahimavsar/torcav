@@ -220,7 +220,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                         children: [
                           Text(
                             widget.host.ip,
-                            style: GoogleFonts.sourceCodePro(
+                            style: GoogleFonts.shareTechMono(
                               color: scheme.primary.withValues(alpha: 0.8),
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

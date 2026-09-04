@@ -410,7 +410,7 @@ class _AdminAddressRow extends StatelessWidget {
           Expanded(
             child: SelectableText(
               address,
-              style: GoogleFonts.firaCode(
+              style: GoogleFonts.shareTechMono(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: color,
@@ -566,7 +566,7 @@ class _MenuPathRow extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             path,
-            style: GoogleFonts.firaCode(
+            style: GoogleFonts.shareTechMono(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: onSurface.withValues(alpha: 0.92),

@@ -767,7 +767,7 @@ class _DetailRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style:
                     spec.mono
-                        ? GoogleFonts.jetBrainsMono(
+                        ? GoogleFonts.shareTechMono(
                           color: scheme.onSurface,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,

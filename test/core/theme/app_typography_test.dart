@@ -134,4 +134,37 @@ void main() {
       );
     });
   });
+
+  group('the app speaks in a fixed set of faces', () {
+    test('no screen widget reaches for a face outside the set', () {
+      // Four monospace families were doing one job (shareTechMono,
+      // sourceCodePro, firaCode, jetBrainsMono). One is enough, and a fifth
+      // face arriving by copy-paste is how the set grew to seven.
+      const allowed = {'orbitron', 'rajdhani', 'outfit', 'shareTechMono'};
+      final used = <String, Set<String>>{};
+      final call = RegExp(r'GoogleFonts\.(\w+)\(');
+
+      for (final entity in Directory('lib').listSync(recursive: true)) {
+        if (entity is! File || !entity.path.endsWith('.dart')) continue;
+        // The PDF exporter embeds its own faces through PdfGoogleFonts.
+        if (entity.path.endsWith('report_export_repository_impl.dart')) {
+          continue;
+        }
+        for (final m in call.allMatches(entity.readAsStringSync())) {
+          final family = m.group(1)!;
+          if (!allowed.contains(family)) {
+            used.putIfAbsent(family, () => {}).add(entity.path);
+          }
+        }
+      }
+
+      expect(
+        used,
+        isEmpty,
+        reason:
+            'unexpected typefaces; the app uses ${allowed.join(", ")} — add '
+            'a role to AppTypography rather than a fifth family',
+      );
+    });
+  });
 }
