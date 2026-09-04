@@ -28,7 +28,6 @@ import '../bloc/dashboard_state.dart';
 import '../widgets/activity_timeline.dart';
 import '../widgets/health_hero_card.dart';
 import '../widgets/live_metrics_bento.dart';
-import '../widgets/radial_dashboard_core.dart';
 import '../widgets/gamification_tasks_card.dart';
 import 'notification_sheet.dart';
 
@@ -214,160 +213,102 @@ class DashboardPage extends StatelessWidget {
 
                     const SizedBox(height: 20),
 
-                    // ── Advanced metrics — pro depth behind one tap (P2) ──
+                    // ── Depth, in three sections the user opens on its
+                    //    own. One accordion used to hold all of this at
+                    //    once, so a single tap produced a wall. ──
                     StaggeredEntry(
                       delay: const Duration(milliseconds: 240),
-                      child: Theme(
-                        data: Theme.of(
-                          context,
-                        ).copyWith(dividerColor: Colors.transparent),
-                        child: ExpansionTile(
-                          tilePadding: EdgeInsets.zero,
-                          childrenPadding: EdgeInsets.zero,
-                          shape: const Border(),
-                          collapsedShape: const Border(),
-                          iconColor: scheme.tertiary,
-                          collapsedIconColor: scheme.onSurfaceVariant,
-                          title: NeonSectionHeader(
-                            label: l10n.dashAdvancedMetrics,
-                            color: scheme.tertiary,
-                            icon: Icons.insights_rounded,
+                      child: _DashboardSection(
+                        label: l10n.livePulse,
+                        icon: Icons.monitor_heart_rounded,
+                        color: scheme.primary,
+                        children: [
+                          LiveMetricsBento(
+                            signalQualityPct: state.signalQualityPct,
+                            rssiHistory: state.rssiHistory,
+                            scoreHistory: state.scoreHistory,
+                            channelRatings: state.channelRatings,
+                            newDeviceCount: state.newDeviceCount,
+                            recentEvents: state.recentEvents,
+                            lastDownloadMbps: state.lastSpeedTest?.downloadMbps,
+                            lastUploadMbps: state.lastSpeedTest?.uploadMbps,
+                            lastSpeedTestAt: state.lastSpeedTest?.recordedAt,
+                            onTapSignal: () => onNavigate('monitor/channels'),
+                            onTapScore:
+                                () =>
+                                    state.worstAssessment != null
+                                        ? _showScoreExplanation(
+                                          context,
+                                          state.worstAssessment!,
+                                        )
+                                        : onNavigate('security'),
+                            onTapChannels: () => onNavigate('monitor/channels'),
+                            onTapDevices: () => onNavigate('wifi'),
+                            onTapThreats: () => _showNotificationSheet(context),
+                            onTapSpeed: () => onNavigate('performance'),
                           ),
-                          children: [
-                            const SizedBox(height: 8),
+                          const SizedBox(height: 16),
+                          // IP and gateway have no other home on this screen;
+                          // the SSID does (the connection bar), so it is not
+                          // repeated here.
+                          _NetworkIdStrip(ip: state.ip, gateway: state.gateway),
+                        ],
+                      ),
+                    ),
 
-                            // ── Radial core with orbital gauges ──
-                            Center(
-                              child: RadialDashboardCore(
-                                statusColor: accentColor,
-                                label: statusLabel,
-                                subLabel: state.ssid,
-                                healthScore:
-                                    state.networkHealthScore?.totalScore ??
-                                    state.securityScore,
-                                signalQualityPct: state.signalQualityPct,
-                                threatCount: state.threatCount,
-                                deviceCount: state.networkCount,
-                                onTapHealth:
-                                    () =>
-                                        state.worstAssessment != null
-                                            ? _showScoreExplanation(
-                                              context,
-                                              state.worstAssessment!,
-                                            )
-                                            : onNavigate('security'),
-                                onTapSignal:
-                                    () => onNavigate('monitor/channels'),
-                                onTapThreats:
-                                    () => _showNotificationSheet(context),
-                                onTapDevices: () => onNavigate('wifi'),
-                                onTapCore:
-                                    () =>
-                                        _showConnectionDetails(context, state),
-                              ),
+                    StaggeredEntry(
+                      delay: const Duration(milliseconds: 280),
+                      child: _DashboardSection(
+                        label: l10n.dashSectionTools,
+                        icon: Icons.build_rounded,
+                        color: scheme.secondary,
+                        children: [
+                          if (state.networkHealthScore != null &&
+                              state
+                                  .networkHealthScore!
+                                  .recommendedTasks
+                                  .isNotEmpty) ...[
+                            GamificationTasksCard(
+                              tasks: state.networkHealthScore!.recommendedTasks,
+                              onTapTask: (task) {
+                                if (task.deepLinkRoute != null) {
+                                  onNavigate(task.deepLinkRoute!);
+                                }
+                              },
                             ),
-
                             const SizedBox(height: 16),
-
-                            // ── IP / Gateway compact strip ──
-                            _NetworkIdStrip(
-                              ssid: state.ssid,
-                              ip: state.ip,
-                              gateway: state.gateway,
-                            ),
-
-                            const SizedBox(height: 24),
-
-                            // ── Gamification Recommended Tasks ──
-                            if (state.networkHealthScore != null &&
-                                state
-                                    .networkHealthScore!
-                                    .recommendedTasks
-                                    .isNotEmpty) ...[
-                              GamificationTasksCard(
-                                tasks:
-                                    state.networkHealthScore!.recommendedTasks,
-                                onTapTask: (task) {
-                                  if (task.deepLinkRoute != null) {
-                                    onNavigate(task.deepLinkRoute!);
-                                  }
-                                },
-                              ),
-                              const SizedBox(height: 24),
-                            ],
-
-                            // ── Live Pulse: bento of mini metrics ──
-                            NeonSectionHeader(
-                              label: l10n.livePulse,
-                              color: scheme.primary,
-                              icon: Icons.monitor_heart_rounded,
-                            ),
-                            const SizedBox(height: 12),
-
-                            LiveMetricsBento(
-                              signalQualityPct: state.signalQualityPct,
-                              rssiHistory: state.rssiHistory,
-                              scoreHistory: state.scoreHistory,
-                              channelRatings: state.channelRatings,
-                              newDeviceCount: state.newDeviceCount,
-                              recentEvents: state.recentEvents,
-                              lastDownloadMbps:
-                                  state.lastSpeedTest?.downloadMbps,
-                              lastUploadMbps: state.lastSpeedTest?.uploadMbps,
-                              lastSpeedTestAt: state.lastSpeedTest?.recordedAt,
-                              onTapSignal: () => onNavigate('monitor/channels'),
-                              onTapScore:
-                                  () =>
-                                      state.worstAssessment != null
-                                          ? _showScoreExplanation(
-                                            context,
-                                            state.worstAssessment!,
-                                          )
-                                          : onNavigate('security'),
-                              onTapChannels:
-                                  () => onNavigate('monitor/channels'),
-                              onTapDevices: () => onNavigate('wifi'),
-                              onTapThreats:
-                                  () => _showNotificationSheet(context),
-                              onTapSpeed: () => onNavigate('performance'),
-                            ),
-
-                            const SizedBox(height: 20),
-
-                            // ── Ping Stabilizer quick-toggle ──
-                            BlocProvider<PingStabilizerCubit>.value(
-                              value: getIt<PingStabilizerCubit>()..bootstrap(),
-                              child: StabilizerToggleCard(
-                                onTap: () => onNavigate('ping_stabilizer'),
-                              ),
-                            ),
-
-                            const SizedBox(height: 28),
-
-                            // ── Activity Timeline ──
-                            NeonSectionHeader(
-                              label: l10n.networkLogs,
-                              color: scheme.tertiary,
-                              icon: Icons.timeline_rounded,
-                            ),
-                            const SizedBox(height: 12),
-
-                            ActivityTimeline(
-                              snapshots: state.recentSnapshots,
-                              events: state.recentEvents,
-                              onNavigate: onNavigate,
-                            ),
-
-                            if (state.bestChannel != null) ...[
-                              const SizedBox(height: 20),
-                              _ChannelRecommendationCard(
-                                best: state.bestChannel!,
-                                currentChannel: state.currentChannel,
-                                onTap: () => onNavigate('monitor/channels'),
-                              ),
-                            ],
                           ],
-                        ),
+                          BlocProvider<PingStabilizerCubit>.value(
+                            value: getIt<PingStabilizerCubit>()..bootstrap(),
+                            child: StabilizerToggleCard(
+                              onTap: () => onNavigate('ping_stabilizer'),
+                            ),
+                          ),
+                          if (state.bestChannel != null) ...[
+                            const SizedBox(height: 16),
+                            _ChannelRecommendationCard(
+                              best: state.bestChannel!,
+                              currentChannel: state.currentChannel,
+                              onTap: () => onNavigate('monitor/channels'),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+
+                    StaggeredEntry(
+                      delay: const Duration(milliseconds: 320),
+                      child: _DashboardSection(
+                        label: l10n.networkLogs,
+                        icon: Icons.timeline_rounded,
+                        color: scheme.tertiary,
+                        children: [
+                          ActivityTimeline(
+                            snapshots: state.recentSnapshots,
+                            events: state.recentEvents,
+                            onNavigate: onNavigate,
+                          ),
+                        ],
                       ),
                     ),
                   ] else if (state is DashboardFailure)
@@ -1059,18 +1000,52 @@ class _SignalRingPainter extends CustomPainter {
       old.fill != fill || old.scan != scan || old.color != color;
 }
 
-// ── Compact identity strip below the radial hero ─────────────────────
+/// One collapsible block of dashboard depth.
+///
+/// Three of these replace the single "advanced metrics" accordion that used
+/// to hold eight sections at once — opening it produced a wall of content
+/// rather than the thing the user came for.
+class _DashboardSection extends StatelessWidget {
+  const _DashboardSection({
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.children,
+  });
+
+  final String label;
+  final IconData icon;
+  final Color color;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Theme(
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(top: 8, bottom: 12),
+        shape: const Border(),
+        collapsedShape: const Border(),
+        iconColor: color,
+        collapsedIconColor: Theme.of(context).colorScheme.onSurfaceVariant,
+        title: NeonSectionHeader(label: label, color: color, icon: icon),
+        children: children,
+      ),
+    );
+  }
+}
+
+// ── Compact identity strip ───────────────────────────────────────────
+//
+// IP and gateway only: the SSID is the connection bar's, and repeating it
+// here was one of four places the same name appeared on this screen.
 
 class _NetworkIdStrip extends StatelessWidget {
-  final String ssid;
   final String ip;
   final String gateway;
 
-  const _NetworkIdStrip({
-    required this.ssid,
-    required this.ip,
-    required this.gateway,
-  });
+  const _NetworkIdStrip({required this.ip, required this.gateway});
 
   @override
   Widget build(BuildContext context) {
@@ -1081,19 +1056,6 @@ class _NetworkIdStrip extends StatelessWidget {
       borderColor: scheme.primary.withValues(alpha: 0.2),
       child: Row(
         children: [
-          Expanded(
-            child: _InlineId(
-              icon: Icons.wifi_rounded,
-              label: l10n.ssidLabel,
-              value: ssid,
-              color: scheme.primary,
-            ),
-          ),
-          Container(
-            width: 1,
-            height: 30,
-            color: scheme.onSurface.withValues(alpha: 0.08),
-          ),
           Expanded(
             child: _InlineId(
               icon: Icons.lan_outlined,

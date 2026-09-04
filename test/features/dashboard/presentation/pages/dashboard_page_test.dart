@@ -7,8 +7,8 @@ import 'package:torcav/features/dashboard/presentation/bloc/dashboard_cubit.dart
 import 'package:torcav/features/dashboard/presentation/bloc/dashboard_state.dart';
 import 'package:torcav/features/dashboard/presentation/pages/dashboard_page.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/activity_timeline.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/radial_dashboard_core.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_cubit.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_state.dart';
 import 'package:torcav/features/security/presentation/bloc/notification/notification_bloc.dart';
@@ -127,19 +127,24 @@ void main() {
       expect(find.byType(HealthHeroCard), findsOneWidget);
       expect(find.text('85'), findsWidgets);
       expect(find.text('NETWORK HEALTHY'), findsOneWidget);
-      // Pro depth is collapsed by default (P2 first-screen simplification).
-      expect(find.byType(RadialDashboardCore), findsNothing);
+      // Signal has one home — the connection bar — and it is readable without
+      // opening anything.
+      expect(find.textContaining('75'), findsWidgets);
+      // Pro depth is collapsed by default (P2 first-screen simplification),
+      // now behind three named sections rather than one catch-all accordion.
+      expect(find.byType(ExpansionTile), findsNWidgets(3));
       expect(find.byType(LiveMetricsBento), findsNothing);
+      expect(find.byType(ActivityTimeline), findsNothing);
 
-      await tester.tap(find.byType(ExpansionTile));
+      // Each section opens on its own: taking the first does not unfold the
+      // history below it.
+      await tester.tap(find.byType(ExpansionTile).first);
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pump(const Duration(milliseconds: 600));
 
       expect(tester.takeException(), isNull);
-      expect(find.byType(RadialDashboardCore), findsOneWidget);
       expect(find.byType(LiveMetricsBento), findsOneWidget);
-      // Signal quality label now visible inside the advanced section.
-      expect(find.text('75'), findsWidgets);
+      expect(find.byType(ActivityTimeline), findsNothing);
     },
   );
 }
