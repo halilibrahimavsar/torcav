@@ -6800,8 +6800,8 @@
     "speedHubCompareSection": "Tê dayîn vs tê stendin · Berawirdkirina Wi-Fi/mobîl",
     "speedModeQuickTest": "Testa Bilez",
     "speedModeDiagnose": "Teşhîs",
-    "opsGroupSecurity": "EWLEHÎ",
-    "opsGroupSpeed": "LEZ Û GIRÊDAN",
+    "opsGroupSecurity": "TORA MIN EWLE YE?",
+    "opsGroupSpeed": "LEZA MIN BES E?",
     "opsStatusAlerts": "{count} hişyariyên vekirî",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6831,8 +6831,8 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "BERFIREHÎ",
-    "opsGroupReports": "RAPOR",
+    "opsGroupCoverage": "BERFIREHIYA MIN ÇAWA YE?",
+    "opsGroupReports": "DELÎL LAZIM E",
     "opsGroupApp": "SEPAN",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."

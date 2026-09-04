@@ -6800,8 +6800,8 @@
     "speedHubCompareSection": "Paying vs getting · Wi-Fi/mobile comparison",
     "speedModeQuickTest": "Quick Test",
     "speedModeDiagnose": "Diagnose",
-    "opsGroupSecurity": "SECURITY",
-    "opsGroupSpeed": "SPEED & CONNECTION",
+    "opsGroupSecurity": "IS MY NETWORK SAFE?",
+    "opsGroupSpeed": "AM I GETTING THE SPEED?",
     "opsStatusAlerts": "{count} open alerts",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6831,8 +6831,8 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "COVERAGE",
-    "opsGroupReports": "REPORTS",
+    "opsGroupCoverage": "HOW'S MY COVERAGE?",
+    "opsGroupReports": "I NEED EVIDENCE",
     "opsGroupApp": "APP",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."

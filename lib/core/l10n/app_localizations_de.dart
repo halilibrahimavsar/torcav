@@ -5275,10 +5275,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get speedModeDiagnose => 'Diagnose';
 
   @override
-  String get opsGroupSecurity => 'SICHERHEIT';
+  String get opsGroupSecurity => 'IST MEIN NETZ SICHER?';
 
   @override
-  String get opsGroupSpeed => 'GESCHWINDIGKEIT & VERBINDUNG';
+  String get opsGroupSpeed => 'BEKOMME ICH DIE LEISTUNG?';
 
   @override
   String opsStatusAlerts(int count) {
@@ -5297,10 +5297,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get opsStatusNeverRun => 'Noch nicht ausgeführt';
 
   @override
-  String get opsGroupCoverage => 'ABDECKUNG';
+  String get opsGroupCoverage => 'WIE IST MEINE ABDECKUNG?';
 
   @override
-  String get opsGroupReports => 'BERICHTE';
+  String get opsGroupReports => 'ICH BRAUCHE BELEGE';
 
   @override
   String get opsGroupApp => 'APP';

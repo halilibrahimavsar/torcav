@@ -6800,8 +6800,8 @@
     "speedHubCompareSection": "Bezahlt vs. erhalten · WLAN/Mobil-Vergleich",
     "speedModeQuickTest": "Schnelltest",
     "speedModeDiagnose": "Diagnose",
-    "opsGroupSecurity": "SICHERHEIT",
-    "opsGroupSpeed": "GESCHWINDIGKEIT & VERBINDUNG",
+    "opsGroupSecurity": "IST MEIN NETZ SICHER?",
+    "opsGroupSpeed": "BEKOMME ICH DIE LEISTUNG?",
     "opsStatusAlerts": "{count} offene Warnungen",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6831,8 +6831,8 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "ABDECKUNG",
-    "opsGroupReports": "BERICHTE",
+    "opsGroupCoverage": "WIE IST MEINE ABDECKUNG?",
+    "opsGroupReports": "ICH BRAUCHE BELEGE",
     "opsGroupApp": "APP",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."

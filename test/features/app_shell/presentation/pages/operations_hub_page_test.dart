@@ -45,13 +45,43 @@ void main() {
   testWidgets('renders every operation group header', (tester) async {
     final l10n = await pump(tester);
 
-    // Some group labels collide with row titles (e.g. "SECURITY" is both the
-    // group header and the security row's name), so assert at least one each.
-    expect(find.text(l10n.opsGroupSecurity), findsAtLeastNWidgets(1));
-    expect(find.text(l10n.opsGroupSpeed), findsAtLeastNWidgets(1));
-    expect(find.text(l10n.opsGroupCoverage), findsAtLeastNWidgets(1));
-    expect(find.text(l10n.opsGroupReports), findsAtLeastNWidgets(1));
-    expect(find.text(l10n.opsGroupApp), findsAtLeastNWidgets(1));
+    for (final header in [
+      l10n.opsGroupSecurity,
+      l10n.opsGroupSpeed,
+      l10n.opsGroupCoverage,
+      l10n.opsGroupReports,
+      l10n.opsGroupApp,
+    ]) {
+      expect(find.text(header), findsOneWidget);
+    }
+  });
+
+  testWidgets('a group header never repeats its own row title', (tester) async {
+    // "SECURITY" used to be both the header and the name of the single row
+    // beneath it, and the same in Reports — a stutter the list layout made
+    // obvious. Headers now ask the question the group answers, which is the
+    // hub's stated organising idea.
+    final l10n = await pump(tester);
+
+    final headers = {
+      l10n.opsGroupSecurity,
+      l10n.opsGroupSpeed,
+      l10n.opsGroupCoverage,
+      l10n.opsGroupReports,
+      l10n.opsGroupApp,
+    };
+    final rowTitles = {
+      l10n.securityLabel,
+      l10n.speedHubTitle,
+      l10n.pingStabilizerTitle,
+      l10n.spectrumOptimizationCaps,
+      l10n.heatmapTooltip,
+      l10n.reportsTitle,
+      l10n.profileTitle,
+      l10n.settingsTitle,
+    };
+
+    expect(headers.intersection(rowTitles), isEmpty);
   });
 
   testWidgets('renders one row per feature', (tester) async {

@@ -9080,13 +9080,13 @@ abstract class AppLocalizations {
   /// No description provided for @opsGroupSecurity.
   ///
   /// In en, this message translates to:
-  /// **'SECURITY'**
+  /// **'IS MY NETWORK SAFE?'**
   String get opsGroupSecurity;
 
   /// No description provided for @opsGroupSpeed.
   ///
   /// In en, this message translates to:
-  /// **'SPEED & CONNECTION'**
+  /// **'AM I GETTING THE SPEED?'**
   String get opsGroupSpeed;
 
   /// Operations row status: number of unread security alerts.
@@ -9116,13 +9116,13 @@ abstract class AppLocalizations {
   /// No description provided for @opsGroupCoverage.
   ///
   /// In en, this message translates to:
-  /// **'COVERAGE'**
+  /// **'HOW\'S MY COVERAGE?'**
   String get opsGroupCoverage;
 
   /// No description provided for @opsGroupReports.
   ///
   /// In en, this message translates to:
-  /// **'REPORTS'**
+  /// **'I NEED EVIDENCE'**
   String get opsGroupReports;
 
   /// Operations group holding the app-level destinations (profile, settings).

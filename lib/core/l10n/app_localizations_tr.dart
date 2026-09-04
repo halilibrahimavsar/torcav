@@ -5275,10 +5275,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get speedModeDiagnose => 'Teşhis';
 
   @override
-  String get opsGroupSecurity => 'GÜVENLİK';
+  String get opsGroupSecurity => 'AĞIM GÜVENLİ Mİ?';
 
   @override
-  String get opsGroupSpeed => 'HIZ VE BAĞLANTI';
+  String get opsGroupSpeed => 'HIZIM YETERLİ Mİ?';
 
   @override
   String opsStatusAlerts(int count) {
@@ -5297,10 +5297,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get opsStatusNeverRun => 'Henüz çalıştırılmadı';
 
   @override
-  String get opsGroupCoverage => 'KAPSAMA';
+  String get opsGroupCoverage => 'KAPSAMAM NASIL?';
 
   @override
-  String get opsGroupReports => 'RAPORLAR';
+  String get opsGroupReports => 'KANIT LAZIM';
 
   @override
   String get opsGroupApp => 'UYGULAMA';

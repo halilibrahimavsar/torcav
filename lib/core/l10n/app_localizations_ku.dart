@@ -5271,10 +5271,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get speedModeDiagnose => 'Teşhîs';
 
   @override
-  String get opsGroupSecurity => 'EWLEHÎ';
+  String get opsGroupSecurity => 'TORA MIN EWLE YE?';
 
   @override
-  String get opsGroupSpeed => 'LEZ Û GIRÊDAN';
+  String get opsGroupSpeed => 'LEZA MIN BES E?';
 
   @override
   String opsStatusAlerts(int count) {
@@ -5293,10 +5293,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get opsStatusNeverRun => 'Hîn nehatiye xebitandin';
 
   @override
-  String get opsGroupCoverage => 'BERFIREHÎ';
+  String get opsGroupCoverage => 'BERFIREHIYA MIN ÇAWA YE?';
 
   @override
-  String get opsGroupReports => 'RAPOR';
+  String get opsGroupReports => 'DELÎL LAZIM E';
 
   @override
   String get opsGroupApp => 'SEPAN';

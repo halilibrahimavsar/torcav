@@ -6800,8 +6800,8 @@
     "speedHubCompareSection": "Ödediğin vs aldığın · Wi-Fi/Mobil karşılaştırma",
     "speedModeQuickTest": "Hızlı Test",
     "speedModeDiagnose": "Teşhis",
-    "opsGroupSecurity": "GÜVENLİK",
-    "opsGroupSpeed": "HIZ VE BAĞLANTI",
+    "opsGroupSecurity": "AĞIM GÜVENLİ Mİ?",
+    "opsGroupSpeed": "HIZIM YETERLİ Mİ?",
     "opsStatusAlerts": "{count} açık uyarı",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6831,8 +6831,8 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "KAPSAMA",
-    "opsGroupReports": "RAPORLAR",
+    "opsGroupCoverage": "KAPSAMAM NASIL?",
+    "opsGroupReports": "KANIT LAZIM",
     "opsGroupApp": "UYGULAMA",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."
