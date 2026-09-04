@@ -6972,23 +6972,23 @@ abstract class AppLocalizations {
   /// **'Share diagnosis'**
   String get diagShareLabel;
 
-  /// Age of the last diagnosis, in minutes.
+  /// How long ago something happened, in minutes.
   ///
   /// In en, this message translates to:
   /// **'{minutes} min ago'**
-  String diagLastRunAgeMinutes(int minutes);
+  String timeAgoMinutes(int minutes);
 
-  /// Age of the last diagnosis, in hours.
+  /// How long ago something happened, in hours.
   ///
   /// In en, this message translates to:
   /// **'{hours} h ago'**
-  String diagLastRunAgeHours(int hours);
+  String timeAgoHours(int hours);
 
-  /// Age of the last diagnosis, in days.
+  /// How long ago something happened, in days.
   ///
   /// In en, this message translates to:
   /// **'{days} d ago'**
-  String diagLastRunAgeDays(int days);
+  String timeAgoDays(int days);
 
   /// Estimated time left in a running diagnosis.
   ///
@@ -9118,6 +9118,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SPEED & CONNECTION'**
   String get opsGroupSpeed;
+
+  /// Operations row status: number of unread security alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open alerts'**
+  String opsStatusAlerts(int count);
+
+  /// Operations row status when nothing needs attention.
+  ///
+  /// In en, this message translates to:
+  /// **'No open alerts'**
+  String get opsStatusNoAlerts;
+
+  /// Operations row status: when the last speed test ran and what it measured.
+  ///
+  /// In en, this message translates to:
+  /// **'{ago} · ↓ {mbps} Mbps'**
+  String opsStatusLastSpeed(String ago, String mbps);
+
+  /// Operations row status before the tool has ever been used.
+  ///
+  /// In en, this message translates to:
+  /// **'Not run yet'**
+  String get opsStatusNeverRun;
 
   /// No description provided for @opsGroupCoverage.
   ///

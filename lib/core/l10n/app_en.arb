@@ -4977,27 +4977,27 @@
     "@diagShareLabel": {
         "description": "Button that shares the diagnosis result as text."
     },
-    "diagLastRunAgeMinutes": "{minutes} min ago",
-    "@diagLastRunAgeMinutes": {
-        "description": "Age of the last diagnosis, in minutes.",
+    "timeAgoMinutes": "{minutes} min ago",
+    "@timeAgoMinutes": {
+        "description": "How long ago something happened, in minutes.",
         "placeholders": {
             "minutes": {
                 "type": "int"
             }
         }
     },
-    "diagLastRunAgeHours": "{hours} h ago",
-    "@diagLastRunAgeHours": {
-        "description": "Age of the last diagnosis, in hours.",
+    "timeAgoHours": "{hours} h ago",
+    "@timeAgoHours": {
+        "description": "How long ago something happened, in hours.",
         "placeholders": {
             "hours": {
                 "type": "int"
             }
         }
     },
-    "diagLastRunAgeDays": "{days} d ago",
-    "@diagLastRunAgeDays": {
-        "description": "Age of the last diagnosis, in days.",
+    "timeAgoDays": "{days} d ago",
+    "@timeAgoDays": {
+        "description": "How long ago something happened, in days.",
         "placeholders": {
             "days": {
                 "type": "int"
@@ -6832,6 +6832,35 @@
     "speedModeDiagnose": "Diagnose",
     "opsGroupSecurity": "SECURITY",
     "opsGroupSpeed": "SPEED & CONNECTION",
+    "opsStatusAlerts": "{count} open alerts",
+    "@opsStatusAlerts": {
+        "description": "Operations row status: number of unread security alerts.",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "opsStatusNoAlerts": "No open alerts",
+    "@opsStatusNoAlerts": {
+        "description": "Operations row status when nothing needs attention."
+    },
+    "opsStatusLastSpeed": "{ago} · ↓ {mbps} Mbps",
+    "@opsStatusLastSpeed": {
+        "description": "Operations row status: when the last speed test ran and what it measured.",
+        "placeholders": {
+            "ago": {
+                "type": "String"
+            },
+            "mbps": {
+                "type": "String"
+            }
+        }
+    },
+    "opsStatusNeverRun": "Not run yet",
+    "@opsStatusNeverRun": {
+        "description": "Operations row status before the tool has ever been used."
+    },
     "opsGroupCoverage": "COVERAGE",
     "opsGroupReports": "REPORTS",
     "opsSpeedSubtitle": "Speed test & slow-internet diagnosis",

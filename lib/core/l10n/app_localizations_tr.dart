@@ -3956,17 +3956,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get diagShareLabel => 'Teşhisi paylaş';
 
   @override
-  String diagLastRunAgeMinutes(int minutes) {
+  String timeAgoMinutes(int minutes) {
     return '$minutes dk önce';
   }
 
   @override
-  String diagLastRunAgeHours(int hours) {
+  String timeAgoHours(int hours) {
     return '$hours sa önce';
   }
 
   @override
-  String diagLastRunAgeDays(int days) {
+  String timeAgoDays(int days) {
     return '$days gün önce';
   }
 
@@ -5298,6 +5298,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get opsGroupSpeed => 'HIZ VE BAĞLANTI';
+
+  @override
+  String opsStatusAlerts(int count) {
+    return '$count açık uyarı';
+  }
+
+  @override
+  String get opsStatusNoAlerts => 'Açık uyarı yok';
+
+  @override
+  String opsStatusLastSpeed(String ago, String mbps) {
+    return '$ago · ↓ $mbps Mbps';
+  }
+
+  @override
+  String get opsStatusNeverRun => 'Henüz çalıştırılmadı';
 
   @override
   String get opsGroupCoverage => 'KAPSAMA';

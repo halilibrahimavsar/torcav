@@ -19,6 +19,8 @@ import '../../features/ai/data/services/onnx_device_classifier_service.dart'
     as _i265;
 import '../../features/ai/data/stores/device_label_override_store.dart'
     as _i391;
+import '../../features/app_shell/presentation/bloc/operations_status_cubit.dart'
+    as _i194;
 import '../../features/cellular/data/services/connection_snapshot_service.dart'
     as _i230;
 import '../../features/cellular/presentation/bloc/connection_compare_cubit.dart'
@@ -37,6 +39,8 @@ import '../../features/diagnostics/domain/repositories/diagnostics_repository.da
     as _i13;
 import '../../features/diagnostics/domain/services/diagnosis_explainer.dart'
     as _i972;
+import '../../features/diagnostics/domain/services/diagnosis_report_composer.dart'
+    as _i520;
 import '../../features/diagnostics/domain/usecases/diagnose_usecase.dart'
     as _i350;
 import '../../features/diagnostics/domain/usecases/get_network_health_score_usecase.dart'
@@ -327,6 +331,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i972.DiagnosisExplainer>(
       () => const _i972.DiagnosisExplainer(),
+    );
+    gh.lazySingleton<_i520.DiagnosisReportComposer>(
+      () => const _i520.DiagnosisReportComposer(),
     );
     gh.lazySingleton<_i856.GetNetworkHealthScoreUseCase>(
       () => _i856.GetNetworkHealthScoreUseCase(),
@@ -811,6 +818,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i646.BaselinePingUseCase>(),
         gh<_i852.PingStabilizerRepository>(),
         gh<_i544.PingStabilizerSettingsStore>(),
+      ),
+    );
+    gh.factory<_i194.OperationsStatusCubit>(
+      () => _i194.OperationsStatusCubit(
+        gh<_i578.SecurityRepository>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i394.DiagnosisHistoryRepository>(),
       ),
     );
     gh.lazySingleton<_i519.GetBestHistoricalChannel>(

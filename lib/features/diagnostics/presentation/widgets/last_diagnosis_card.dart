@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/l10n/relative_time.dart';
 import '../../domain/entities/diagnosis_record.dart';
 import '../extensions/root_cause_labels.dart';
 
@@ -46,7 +47,7 @@ class LastDiagnosisCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                _age(l10n, record.recordedAt),
+                RelativeTime.format(l10n, record.recordedAt),
                 style: GoogleFonts.rajdhani(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontSize: 12,
@@ -105,15 +106,6 @@ class LastDiagnosisCard extends StatelessWidget {
       out.add(l10n.diagFindingDns(record.dnsName!, record.dnsLatencyMs!));
     }
     return out;
-  }
-
-  String _age(AppLocalizations l10n, DateTime at) {
-    final elapsed = DateTime.now().difference(at);
-    if (elapsed.inHours < 1) {
-      return l10n.diagLastRunAgeMinutes(elapsed.inMinutes.clamp(0, 59));
-    }
-    if (elapsed.inDays < 1) return l10n.diagLastRunAgeHours(elapsed.inHours);
-    return l10n.diagLastRunAgeDays(elapsed.inDays);
   }
 }
 

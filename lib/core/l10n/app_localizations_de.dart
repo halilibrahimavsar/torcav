@@ -3957,17 +3957,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get diagShareLabel => 'Diagnose teilen';
 
   @override
-  String diagLastRunAgeMinutes(int minutes) {
+  String timeAgoMinutes(int minutes) {
     return 'vor $minutes Min.';
   }
 
   @override
-  String diagLastRunAgeHours(int hours) {
+  String timeAgoHours(int hours) {
     return 'vor $hours Std.';
   }
 
   @override
-  String diagLastRunAgeDays(int days) {
+  String timeAgoDays(int days) {
     return 'vor $days Tg.';
   }
 
@@ -5298,6 +5298,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get opsGroupSpeed => 'GESCHWINDIGKEIT & VERBINDUNG';
+
+  @override
+  String opsStatusAlerts(int count) {
+    return '$count offene Warnungen';
+  }
+
+  @override
+  String get opsStatusNoAlerts => 'Keine offenen Warnungen';
+
+  @override
+  String opsStatusLastSpeed(String ago, String mbps) {
+    return '$ago · ↓ $mbps Mbps';
+  }
+
+  @override
+  String get opsStatusNeverRun => 'Noch nicht ausgeführt';
 
   @override
   String get opsGroupCoverage => 'ABDECKUNG';

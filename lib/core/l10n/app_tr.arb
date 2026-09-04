@@ -4977,27 +4977,27 @@
     "@diagShareLabel": {
         "description": "Button that shares the diagnosis result as text."
     },
-    "diagLastRunAgeMinutes": "{minutes} dk önce",
-    "@diagLastRunAgeMinutes": {
-        "description": "Age of the last diagnosis, in minutes.",
+    "timeAgoMinutes": "{minutes} dk önce",
+    "@timeAgoMinutes": {
+        "description": "How long ago something happened, in minutes.",
         "placeholders": {
             "minutes": {
                 "type": "int"
             }
         }
     },
-    "diagLastRunAgeHours": "{hours} sa önce",
-    "@diagLastRunAgeHours": {
-        "description": "Age of the last diagnosis, in hours.",
+    "timeAgoHours": "{hours} sa önce",
+    "@timeAgoHours": {
+        "description": "How long ago something happened, in hours.",
         "placeholders": {
             "hours": {
                 "type": "int"
             }
         }
     },
-    "diagLastRunAgeDays": "{days} gün önce",
-    "@diagLastRunAgeDays": {
-        "description": "Age of the last diagnosis, in days.",
+    "timeAgoDays": "{days} gün önce",
+    "@timeAgoDays": {
+        "description": "How long ago something happened, in days.",
         "placeholders": {
             "days": {
                 "type": "int"
@@ -6832,6 +6832,35 @@
     "speedModeDiagnose": "Teşhis",
     "opsGroupSecurity": "GÜVENLİK",
     "opsGroupSpeed": "HIZ VE BAĞLANTI",
+    "opsStatusAlerts": "{count} açık uyarı",
+    "@opsStatusAlerts": {
+        "description": "Operations row status: number of unread security alerts.",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "opsStatusNoAlerts": "Açık uyarı yok",
+    "@opsStatusNoAlerts": {
+        "description": "Operations row status when nothing needs attention."
+    },
+    "opsStatusLastSpeed": "{ago} · ↓ {mbps} Mbps",
+    "@opsStatusLastSpeed": {
+        "description": "Operations row status: when the last speed test ran and what it measured.",
+        "placeholders": {
+            "ago": {
+                "type": "String"
+            },
+            "mbps": {
+                "type": "String"
+            }
+        }
+    },
+    "opsStatusNeverRun": "Henüz çalıştırılmadı",
+    "@opsStatusNeverRun": {
+        "description": "Operations row status before the tool has ever been used."
+    },
     "opsGroupCoverage": "KAPSAMA",
     "opsGroupReports": "RAPORLAR",
     "opsSpeedSubtitle": "Hız testi ve yavaş internet teşhisi",

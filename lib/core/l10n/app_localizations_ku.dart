@@ -3949,17 +3949,17 @@ class AppLocalizationsKu extends AppLocalizations {
   String get diagShareLabel => 'Teşhîsê parve bike';
 
   @override
-  String diagLastRunAgeMinutes(int minutes) {
+  String timeAgoMinutes(int minutes) {
     return '$minutes xl. berê';
   }
 
   @override
-  String diagLastRunAgeHours(int hours) {
+  String timeAgoHours(int hours) {
     return '$hours st. berê';
   }
 
   @override
-  String diagLastRunAgeDays(int days) {
+  String timeAgoDays(int days) {
     return '$days roj berê';
   }
 
@@ -5294,6 +5294,22 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get opsGroupSpeed => 'LEZ Û GIRÊDAN';
+
+  @override
+  String opsStatusAlerts(int count) {
+    return '$count hişyariyên vekirî';
+  }
+
+  @override
+  String get opsStatusNoAlerts => 'Hişyariya vekirî tune';
+
+  @override
+  String opsStatusLastSpeed(String ago, String mbps) {
+    return '$ago · ↓ $mbps Mbps';
+  }
+
+  @override
+  String get opsStatusNeverRun => 'Hîn nehatiye xebitandin';
 
   @override
   String get opsGroupCoverage => 'BERFIREHÎ';

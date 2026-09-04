@@ -3947,17 +3947,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diagShareLabel => 'Share diagnosis';
 
   @override
-  String diagLastRunAgeMinutes(int minutes) {
+  String timeAgoMinutes(int minutes) {
     return '$minutes min ago';
   }
 
   @override
-  String diagLastRunAgeHours(int hours) {
+  String timeAgoHours(int hours) {
     return '$hours h ago';
   }
 
   @override
-  String diagLastRunAgeDays(int days) {
+  String timeAgoDays(int days) {
     return '$days d ago';
   }
 
@@ -5286,6 +5286,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get opsGroupSpeed => 'SPEED & CONNECTION';
+
+  @override
+  String opsStatusAlerts(int count) {
+    return '$count open alerts';
+  }
+
+  @override
+  String get opsStatusNoAlerts => 'No open alerts';
+
+  @override
+  String opsStatusLastSpeed(String ago, String mbps) {
+    return '$ago · ↓ $mbps Mbps';
+  }
+
+  @override
+  String get opsStatusNeverRun => 'Not run yet';
 
   @override
   String get opsGroupCoverage => 'COVERAGE';

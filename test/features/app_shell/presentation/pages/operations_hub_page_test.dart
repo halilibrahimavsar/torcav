@@ -1,58 +1,127 @@
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/features/app_shell/presentation/bloc/operations_status_cubit.dart';
 import 'package:torcav/features/app_shell/presentation/pages/operations_hub_page.dart';
+import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
 
+import '../../../../helpers/test_harness.dart';
 import '../../../../helpers/widget_pump.dart';
 
+class _MockStatusCubit extends MockCubit<OperationsStatus>
+    implements OperationsStatusCubit {}
+
 void main() {
+  late _MockStatusCubit statusCubit;
+
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
-  testWidgets('renders all four operation group headers', (tester) async {
+  setUp(() async {
+    await setupHarness();
+    statusCubit = _MockStatusCubit();
+    when(() => statusCubit.load()).thenAnswer((_) async {});
+    when(() => statusCubit.state).thenReturn(const OperationsStatus());
+    replaceSingleton<OperationsStatusCubit>(statusCubit);
+  });
+
+  tearDown(tearDownHarness);
+
+  Future<AppLocalizations> pump(WidgetTester tester) async {
     await pumpAppWidget(
       tester,
-      OperationsHubPage(onNavigate: (_) {}),
-      surfaceSize: const Size(600, 1200),
+      const OperationsHubPage(),
+      surfaceSize: const Size(600, 1400),
     );
-    // Cards use StaggeredEntry with delays up to ~350ms.
-    await tester.pump(const Duration(milliseconds: 500));
+    // Rows enter with StaggeredEntry delays up to ~340 ms.
+    await tester.pump(const Duration(milliseconds: 600));
+    return AppLocalizations.delegate.load(const Locale('en'));
+  }
 
-    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
-    // Some group labels collide with card titles (e.g. "SECURITY" appears
-    // both as the group header and the security card title). Assert at least
-    // one occurrence per group; presence of all four confirms the headers.
+  testWidgets('renders all four operation group headers', (tester) async {
+    final l10n = await pump(tester);
+
+    // Some group labels collide with row titles (e.g. "SECURITY" is both the
+    // group header and the security row's name), so assert at least one each.
     expect(find.text(l10n.opsGroupSecurity), findsAtLeastNWidgets(1));
     expect(find.text(l10n.opsGroupSpeed), findsAtLeastNWidgets(1));
     expect(find.text(l10n.opsGroupCoverage), findsAtLeastNWidgets(1));
     expect(find.text(l10n.opsGroupReports), findsAtLeastNWidgets(1));
   });
 
-  testWidgets('renders six operation cards (one per feature)', (tester) async {
-    await pumpAppWidget(
-      tester,
-      OperationsHubPage(onNavigate: (_) {}),
-      surfaceSize: const Size(600, 1200),
-    );
-    await tester.pump(const Duration(milliseconds: 500));
+  testWidgets('renders one row per feature', (tester) async {
+    await pump(tester);
 
-    // Each card has one of these icons — assert the icon set is all present.
     expect(find.byIcon(Icons.security_rounded), findsOneWidget);
     expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
     expect(find.byIcon(Icons.shield_rounded), findsOneWidget);
     expect(find.byIcon(Icons.auto_graph_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.map_rounded), findsOneWidget);
     expect(find.byIcon(Icons.analytics_outlined), findsOneWidget);
+    // Every row is a destination, so every row shows it leads somewhere.
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(6));
+  });
+
+  testWidgets('falls back to the static subtitle while status is unknown', (
+    tester,
+  ) async {
+    final l10n = await pump(tester);
+
+    // "No open alerts" would be a claim; nothing has been read yet.
+    expect(find.text(l10n.opsStatusNoAlerts), findsNothing);
+    expect(find.text(l10n.opsSecuritySubtitle), findsOneWidget);
+    expect(find.text(l10n.opsSpeedSubtitle), findsOneWidget);
+  });
+
+  testWidgets('states plainly when nothing needs attention', (tester) async {
+    when(
+      () => statusCubit.state,
+    ).thenReturn(const OperationsStatus(unreadAlerts: 0));
+
+    final l10n = await pump(tester);
+
+    expect(find.text(l10n.opsStatusNoAlerts), findsOneWidget);
+  });
+
+  testWidgets('surfaces the open alert count on the security row', (
+    tester,
+  ) async {
+    when(
+      () => statusCubit.state,
+    ).thenReturn(const OperationsStatus(unreadAlerts: 2));
+
+    final l10n = await pump(tester);
+
+    expect(find.text(l10n.opsStatusAlerts(2)), findsOneWidget);
+    expect(find.text(l10n.opsSecuritySubtitle), findsNothing);
+  });
+
+  testWidgets('the speed row reports when it last ran and what it saw', (
+    tester,
+  ) async {
+    when(() => statusCubit.state).thenReturn(
+      OperationsStatus(
+        lastSpeedTest: SpeedTestResult(
+          recordedAt: DateTime.now().subtract(const Duration(hours: 3)),
+          latencyMs: 18,
+          jitterMs: 3,
+          downloadMbps: 48.2,
+          uploadMbps: 12,
+        ),
+      ),
+    );
+
+    await pump(tester);
+
+    expect(find.text('3 h ago · ↓ 48.2 Mbps'), findsOneWidget);
   });
 
   testWidgets('renders without exceptions', (tester) async {
-    await pumpAppWidget(
-      tester,
-      OperationsHubPage(onNavigate: (_) {}),
-      surfaceSize: const Size(600, 1200),
-    );
-    await tester.pump(const Duration(milliseconds: 500));
+    await pump(tester);
 
     expect(tester.takeException(), isNull);
   });

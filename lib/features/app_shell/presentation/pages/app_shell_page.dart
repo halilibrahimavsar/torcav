@@ -100,7 +100,7 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
             onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
           ),
           const _DiscoveryTabPage(),
-          OperationsHubPage(onNavigate: _navigateTo),
+          const OperationsHubPage(),
         ],
       ),
       extendBody: true,
