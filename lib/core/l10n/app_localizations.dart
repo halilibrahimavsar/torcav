@@ -3888,12 +3888,6 @@ abstract class AppLocalizations {
   /// **'Diagnosis failed'**
   String get diagnosisFailed;
 
-  /// Retry button label.
-  ///
-  /// In en, this message translates to:
-  /// **'RETRY'**
-  String get retryLabel;
-
   /// Label for settingsIncludeHiddenDesc
   ///
   /// In en, this message translates to:

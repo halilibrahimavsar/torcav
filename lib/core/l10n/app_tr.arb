@@ -2791,10 +2791,6 @@
     "@diagnosisFailed": {
         "description": "Error message when diagnosis fails."
     },
-    "retryLabel": "YENİDEN DENE",
-    "@retryLabel": {
-        "description": "Retry button label."
-    },
     "settingsIncludeHiddenDesc": "Gizli SSID'leri aktif olarak sorgular. Varsayılan olarak kapalıdır — yalnızca sahibi olduğunuz ağlarda etkinleştirin.",
     "@settingsIncludeHiddenDesc": {
         "description": "Label for settingsIncludeHiddenDesc"

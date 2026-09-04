@@ -2171,9 +2171,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get diagnosisFailed => 'Diagnose fehlgeschlagen';
 
   @override
-  String get retryLabel => 'WIEDERHOLEN';
-
-  @override
   String get settingsIncludeHiddenDesc =>
       'Sucht aktiv nach versteckten SSIDs. Standardmäßig aus — nur in eigenen Netzwerken aktivieren.';
 

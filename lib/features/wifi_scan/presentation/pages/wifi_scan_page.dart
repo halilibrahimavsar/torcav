@@ -23,7 +23,6 @@ import '../widgets/scan_mode_toggle.dart';
 import '../widgets/search_filter_bar.dart';
 import '../widgets/wifi_bento_header.dart';
 import '../widgets/wifi_network_card.dart';
-import '../widgets/wifi_scan_error_view.dart';
 import '../widgets/wifi_scanner_radar.dart';
 import 'scan_comparison_page.dart';
 import '../../../../core/errors/failure_labels.dart';
@@ -223,7 +222,7 @@ class _WifiScanViewState extends State<_WifiScanView> {
                   // ── Non-loading states ──
                   if (!isLoading)
                     if (state is WifiScanError)
-                      WifiScanErrorView(
+                      NeonErrorCard(
                         // Localized sentence, not the English detail.
                         message: FailureLabels.forKey(
                           context.l10n,

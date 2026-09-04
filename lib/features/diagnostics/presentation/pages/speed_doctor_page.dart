@@ -22,6 +22,7 @@ import '../widgets/evidence_card.dart';
 import '../widgets/last_diagnosis_card.dart';
 import '../widgets/primary_cause_card.dart';
 import '../widgets/progress_steps.dart';
+import 'package:torcav/core/presentation/widgets/status_panel.dart';
 
 /// One-tap "why is the internet slow?" diagnostic. Combines signal, channel,
 /// speed test and DNS benchmark into a single root-cause classification.
@@ -115,8 +116,11 @@ class _SpeedDoctorView extends StatelessWidget {
                   const _AboutSection(),
                 ],
                 if (state.status == DiagnosticsStatus.failure)
-                  _FailureBody(
-                    message: state.errorMessage ?? 'Unknown error',
+                  StatusPanel.error(
+                    context: context,
+                    title: l10n.diagnosisFailed,
+                    message: state.errorMessage ?? l10n.genericErrorMessage,
+                    shape: StatusPanelShape.inline,
                     onRetry:
                         () => context.read<DiagnosticsBloc>().add(
                           const DiagnosticsStarted(),
@@ -513,56 +517,6 @@ class _AboutBlock extends StatelessWidget {
             ),
         ],
       ],
-    );
-  }
-}
-
-class _FailureBody extends StatelessWidget {
-  const _FailureBody({required this.message, required this.onRetry});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        color: Colors.redAccent.withValues(alpha: 0.1),
-        border: Border.all(color: Colors.redAccent.withValues(alpha: 0.5)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            context.l10n.diagnosisFailed,
-            style: GoogleFonts.orbitron(
-              color: Colors.redAccent,
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            message,
-            style: GoogleFonts.rajdhani(
-              color: theme.colorScheme.onSurface,
-              fontSize: 13,
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 44,
-            child: NeonButton(
-              onPressed: onRetry,
-              label: context.l10n.retryLabel,
-              icon: Icons.refresh_rounded,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

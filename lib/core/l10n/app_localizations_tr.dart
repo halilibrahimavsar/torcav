@@ -2164,9 +2164,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get diagnosisFailed => 'Teşhis başarısız oldu';
 
   @override
-  String get retryLabel => 'YENİDEN DENE';
-
-  @override
   String get settingsIncludeHiddenDesc =>
       'Gizli SSID\'leri aktif olarak sorgular. Varsayılan olarak kapalıdır — yalnızca sahibi olduğunuz ağlarda etkinleştirin.';
 

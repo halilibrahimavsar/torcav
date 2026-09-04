@@ -2791,10 +2791,6 @@
     "@diagnosisFailed": {
         "description": "Error message when diagnosis fails."
     },
-    "retryLabel": "WIEDERHOLEN",
-    "@retryLabel": {
-        "description": "Retry button label."
-    },
     "settingsIncludeHiddenDesc": "Sucht aktiv nach versteckten SSIDs. Standardmäßig aus — nur in eigenen Netzwerken aktivieren.",
     "@settingsIncludeHiddenDesc": {
         "description": "Label for settingsIncludeHiddenDesc"

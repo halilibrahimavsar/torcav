@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:torcav/core/extensions/context_extensions.dart';
 import 'app_theme.dart';
+import 'package:torcav/core/presentation/widgets/status_panel.dart';
 
 // ── Info Icon Button ─────────────────────────────────────────────────
 //
@@ -130,6 +130,10 @@ class _InfoSheet extends StatelessWidget {
 // text, and an optional retry button. Use this to replace plain Text
 // error widgets across the app for consistent, user-friendly error UX.
 
+/// Full-page error, delegating to [StatusPanel].
+///
+/// Kept as a name because six call sites use it; the drawing lives in one
+/// place now.
 class NeonErrorCard extends StatelessWidget {
   final String message;
   final VoidCallback? onRetry;
@@ -137,60 +141,8 @@ class NeonErrorCard extends StatelessWidget {
   const NeonErrorCard({super.key, required this.message, this.onRetry});
 
   @override
-  Widget build(BuildContext context) {
-    final errorColor = Theme.of(context).colorScheme.error;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: NeonCard(
-          glowColor: errorColor,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.error_outline_rounded, color: errorColor, size: 48),
-              const SizedBox(height: 12),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.rajdhani(
-                  fontSize: 15,
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.85),
-                  height: 1.4,
-                ),
-              ),
-              if (onRetry != null) ...[
-                const SizedBox(height: 16),
-                OutlinedButton.icon(
-                  onPressed: onRetry,
-                  icon: Icon(
-                    Icons.refresh_rounded,
-                    color: errorColor,
-                    size: 18,
-                  ),
-                  label: Text(
-                    context.l10n.retry.toUpperCase(),
-                    style: GoogleFonts.orbitron(
-                      fontSize: 12,
-                      color: errorColor,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: errorColor.withValues(alpha: 0.6)),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      StatusPanel.error(context: context, message: message, onRetry: onRetry);
 }
 
 // ── Glassmorphic Container ──────────────────────────────────────────

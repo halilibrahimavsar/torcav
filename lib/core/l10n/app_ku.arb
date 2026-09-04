@@ -2791,10 +2791,6 @@
     "@diagnosisFailed": {
         "description": "Error message when diagnosis fails."
     },
-    "retryLabel": "DÎSA BICEHRIBÎNE",
-    "@retryLabel": {
-        "description": "Retry button label."
-    },
     "settingsIncludeHiddenDesc": "Bi çalakî li SSIDên veşartî digere. Bi xwerû girtî ye — tenê li ser torên xwe çalak bikin.",
     "@settingsIncludeHiddenDesc": {
         "description": "Label for settingsIncludeHiddenDesc"

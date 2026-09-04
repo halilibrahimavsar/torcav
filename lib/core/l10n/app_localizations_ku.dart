@@ -2165,9 +2165,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get diagnosisFailed => 'Teşhîs biserneket';
 
   @override
-  String get retryLabel => 'DÎSA BICEHRIBÎNE';
-
-  @override
   String get settingsIncludeHiddenDesc =>
       'Bi çalakî li SSIDên veşartî digere. Bi xwerû girtî ye — tenê li ser torên xwe çalak bikin.';
 
