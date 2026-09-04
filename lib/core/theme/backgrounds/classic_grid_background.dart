@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/logging/app_logger.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
@@ -21,7 +23,7 @@ class ClassicGridBackground extends StatefulWidget {
 }
 
 class _ClassicGridBackgroundState extends State<ClassicGridBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   ui.FragmentShader? _shader;
   bool _shaderLoaded = false;
@@ -36,7 +38,7 @@ class _ClassicGridBackgroundState extends State<ClassicGridBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 10),
-    )..repeat();
+    );
 
     _loadShader();
   }
@@ -56,6 +58,9 @@ class _ClassicGridBackgroundState extends State<ClassicGridBackground>
       AppLogger.e('Error loading shader', error: e, stackTrace: stack);
     }
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

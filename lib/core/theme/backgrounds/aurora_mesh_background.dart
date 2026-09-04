@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 /// Premium WiFi-analyzer themed background.
@@ -29,7 +31,7 @@ class AuroraMeshBackground extends StatefulWidget {
 }
 
 class _AuroraMeshBackgroundState extends State<AuroraMeshBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   double _smoothedVelocity = 0.0;
 
@@ -43,7 +45,7 @@ class _AuroraMeshBackgroundState extends State<AuroraMeshBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 20),
-    )..repeat();
+    );
 
     final rng = math.Random(7);
     _bars = List.generate(48, (i) {
@@ -94,6 +96,9 @@ class _AuroraMeshBackgroundState extends State<AuroraMeshBackground>
 
     _rings = List.generate(4, (i) => _SignalRing(phase: i / 4.0));
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

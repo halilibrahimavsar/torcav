@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 /// Ambient "constellation" themed background.
@@ -26,7 +28,7 @@ class QuantumMeshBackground extends StatefulWidget {
 }
 
 class _QuantumMeshBackgroundState extends State<QuantumMeshBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   double _smoothedVelocity = 0.0;
 
@@ -38,7 +40,7 @@ class _QuantumMeshBackgroundState extends State<QuantumMeshBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 26),
-    )..repeat();
+    );
 
     final rng = math.Random(53);
     _nodes = List.generate(42, (_) {
@@ -52,6 +54,9 @@ class _QuantumMeshBackgroundState extends State<QuantumMeshBackground>
       );
     });
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

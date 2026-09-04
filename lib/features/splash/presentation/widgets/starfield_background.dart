@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
+import 'package:torcav/core/theme/backgrounds/ambient_animation.dart';
+
 class StarfieldBackground extends StatefulWidget {
   final Widget? child;
   const StarfieldBackground({super.key, this.child});
@@ -10,7 +12,7 @@ class StarfieldBackground extends StatefulWidget {
 }
 
 class _StarfieldBackgroundState extends State<StarfieldBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late final AnimationController _controller;
   final List<Star> _stars = [];
   final int _starCount = 150;
@@ -22,7 +24,7 @@ class _StarfieldBackgroundState extends State<StarfieldBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 60),
-    )..repeat();
+    );
 
     // Initialize stars
     for (int i = 0; i < _starCount; i++) {
@@ -38,6 +40,9 @@ class _StarfieldBackgroundState extends State<StarfieldBackground>
       );
     }
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 /// Premium neural-network themed background.
@@ -29,7 +31,7 @@ class NeuralPulseBackground extends StatefulWidget {
 }
 
 class _NeuralPulseBackgroundState extends State<NeuralPulseBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   double _smoothedVelocity = 0.0;
 
@@ -43,7 +45,7 @@ class _NeuralPulseBackgroundState extends State<NeuralPulseBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 24),
-    )..repeat();
+    );
 
     final rng = math.Random(11);
 
@@ -94,6 +96,9 @@ class _NeuralPulseBackgroundState extends State<NeuralPulseBackground>
       );
     });
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

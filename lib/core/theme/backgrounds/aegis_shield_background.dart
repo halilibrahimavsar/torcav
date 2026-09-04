@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 /// Premium "guardian" themed background — the app's default.
@@ -28,7 +30,7 @@ class AegisShieldBackground extends StatefulWidget {
 }
 
 class _AegisShieldBackgroundState extends State<AegisShieldBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   double _smoothedVelocity = 0.0;
 
@@ -41,7 +43,7 @@ class _AegisShieldBackgroundState extends State<AegisShieldBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 28),
-    )..repeat();
+    );
 
     final rng = math.Random(7);
     _motes = List.generate(54, (_) {
@@ -64,6 +66,9 @@ class _AegisShieldBackgroundState extends State<AegisShieldBackground>
       );
     });
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

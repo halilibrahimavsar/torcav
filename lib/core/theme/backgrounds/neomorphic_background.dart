@@ -1,5 +1,7 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/logging/app_logger.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
@@ -18,7 +20,7 @@ class NeomorphicBackground extends StatefulWidget {
 }
 
 class _NeomorphicBackgroundState extends State<NeomorphicBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   ui.FragmentShader? _shader;
   bool _shaderLoaded = false;
@@ -30,7 +32,7 @@ class _NeomorphicBackgroundState extends State<NeomorphicBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 60),
-    )..repeat();
+    );
 
     _loadShader();
   }
@@ -50,6 +52,9 @@ class _NeomorphicBackgroundState extends State<NeomorphicBackground>
       AppLogger.e('Error loading shader', error: e, stackTrace: stack);
     }
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {

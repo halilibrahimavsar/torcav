@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+
+import 'ambient_animation.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 /// Calm "signal map" themed background.
@@ -28,7 +30,7 @@ class SignalTopographyBackground extends StatefulWidget {
 }
 
 class _SignalTopographyBackgroundState extends State<SignalTopographyBackground>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AmbientAnimation {
   late AnimationController _controller;
   double _smoothedVelocity = 0.0;
 
@@ -40,7 +42,7 @@ class _SignalTopographyBackgroundState extends State<SignalTopographyBackground>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 32),
-    )..repeat();
+    );
 
     final rng = math.Random(19);
     _particles = List.generate(46, (_) {
@@ -53,6 +55,9 @@ class _SignalTopographyBackgroundState extends State<SignalTopographyBackground>
       );
     });
   }
+
+  @override
+  AnimationController get ambientController => _controller;
 
   @override
   void dispose() {
