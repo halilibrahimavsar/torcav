@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../app_shell/presentation/pages/tab_scroll_inset.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -112,10 +113,8 @@ class DashboardPage extends StatelessWidget {
                               ),
                               child: Text(
                                 unreadCount > 9 ? '9+' : unreadCount.toString(),
-                                style: GoogleFonts.rajdhani(
+                                style: context.type.caption.copyWith(
                                   color: scheme.onError,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.bold,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -520,19 +519,13 @@ class _ConnectionBar extends StatelessWidget {
                       l10n.dashGrantLocationHint,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.rajdhani(
-                        color: accentColor,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: context.type.caption.copyWith(color: accentColor),
                     )
                   else if (isConnected && signalQualityPct != null)
                     Text(
                       '${l10n.dashSignalLabel}: %$signalQualityPct',
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: scheme.onSurfaceVariant,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
                 ],
@@ -672,12 +665,7 @@ class _ConnectionDetailSheet extends StatelessWidget {
                     state.isConnected
                         ? l10n.connectedStatusCaps
                         : l10n.disconnectedStatusCaps,
-                    style: GoogleFonts.orbitron(
-                      color: accent,
-                      fontSize: 9,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
-                    ),
+                    style: context.type.label.copyWith(color: accent),
                   ),
                 ),
               ],
@@ -691,9 +679,8 @@ class _ConnectionDetailSheet extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               l10n.dashConnDetailCopyHint,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 11,
               ),
             ),
             const SizedBox(height: 12),
@@ -768,11 +755,8 @@ class _DetailRow extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               spec.label.toUpperCase(),
-              style: GoogleFonts.orbitron(
+              style: context.type.label.copyWith(
                 color: spec.color.withValues(alpha: 0.8),
-                fontSize: 9,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
               ),
             ),
             const Spacer(),
@@ -1094,11 +1078,8 @@ class _InlineId extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 label.toUpperCase(),
-                style: GoogleFonts.orbitron(
+                style: context.type.label.copyWith(
                   color: color.withValues(alpha: 0.8),
-                  fontSize: 8,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
                 ),
               ),
             ],
@@ -1237,11 +1218,8 @@ class _ScoreExplanationSheet extends StatelessWidget {
                                       children: [
                                         Text(
                                           title,
-                                          style: GoogleFonts.orbitron(
+                                          style: context.type.label.copyWith(
                                             color: scheme.onSurface,
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.bold,
-                                            letterSpacing: 0.5,
                                           ),
                                         ),
                                         const SizedBox(height: 2),
@@ -1331,11 +1309,8 @@ class _ChannelRecommendationCard extends StatelessWidget {
                 children: [
                   Text(
                     l10n.channelRecommendation,
-                    style: GoogleFonts.orbitron(
+                    style: context.type.label.copyWith(
                       color: color.withValues(alpha: 0.7),
-                      fontSize: 9,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
                     ),
                   ),
                   Text(
@@ -1349,9 +1324,8 @@ class _ChannelRecommendationCard extends StatelessWidget {
                   if (currentChannel != null)
                     Text(
                       l10n.channelCongestionHint,
-                      style: GoogleFonts.rajdhani(
+                      style: context.type.caption.copyWith(
                         color: scheme.onSurfaceVariant,
-                        fontSize: 11,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -1427,12 +1401,7 @@ class _NetworkContextBadge extends StatelessWidget {
             const SizedBox(width: 8),
             Text(
               _getNetworkContextLabel(buildContext, context).toUpperCase(),
-              style: GoogleFonts.orbitron(
-                color: color,
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.4,
-              ),
+              style: buildContext.type.label.copyWith(color: color),
             ),
             const SizedBox(width: 6),
             Icon(

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
+import '../../../../core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -229,11 +230,8 @@ class _MetricTile extends StatelessWidget {
                         const SizedBox(width: 6),
                         Text(
                           title,
-                          style: GoogleFonts.orbitron(
+                          style: context.type.label.copyWith(
                             color: accent.withValues(alpha: 0.9),
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 1.2,
                           ),
                         ),
                       ],
@@ -366,9 +364,8 @@ class _ScoreSparkline extends StatelessWidget {
             ),
             Text(
               context.l10n.waitingForHistory,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 10,
               ),
             ),
           ],
@@ -430,11 +427,10 @@ class _ScoreSparkline extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 3),
                 child: Text(
                   delta >= 0 ? '+$delta' : '$delta',
-                  style: GoogleFonts.rajdhani(
+                  style: context.type.caption.copyWith(
                     color: context.semantic.of(
                       delta >= 0 ? SemanticTone.good : SemanticTone.critical,
                     ),
-                    fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -458,10 +454,7 @@ class _ChannelBars extends StatelessWidget {
       return Center(
         child: Text(
           context.l10n.noScanData,
-          style: GoogleFonts.rajdhani(
-            color: scheme.onSurfaceVariant,
-            fontSize: 11,
-          ),
+          style: context.type.caption.copyWith(color: scheme.onSurfaceVariant),
         ),
       );
     }
@@ -511,10 +504,8 @@ class _ChannelBars extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           '${r.channel}',
-                          style: GoogleFonts.orbitron(
+                          style: context.type.label.copyWith(
                             color: scheme.onSurfaceVariant,
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
@@ -564,9 +555,8 @@ class _NewDeviceCounter extends StatelessWidget {
             count == 0
                 ? context.l10n.noChangeLabel
                 : context.l10n.sinceLastScanLabel,
-            style: GoogleFonts.rajdhani(
+            style: context.type.caption.copyWith(
               color: scheme.onSurfaceVariant,
-              fontSize: 10,
             ),
           ),
         ],
@@ -628,10 +618,8 @@ class _ThreatSeverity extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               context.l10n.allClearLabel,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -665,11 +653,7 @@ class _ThreatSeverity extends StatelessWidget {
                   const SizedBox(width: 6),
                   Text(
                     e.label,
-                    style: GoogleFonts.orbitron(
-                      color: e.color,
-                      fontSize: 9,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: context.type.label.copyWith(color: e.color),
                   ),
                   const Spacer(),
                   Text(
@@ -715,10 +699,8 @@ class _SpeedSnapshot extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               context.l10n.tapToTestLabel,
-              style: GoogleFonts.rajdhani(
+              style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
               ),
             ),
           ],
@@ -747,9 +729,8 @@ class _SpeedSnapshot extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 2),
               child: Text(
                 context.l10n.mbps,
-                style: GoogleFonts.rajdhani(
+                style: context.type.caption.copyWith(
                   color: scheme.onSurfaceVariant,
-                  fontSize: 9,
                 ),
               ),
             ),
@@ -774,9 +755,8 @@ class _SpeedSnapshot extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 2),
               child: Text(
                 context.l10n.mbps,
-                style: GoogleFonts.rajdhani(
+                style: context.type.caption.copyWith(
                   color: scheme.onSurfaceVariant,
-                  fontSize: 9,
                 ),
               ),
             ),
@@ -786,9 +766,8 @@ class _SpeedSnapshot extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             _formatRelative(recordedAt!, context),
-            style: GoogleFonts.rajdhani(
+            style: context.type.caption.copyWith(
               color: scheme.onSurfaceVariant,
-              fontSize: 9,
             ),
           ),
         ],

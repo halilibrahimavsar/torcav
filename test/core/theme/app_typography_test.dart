@@ -16,9 +16,7 @@ import 'package:torcav/core/theme/app_typography.dart';
 const _pendingMigration = <String, int>{
   'features/monitoring/presentation/pages/spectrum_optimization_page.dart': 18,
   'features/security/presentation/widgets/dns_security_card.dart': 14,
-  'features/dashboard/presentation/widgets/live_metrics_bento.dart': 12,
   'features/network_scan/presentation/widgets/port_scan_panel.dart': 12,
-  'features/dashboard/presentation/pages/dashboard_page.dart': 11,
   'features/monitoring/presentation/pages/topology_page.dart': 11,
   'features/security/presentation/pages/router_hardening_wizard_page.dart': 10,
   'features/monitoring/presentation/widgets/channel_history_chart.dart': 9,
