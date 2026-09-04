@@ -2095,8 +2095,14 @@ class AppLocalizationsKu extends AppLocalizations {
   String get startDiagnosis => 'TEŞHÎSÊ DEST PÊ BIKE';
 
   @override
-  String get speedDoctorQuotaWarning =>
-      'Hişyar bin: testeke rastîn a lezê ~300–500 MB dadixe. Ji bo pergirtina kotaya xwe ya mobîl, Wi-Fi an girêdanek bêsînor bikar bînin.';
+  String speedDoctorDataCostKnown(int megabytes) {
+    return 'Ev teşhîs nêzîkî $megabytes MB dane bi kar tîne — li gorî leza we ya dawî ya pîvandî. Wi-Fi tercîh bikin da ku ji para mobîl neçe.';
+  }
+
+  @override
+  String speedDoctorDataCostUnknown(int megabytes) {
+    return 'Ev teşhîs 10 ç. daxistin û 10 ç. barkirin dike; dana ku tê bikaranîn bi leza xeta we re zêde dibe — li ser girêdaneke 100 Mbps nêzîkî $megabytes MB. Wi-Fi tercîh bikin da ku ji para mobîl neçe.';
+  }
 
   @override
   String get evidenceLabel => 'DELÎL';
@@ -2561,7 +2567,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyCloudflareBody =>
-      'Speed Doctor û rûpela testa lezê ~300-500 MB li dijî speed.cloudflare.com dadixin/hildikişînin. Cloudflare IP ya we dibîne — ti nasnavek an telemetriya Torcavê tê de nine.';
+      'Speed Doctor û rûpela testa lezê 10 çirke daxistin û 10 çirke barkirin li hember speed.cloudflare.com dikin; dana ku tê bikaranîn bi leza xeta we re zêde dibe (li ser 100 Mbps nêzîkî 250 MB, li ser xeteke gigabit çend qat zêdetir). Cloudflare IP-ya we dibîne — tu nasnavê Torcav an telemetrî nayê zêdekirin.';
 
   @override
   String get privacyDnsProbesTitle => 'Probên DNS yên Giştî';

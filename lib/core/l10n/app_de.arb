@@ -2715,9 +2715,23 @@
     "@startDiagnosis": {
         "description": "Button to start speed doctor."
     },
-    "speedDoctorQuotaWarning": "Achtung: Ein echter Speedtest lädt ~300–500 MB. Nutzen Sie Wi-Fi oder eine unlimitierte Verbindung, um Ihr Datenvolumen zu schonen.",
-    "@speedDoctorQuotaWarning": {
-        "description": "Warning about data usage during speed test."
+    "speedDoctorDataCostKnown": "Diese Diagnose verbraucht etwa {megabytes} MB — basierend auf Ihrer zuletzt gemessenen Geschwindigkeit. Nutzen Sie möglichst WLAN, damit es nicht vom Mobilfunkvolumen abgeht.",
+    "@speedDoctorDataCostKnown": {
+        "description": "Data cost of a diagnosis, estimated from the user's own last measurement.",
+        "placeholders": {
+            "megabytes": {
+                "type": "int"
+            }
+        }
+    },
+    "speedDoctorDataCostUnknown": "Diese Diagnose lädt 10 s lang herunter und 10 s lang hoch; das Datenvolumen skaliert mit Ihrer Leitungsgeschwindigkeit — bei 100 Mbit/s etwa {megabytes} MB. Nutzen Sie möglichst WLAN, damit es nicht vom Mobilfunkvolumen abgeht.",
+    "@speedDoctorDataCostUnknown": {
+        "description": "Data cost of a diagnosis before the user has any measurement to base it on.",
+        "placeholders": {
+            "megabytes": {
+                "type": "int"
+            }
+        }
     },
     "evidenceLabel": "NACHWEIS",
     "@evidenceLabel": {
@@ -3273,7 +3287,7 @@
     "@privacyCloudflareTitle": {
         "description": "Label for privacyCloudflareTitle"
     },
-    "privacyCloudflareBody": "Speed Doctor und die Speedtest-Seite laden ~300–500 MB gegen speed.cloudflare.com herunter/hoch. Cloudflare sieht Ihre IP — ohne Torcav-Kennung oder Telemetrie.",
+    "privacyCloudflareBody": "Speed Doctor und die Geschwindigkeitstest-Seite laden 10 Sekunden lang von speed.cloudflare.com herunter und 10 Sekunden lang hoch; das Datenvolumen skaliert mit Ihrer Leitungsgeschwindigkeit (etwa 250 MB bei 100 Mbit/s, ein Vielfaches davon bei einer Gigabit-Leitung). Cloudflare sieht Ihre IP — es wird keine Torcav-Kennung oder Telemetrie angehängt.",
     "@privacyCloudflareBody": {
         "description": "Label for privacyCloudflareBody"
     },

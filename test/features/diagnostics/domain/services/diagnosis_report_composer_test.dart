@@ -177,9 +177,7 @@ void main() {
   });
 
   test('a healthy verdict suggests no steps', () {
-    final text = compose(
-      _record(cause: RootCauseCategory.healthy),
-    );
+    final text = compose(_record(cause: RootCauseCategory.healthy));
 
     expect(text, contains('Primary cause: NETWORK HEALTHY'));
     expect(text, isNot(contains('Suggested steps')));

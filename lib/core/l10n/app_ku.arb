@@ -2715,9 +2715,23 @@
     "@startDiagnosis": {
         "description": "Button to start speed doctor."
     },
-    "speedDoctorQuotaWarning": "Hişyar bin: testeke rastîn a lezê ~300–500 MB dadixe. Ji bo pergirtina kotaya xwe ya mobîl, Wi-Fi an girêdanek bêsînor bikar bînin.",
-    "@speedDoctorQuotaWarning": {
-        "description": "Warning about data usage during speed test."
+    "speedDoctorDataCostKnown": "Ev teşhîs nêzîkî {megabytes} MB dane bi kar tîne — li gorî leza we ya dawî ya pîvandî. Wi-Fi tercîh bikin da ku ji para mobîl neçe.",
+    "@speedDoctorDataCostKnown": {
+        "description": "Data cost of a diagnosis, estimated from the user's own last measurement.",
+        "placeholders": {
+            "megabytes": {
+                "type": "int"
+            }
+        }
+    },
+    "speedDoctorDataCostUnknown": "Ev teşhîs 10 ç. daxistin û 10 ç. barkirin dike; dana ku tê bikaranîn bi leza xeta we re zêde dibe — li ser girêdaneke 100 Mbps nêzîkî {megabytes} MB. Wi-Fi tercîh bikin da ku ji para mobîl neçe.",
+    "@speedDoctorDataCostUnknown": {
+        "description": "Data cost of a diagnosis before the user has any measurement to base it on.",
+        "placeholders": {
+            "megabytes": {
+                "type": "int"
+            }
+        }
     },
     "evidenceLabel": "DELÎL",
     "@evidenceLabel": {
@@ -3273,7 +3287,7 @@
     "@privacyCloudflareTitle": {
         "description": "Label for privacyCloudflareTitle"
     },
-    "privacyCloudflareBody": "Speed Doctor û rûpela testa lezê ~300-500 MB li dijî speed.cloudflare.com dadixin/hildikişînin. Cloudflare IP ya we dibîne — ti nasnavek an telemetriya Torcavê tê de nine.",
+    "privacyCloudflareBody": "Speed Doctor û rûpela testa lezê 10 çirke daxistin û 10 çirke barkirin li hember speed.cloudflare.com dikin; dana ku tê bikaranîn bi leza xeta we re zêde dibe (li ser 100 Mbps nêzîkî 250 MB, li ser xeteke gigabit çend qat zêdetir). Cloudflare IP-ya we dibîne — tu nasnavê Torcav an telemetrî nayê zêdekirin.",
     "@privacyCloudflareBody": {
         "description": "Label for privacyCloudflareBody"
     },

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:injectable/injectable.dart';
+import '../../domain/entities/speed_test_budget.dart';
 import '../../domain/entities/speed_test_progress.dart';
 import '../../domain/repositories/speed_test_repository.dart';
 
@@ -17,12 +18,14 @@ const _kPingUrl = 'https://speed.cloudflare.com/__down?bytes=1'; // 1-byte body
 const _kConnectionTimeout = Duration(seconds: 10);
 const _kDrainTimeout = Duration(seconds: 2);
 
-const _kDownloadDuration = Duration(seconds: 10);
+// Shared with [SpeedTestBudget] so the data-cost estimate shown to the user
+// can never drift from what the test actually transfers.
+const _kDownloadDuration = SpeedTestBudget.download;
 // 20 MB is large enough to last several seconds on mid-speed links.
 // On very fast links (≥ 100 Mbps) it finishes quickly so we loop again.
 const _kDownloadChunkUrl = 'https://speed.cloudflare.com/__down?bytes=20000000';
 
-const _kUploadDuration = Duration(seconds: 10);
+const _kUploadDuration = SpeedTestBudget.upload;
 // 2 MB per round: finishes in < 1 s at 16+ Mbps, ≈ 16 s at 1 Mbps.
 // We accept that a single round on a very slow link may overshoot the budget
 // slightly — accuracy matters more than strict timing on slow connections.

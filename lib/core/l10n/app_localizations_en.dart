@@ -2098,8 +2098,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startDiagnosis => 'START DIAGNOSIS';
 
   @override
-  String get speedDoctorQuotaWarning =>
-      'Heads up: a real speed test downloads ~300–500 MB. Use Wi-Fi or an unmetered connection to avoid burning your mobile quota.';
+  String speedDoctorDataCostKnown(int megabytes) {
+    return 'This diagnosis uses about $megabytes MB — based on your last measured speed. Prefer Wi-Fi so it does not come out of a mobile allowance.';
+  }
+
+  @override
+  String speedDoctorDataCostUnknown(int megabytes) {
+    return 'This diagnosis runs 10 s of download and 10 s of upload; the data it uses scales with your link speed — about $megabytes MB on a 100 Mbps connection. Prefer Wi-Fi so it does not come out of a mobile allowance.';
+  }
 
   @override
   String get evidenceLabel => 'EVIDENCE';
@@ -2562,7 +2568,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyCloudflareBody =>
-      'Speed Doctor and the speed-test page download/upload ~300-500 MB against speed.cloudflare.com. Cloudflare sees your IP — no Torcav identifier or telemetry is attached.';
+      'Speed Doctor and the speed test page run 10 seconds of download and 10 seconds of upload against speed.cloudflare.com; the data used scales with your link speed (about 250 MB on 100 Mbps, several times that on a gigabit line). Cloudflare sees your IP — no Torcav identifier or telemetry is attached.';
 
   @override
   String get privacyDnsProbesTitle => 'Public DNS Probes';

@@ -9,6 +9,7 @@ import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/l10n/task_label_helper.dart';
+import '../../../performance/domain/entities/speed_test_budget.dart';
 import '../../domain/entities/diagnosis_record.dart';
 import '../../domain/entities/diagnosis_report_labels.dart';
 import '../../domain/entities/root_cause_category.dart';
@@ -83,6 +84,7 @@ class _SpeedDoctorView extends StatelessWidget {
                     const SizedBox(height: 16),
                   ],
                   _IdleBody(
+                    lastRecord: state.lastRecord,
                     onStart:
                         () => context.read<DiagnosticsBloc>().add(
                           const DiagnosticsStarted(),
@@ -163,9 +165,10 @@ class _Header extends StatelessWidget {
 }
 
 class _IdleBody extends StatelessWidget {
-  const _IdleBody({required this.onStart});
+  const _IdleBody({required this.onStart, this.lastRecord});
 
   final VoidCallback onStart;
+  final DiagnosisRecord? lastRecord;
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +186,7 @@ class _IdleBody extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          context.l10n.speedDoctorQuotaWarning,
+          _dataCost(context),
           style: GoogleFonts.rajdhani(
             color: theme.colorScheme.onSurfaceVariant,
             fontSize: 12,
@@ -191,6 +194,31 @@ class _IdleBody extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  /// What the run will actually cost in data.
+  ///
+  /// The transfers are time-boxed, so the figure scales with the user's link:
+  /// a fixed range would be wrong by an order of magnitude across the spread
+  /// of connections this runs on. Their own last measurement is the best
+  /// basis; without one, the text says what it is quoting.
+  String _dataCost(BuildContext context) {
+    final l10n = context.l10n;
+    final download = lastRecord?.downloadMbps;
+    final upload = lastRecord?.uploadMbps;
+    if (download == null || download <= 0) {
+      return l10n.speedDoctorDataCostUnknown(
+        SpeedTestBudget.referenceMegabytes.round(),
+      );
+    }
+    return l10n.speedDoctorDataCostKnown(
+      SpeedTestBudget.megabytesAt(
+        downloadMbps: download,
+        // A run with no upload leg on record still performs one; quoting the
+        // download alone would understate the cost.
+        uploadMbps: (upload == null || upload <= 0) ? download / 4 : upload,
+      ).round(),
     );
   }
 }

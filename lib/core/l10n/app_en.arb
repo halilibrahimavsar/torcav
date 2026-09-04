@@ -2715,9 +2715,23 @@
     "@startDiagnosis": {
         "description": "Button to start speed doctor."
     },
-    "speedDoctorQuotaWarning": "Heads up: a real speed test downloads ~300–500 MB. Use Wi-Fi or an unmetered connection to avoid burning your mobile quota.",
-    "@speedDoctorQuotaWarning": {
-        "description": "Warning about data usage during speed test."
+    "speedDoctorDataCostKnown": "This diagnosis uses about {megabytes} MB — based on your last measured speed. Prefer Wi-Fi so it does not come out of a mobile allowance.",
+    "@speedDoctorDataCostKnown": {
+        "description": "Data cost of a diagnosis, estimated from the user's own last measurement.",
+        "placeholders": {
+            "megabytes": {
+                "type": "int"
+            }
+        }
+    },
+    "speedDoctorDataCostUnknown": "This diagnosis runs 10 s of download and 10 s of upload; the data it uses scales with your link speed — about {megabytes} MB on a 100 Mbps connection. Prefer Wi-Fi so it does not come out of a mobile allowance.",
+    "@speedDoctorDataCostUnknown": {
+        "description": "Data cost of a diagnosis before the user has any measurement to base it on.",
+        "placeholders": {
+            "megabytes": {
+                "type": "int"
+            }
+        }
     },
     "evidenceLabel": "EVIDENCE",
     "@evidenceLabel": {
@@ -3273,7 +3287,7 @@
     "@privacyCloudflareTitle": {
         "description": "Label for privacyCloudflareTitle"
     },
-    "privacyCloudflareBody": "Speed Doctor and the speed-test page download/upload ~300-500 MB against speed.cloudflare.com. Cloudflare sees your IP — no Torcav identifier or telemetry is attached.",
+    "privacyCloudflareBody": "Speed Doctor and the speed test page run 10 seconds of download and 10 seconds of upload against speed.cloudflare.com; the data used scales with your link speed (about 250 MB on 100 Mbps, several times that on a gigabit line). Cloudflare sees your IP — no Torcav identifier or telemetry is attached.",
     "@privacyCloudflareBody": {
         "description": "Label for privacyCloudflareBody"
     },

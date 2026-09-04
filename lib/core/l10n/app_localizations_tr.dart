@@ -2094,8 +2094,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get startDiagnosis => 'TEŞHİSİ BAŞLAT';
 
   @override
-  String get speedDoctorQuotaWarning =>
-      'Dikkat: Gerçek bir hız testi ~300-500 MB indirir. Mobil kotanızı bitirmemek için Wi-Fi veya sınırsız bir bağlantı kullanın.';
+  String speedDoctorDataCostKnown(int megabytes) {
+    return 'Bu teşhis yaklaşık $megabytes MB veri kullanır — son ölçtüğünüz hıza göre. Mobil kotanızı harcamamak için Wi-Fi tercih edin.';
+  }
+
+  @override
+  String speedDoctorDataCostUnknown(int megabytes) {
+    return 'Bu teşhis 10 sn indirme + 10 sn yükleme yapar; harcanan veri hattınızın hızıyla orantılıdır — 100 Mbps\'lik bir bağlantıda yaklaşık $megabytes MB. Mobil kotanızı harcamamak için Wi-Fi tercih edin.';
+  }
 
   @override
   String get evidenceLabel => 'KANITLAR';
@@ -2560,7 +2566,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyCloudflareBody =>
-      'Speed Doctor ve hız testi sayfası speed.cloudflare.com\'a karşı ~300-500 MB indirme/yükleme yapar. Cloudflare IP\'nizi görür — hiçbir Torcav kimliği veya telemetrisi eklenmez.';
+      'Speed Doctor ve hız testi sayfası speed.cloudflare.com\'a karşı 10 saniye indirme + 10 saniye yükleme yapar; harcanan veri hattınızın hızıyla orantılıdır (100 Mbps\'de yaklaşık 250 MB, gigabit bir hatta bunun birkaç katı). Cloudflare IP\'nizi görür — hiçbir Torcav kimliği veya telemetrisi eklenmez.';
 
   @override
   String get privacyDnsProbesTitle => 'Genel DNS Sorguları';

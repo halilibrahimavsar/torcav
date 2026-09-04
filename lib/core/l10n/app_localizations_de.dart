@@ -2101,8 +2101,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get startDiagnosis => 'DIAGNOSE STARTEN';
 
   @override
-  String get speedDoctorQuotaWarning =>
-      'Achtung: Ein echter Speedtest lädt ~300–500 MB. Nutzen Sie Wi-Fi oder eine unlimitierte Verbindung, um Ihr Datenvolumen zu schonen.';
+  String speedDoctorDataCostKnown(int megabytes) {
+    return 'Diese Diagnose verbraucht etwa $megabytes MB — basierend auf Ihrer zuletzt gemessenen Geschwindigkeit. Nutzen Sie möglichst WLAN, damit es nicht vom Mobilfunkvolumen abgeht.';
+  }
+
+  @override
+  String speedDoctorDataCostUnknown(int megabytes) {
+    return 'Diese Diagnose lädt 10 s lang herunter und 10 s lang hoch; das Datenvolumen skaliert mit Ihrer Leitungsgeschwindigkeit — bei 100 Mbit/s etwa $megabytes MB. Nutzen Sie möglichst WLAN, damit es nicht vom Mobilfunkvolumen abgeht.';
+  }
 
   @override
   String get evidenceLabel => 'NACHWEIS';
@@ -2568,7 +2574,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyCloudflareBody =>
-      'Speed Doctor und die Speedtest-Seite laden ~300–500 MB gegen speed.cloudflare.com herunter/hoch. Cloudflare sieht Ihre IP — ohne Torcav-Kennung oder Telemetrie.';
+      'Speed Doctor und die Geschwindigkeitstest-Seite laden 10 Sekunden lang von speed.cloudflare.com herunter und 10 Sekunden lang hoch; das Datenvolumen skaliert mit Ihrer Leitungsgeschwindigkeit (etwa 250 MB bei 100 Mbit/s, ein Vielfaches davon bei einer Gigabit-Leitung). Cloudflare sieht Ihre IP — es wird keine Torcav-Kennung oder Telemetrie angehängt.';
 
   @override
   String get privacyDnsProbesTitle => 'Öffentliche DNS-Proben';
