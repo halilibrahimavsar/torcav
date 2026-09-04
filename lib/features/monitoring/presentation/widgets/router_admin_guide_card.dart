@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,7 +8,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/oui_lookup.dart';
 
 /// Auto-detected, vendor-aware "How do I change my Wi-Fi channel?" guide.
@@ -86,7 +86,7 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
     if (_loading) return const SizedBox.shrink();
 
     final l10n = context.l10n;
-    const color = AppColors.neonCyan;
+    final color = Theme.of(context).colorScheme.primary;
     final onSurface = Theme.of(context).colorScheme.onSurface;
 
     final hasConnection = _ssid != null;
@@ -120,7 +120,7 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             iconColor: color,
             collapsedIconColor: color.withValues(alpha: 0.7),
-            leading: const Icon(Icons.router_rounded, color: color, size: 22),
+            leading: Icon(Icons.router_rounded, color: color, size: 22),
             title: Text(
               l10n.howToChangeChannelTitle,
               style: GoogleFonts.orbitron(
@@ -198,7 +198,7 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
                 icon: Icons.alt_route_rounded,
                 title: l10n.channelWidthHeader,
                 body: l10n.channelWidthBody,
-                color: AppColors.neonGreen,
+                color: context.semantic.good,
                 onSurface: onSurface,
               ),
               const SizedBox(height: 10),
@@ -206,7 +206,7 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
                 icon: Icons.shield_outlined,
                 title: l10n.guideRisksHeader,
                 body: l10n.guideRisksBody,
-                color: AppColors.neonPurple,
+                color: Theme.of(context).colorScheme.secondary,
                 onSurface: onSurface,
               ),
             ],

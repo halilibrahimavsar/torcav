@@ -9,7 +9,6 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/prominent_disclosure_dialog.dart';
 
 import '../../../../core/di/injection.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/core/settings/app_settings.dart';
@@ -394,18 +393,22 @@ class _SnapshotViewState extends State<_SnapshotView> {
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.neonCyan.withValues(alpha: 0.05),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: AppColors.neonCyan.withValues(alpha: 0.2),
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withValues(alpha: 0.2),
               ),
             ),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.verified_user_outlined,
                   size: 16,
-                  color: AppColors.neonCyan,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -415,7 +418,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
                       Text(
                         context.l10n.transparentSignalAnalysisTitle,
                         style: GoogleFonts.orbitron(
-                          color: AppColors.neonCyan,
+                          color: Theme.of(context).colorScheme.primary,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1,

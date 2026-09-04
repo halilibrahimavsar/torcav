@@ -8,7 +8,6 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
@@ -589,7 +588,7 @@ class _ConnectionDetailSheet extends StatelessWidget {
         icon: Icons.router_rounded,
         label: l10n.bssidHeader,
         value: state.connectedBssid,
-        color: AppColors.neonPurple,
+        color: scheme.secondary,
         mono: true,
       ),
       _DetailRowSpec(

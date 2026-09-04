@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../diagnostics/domain/entities/diagnosis_result.dart';
 import '../../../diagnostics/domain/entities/root_cause_category.dart';
@@ -57,7 +57,8 @@ class HealthHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final statusColor = isConnected ? _scoreColor(scheme) : scheme.error;
+    final statusColor =
+        isConnected ? context.semantic.of(_scoreTone) : scheme.error;
 
     return GlassmorphicContainer(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
@@ -70,7 +71,7 @@ class HealthHeroCard extends StatelessWidget {
           else ...[
             _VerdictRow(
               score: score,
-              scoreColor: _scoreColor(scheme),
+              scoreColor: context.semantic.of(_scoreTone),
               category: _category,
               onTapScore: onTapScore,
             ),
@@ -87,7 +88,7 @@ class HealthHeroCard extends StatelessWidget {
             const SizedBox(height: 8),
             _ActionButton(
               label: _actionLabel(context, _category),
-              color: _causeColor(_category, scheme),
+              color: _category.accent(context.semantic),
               filled: _category != RootCauseCategory.healthy,
               onTap: () => onAction(_category),
             ),
@@ -144,21 +145,11 @@ class HealthHeroCard extends StatelessWidget {
       _category != RootCauseCategory.healthy &&
       _category != RootCauseCategory.weakSignal;
 
-  Color _scoreColor(ColorScheme scheme) {
-    if (score >= 85) return scheme.primary;
-    if (score >= 60) return const Color(0xFFFFB300);
-    return scheme.error;
+  SemanticTone get _scoreTone {
+    if (score >= 85) return SemanticTone.good;
+    if (score >= 60) return SemanticTone.warning;
+    return SemanticTone.critical;
   }
-
-  static Color _causeColor(RootCauseCategory c, ColorScheme scheme) =>
-      switch (c) {
-        RootCauseCategory.weakSignal => Colors.orangeAccent,
-        RootCauseCategory.crowdedChannel => AppColors.neonPurple,
-        RootCauseCategory.bufferbloat => Colors.redAccent,
-        RootCauseCategory.ispSlow => Colors.indigoAccent,
-        RootCauseCategory.slowDns => Colors.cyanAccent,
-        RootCauseCategory.healthy => scheme.primary,
-      };
 
   static String _actionLabel(BuildContext context, RootCauseCategory c) {
     final l10n = context.l10n;
@@ -186,7 +177,7 @@ class _SecondaryIssueChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final color = HealthHeroCard._causeColor(category, scheme);
+    final color = category.accent(context.semantic);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
@@ -235,7 +226,7 @@ class _VerdictRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final causeColor = HealthHeroCard._causeColor(category, scheme);
+    final causeColor = category.accent(context.semantic);
 
     return Row(
       children: [

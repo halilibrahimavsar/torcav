@@ -6,7 +6,6 @@ import '../../../../core/extensions/context_extensions.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/l10n/task_label_helper.dart';
 import '../../../performance/domain/entities/speed_test_budget.dart';
@@ -145,7 +144,7 @@ class _Header extends StatelessWidget {
         Text(
           l10n.speedDoctorTagline,
           style: GoogleFonts.orbitron(
-            color: AppColors.neonPurple,
+            color: Theme.of(context).colorScheme.secondary,
             fontSize: 18,
             fontWeight: FontWeight.w700,
           ),

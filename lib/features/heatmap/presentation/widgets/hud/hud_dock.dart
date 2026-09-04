@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/core/extensions/context_extensions.dart';
-import 'package:torcav/core/theme/app_theme.dart';
 
 /// Right rail button dock for control actions (discard, finish).
 class HudDock extends StatelessWidget {
@@ -21,7 +21,7 @@ class HudDock extends StatelessWidget {
           _DockButton(
             icon: Icons.delete_forever_rounded,
             tooltip: context.l10n.discardSurveyTooltip,
-            color: AppColors.neonOrange,
+            color: context.semantic.warning,
             onTap: () async {
               if (!context.mounted) return;
               final confirm = await showDialog<bool>(
@@ -32,7 +32,7 @@ class HudDock extends StatelessWidget {
                       title: Text(
                         context.l10n.discardSurveyDialogTitle,
                         style: GoogleFonts.orbitron(
-                          color: AppColors.neonOrange,
+                          color: context.semantic.warning,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
@@ -57,7 +57,7 @@ class HudDock extends StatelessWidget {
                           child: Text(
                             context.l10n.discardAction,
                             style: GoogleFonts.orbitron(
-                              color: AppColors.neonOrange,
+                              color: context.semantic.warning,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
@@ -77,7 +77,7 @@ class HudDock extends StatelessWidget {
           _DockButton(
             icon: Icons.stop_rounded,
             tooltip: context.l10n.finishReviewTooltip,
-            color: AppColors.neonRed,
+            color: context.semantic.critical,
             onTap: onFinish!,
           ),
       ],

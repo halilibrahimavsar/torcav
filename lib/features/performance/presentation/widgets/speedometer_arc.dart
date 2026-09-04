@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../domain/entities/speed_test_progress.dart';
 
@@ -66,9 +65,9 @@ class _SpeedometerArcState extends State<SpeedometerArc>
 
   @override
   Widget build(BuildContext context) {
-    final dlColor = widget.downloadColor ?? AppColors.neonCyan;
-    final ulColor = widget.uploadColor ?? AppColors.neonPurple;
     final scheme = Theme.of(context).colorScheme;
+    final dlColor = widget.downloadColor ?? scheme.primary;
+    final ulColor = widget.uploadColor ?? scheme.secondary;
 
     return TweenAnimationBuilder<double>(
       duration: const Duration(milliseconds: 800),

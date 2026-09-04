@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
@@ -7,7 +8,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:torcav/features/wifi_scan/domain/entities/wifi_network.dart';
 import '../../../../core/theme/neon_widgets.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../features/monitoring/presentation/pages/signal_graph_page.dart';
 import '../../domain/entities/security_assessment.dart';
 import '../../domain/entities/vulnerability.dart';
@@ -455,15 +455,16 @@ class WifiDetailsPage extends StatelessWidget {
     final tags = regex.allMatches(raw).map((m) => m.group(1)!).toList();
 
     Color tagColor(String tag) {
+      final semantic = context.semantic;
       final t = tag.toUpperCase();
-      if (t.contains('WPA3') || t.contains('WPA2')) return AppColors.neonGreen;
-      if (t.contains('WPA')) return Colors.amber;
-      if (t == 'WPS') return Colors.orange;
+      if (t.contains('WPA3') || t.contains('WPA2')) return semantic.good;
+      if (t.contains('WPA')) return semantic.warning;
+      if (t == 'WPS') return semantic.warning;
       if (t == 'ESS' || t == 'IBSS' || t == 'BSS') {
         return Theme.of(context).colorScheme.primary;
       }
-      if (t.contains('PMF') || t.contains('MFP')) return AppColors.neonGreen;
-      if (t.contains('WEP')) return AppColors.neonRed;
+      if (t.contains('PMF') || t.contains('MFP')) return semantic.good;
+      if (t.contains('WEP')) return semantic.critical;
       return Theme.of(context).colorScheme.onSurfaceVariant;
     }
 

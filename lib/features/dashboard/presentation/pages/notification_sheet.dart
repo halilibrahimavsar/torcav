@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
-import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../security/domain/entities/security_event.dart';
 import '../../../security/presentation/bloc/notification/notification_bloc.dart';
@@ -378,7 +378,7 @@ class NotificationTile extends StatelessWidget {
   ) {
     switch (severity) {
       case SecurityEventSeverity.critical:
-        return AppColors.neonRed;
+        return context.semantic.critical;
       case SecurityEventSeverity.high:
         return Colors.orangeAccent;
       case SecurityEventSeverity.medium:

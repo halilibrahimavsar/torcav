@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_theme.dart';
 
 class WifiScanErrorView extends StatelessWidget {
   final String message;
@@ -27,17 +26,21 @@ class WifiScanErrorView extends StatelessWidget {
               height: 64,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.neonRed.withValues(alpha: 0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.error.withValues(alpha: 0.1),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.neonRed.withValues(alpha: 0.15),
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.error.withValues(alpha: 0.15),
                     blurRadius: 20,
                   ),
                 ],
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.error_outline_rounded,
-                color: AppColors.neonRed,
+                color: Theme.of(context).colorScheme.error,
                 size: 32,
               ),
             ),
