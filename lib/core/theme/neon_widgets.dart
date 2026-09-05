@@ -207,7 +207,9 @@ class GlassmorphicContainer extends StatelessWidget {
               ),
             ],
           ),
-          child: child,
+          // Same reason as NeonCard: ink needs a Material with no decorated
+          // box between it and the widget drawing on it.
+          child: Material(type: MaterialType.transparency, child: child),
         ),
       ),
     );
@@ -260,7 +262,11 @@ class NeonCard extends StatelessWidget {
                   ),
                 ],
       ),
-      child: child,
+      // Inside the decoration, not outside it: a ListTile (or anything that
+      // paints ink) looks for its nearest Material ancestor, and a decorated
+      // box between the two hides the splash. Transparent, so the card's own
+      // background still shows through.
+      child: Material(type: MaterialType.transparency, child: child),
     );
 
     if (onTap != null) {
@@ -749,13 +755,20 @@ class NeonSectionHeader extends StatelessWidget {
           Icon(icon, color: effectiveColor, size: 16),
           const SizedBox(width: 8),
         ],
-        Text(
-          label.toUpperCase(),
-          style: GoogleFonts.orbitron(
-            color: effectiveColor.withValues(alpha: 0.7),
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
+        // Flexible, not fixed: the divider beside it can shrink to nothing,
+        // but an unbounded label cannot — so a long header (or a longer
+        // translation of a short one) pushed the whole row past the edge.
+        Flexible(
+          child: Text(
+            label.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.orbitron(
+              color: effectiveColor.withValues(alpha: 0.7),
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 2,
+            ),
           ),
         ),
         if (leading != null) ...[const SizedBox(width: 8), leading!],

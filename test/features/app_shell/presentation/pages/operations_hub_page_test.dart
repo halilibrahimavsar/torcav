@@ -159,4 +159,38 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('rows fit a narrow screen in every locale', (tester) async {
+    when(() => statusCubit.state).thenReturn(
+      OperationsStatus(
+        unreadAlerts: 12,
+        lastSpeedTest: SpeedTestResult(
+          recordedAt: DateTime.now().subtract(const Duration(days: 3)),
+          latencyMs: 18,
+          jitterMs: 3,
+          downloadMbps: 1234.5,
+          uploadMbps: 456,
+        ),
+      ),
+    );
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      await pumpAppWidget(
+        tester,
+        const OperationsHubPage(),
+        surfaceSize: const Size(360, 1600),
+        locale: locale,
+      );
+      await tester.pump(const Duration(milliseconds: 800));
+
+      final error = tester.takeException();
+      if (error != null) {
+        expect(
+          error.toString().contains('overflowed'),
+          isFalse,
+          reason: '${locale.languageCode} overflowed:\n$error',
+        );
+      }
+    }
+  });
 }

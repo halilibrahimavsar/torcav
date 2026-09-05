@@ -12,11 +12,11 @@ import '../../../monitoring/presentation/bloc/topology_bloc.dart';
 import '../../../monitoring/presentation/pages/topology_page.dart';
 import '../../domain/entities/network_scan_profile.dart';
 import '../bloc/network_scan_bloc.dart';
-import '../widgets/network_scanner_radar.dart';
 import '../widgets/scan_profile_card.dart';
 import 'network_scan_page.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import '../widgets/lan_view_toggle.dart';
+import '../widgets/live_scan_banner.dart';
 
 /// Unified LAN discovery shell.
 ///
@@ -279,7 +279,7 @@ class _LanScanBar extends StatelessWidget {
                   Expanded(
                     child:
                         isScanning && startedAt != null
-                            ? _LiveScanBanner(
+                            ? LiveScanBanner(
                               startedAt: startedAt,
                               foundCount: foundCount,
                             )
@@ -357,130 +357,3 @@ class _ScanButton extends StatelessWidget {
 
 /// Live, ticking scan metrics — elapsed time, devices found and discovery
 /// rate — so the speed difference between scan profiles is visible.
-class _LiveScanBanner extends StatefulWidget {
-  const _LiveScanBanner({required this.startedAt, required this.foundCount});
-
-  final DateTime startedAt;
-  final int foundCount;
-
-  @override
-  State<_LiveScanBanner> createState() => _LiveScanBannerState();
-}
-
-class _LiveScanBannerState extends State<_LiveScanBanner> {
-  Timer? _ticker;
-
-  @override
-  void initState() {
-    super.initState();
-    _ticker = Timer.periodic(
-      const Duration(seconds: 1),
-      (_) => setState(() {}),
-    );
-  }
-
-  @override
-  void dispose() {
-    _ticker?.cancel();
-    super.dispose();
-  }
-
-  String _formatElapsed(int seconds) {
-    if (seconds < 60) return '${seconds}s';
-    final m = seconds ~/ 60;
-    final s = seconds % 60;
-    return '${m}m ${s}s';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final l10n = AppLocalizations.of(context)!;
-    final elapsed = DateTime.now().difference(widget.startedAt).inSeconds;
-    final safeElapsed = elapsed < 1 ? 1 : elapsed;
-    final rate = (widget.foundCount / safeElapsed).toStringAsFixed(1);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: scheme.primary.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: scheme.primary.withValues(alpha: 0.2)),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 30,
-            height: 30,
-            child: NetworkScannerRadar(isScanning: true, color: scheme.primary),
-          ),
-          const SizedBox(width: 12),
-          _Metric(
-            label: l10n.scanElapsedLabel,
-            value: _formatElapsed(elapsed),
-            color: scheme.primary,
-          ),
-          const SizedBox(width: 18),
-          _Metric(
-            label: l10n.nodesLabel,
-            value: '${widget.foundCount}',
-            color: scheme.tertiary,
-          ),
-          const SizedBox(width: 18),
-          _Metric(
-            label: l10n.scanRateLabel,
-            value: '$rate/s',
-            color: scheme.secondary,
-          ),
-          const Spacer(),
-          SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: scheme.primary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Metric extends StatelessWidget {
-  const _Metric({
-    required this.label,
-    required this.value,
-    required this.color,
-  });
-
-  final String label;
-  final String value;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          label.toUpperCase(),
-          style: context.type.label.copyWith(
-            fontWeight: FontWeight.bold,
-            color: color.withValues(alpha: 0.6),
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          value,
-          style: GoogleFonts.shareTechMono(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-      ],
-    );
-  }
-}
