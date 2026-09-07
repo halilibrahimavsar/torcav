@@ -54,7 +54,8 @@ class QosPacketClassifier(
         const val PROTOCOL_ICMP = 1
         const val PROTOCOL_TCP = 6
         const val PROTOCOL_UDP = 17
-        const val DSCP_EXPEDITED_FORWARDING = 46 // 0x2E -> TOS 0xB8
+        const val DSCP_EXPEDITED_FORWARDING = 46 // 0x2E -> TOS 0xB8 (VoIP & Game Priority)
+        const val DSCP_ASSURED_FORWARDING_41 = 34 // 0x22 -> TOS 0x88 (Interactive Video / WebRTC)
     }
 
     fun updateRules(newRules: List<NativeQosRule>) {

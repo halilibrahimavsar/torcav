@@ -6344,6 +6344,10 @@
     "@profileGeneric": {
         "description": "Label for profileGeneric"
     },
+    "profileConference": "Görüntülü Görüşme & Toplantı",
+    "@profileConference": {
+        "description": "Label for Video Conference & Calls profile"
+    },
     "notificationChannelSecurityCritical": "Kritik Uyarılar",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6556,6 +6560,14 @@
     "stabilizerQosEngineActive": "Çift Kuyruk Düşük Gecikme Motoru",
     "@stabilizerQosEngineActive": {
         "description": "Status text for active Dual-Queue engine"
+    },
+    "stabilizerQosCallPackets": "Görüşme Paketleri (DSCP 46/34)",
+    "@stabilizerQosCallPackets": {
+        "description": "Label for call priority packets in QoS card"
+    },
+    "stabilizerQosEngineConference": "VoIP & WebRTC Önceliklendirme",
+    "@stabilizerQosEngineConference": {
+        "description": "Status text for active conference engine"
     },
     "batteryOptimizationTitle": "Arka planda çalışmaya izin ver",
     "@batteryOptimizationTitle": {

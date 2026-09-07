@@ -25,7 +25,33 @@ class QosPacketClassifierTest {
         dscp = 46,
     )
 
-    private val classifier = QosPacketClassifier(listOf(valorantRule, pubgRule))
+    private val zoomVideoRule = NativeQosRule(
+        protocol = "udp",
+        portStart = 8801,
+        portEnd = 8810,
+        isLowLatency = true,
+        dscp = 34, // AF41
+    )
+
+    private val whatsAppVoipRule = NativeQosRule(
+        protocol = "udp",
+        portStart = 4244,
+        portEnd = 4244,
+        isLowLatency = true,
+        dscp = 46, // EF
+    )
+
+    private val stunNatRule = NativeQosRule(
+        protocol = "udp",
+        portStart = 3478,
+        portEnd = 3481,
+        isLowLatency = true,
+        dscp = 46, // EF
+    )
+
+    private val classifier = QosPacketClassifier(
+        listOf(valorantRule, pubgRule, zoomVideoRule, whatsAppVoipRule, stunNatRule),
+    )
 
     private fun makePacket(srcPort: Int, dstPort: Int, proto: Int = 17, payloadSize: Int = 12): ByteArray {
         val totalLength = 20 + 8 + payloadSize
@@ -77,6 +103,36 @@ class QosPacketClassifierTest {
         assertEquals(PacketClass.GAME_PRIORITY, res.packetClass)
         assertEquals(46, res.dscp)
         assertEquals(15500, res.dstPort)
+    }
+
+    @Test
+    fun `classifies Zoom meeting video port with AF41 DSCP 34`() {
+        val pkt = makePacket(srcPort = 49152, dstPort = 8805)
+        val res = classifier.classify(pkt, pkt.size)
+
+        assertEquals(PacketClass.GAME_PRIORITY, res.packetClass)
+        assertEquals(34, res.dscp)
+        assertEquals(8805, res.dstPort)
+    }
+
+    @Test
+    fun `classifies WhatsApp call port with EF DSCP 46`() {
+        val pkt = makePacket(srcPort = 51234, dstPort = 4244)
+        val res = classifier.classify(pkt, pkt.size)
+
+        assertEquals(PacketClass.GAME_PRIORITY, res.packetClass)
+        assertEquals(46, res.dscp)
+        assertEquals(4244, res.dstPort)
+    }
+
+    @Test
+    fun `classifies STUN NAT traversal port with EF DSCP 46`() {
+        val pkt = makePacket(srcPort = 55000, dstPort = 3478)
+        val res = classifier.classify(pkt, pkt.size)
+
+        assertEquals(PacketClass.GAME_PRIORITY, res.packetClass)
+        assertEquals(46, res.dscp)
+        assertEquals(3478, res.dstPort)
     }
 
     @Test

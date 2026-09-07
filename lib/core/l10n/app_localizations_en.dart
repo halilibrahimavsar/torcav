@@ -4909,6 +4909,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileGeneric => 'Generic UDP Game';
 
   @override
+  String get profileConference => 'Video Conference & Calls';
+
+  @override
   String get notificationChannelSecurityCritical => 'Critical Alerts';
 
   @override
@@ -5050,6 +5053,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stabilizerQosEngineActive => 'Dual-Queue Low-Latency Engine';
+
+  @override
+  String get stabilizerQosCallPackets => 'Call Packets (DSCP 46/34)';
+
+  @override
+  String get stabilizerQosEngineConference => 'VoIP & WebRTC Priority Engine';
 
   @override
   String get batteryOptimizationTitle => 'Allow background operation';

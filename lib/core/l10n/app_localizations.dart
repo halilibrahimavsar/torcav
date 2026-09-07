@@ -8496,6 +8496,12 @@ abstract class AppLocalizations {
   /// **'Generic UDP Game'**
   String get profileGeneric;
 
+  /// Label for Video Conference & Calls profile
+  ///
+  /// In en, this message translates to:
+  /// **'Video Conference & Calls'**
+  String get profileConference;
+
   /// Label for notificationChannelSecurityCritical
   ///
   /// In en, this message translates to:
@@ -8740,6 +8746,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dual-Queue Low-Latency Engine'**
   String get stabilizerQosEngineActive;
+
+  /// Label for call priority packets in QoS card
+  ///
+  /// In en, this message translates to:
+  /// **'Call Packets (DSCP 46/34)'**
+  String get stabilizerQosCallPackets;
+
+  /// Status text for active conference engine
+  ///
+  /// In en, this message translates to:
+  /// **'VoIP & WebRTC Priority Engine'**
+  String get stabilizerQosEngineConference;
 
   /// Label for batteryOptimizationTitle
   ///

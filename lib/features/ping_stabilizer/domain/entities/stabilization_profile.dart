@@ -29,6 +29,8 @@ class StabilizationProfile extends Equatable {
     dualInterface: dualInterface ?? this.dualInterface,
   );
 
+  bool get isConference => id == 'conference';
+
   @override
   List<Object?> get props => [
     id,
@@ -39,7 +41,7 @@ class StabilizationProfile extends Equatable {
   ];
 
   /// Built-in profiles. UDP port hints are based on publicly documented game
-  /// network ranges; users can override per profile in settings.
+  /// and video conferencing network ranges; users can override per profile in settings.
   static List<StabilizationProfile> builtIns() => [
     const StabilizationProfile(
       id: 'generic',
@@ -51,6 +53,67 @@ class StabilizationProfile extends Equatable {
           portEnd: 65535,
           queue: QosQueue.lowLatency,
           dscp: 46,
+        ),
+      ],
+    ),
+    const StabilizationProfile(
+      id: 'conference',
+      displayName: 'Video Conference & Calls',
+      qosRules: [
+        // STUN / TURN / ICE NAT traversal (RFC 5389 / RFC 5766)
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 3478,
+          portEnd: 3481,
+          queue: QosQueue.lowLatency,
+          dscp: 46,
+        ),
+        // VoIP / SIP Signaling & Voice RTP
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 5060,
+          portEnd: 5061,
+          queue: QosQueue.lowLatency,
+          dscp: 46,
+        ),
+        // WhatsApp Voice / Video Media
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 4244,
+          portEnd: 4244,
+          queue: QosQueue.lowLatency,
+          dscp: 46,
+        ),
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 5222,
+          portEnd: 5228,
+          queue: QosQueue.lowLatency,
+          dscp: 46,
+        ),
+        // Zoom Meetings Audio & Video (UDP 8801-8810)
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 8801,
+          portEnd: 8810,
+          queue: QosQueue.lowLatency,
+          dscp: 34,
+        ),
+        // Microsoft Teams Audio / Video / Sharing (UDP 50000-50059)
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 50000,
+          portEnd: 50059,
+          queue: QosQueue.lowLatency,
+          dscp: 34,
+        ),
+        // WebRTC RTP / RTCP Media (Google Meet, Discord, Telegram, Browsers)
+        QosRule(
+          protocol: QosProtocol.udp,
+          portStart: 10000,
+          portEnd: 20000,
+          queue: QosQueue.lowLatency,
+          dscp: 34,
         ),
       ],
     ),

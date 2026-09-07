@@ -6344,6 +6344,10 @@
     "@profileGeneric": {
         "description": "Label for profileGeneric"
     },
+    "profileConference": "Videokonferenzen & Anrufe",
+    "@profileConference": {
+        "description": "Label for Video Conference & Calls profile"
+    },
     "notificationChannelSecurityCritical": "Kritische Warnungen",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6532,6 +6536,38 @@
     "stabilizerActionStop": "Stopp",
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
+    },
+    "stabilizerQosCardTitle": "QoS-Verkehrspriorisierung",
+    "@stabilizerQosCardTitle": {
+        "description": "Title for QoS traffic prioritization card"
+    },
+    "stabilizerQosActiveProfile": "Aktives Profil",
+    "@stabilizerQosActiveProfile": {
+        "description": "Label for active profile in QoS card"
+    },
+    "stabilizerQosGamePackets": "Spielpakete (DSCP 46)",
+    "@stabilizerQosGamePackets": {
+        "description": "Label for game priority packets in QoS card"
+    },
+    "stabilizerQosCallPackets": "Anrufpakete (DSCP 46/34)",
+    "@stabilizerQosCallPackets": {
+        "description": "Label for call priority packets in QoS card"
+    },
+    "stabilizerQosTotalPackets": "Gesamt weitergeleitete Pakete",
+    "@stabilizerQosTotalPackets": {
+        "description": "Label for total routed packets in QoS card"
+    },
+    "stabilizerQosModeExpedited": "Beschleunigte Weiterleitung (EF)",
+    "@stabilizerQosModeExpedited": {
+        "description": "Label for DSCP 46 Expedited Forwarding mode"
+    },
+    "stabilizerQosEngineActive": "Dual-Queue-Engine mit niedriger Latenz",
+    "@stabilizerQosEngineActive": {
+        "description": "Status text for active Dual-Queue engine"
+    },
+    "stabilizerQosEngineConference": "VoIP- & WebRTC-Priorisierung",
+    "@stabilizerQosEngineConference": {
+        "description": "Status text for active conference engine"
     },
     "batteryOptimizationTitle": "Hintergrundbetrieb erlauben",
     "@batteryOptimizationTitle": {

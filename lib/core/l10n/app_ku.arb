@@ -6344,6 +6344,10 @@
     "@profileGeneric": {
         "description": "Label for profileGeneric"
     },
+    "profileConference": "Civîn & Bangên Vîdyoyî",
+    "@profileConference": {
+        "description": "Label for Video Conference & Calls profile"
+    },
     "notificationChannelSecurityCritical": "Hişyariyên Kirîtîk",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6532,6 +6536,38 @@
     "stabilizerActionStop": "Rawestîne",
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
+    },
+    "stabilizerQosCardTitle": "Pêşengiya Trafîkê ya QoS",
+    "@stabilizerQosCardTitle": {
+        "description": "Title for QoS traffic prioritization card"
+    },
+    "stabilizerQosActiveProfile": "Profîla Çalak",
+    "@stabilizerQosActiveProfile": {
+        "description": "Label for active profile in QoS card"
+    },
+    "stabilizerQosGamePackets": "Pakêtên Lîstikê (DSCP 46)",
+    "@stabilizerQosGamePackets": {
+        "description": "Label for game priority packets in QoS card"
+    },
+    "stabilizerQosCallPackets": "Pakêtên Hevdîtinê (DSCP 46/34)",
+    "@stabilizerQosCallPackets": {
+        "description": "Label for call priority packets in QoS card"
+    },
+    "stabilizerQosTotalPackets": "Tevahiya Pakêtên Şandî",
+    "@stabilizerQosTotalPackets": {
+        "description": "Label for total routed packets in QoS card"
+    },
+    "stabilizerQosModeExpedited": "Veguhastina Lezgîn (EF)",
+    "@stabilizerQosModeExpedited": {
+        "description": "Label for DSCP 46 Expedited Forwarding mode"
+    },
+    "stabilizerQosEngineActive": "Motora Derengmayîna Kêm a Du-Dizî",
+    "@stabilizerQosEngineActive": {
+        "description": "Status text for active Dual-Queue engine"
+    },
+    "stabilizerQosEngineConference": "Pêşengiya VoIP & WebRTC",
+    "@stabilizerQosEngineConference": {
+        "description": "Status text for active conference engine"
     },
     "batteryOptimizationTitle": "Destûra xebata paşxanê bide",
     "@batteryOptimizationTitle": {

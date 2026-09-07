@@ -6344,6 +6344,10 @@
     "@profileGeneric": {
         "description": "Label for profileGeneric"
     },
+    "profileConference": "Video Conference & Calls",
+    "@profileConference": {
+        "description": "Label for Video Conference & Calls profile"
+    },
     "notificationChannelSecurityCritical": "Critical Alerts",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6556,6 +6560,14 @@
     "stabilizerQosEngineActive": "Dual-Queue Low-Latency Engine",
     "@stabilizerQosEngineActive": {
         "description": "Status text for active Dual-Queue engine"
+    },
+    "stabilizerQosCallPackets": "Call Packets (DSCP 46/34)",
+    "@stabilizerQosCallPackets": {
+        "description": "Label for call priority packets in QoS card"
+    },
+    "stabilizerQosEngineConference": "VoIP & WebRTC Priority Engine",
+    "@stabilizerQosEngineConference": {
+        "description": "Status text for active conference engine"
     },
     "batteryOptimizationTitle": "Allow background operation",
     "@batteryOptimizationTitle": {

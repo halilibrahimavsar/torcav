@@ -17,24 +17,36 @@ class QosStatsCard extends StatelessWidget {
     return BlocBuilder<PingStabilizerCubit, PingStabilizerState>(
       builder: (context, state) {
         final isActive = state.status == StabilizerStatus.active;
+        final isConference = state.profile?.isConference ?? false;
         final scheme = Theme.of(context).colorScheme;
+
+        final profileDisplayName =
+            state.profile != null
+                ? (state.profile!.isConference
+                    ? context.l10n.profileConference
+                    : (state.profile!.id == 'generic'
+                        ? context.l10n.profileGeneric
+                        : state.profile!.displayName))
+                : context.l10n.profileGeneric;
 
         return NeonCard(
           glowColor: isActive ? scheme.primary : scheme.outline,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _QosHeader(isActive: isActive),
+              _QosHeader(isActive: isActive, isConference: isConference),
               const SizedBox(height: 12),
               _QosMetricsRow(
                 gamePackets: state.stats.gamePackets,
                 totalPackets: state.stats.packetsAccepted,
                 isActive: isActive,
+                isConference: isConference,
               ),
               const SizedBox(height: 12),
               _QosProfileInfo(
-                profileName: state.profile?.displayName ?? 'Generic UDP',
+                profileName: profileDisplayName,
                 isActive: isActive,
+                isConference: isConference,
               ),
             ],
           ),
@@ -46,12 +58,18 @@ class QosStatsCard extends StatelessWidget {
 
 class _QosHeader extends StatelessWidget {
   final bool isActive;
+  final bool isConference;
 
-  const _QosHeader({required this.isActive});
+  const _QosHeader({required this.isActive, required this.isConference});
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+
+    final badgeText =
+        !isActive
+            ? 'IDLE'
+            : (isConference ? 'DSCP 46/34 • EF/AF41' : 'DSCP 46 • EF');
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -59,7 +77,9 @@ class _QosHeader extends StatelessWidget {
         Row(
           children: [
             Icon(
-              Icons.bolt_rounded,
+              isConference
+                  ? Icons.video_camera_front_rounded
+                  : Icons.bolt_rounded,
               size: 20,
               color: isActive ? scheme.primary : scheme.onSurfaceVariant,
             ),
@@ -89,7 +109,7 @@ class _QosHeader extends StatelessWidget {
             ),
           ),
           child: Text(
-            isActive ? 'DSCP 46 • EF' : 'IDLE',
+            badgeText,
             style: GoogleFonts.shareTechMono(
               fontSize: 12,
               fontWeight: FontWeight.bold,
@@ -106,11 +126,13 @@ class _QosMetricsRow extends StatelessWidget {
   final int gamePackets;
   final int totalPackets;
   final bool isActive;
+  final bool isConference;
 
   const _QosMetricsRow({
     required this.gamePackets,
     required this.totalPackets,
     required this.isActive,
+    required this.isConference,
   });
 
   @override
@@ -132,7 +154,9 @@ class _QosMetricsRow extends StatelessWidget {
                 Row(
                   children: [
                     Icon(
-                      Icons.sports_esports_rounded,
+                      isConference
+                          ? Icons.video_call_rounded
+                          : Icons.sports_esports_rounded,
                       size: 14,
                       color:
                           isActive ? scheme.primary : scheme.onSurfaceVariant,
@@ -140,7 +164,9 @@ class _QosMetricsRow extends StatelessWidget {
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
-                        context.l10n.stabilizerQosGamePackets,
+                        isConference
+                            ? context.l10n.stabilizerQosCallPackets
+                            : context.l10n.stabilizerQosGamePackets,
                         style: GoogleFonts.rajdhani(
                           fontSize: 12,
                           color: scheme.onSurfaceVariant,
@@ -225,8 +251,13 @@ class _QosMetricsRow extends StatelessWidget {
 class _QosProfileInfo extends StatelessWidget {
   final String profileName;
   final bool isActive;
+  final bool isConference;
 
-  const _QosProfileInfo({required this.profileName, required this.isActive});
+  const _QosProfileInfo({
+    required this.profileName,
+    required this.isActive,
+    required this.isConference,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +286,9 @@ class _QosProfileInfo extends StatelessWidget {
           ],
         ),
         Text(
-          context.l10n.stabilizerQosEngineActive,
+          isConference
+              ? context.l10n.stabilizerQosEngineConference
+              : context.l10n.stabilizerQosEngineActive,
           style: GoogleFonts.rajdhani(
             fontSize: 12,
             color: scheme.onSurfaceVariant,

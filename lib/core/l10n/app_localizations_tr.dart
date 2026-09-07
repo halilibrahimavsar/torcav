@@ -4921,6 +4921,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileGeneric => 'Genel UDP Oyun';
 
   @override
+  String get profileConference => 'Görüntülü Görüşme & Toplantı';
+
+  @override
   String get notificationChannelSecurityCritical => 'Kritik Uyarılar';
 
   @override
@@ -5062,6 +5065,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stabilizerQosEngineActive => 'Çift Kuyruk Düşük Gecikme Motoru';
+
+  @override
+  String get stabilizerQosCallPackets => 'Görüşme Paketleri (DSCP 46/34)';
+
+  @override
+  String get stabilizerQosEngineConference => 'VoIP & WebRTC Önceliklendirme';
 
   @override
   String get batteryOptimizationTitle => 'Arka planda çalışmaya izin ver';

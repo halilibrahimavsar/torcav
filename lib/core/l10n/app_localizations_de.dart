@@ -4921,6 +4921,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileGeneric => 'Allgemeines UDP-Spiel';
 
   @override
+  String get profileConference => 'Videokonferenzen & Anrufe';
+
+  @override
   String get notificationChannelSecurityCritical => 'Kritische Warnungen';
 
   @override
@@ -5046,22 +5049,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stabilizerActionStop => 'Stopp';
 
   @override
-  String get stabilizerQosCardTitle => 'QoS Traffic Prioritization';
+  String get stabilizerQosCardTitle => 'QoS-Verkehrspriorisierung';
 
   @override
-  String get stabilizerQosActiveProfile => 'Active Profile';
+  String get stabilizerQosActiveProfile => 'Aktives Profil';
 
   @override
-  String get stabilizerQosGamePackets => 'Game Packets (DSCP 46)';
+  String get stabilizerQosGamePackets => 'Spielpakete (DSCP 46)';
 
   @override
-  String get stabilizerQosTotalPackets => 'Total Routed Packets';
+  String get stabilizerQosTotalPackets => 'Gesamt weitergeleitete Pakete';
 
   @override
-  String get stabilizerQosModeExpedited => 'Expedited Forwarding (EF)';
+  String get stabilizerQosModeExpedited => 'Beschleunigte Weiterleitung (EF)';
 
   @override
-  String get stabilizerQosEngineActive => 'Dual-Queue Low-Latency Engine';
+  String get stabilizerQosEngineActive =>
+      'Dual-Queue-Engine mit niedriger Latenz';
+
+  @override
+  String get stabilizerQosCallPackets => 'Anrufpakete (DSCP 46/34)';
+
+  @override
+  String get stabilizerQosEngineConference => 'VoIP- & WebRTC-Priorisierung';
 
   @override
   String get batteryOptimizationTitle => 'Hintergrundbetrieb erlauben';

@@ -4915,6 +4915,9 @@ class AppLocalizationsKu extends AppLocalizations {
   String get profileGeneric => 'Lîstika UDP ya Giştî';
 
   @override
+  String get profileConference => 'Civîn & Bangên Vîdyoyî';
+
+  @override
   String get notificationChannelSecurityCritical => 'Hişyariyên Kirîtîk';
 
   @override
@@ -5040,22 +5043,28 @@ class AppLocalizationsKu extends AppLocalizations {
   String get stabilizerActionStop => 'Rawestîne';
 
   @override
-  String get stabilizerQosCardTitle => 'QoS Traffic Prioritization';
+  String get stabilizerQosCardTitle => 'Pêşengiya Trafîkê ya QoS';
 
   @override
-  String get stabilizerQosActiveProfile => 'Active Profile';
+  String get stabilizerQosActiveProfile => 'Profîla Çalak';
 
   @override
-  String get stabilizerQosGamePackets => 'Game Packets (DSCP 46)';
+  String get stabilizerQosGamePackets => 'Pakêtên Lîstikê (DSCP 46)';
 
   @override
-  String get stabilizerQosTotalPackets => 'Total Routed Packets';
+  String get stabilizerQosTotalPackets => 'Tevahiya Pakêtên Şandî';
 
   @override
-  String get stabilizerQosModeExpedited => 'Expedited Forwarding (EF)';
+  String get stabilizerQosModeExpedited => 'Veguhastina Lezgîn (EF)';
 
   @override
-  String get stabilizerQosEngineActive => 'Dual-Queue Low-Latency Engine';
+  String get stabilizerQosEngineActive => 'Motora Derengmayîna Kêm a Du-Dizî';
+
+  @override
+  String get stabilizerQosCallPackets => 'Pakêtên Hevdîtinê (DSCP 46/34)';
+
+  @override
+  String get stabilizerQosEngineConference => 'Pêşengiya VoIP & WebRTC';
 
   @override
   String get batteryOptimizationTitle => 'Destûra xebata paşxanê bide';
