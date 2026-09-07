@@ -21,6 +21,10 @@ import java.nio.ByteBuffer
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
+import dev.halilibrahim.torcav.qos.DualQueueDispatcher
+import dev.halilibrahim.torcav.qos.NativeQosRule
+import dev.halilibrahim.torcav.qos.PacketClass
+import dev.halilibrahim.torcav.qos.QosPacketClassifier
 
 /**
  * On-device ping stabilizer tunnel.
@@ -75,9 +79,21 @@ class PingStabilizerVpnService : VpnService() {
         private val packetsAccepted = AtomicInteger(0)
         private val packetsDeprioritized = AtomicInteger(0)
 
-        fun activeDnsIp(): String? = activeDns.get().hostAddress
+        private val activeProfileName = AtomicReference<String>("Generic")
+        private val activeRules = AtomicReference<List<NativeQosRule>>(emptyList())
+        private val gamePacketsPrioritized = AtomicInteger(0)
 
-        fun start(context: Context, profileId: String) {
+        fun activeDnsIp(): String? = activeDns.get().hostAddress
+        fun activeProfile(): String = activeProfileName.get()
+
+        fun start(
+            context: Context,
+            profileId: String,
+            profileName: String = "Generic",
+            rules: List<NativeQosRule> = emptyList(),
+        ) {
+            activeProfileName.set(profileName)
+            activeRules.set(rules)
             val intent = Intent(context, PingStabilizerVpnService::class.java).apply {
                 action = ACTION_START
                 putExtra(EXTRA_PROFILE_ID, profileId)
@@ -96,6 +112,14 @@ class PingStabilizerVpnService : VpnService() {
             context.startService(intent)
         }
 
+        @Volatile private var activeService: PingStabilizerVpnService? = null
+
+        fun updateQos(profileName: String, rules: List<NativeQosRule>) {
+            activeProfileName.set(profileName)
+            activeRules.set(rules)
+            activeService?.classifier?.updateRules(rules)
+        }
+
         fun setActiveDns(ip: String) {
             try {
                 activeDns.set(InetAddress.getByName(ip))
@@ -108,7 +132,11 @@ class PingStabilizerVpnService : VpnService() {
 
         fun acceptedDelta(): Int = packetsAccepted.getAndSet(0)
         fun deprioritizedDelta(): Int = packetsDeprioritized.getAndSet(0)
+        fun gamePacketsDelta(): Int = gamePacketsPrioritized.getAndSet(0)
     }
+
+    private val classifier by lazy { QosPacketClassifier(activeRules.get()) }
+    private val dispatcher = DualQueueDispatcher()
 
     private var tunInterface: ParcelFileDescriptor? = null
     @Volatile private var workerThread: Thread? = null
@@ -120,6 +148,11 @@ class PingStabilizerVpnService : VpnService() {
      * isolate) is gone. See [StabilizerAlertEngine] for the rationale.
      */
     @Volatile private var alertEngine: StabilizerAlertEngine? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        activeService = this
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
@@ -236,8 +269,16 @@ class PingStabilizerVpnService : VpnService() {
         val output = FileOutputStream(tun.fileDescriptor)
         val buffer = ByteBuffer.allocate(32767)
 
-        val dnsSocket = DatagramSocket().also { protect(it) }
+        val dnsSocket = DatagramSocket().also {
+            protect(it)
+            try {
+                // Set Expedited Forwarding (DSCP 46: 0x2E shl 2 = 0xB8)
+                it.trafficClass = 0xB8
+            } catch (_: Exception) {}
+        }
         dnsSocket.soTimeout = 1000
+
+        classifier.updateRules(activeRules.get())
 
         try {
             while (running.get()) {
@@ -245,35 +286,47 @@ class PingStabilizerVpnService : VpnService() {
                 val len = input.read(buffer.array())
                 if (len <= 0) continue
 
-                if (!isUdpDnsPacket(buffer.array(), len)) {
-                    // Phase 1: non-DNS packets aren't forwarded by us; they
-                    // were never really intercepted because we only added
-                    // a DNS-route in Phase 1.5 plans. For v1 we just count
-                    // them so the user sees activity in the stats sink.
-                    packetsAccepted.incrementAndGet()
-                    continue
+                val parsed = classifier.classify(buffer.array(), len)
+
+                when (parsed.packetClass) {
+                    PacketClass.DNS -> {
+                        dispatcher.offerPriority(buffer.array().copyOf(len))
+                        packetsDeprioritized.incrementAndGet()
+
+                        val payload = extractUdpPayload(buffer.array(), len) ?: continue
+                        val request = DatagramPacket(payload, payload.size, activeDns.get(), 53)
+                        dnsSocket.send(request)
+
+                        val response = ByteArray(2048)
+                        val reply = DatagramPacket(response, response.size)
+                        try {
+                            dnsSocket.receive(reply)
+                        } catch (_: Exception) {
+                            continue
+                        }
+
+                        val rebuilt = wrapUdpResponse(
+                            originalIpHeader = buffer.array(),
+                            originalLen = len,
+                            payload = response.copyOf(reply.length),
+                        ) ?: continue
+
+                        output.write(rebuilt)
+                    }
+                    PacketClass.GAME_PRIORITY -> {
+                        // Phase 1.5: Expedited Forwarding for identified game packets
+                        dispatcher.offerPriority(buffer.array().copyOf(len))
+                        gamePacketsPrioritized.incrementAndGet()
+                        packetsAccepted.incrementAndGet()
+                    }
+                    PacketClass.BULK -> {
+                        dispatcher.offerBulk(buffer.array().copyOf(len))
+                        packetsAccepted.incrementAndGet()
+                    }
+                    PacketClass.UNSUPPORTED -> {
+                        // Ignored / dropped
+                    }
                 }
-                packetsDeprioritized.incrementAndGet()
-
-                val payload = extractUdpPayload(buffer.array(), len) ?: continue
-                val request = DatagramPacket(payload, payload.size, activeDns.get(), 53)
-                dnsSocket.send(request)
-
-                val response = ByteArray(2048)
-                val reply = DatagramPacket(response, response.size)
-                try {
-                    dnsSocket.receive(reply)
-                } catch (_: Exception) {
-                    continue
-                }
-
-                val rebuilt = wrapUdpResponse(
-                    originalIpHeader = buffer.array(),
-                    originalLen = len,
-                    payload = response.copyOf(reply.length),
-                ) ?: continue
-
-                output.write(rebuilt)
             }
         } catch (e: Exception) {
             if (running.get()) {
@@ -451,6 +504,8 @@ class PingStabilizerVpnService : VpnService() {
                         "activeDnsIp" to activeDns.get().hostAddress,
                         "accepted" to acceptedDelta(),
                         "deprioritized" to deprioritizedDelta(),
+                        "gamePackets" to gamePacketsDelta(),
+                        "profile" to activeProfileName.get(),
                     ),
                 )
                 // Push live HUD into the persistent notification so the user
@@ -534,6 +589,7 @@ class PingStabilizerVpnService : VpnService() {
     }
 
     override fun onDestroy() {
+        activeService = null
         tearDown()
         super.onDestroy()
     }
@@ -589,16 +645,17 @@ class PingStabilizerVpnService : VpnService() {
 
         val title: String
         val text: String
+        val profileName = activeProfileName.get()
         if (latencyMs <= 0) {
-            title = "Torcav Ping Stabilizer"
+            title = "Torcav · $profileName"
             text = StabilizerConfig.s("hudMeasuring", "Measuring…")
         } else {
             val dnsLabel = activeDns.get().hostAddress ?: "—"
             // Integer jitter keeps the title stable between seconds so the
             // dedup in [refreshNotification] can actually skip updates.
-            title = "🛡 Ping ${latencyMs.toInt()} ms · jitter ±${jitterMs.toInt()} ms"
+            title = "🛡 $profileName · ${latencyMs.toInt()} ms (±${jitterMs.toInt()} ms)"
             text = StabilizerConfig
-                .s("hudBody", "DNS {dns} · tap actions to control")
+                .s("hudBody", "DNS {dns} · QoS active")
                 .replace("{dns}", dnsLabel)
         }
 

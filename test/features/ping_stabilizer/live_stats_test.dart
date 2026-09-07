@@ -2,13 +2,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
 
-JitterSample _s(double latency, {double jitter = 0, double loss = 0}) =>
-    JitterSample(
-      ts: DateTime.now(),
-      latencyMs: latency,
-      jitterMs: jitter,
-      lossPct: loss,
-    );
+JitterSample _s(
+  double latency, {
+  double jitter = 0,
+  double loss = 0,
+  int gamePackets = 0,
+  int accepted = 0,
+  int deprioritized = 0,
+}) => JitterSample(
+  ts: DateTime.now(),
+  latencyMs: latency,
+  jitterMs: jitter,
+  lossPct: loss,
+  gamePacketsDelta: gamePackets,
+  packetsAcceptedDelta: accepted,
+  packetsDeprioritizedDelta: deprioritized,
+);
 
 void main() {
   group('LiveStats EWMA', () {
@@ -31,6 +40,21 @@ void main() {
         s = s.add(_s(i.toDouble()));
       }
       expect(s.samples.length, LiveStats.windowSize);
+    });
+  });
+
+  group('LiveStats packet accumulation', () {
+    test('accumulates gamePackets and accepted packets across samples', () {
+      var s = LiveStats.empty();
+      s = s.add(_s(20, gamePackets: 5, accepted: 10, deprioritized: 1));
+      expect(s.gamePackets, 5);
+      expect(s.packetsAccepted, 10);
+      expect(s.packetsDeprioritized, 1);
+
+      s = s.add(_s(22, gamePackets: 8, accepted: 15));
+      expect(s.gamePackets, 13);
+      expect(s.packetsAccepted, 25);
+      expect(s.packetsDeprioritized, 1);
     });
   });
 

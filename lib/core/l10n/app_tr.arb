@@ -6533,6 +6533,30 @@
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
     },
+    "stabilizerQosCardTitle": "QoS Trafik Önceliklendirme",
+    "@stabilizerQosCardTitle": {
+        "description": "Title for QoS traffic prioritization card"
+    },
+    "stabilizerQosActiveProfile": "Aktif Profil",
+    "@stabilizerQosActiveProfile": {
+        "description": "Label for active profile in QoS card"
+    },
+    "stabilizerQosGamePackets": "Oyun Paketleri (DSCP 46)",
+    "@stabilizerQosGamePackets": {
+        "description": "Label for game priority packets in QoS card"
+    },
+    "stabilizerQosTotalPackets": "Toplam İletilen Paket",
+    "@stabilizerQosTotalPackets": {
+        "description": "Label for total routed packets in QoS card"
+    },
+    "stabilizerQosModeExpedited": "Hızlandırılmış İletim (EF)",
+    "@stabilizerQosModeExpedited": {
+        "description": "Label for DSCP 46 Expedited Forwarding mode"
+    },
+    "stabilizerQosEngineActive": "Çift Kuyruk Düşük Gecikme Motoru",
+    "@stabilizerQosEngineActive": {
+        "description": "Status text for active Dual-Queue engine"
+    },
     "batteryOptimizationTitle": "Arka planda çalışmaya izin ver",
     "@batteryOptimizationTitle": {
         "description": "Label for batteryOptimizationTitle"

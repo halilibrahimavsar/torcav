@@ -298,6 +298,9 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
   void selectProfile(StabilizationProfile profile) {
     emit(state.copyWith(profile: profile));
     unawaited(_settings.setSelectedProfileId(profile.id));
+    if (state.status == StabilizerStatus.active) {
+      unawaited(_repository.updateProfile(profile));
+    }
   }
 
   Future<void> selectDns(DnsCandidate candidate) async {

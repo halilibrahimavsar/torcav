@@ -6533,6 +6533,30 @@
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
     },
+    "stabilizerQosCardTitle": "QoS Traffic Prioritization",
+    "@stabilizerQosCardTitle": {
+        "description": "Title for QoS traffic prioritization card"
+    },
+    "stabilizerQosActiveProfile": "Active Profile",
+    "@stabilizerQosActiveProfile": {
+        "description": "Label for active profile in QoS card"
+    },
+    "stabilizerQosGamePackets": "Game Packets (DSCP 46)",
+    "@stabilizerQosGamePackets": {
+        "description": "Label for game priority packets in QoS card"
+    },
+    "stabilizerQosTotalPackets": "Total Routed Packets",
+    "@stabilizerQosTotalPackets": {
+        "description": "Label for total routed packets in QoS card"
+    },
+    "stabilizerQosModeExpedited": "Expedited Forwarding (EF)",
+    "@stabilizerQosModeExpedited": {
+        "description": "Label for DSCP 46 Expedited Forwarding mode"
+    },
+    "stabilizerQosEngineActive": "Dual-Queue Low-Latency Engine",
+    "@stabilizerQosEngineActive": {
+        "description": "Status text for active Dual-Queue engine"
+    },
     "batteryOptimizationTitle": "Allow background operation",
     "@batteryOptimizationTitle": {
         "description": "Label for batteryOptimizationTitle"

@@ -5034,6 +5034,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stabilizerActionStop => 'Stop';
 
   @override
+  String get stabilizerQosCardTitle => 'QoS Traffic Prioritization';
+
+  @override
+  String get stabilizerQosActiveProfile => 'Active Profile';
+
+  @override
+  String get stabilizerQosGamePackets => 'Game Packets (DSCP 46)';
+
+  @override
+  String get stabilizerQosTotalPackets => 'Total Routed Packets';
+
+  @override
+  String get stabilizerQosModeExpedited => 'Expedited Forwarding (EF)';
+
+  @override
+  String get stabilizerQosEngineActive => 'Dual-Queue Low-Latency Engine';
+
+  @override
   String get batteryOptimizationTitle => 'Allow background operation';
 
   @override

@@ -5046,6 +5046,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stabilizerActionStop => 'Durdur';
 
   @override
+  String get stabilizerQosCardTitle => 'QoS Trafik Önceliklendirme';
+
+  @override
+  String get stabilizerQosActiveProfile => 'Aktif Profil';
+
+  @override
+  String get stabilizerQosGamePackets => 'Oyun Paketleri (DSCP 46)';
+
+  @override
+  String get stabilizerQosTotalPackets => 'Toplam İletilen Paket';
+
+  @override
+  String get stabilizerQosModeExpedited => 'Hızlandırılmış İletim (EF)';
+
+  @override
+  String get stabilizerQosEngineActive => 'Çift Kuyruk Düşük Gecikme Motoru';
+
+  @override
   String get batteryOptimizationTitle => 'Arka planda çalışmaya izin ver';
 
   @override

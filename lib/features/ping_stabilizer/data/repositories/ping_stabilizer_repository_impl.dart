@@ -137,4 +137,16 @@ class PingStabilizerRepositoryImpl implements PingStabilizerRepository {
     await _settings.saveCustomProfiles(next);
     return const Right(null);
   }
+
+  @override
+  Future<Either<Failure, void>> updateProfile(
+    StabilizationProfile profile,
+  ) async {
+    try {
+      await _channel.updateQos(profile);
+      return const Right(null);
+    } catch (e) {
+      return Left(ServerFailure('Failed to update active profile: $e'));
+    }
+  }
 }

@@ -10,6 +10,7 @@ import '../bloc/ping_stabilizer_state.dart';
 import '../widgets/dns_picker_section.dart';
 import '../widgets/live_jitter_chart.dart';
 import '../widgets/profile_picker_section.dart';
+import '../widgets/qos_stats_card.dart';
 import '../widgets/recommendation_banner.dart';
 import '../widgets/stabilizer_explainer.dart';
 import '../widgets/stabilizer_toggle_card.dart';
@@ -178,6 +179,8 @@ class _PingStabilizerView extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: 16),
+                const QosStatsCard(),
                 const SizedBox(height: 16),
                 NeonCard(
                   glowColor: scheme.secondary,

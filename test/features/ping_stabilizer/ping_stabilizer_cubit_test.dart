@@ -93,6 +93,18 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
   Future<Either<Failure, List<StabilizationProfile>>> listProfiles() async =>
       Right(StabilizationProfile.builtIns());
 
+  int updateProfileCount = 0;
+  StabilizationProfile? lastUpdatedProfile;
+
+  @override
+  Future<Either<Failure, void>> updateProfile(
+    StabilizationProfile profile,
+  ) async {
+    updateProfileCount++;
+    lastUpdatedProfile = profile;
+    return const Right(null);
+  }
+
   void emitStopped() => _stoppedCtrl.add(null);
 
   Future<void> dispose() async {
@@ -295,5 +307,27 @@ void main() {
       await cubit.close();
       await repo.dispose();
     });
+
+    test(
+      'selectProfile while active dynamically updates native profile',
+      () async {
+        final repo = _FakeRepo();
+        final cubit = _build(repo);
+        await cubit.bootstrap();
+        await cubit.startStabilizer();
+
+        final cs2 = StabilizationProfile.builtIns().firstWhere(
+          (p) => p.id == 'cs2',
+        );
+        cubit.selectProfile(cs2);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(repo.updateProfileCount, 1);
+        expect(repo.lastUpdatedProfile?.id, 'cs2');
+
+        await cubit.close();
+        await repo.dispose();
+      },
+    );
   });
 }

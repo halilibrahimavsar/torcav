@@ -8705,6 +8705,42 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get stabilizerActionStop;
 
+  /// Title for QoS traffic prioritization card
+  ///
+  /// In en, this message translates to:
+  /// **'QoS Traffic Prioritization'**
+  String get stabilizerQosCardTitle;
+
+  /// Label for active profile in QoS card
+  ///
+  /// In en, this message translates to:
+  /// **'Active Profile'**
+  String get stabilizerQosActiveProfile;
+
+  /// Label for game priority packets in QoS card
+  ///
+  /// In en, this message translates to:
+  /// **'Game Packets (DSCP 46)'**
+  String get stabilizerQosGamePackets;
+
+  /// Label for total routed packets in QoS card
+  ///
+  /// In en, this message translates to:
+  /// **'Total Routed Packets'**
+  String get stabilizerQosTotalPackets;
+
+  /// Label for DSCP 46 Expedited Forwarding mode
+  ///
+  /// In en, this message translates to:
+  /// **'Expedited Forwarding (EF)'**
+  String get stabilizerQosModeExpedited;
+
+  /// Status text for active Dual-Queue engine
+  ///
+  /// In en, this message translates to:
+  /// **'Dual-Queue Low-Latency Engine'**
+  String get stabilizerQosEngineActive;
+
   /// Label for batteryOptimizationTitle
   ///
   /// In en, this message translates to:

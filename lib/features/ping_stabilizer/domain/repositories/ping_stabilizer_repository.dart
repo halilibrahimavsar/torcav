@@ -50,4 +50,6 @@ abstract class PingStabilizerRepository {
   Future<Either<Failure, List<StabilizationProfile>>> listProfiles();
 
   Future<Either<Failure, void>> upsertProfile(StabilizationProfile profile);
+
+  Future<Either<Failure, void>> updateProfile(StabilizationProfile profile);
 }

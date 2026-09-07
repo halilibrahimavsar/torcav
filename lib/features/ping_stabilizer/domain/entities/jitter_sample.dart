@@ -11,6 +11,9 @@ class JitterSample extends Equatable {
   /// side was dead or backgrounded. Null on platforms/protocol versions
   /// that don't report it.
   final String? activeDnsIp;
+  final int gamePacketsDelta;
+  final int packetsAcceptedDelta;
+  final int packetsDeprioritizedDelta;
 
   const JitterSample({
     required this.ts,
@@ -18,8 +21,20 @@ class JitterSample extends Equatable {
     required this.jitterMs,
     required this.lossPct,
     this.activeDnsIp,
+    this.gamePacketsDelta = 0,
+    this.packetsAcceptedDelta = 0,
+    this.packetsDeprioritizedDelta = 0,
   });
 
   @override
-  List<Object?> get props => [ts, latencyMs, jitterMs, lossPct, activeDnsIp];
+  List<Object?> get props => [
+    ts,
+    latencyMs,
+    jitterMs,
+    lossPct,
+    activeDnsIp,
+    gamePacketsDelta,
+    packetsAcceptedDelta,
+    packetsDeprioritizedDelta,
+  ];
 }

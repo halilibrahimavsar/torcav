@@ -21,6 +21,7 @@ class LiveStats extends Equatable {
   final DnsCandidate? activeDns;
   final int packetsAccepted;
   final int packetsDeprioritized;
+  final int gamePackets;
 
   LiveStats._({
     required List<JitterSample> samples,
@@ -30,6 +31,7 @@ class LiveStats extends Equatable {
     required this.activeDns,
     required this.packetsAccepted,
     required this.packetsDeprioritized,
+    required this.gamePackets,
   }) : samples = UnmodifiableListView(samples);
 
   factory LiveStats.empty() => LiveStats._(
@@ -40,13 +42,15 @@ class LiveStats extends Equatable {
     activeDns: null,
     packetsAccepted: 0,
     packetsDeprioritized: 0,
+    gamePackets: 0,
   );
 
   LiveStats add(
     JitterSample s, {
     DnsCandidate? activeDns,
-    int packetsAccepted = 0,
-    int packetsDeprioritized = 0,
+    int? packetsAccepted,
+    int? packetsDeprioritized,
+    int? gamePackets,
   }) {
     final next = List<JitterSample>.from(samples)..add(s);
     if (next.length > windowSize) {
@@ -60,14 +64,21 @@ class LiveStats extends Equatable {
         samples.isEmpty
             ? s.jitterMs
             : alpha * s.jitterMs + (1 - alpha) * ewmaJitterMs;
+
+    final acceptedDelta = packetsAccepted ?? s.packetsAcceptedDelta;
+    final deprioritizedDelta =
+        packetsDeprioritized ?? s.packetsDeprioritizedDelta;
+    final gameDelta = gamePackets ?? s.gamePacketsDelta;
+
     return LiveStats._(
       samples: next,
       ewmaLatencyMs: newEwmaLatency,
       ewmaJitterMs: newEwmaJitter,
       lossPct: s.lossPct,
       activeDns: activeDns ?? this.activeDns,
-      packetsAccepted: this.packetsAccepted + packetsAccepted,
-      packetsDeprioritized: this.packetsDeprioritized + packetsDeprioritized,
+      packetsAccepted: this.packetsAccepted + acceptedDelta,
+      packetsDeprioritized: this.packetsDeprioritized + deprioritizedDelta,
+      gamePackets: this.gamePackets + gameDelta,
     );
   }
 
@@ -89,5 +100,6 @@ class LiveStats extends Equatable {
     activeDns,
     packetsAccepted,
     packetsDeprioritized,
+    gamePackets,
   ];
 }

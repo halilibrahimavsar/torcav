@@ -13,6 +13,7 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.InetSocketAddress
+import dev.halilibrahim.torcav.qos.NativeQosRule
 
 /**
  * MethodChannel + EventChannel handler for the Ping Stabilizer feature.
@@ -58,7 +59,17 @@ class PingStabilizerChannelHandler(
             }
             "start" -> {
                 val profileId = call.argument<String>("id") ?: "generic"
-                PingStabilizerVpnService.start(context, profileId)
+                val profileName = call.argument<String>("displayName") ?: profileId
+                val rawRules = call.argument<List<Map<String, Any?>>>("qosRules") ?: emptyList()
+                val parsedRules = parseQosRules(rawRules)
+                PingStabilizerVpnService.start(context, profileId, profileName, parsedRules)
+                result.success(true)
+            }
+            "updateQos" -> {
+                val profileName = call.argument<String>("displayName") ?: "Generic"
+                val rawRules = call.argument<List<Map<String, Any?>>>("qosRules") ?: emptyList()
+                val parsedRules = parseQosRules(rawRules)
+                PingStabilizerVpnService.updateQos(profileName, parsedRules)
                 result.success(true)
             }
             "stop" -> {
@@ -164,4 +175,20 @@ class PingStabilizerChannelHandler(
             try { socket.close() } catch (_: Exception) {}
         }
     }
+
+    private fun parseQosRules(rawRules: List<Map<String, Any?>>): List<NativeQosRule> =
+        rawRules.mapNotNull { m ->
+            val proto = m["protocol"] as? String ?: "udp"
+            val start = (m["portStart"] as? Number)?.toInt() ?: return@mapNotNull null
+            val end = (m["portEnd"] as? Number)?.toInt() ?: start
+            val queue = m["queue"] as? String ?: "lowLatency"
+            val dscp = (m["dscp"] as? Number)?.toInt() ?: 46
+            NativeQosRule(
+                protocol = proto,
+                portStart = start,
+                portEnd = end,
+                isLowLatency = queue == "lowLatency",
+                dscp = dscp,
+            )
+        }
 }

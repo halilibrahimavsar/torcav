@@ -142,6 +142,21 @@ class PingStabilizerChannel {
     }
   }
 
+  /// Dynamically updates active QoS rules in the running native VPN service
+  /// without dropping the tunnel.
+  Future<void> updateQos(StabilizationProfile profile) async {
+    try {
+      await _method.invokeMethod<void>('updateQos', {
+        'displayName': profile.displayName,
+        'qosRules': profile.qosRules.map((r) => r.toMap()).toList(),
+      });
+    } on PlatformException {
+      // Non-fatal.
+    } on MissingPluginException {
+      // No native impl on this platform.
+    }
+  }
+
   Stream<JitterSample> samples() {
     _ensureListening();
     return _samplesCtrl.stream;
@@ -177,6 +192,10 @@ class PingStabilizerChannel {
             jitterMs: (m['jitterMs'] as num?)?.toDouble() ?? 0,
             lossPct: (m['lossPct'] as num?)?.toDouble() ?? 0,
             activeDnsIp: m['activeDnsIp'] as String?,
+            gamePacketsDelta: (m['gamePackets'] as num?)?.toInt() ?? 0,
+            packetsAcceptedDelta: (m['accepted'] as num?)?.toInt() ?? 0,
+            packetsDeprioritizedDelta:
+                (m['deprioritized'] as num?)?.toInt() ?? 0,
           ),
         );
       },
