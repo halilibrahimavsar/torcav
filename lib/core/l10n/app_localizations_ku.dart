@@ -5067,6 +5067,59 @@ class AppLocalizationsKu extends AppLocalizations {
   String get stabilizerQosEngineConference => 'Pêşengiya VoIP & WebRTC';
 
   @override
+  String get callHealthTitle => 'Testa Tenduristiya Hevdîtinê';
+
+  @override
+  String get callHealthSubtitle =>
+      'Nirxandina pileya ITU-T G.107 MOS, derengmayîn, jitter û celebê NAT ji bo bangên vîdyoyê.';
+
+  @override
+  String get callHealthRunTest => 'Qalîteya Hevdîtinê Test Bike';
+
+  @override
+  String get callHealthTesting => 'Rêya STUN û Medyayê tê ceribandin...';
+
+  @override
+  String get callHealthScoreLabel => 'Pûana Qalîteyê ya MOS';
+
+  @override
+  String get callHealthRatingExcellent => 'Qalîteya HD ya Berbiçav';
+
+  @override
+  String get callHealthRatingGood => 'Qalîteya Hevdîtinê ya Baş';
+
+  @override
+  String get callHealthRatingFair => 'Qalîteya Navîn';
+
+  @override
+  String get callHealthRatingPoor => 'Qalîteya Qels (Dengê Robotîk)';
+
+  @override
+  String get callHealthRatingBad => 'Bêkêr (Qutbûnên Pir)';
+
+  @override
+  String get callHealthNatType => 'Cureyê NAT';
+
+  @override
+  String get callHealthNatOpen => 'Înterneta Vekirî (Bê NAT)';
+
+  @override
+  String get callHealthNatCone => 'Cone NAT (Ji bo P2P guncan)';
+
+  @override
+  String get callHealthNatSymmetric => 'Symmetric NAT (Rêlê hewce ye)';
+
+  @override
+  String get callHealthNatBlocked => 'UDP Hat Astengkirin (Dîwarê Ewlehiyê)';
+
+  @override
+  String get callHealthRecommendationSymmetric =>
+      'Symmetric NAT an jî jittera bilind hat dîtin. Ji kerema xwe profîla civînê çalak bike.';
+
+  @override
+  String get callHealthActivateConference => 'Moda Civînê Çalak Bike';
+
+  @override
   String get batteryOptimizationTitle => 'Destûra xebata paşxanê bide';
 
   @override

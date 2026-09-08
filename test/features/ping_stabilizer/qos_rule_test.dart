@@ -37,23 +37,32 @@ void main() {
   });
 
   group('StabilizationProfile.builtIns conference', () {
-    test('contains conference profile with STUN, VoIP, WhatsApp and Zoom rules', () {
-      final builtIns = StabilizationProfile.builtIns();
-      final conf = builtIns.firstWhere((p) => p.id == 'conference');
-      expect(conf.isConference, isTrue);
-      expect(conf.displayName, 'Video Conference & Calls');
+    test(
+      'contains conference profile with STUN, VoIP, WhatsApp and Zoom rules',
+      () {
+        final builtIns = StabilizationProfile.builtIns();
+        final conf = builtIns.firstWhere((p) => p.id == 'conference');
+        expect(conf.isConference, isTrue);
+        expect(conf.displayName, 'Video Conference & Calls');
 
-      // STUN port 3478 is matched with DSCP 46 (EF)
-      final stunRule = conf.qosRules.firstWhere((r) => r.matches(QosProtocol.udp, 3478));
-      expect(stunRule.dscp, 46);
+        // STUN port 3478 is matched with DSCP 46 (EF)
+        final stunRule = conf.qosRules.firstWhere(
+          (r) => r.matches(QosProtocol.udp, 3478),
+        );
+        expect(stunRule.dscp, 46);
 
-      // Zoom video port 8805 is matched with DSCP 34 (AF41)
-      final zoomRule = conf.qosRules.firstWhere((r) => r.matches(QosProtocol.udp, 8805));
-      expect(zoomRule.dscp, 34);
+        // Zoom video port 8805 is matched with DSCP 34 (AF41)
+        final zoomRule = conf.qosRules.firstWhere(
+          (r) => r.matches(QosProtocol.udp, 8805),
+        );
+        expect(zoomRule.dscp, 34);
 
-      // WhatsApp VoIP port 4244 is matched with DSCP 46 (EF)
-      final waRule = conf.qosRules.firstWhere((r) => r.matches(QosProtocol.udp, 4244));
-      expect(waRule.dscp, 46);
-    });
+        // WhatsApp VoIP port 4244 is matched with DSCP 46 (EF)
+        final waRule = conf.qosRules.firstWhere(
+          (r) => r.matches(QosProtocol.udp, 4244),
+        );
+        expect(waRule.dscp, 46);
+      },
+    );
   });
 }

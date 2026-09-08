@@ -5074,6 +5074,59 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stabilizerQosEngineConference => 'VoIP- & WebRTC-Priorisierung';
 
   @override
+  String get callHealthTitle => 'Vorab-Anrufprüfung';
+
+  @override
+  String get callHealthSubtitle =>
+      'Bewertet ITU-T G.107 MOS-Wert, Latenz, Jitter und NAT-Typ für Anrufe.';
+
+  @override
+  String get callHealthRunTest => 'Anrufqualität testen';
+
+  @override
+  String get callHealthTesting => 'STUN- und Medienpfad wird geprüft...';
+
+  @override
+  String get callHealthScoreLabel => 'MOS-Qualitätswert';
+
+  @override
+  String get callHealthRatingExcellent => 'Ausgezeichnete HD-Qualität';
+
+  @override
+  String get callHealthRatingGood => 'Gute Anrufqualität';
+
+  @override
+  String get callHealthRatingFair => 'Akzeptable Qualität';
+
+  @override
+  String get callHealthRatingPoor => 'Schlechte Qualität (Jitter)';
+
+  @override
+  String get callHealthRatingBad => 'Ungenügend (Verbindungsabbrüche)';
+
+  @override
+  String get callHealthNatType => 'NAT-Typ';
+
+  @override
+  String get callHealthNatOpen => 'Offenes Internet (Kein NAT)';
+
+  @override
+  String get callHealthNatCone => 'Cone-NAT (P2P-freundlich)';
+
+  @override
+  String get callHealthNatSymmetric => 'Symmetrisches NAT (Relay erforderlich)';
+
+  @override
+  String get callHealthNatBlocked => 'UDP blockiert (Firewall)';
+
+  @override
+  String get callHealthRecommendationSymmetric =>
+      'Symmetrisches NAT oder hoher Jitter erkannt. Aktivieren Sie das Konferenzprofil.';
+
+  @override
+  String get callHealthActivateConference => 'Konferenzmodus aktivieren';
+
+  @override
   String get batteryOptimizationTitle => 'Hintergrundbetrieb erlauben';
 
   @override

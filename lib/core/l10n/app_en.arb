@@ -6569,6 +6569,74 @@
     "@stabilizerQosEngineConference": {
         "description": "Status text for active conference engine"
     },
+    "callHealthTitle": "Pre-Call Health Check",
+    "@callHealthTitle": {
+        "description": "Title for Pre-Call Health Check card"
+    },
+    "callHealthSubtitle": "Evaluates ITU-T G.107 MOS score, latency, jitter and NAT traversal for VoIP & video calls.",
+    "@callHealthSubtitle": {
+        "description": "Subtitle describing Pre-Call Health Check"
+    },
+    "callHealthRunTest": "Test Call Health",
+    "@callHealthRunTest": {
+        "description": "Button label to run pre-call health assessment"
+    },
+    "callHealthTesting": "Probing STUN & Media Path...",
+    "@callHealthTesting": {
+        "description": "Status text while testing call health"
+    },
+    "callHealthScoreLabel": "MOS Quality Score",
+    "@callHealthScoreLabel": {
+        "description": "Label for MOS score metric"
+    },
+    "callHealthRatingExcellent": "Excellent HD Quality",
+    "@callHealthRatingExcellent": {
+        "description": "Rating label for excellent MOS"
+    },
+    "callHealthRatingGood": "Good Call Quality",
+    "@callHealthRatingGood": {
+        "description": "Rating label for good MOS"
+    },
+    "callHealthRatingFair": "Fair Quality (Occasional Blur)",
+    "@callHealthRatingFair": {
+        "description": "Rating label for fair MOS"
+    },
+    "callHealthRatingPoor": "Poor Quality (Stutter / Jitter)",
+    "@callHealthRatingPoor": {
+        "description": "Rating label for poor MOS"
+    },
+    "callHealthRatingBad": "Unusable (Frequent Dropouts)",
+    "@callHealthRatingBad": {
+        "description": "Rating label for bad MOS"
+    },
+    "callHealthNatType": "NAT Traversal",
+    "@callHealthNatType": {
+        "description": "Label for NAT traversal metric"
+    },
+    "callHealthNatOpen": "Open Internet (No NAT)",
+    "@callHealthNatOpen": {
+        "description": "Label for open internet NAT"
+    },
+    "callHealthNatCone": "Cone NAT (P2P Friendly)",
+    "@callHealthNatCone": {
+        "description": "Label for cone NAT"
+    },
+    "callHealthNatSymmetric": "Symmetric NAT (Relay Required)",
+    "@callHealthNatSymmetric": {
+        "description": "Label for symmetric NAT"
+    },
+    "callHealthNatBlocked": "UDP Blocked (Firewall Drop)",
+    "@callHealthNatBlocked": {
+        "description": "Label for blocked UDP NAT"
+    },
+    "callHealthRecommendationSymmetric": "Symmetric NAT or high jitter detected. Activate the Conference profile to prioritize voice and video packets.",
+    "@callHealthRecommendationSymmetric": {
+        "description": "Recommendation text when call health is sub-optimal"
+    },
+    "callHealthActivateConference": "Activate Conference Mode",
+    "@callHealthActivateConference": {
+        "description": "Button to activate conference mode from call health check"
+    },
     "batteryOptimizationTitle": "Allow background operation",
     "@batteryOptimizationTitle": {
         "description": "Label for batteryOptimizationTitle"

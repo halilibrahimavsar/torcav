@@ -8759,6 +8759,108 @@ abstract class AppLocalizations {
   /// **'VoIP & WebRTC Priority Engine'**
   String get stabilizerQosEngineConference;
 
+  /// Title for Pre-Call Health Check card
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Call Health Check'**
+  String get callHealthTitle;
+
+  /// Subtitle describing Pre-Call Health Check
+  ///
+  /// In en, this message translates to:
+  /// **'Evaluates ITU-T G.107 MOS score, latency, jitter and NAT traversal for VoIP & video calls.'**
+  String get callHealthSubtitle;
+
+  /// Button label to run pre-call health assessment
+  ///
+  /// In en, this message translates to:
+  /// **'Test Call Health'**
+  String get callHealthRunTest;
+
+  /// Status text while testing call health
+  ///
+  /// In en, this message translates to:
+  /// **'Probing STUN & Media Path...'**
+  String get callHealthTesting;
+
+  /// Label for MOS score metric
+  ///
+  /// In en, this message translates to:
+  /// **'MOS Quality Score'**
+  String get callHealthScoreLabel;
+
+  /// Rating label for excellent MOS
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent HD Quality'**
+  String get callHealthRatingExcellent;
+
+  /// Rating label for good MOS
+  ///
+  /// In en, this message translates to:
+  /// **'Good Call Quality'**
+  String get callHealthRatingGood;
+
+  /// Rating label for fair MOS
+  ///
+  /// In en, this message translates to:
+  /// **'Fair Quality (Occasional Blur)'**
+  String get callHealthRatingFair;
+
+  /// Rating label for poor MOS
+  ///
+  /// In en, this message translates to:
+  /// **'Poor Quality (Stutter / Jitter)'**
+  String get callHealthRatingPoor;
+
+  /// Rating label for bad MOS
+  ///
+  /// In en, this message translates to:
+  /// **'Unusable (Frequent Dropouts)'**
+  String get callHealthRatingBad;
+
+  /// Label for NAT traversal metric
+  ///
+  /// In en, this message translates to:
+  /// **'NAT Traversal'**
+  String get callHealthNatType;
+
+  /// Label for open internet NAT
+  ///
+  /// In en, this message translates to:
+  /// **'Open Internet (No NAT)'**
+  String get callHealthNatOpen;
+
+  /// Label for cone NAT
+  ///
+  /// In en, this message translates to:
+  /// **'Cone NAT (P2P Friendly)'**
+  String get callHealthNatCone;
+
+  /// Label for symmetric NAT
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetric NAT (Relay Required)'**
+  String get callHealthNatSymmetric;
+
+  /// Label for blocked UDP NAT
+  ///
+  /// In en, this message translates to:
+  /// **'UDP Blocked (Firewall Drop)'**
+  String get callHealthNatBlocked;
+
+  /// Recommendation text when call health is sub-optimal
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetric NAT or high jitter detected. Activate the Conference profile to prioritize voice and video packets.'**
+  String get callHealthRecommendationSymmetric;
+
+  /// Button to activate conference mode from call health check
+  ///
+  /// In en, this message translates to:
+  /// **'Activate Conference Mode'**
+  String get callHealthActivateConference;
+
   /// Label for batteryOptimizationTitle
   ///
   /// In en, this message translates to:

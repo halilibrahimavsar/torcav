@@ -160,12 +160,20 @@ import '../../features/ping_stabilizer/data/datasources/ping_stabilizer_channel.
     as _i1014;
 import '../../features/ping_stabilizer/data/datasources/ping_stabilizer_settings_store.dart'
     as _i544;
+import '../../features/ping_stabilizer/data/datasources/stun_probe_datasource.dart'
+    as _i151;
+import '../../features/ping_stabilizer/data/repositories/call_health_repository_impl.dart'
+    as _i251;
 import '../../features/ping_stabilizer/data/repositories/ping_stabilizer_repository_impl.dart'
     as _i934;
+import '../../features/ping_stabilizer/domain/repositories/call_health_repository.dart'
+    as _i347;
 import '../../features/ping_stabilizer/domain/repositories/ping_stabilizer_repository.dart'
     as _i852;
 import '../../features/ping_stabilizer/domain/usecases/apply_dns_usecase.dart'
     as _i577;
+import '../../features/ping_stabilizer/domain/usecases/assess_call_health_usecase.dart'
+    as _i579;
 import '../../features/ping_stabilizer/domain/usecases/baseline_ping_usecase.dart'
     as _i646;
 import '../../features/ping_stabilizer/domain/usecases/benchmark_dns_usecase.dart'
@@ -178,6 +186,8 @@ import '../../features/ping_stabilizer/domain/usecases/start_stabilization_useca
     as _i875;
 import '../../features/ping_stabilizer/domain/usecases/stop_stabilization_usecase.dart'
     as _i932;
+import '../../features/ping_stabilizer/presentation/bloc/call_health_cubit.dart'
+    as _i840;
 import '../../features/ping_stabilizer/presentation/bloc/ping_stabilizer_cubit.dart'
     as _i548;
 import '../../features/reports/data/repositories/report_export_repository_impl.dart'
@@ -406,6 +416,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i5.VulnerabilityDataSource>(
       () => _i5.VulnerabilityDataSourceImpl(),
     );
+    gh.lazySingleton<_i151.StunProbeDataSource>(
+      () => _i151.StunProbeDataSourceImpl(),
+    );
     gh.lazySingleton<_i192.ConnectedSignalService>(
       () => _i192.ConnectedSignalServiceImpl(),
     );
@@ -524,6 +537,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i747.HeatmapRepository>(
       () => _i531.HeatmapRepositoryImpl(gh<_i652.HeatmapLocalDataSource>()),
     );
+    gh.lazySingleton<_i347.CallHealthRepository>(
+      () => _i251.CallHealthRepositoryImpl(gh<_i151.StunProbeDataSource>()),
+    );
     gh.lazySingleton<_i315.DnsLeakTestUsecase>(
       () => _i315.DnsLeakTestUsecase(gh<_i991.DnsDataSource>()),
     );
@@ -579,6 +595,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i653.LinuxWifiDataSource>(),
       ),
     );
+    gh.lazySingleton<_i579.AssessCallHealthUseCase>(
+      () => _i579.AssessCallHealthUseCase(gh<_i347.CallHealthRepository>()),
+    );
     gh.lazySingleton<_i690.AppDatabase>(
       () => _i690.AppDatabase(
         gh<_i666.SecureStorageService>(),
@@ -587,6 +606,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i239.WifiScanHistoryLocalDataSource>(
       () => _i239.WifiScanHistoryLocalDataSourceImpl(gh<_i690.AppDatabase>()),
+    );
+    gh.factory<_i840.CallHealthCubit>(
+      () => _i840.CallHealthCubit(gh<_i579.AssessCallHealthUseCase>()),
     );
     gh.lazySingleton<_i577.ApplyDnsUseCase>(
       () => _i577.ApplyDnsUseCase(gh<_i852.PingStabilizerRepository>()),

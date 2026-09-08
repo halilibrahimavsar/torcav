@@ -43,3 +43,7 @@ class PermissionFailure extends Failure {
 class SecurityFailure extends Failure {
   const SecurityFailure(super.message, {super.messageKey});
 }
+
+class NetworkFailure extends Failure {
+  const NetworkFailure(super.message, {super.messageKey});
+}

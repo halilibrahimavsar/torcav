@@ -6569,6 +6569,74 @@
     "@stabilizerQosEngineConference": {
         "description": "Status text for active conference engine"
     },
+    "callHealthTitle": "Görüşme Hazırlık & Kalite Testi",
+    "@callHealthTitle": {
+        "description": "Title for Pre-Call Health Check card"
+    },
+    "callHealthSubtitle": "VoIP ve görüntülü görüşmeler için ITU-T G.107 MOS skoru, gecikme, jitter ve NAT tipini değerlendirir.",
+    "@callHealthSubtitle": {
+        "description": "Subtitle describing Pre-Call Health Check"
+    },
+    "callHealthRunTest": "Görüşme Kalitesini Test Et",
+    "@callHealthRunTest": {
+        "description": "Button label to run pre-call health assessment"
+    },
+    "callHealthTesting": "STUN & Medya Yolu Test Ediliyor...",
+    "@callHealthTesting": {
+        "description": "Status text while testing call health"
+    },
+    "callHealthScoreLabel": "MOS Kalite Skoru",
+    "@callHealthScoreLabel": {
+        "description": "Label for MOS score metric"
+    },
+    "callHealthRatingExcellent": "Mükemmel HD Kalite",
+    "@callHealthRatingExcellent": {
+        "description": "Rating label for excellent MOS"
+    },
+    "callHealthRatingGood": "İyi Görüşme Kalitesi",
+    "@callHealthRatingGood": {
+        "description": "Rating label for good MOS"
+    },
+    "callHealthRatingFair": "Orta Kalite (Ara Sıra Dalgalanma)",
+    "@callHealthRatingFair": {
+        "description": "Rating label for fair MOS"
+    },
+    "callHealthRatingPoor": "Zayıf Kalite (Robotik Ses / Donma)",
+    "@callHealthRatingPoor": {
+        "description": "Rating label for poor MOS"
+    },
+    "callHealthRatingBad": "Kötü (Kopmalar / Yetersiz)",
+    "@callHealthRatingBad": {
+        "description": "Rating label for bad MOS"
+    },
+    "callHealthNatType": "NAT Türü",
+    "@callHealthNatType": {
+        "description": "Label for NAT traversal metric"
+    },
+    "callHealthNatOpen": "Açık İnternet (Doğrudan)",
+    "@callHealthNatOpen": {
+        "description": "Label for open internet NAT"
+    },
+    "callHealthNatCone": "Koni NAT (P2P Uyumlu)",
+    "@callHealthNatCone": {
+        "description": "Label for cone NAT"
+    },
+    "callHealthNatSymmetric": "Simetrik NAT (Röle / TURN Gerekebilir)",
+    "@callHealthNatSymmetric": {
+        "description": "Label for symmetric NAT"
+    },
+    "callHealthNatBlocked": "UDP Engelli (Güvenlik Duvarı)",
+    "@callHealthNatBlocked": {
+        "description": "Label for blocked UDP NAT"
+    },
+    "callHealthRecommendationSymmetric": "Simetrik NAT veya gecikme dalgalanması tespit edildi. Ses ve video paketlerini önceliklendirmek için Görüşme profilini aktif edebilirsiniz.",
+    "@callHealthRecommendationSymmetric": {
+        "description": "Recommendation text when call health is sub-optimal"
+    },
+    "callHealthActivateConference": "Görüşme Modunu Başlat",
+    "@callHealthActivateConference": {
+        "description": "Button to activate conference mode from call health check"
+    },
     "batteryOptimizationTitle": "Arka planda çalışmaya izin ver",
     "@batteryOptimizationTitle": {
         "description": "Label for batteryOptimizationTitle"

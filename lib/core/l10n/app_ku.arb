@@ -6569,6 +6569,74 @@
     "@stabilizerQosEngineConference": {
         "description": "Status text for active conference engine"
     },
+    "callHealthTitle": "Testa Tenduristiya Hevdîtinê",
+    "@callHealthTitle": {
+        "description": "Title for Pre-Call Health Check card"
+    },
+    "callHealthSubtitle": "Nirxandina pileya ITU-T G.107 MOS, derengmayîn, jitter û celebê NAT ji bo bangên vîdyoyê.",
+    "@callHealthSubtitle": {
+        "description": "Subtitle describing Pre-Call Health Check"
+    },
+    "callHealthRunTest": "Qalîteya Hevdîtinê Test Bike",
+    "@callHealthRunTest": {
+        "description": "Button label to run pre-call health assessment"
+    },
+    "callHealthTesting": "Rêya STUN û Medyayê tê ceribandin...",
+    "@callHealthTesting": {
+        "description": "Status text while testing call health"
+    },
+    "callHealthScoreLabel": "Pûana Qalîteyê ya MOS",
+    "@callHealthScoreLabel": {
+        "description": "Label for MOS score metric"
+    },
+    "callHealthRatingExcellent": "Qalîteya HD ya Berbiçav",
+    "@callHealthRatingExcellent": {
+        "description": "Rating label for excellent MOS"
+    },
+    "callHealthRatingGood": "Qalîteya Hevdîtinê ya Baş",
+    "@callHealthRatingGood": {
+        "description": "Rating label for good MOS"
+    },
+    "callHealthRatingFair": "Qalîteya Navîn",
+    "@callHealthRatingFair": {
+        "description": "Rating label for fair MOS"
+    },
+    "callHealthRatingPoor": "Qalîteya Qels (Dengê Robotîk)",
+    "@callHealthRatingPoor": {
+        "description": "Rating label for poor MOS"
+    },
+    "callHealthRatingBad": "Bêkêr (Qutbûnên Pir)",
+    "@callHealthRatingBad": {
+        "description": "Rating label for bad MOS"
+    },
+    "callHealthNatType": "Cureyê NAT",
+    "@callHealthNatType": {
+        "description": "Label for NAT traversal metric"
+    },
+    "callHealthNatOpen": "Înterneta Vekirî (Bê NAT)",
+    "@callHealthNatOpen": {
+        "description": "Label for open internet NAT"
+    },
+    "callHealthNatCone": "Cone NAT (Ji bo P2P guncan)",
+    "@callHealthNatCone": {
+        "description": "Label for cone NAT"
+    },
+    "callHealthNatSymmetric": "Symmetric NAT (Rêlê hewce ye)",
+    "@callHealthNatSymmetric": {
+        "description": "Label for symmetric NAT"
+    },
+    "callHealthNatBlocked": "UDP Hat Astengkirin (Dîwarê Ewlehiyê)",
+    "@callHealthNatBlocked": {
+        "description": "Label for blocked UDP NAT"
+    },
+    "callHealthRecommendationSymmetric": "Symmetric NAT an jî jittera bilind hat dîtin. Ji kerema xwe profîla civînê çalak bike.",
+    "@callHealthRecommendationSymmetric": {
+        "description": "Recommendation text when call health is sub-optimal"
+    },
+    "callHealthActivateConference": "Moda Civînê Çalak Bike",
+    "@callHealthActivateConference": {
+        "description": "Button to activate conference mode from call health check"
+    },
     "batteryOptimizationTitle": "Destûra xebata paşxanê bide",
     "@batteryOptimizationTitle": {
         "description": "Label for batteryOptimizationTitle"

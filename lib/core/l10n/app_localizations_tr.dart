@@ -5073,6 +5073,59 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stabilizerQosEngineConference => 'VoIP & WebRTC Önceliklendirme';
 
   @override
+  String get callHealthTitle => 'Görüşme Hazırlık & Kalite Testi';
+
+  @override
+  String get callHealthSubtitle =>
+      'VoIP ve görüntülü görüşmeler için ITU-T G.107 MOS skoru, gecikme, jitter ve NAT tipini değerlendirir.';
+
+  @override
+  String get callHealthRunTest => 'Görüşme Kalitesini Test Et';
+
+  @override
+  String get callHealthTesting => 'STUN & Medya Yolu Test Ediliyor...';
+
+  @override
+  String get callHealthScoreLabel => 'MOS Kalite Skoru';
+
+  @override
+  String get callHealthRatingExcellent => 'Mükemmel HD Kalite';
+
+  @override
+  String get callHealthRatingGood => 'İyi Görüşme Kalitesi';
+
+  @override
+  String get callHealthRatingFair => 'Orta Kalite (Ara Sıra Dalgalanma)';
+
+  @override
+  String get callHealthRatingPoor => 'Zayıf Kalite (Robotik Ses / Donma)';
+
+  @override
+  String get callHealthRatingBad => 'Kötü (Kopmalar / Yetersiz)';
+
+  @override
+  String get callHealthNatType => 'NAT Türü';
+
+  @override
+  String get callHealthNatOpen => 'Açık İnternet (Doğrudan)';
+
+  @override
+  String get callHealthNatCone => 'Koni NAT (P2P Uyumlu)';
+
+  @override
+  String get callHealthNatSymmetric => 'Simetrik NAT (Röle / TURN Gerekebilir)';
+
+  @override
+  String get callHealthNatBlocked => 'UDP Engelli (Güvenlik Duvarı)';
+
+  @override
+  String get callHealthRecommendationSymmetric =>
+      'Simetrik NAT veya gecikme dalgalanması tespit edildi. Ses ve video paketlerini önceliklendirmek için Görüşme profilini aktif edebilirsiniz.';
+
+  @override
+  String get callHealthActivateConference => 'Görüşme Modunu Başlat';
+
+  @override
   String get batteryOptimizationTitle => 'Arka planda çalışmaya izin ver';
 
   @override

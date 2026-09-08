@@ -5061,6 +5061,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stabilizerQosEngineConference => 'VoIP & WebRTC Priority Engine';
 
   @override
+  String get callHealthTitle => 'Pre-Call Health Check';
+
+  @override
+  String get callHealthSubtitle =>
+      'Evaluates ITU-T G.107 MOS score, latency, jitter and NAT traversal for VoIP & video calls.';
+
+  @override
+  String get callHealthRunTest => 'Test Call Health';
+
+  @override
+  String get callHealthTesting => 'Probing STUN & Media Path...';
+
+  @override
+  String get callHealthScoreLabel => 'MOS Quality Score';
+
+  @override
+  String get callHealthRatingExcellent => 'Excellent HD Quality';
+
+  @override
+  String get callHealthRatingGood => 'Good Call Quality';
+
+  @override
+  String get callHealthRatingFair => 'Fair Quality (Occasional Blur)';
+
+  @override
+  String get callHealthRatingPoor => 'Poor Quality (Stutter / Jitter)';
+
+  @override
+  String get callHealthRatingBad => 'Unusable (Frequent Dropouts)';
+
+  @override
+  String get callHealthNatType => 'NAT Traversal';
+
+  @override
+  String get callHealthNatOpen => 'Open Internet (No NAT)';
+
+  @override
+  String get callHealthNatCone => 'Cone NAT (P2P Friendly)';
+
+  @override
+  String get callHealthNatSymmetric => 'Symmetric NAT (Relay Required)';
+
+  @override
+  String get callHealthNatBlocked => 'UDP Blocked (Firewall Drop)';
+
+  @override
+  String get callHealthRecommendationSymmetric =>
+      'Symmetric NAT or high jitter detected. Activate the Conference profile to prioritize voice and video packets.';
+
+  @override
+  String get callHealthActivateConference => 'Activate Conference Mode';
+
+  @override
   String get batteryOptimizationTitle => 'Allow background operation';
 
   @override
