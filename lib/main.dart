@@ -22,8 +22,8 @@ import 'package:torcav/core/theme/theme_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/core/storage/secure_storage_service.dart';
+import 'package:torcav/core/router/router.dart';
 import 'package:torcav/core/theme/backgrounds/cyber_grid_background.dart';
-import 'package:torcav/features/splash/presentation/pages/splash_page.dart';
 
 void main() {
   runZonedGuarded(
@@ -166,10 +166,10 @@ class TorcavApp extends StatelessWidget {
             create: (_) => getIt<ThemeCubit>(),
             child: BlocBuilder<ThemeCubit, ThemeMode>(
               builder: (context, themeMode) {
-                return MaterialApp(
+                return MaterialApp.router(
+                  routerConfig: appRouter,
                   onGenerateTitle: (context) => context.l10n.appTitleLong,
                   debugShowCheckedModeBanner: false,
-                  restorationScopeId: 'torcav',
                   // Merkezi snackbar erişimi — AppNotifier.show() context'siz
                   // çağrılabilir (BlocObserver, global FlutterError hook vs).
                   scaffoldMessengerKey: AppNotifier.messengerKey,
@@ -218,7 +218,10 @@ class TorcavApp extends StatelessWidget {
                                 }
                                 return false;
                               },
-                              child: SafeArea(bottom: false, child: child!),
+                              child: SafeArea(
+                                bottom: false,
+                                child: child ?? const SizedBox.shrink(),
+                              ),
                             ),
 
                             // 2. Premium Status Bar Overlay (Frosted Glass + Fade)
@@ -266,9 +269,6 @@ class TorcavApp extends StatelessWidget {
                     FallbackMaterialLocalizationsDelegate(),
                     FallbackCupertinoLocalizationsDelegate(),
                   ],
-
-                  // Main Entry Point
-                  home: const SplashPage(),
                 );
               },
             ),

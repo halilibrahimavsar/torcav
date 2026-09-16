@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:torcav/core/router/routes.dart';
 import '../../../../core/theme/app_typography.dart';
 import 'tab_scroll_inset.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,15 +10,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
-import '../../../heatmap/presentation/pages/heatmap_page.dart';
-import '../../../monitoring/presentation/pages/spectrum_optimization_page.dart';
-import '../../../performance/presentation/pages/speed_hub_page.dart';
-import '../../../ping_stabilizer/presentation/pages/ping_stabilizer_page.dart';
-import '../../../reports/presentation/pages/reports_page.dart';
-import '../../../security/presentation/pages/security_center_page.dart';
-import '../../../settings/presentation/pages/settings_page.dart';
 import '../bloc/operations_status_cubit.dart';
-import 'profile_hub_page.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 
 /// Operations hub — every command center grouped by the question it answers,
@@ -76,7 +70,7 @@ class _OperationsHubView extends StatelessWidget {
                   highlighted: (status.unreadAlerts ?? 0) > 0,
                   icon: Icons.security_rounded,
                   color: context.semantic.category(2),
-                  onTap: () => _push(context, const SecurityCenterPage()),
+                  onTap: () => context.push(AppRoutes.security),
                   delay: nextDelay(),
                 ),
 
@@ -86,7 +80,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: _speedStatus(l10n, status) ?? l10n.opsSpeedSubtitle,
                   icon: Icons.speed_rounded,
                   color: scheme.primary,
-                  onTap: () => _push(context, const SpeedHubPage()),
+                  onTap: () => context.push(AppRoutes.speedHub),
                   delay: nextDelay(),
                 ),
                 _OperationRow(
@@ -94,7 +88,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: l10n.pingStabilizerSubtitle,
                   icon: Icons.shield_rounded,
                   color: scheme.secondary,
-                  onTap: () => _push(context, const PingStabilizerPage()),
+                  onTap: () => context.push(AppRoutes.pingStabilizer),
                   delay: nextDelay(),
                 ),
 
@@ -107,7 +101,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: l10n.spectrumOptimizationOpsSubtitle,
                   icon: Icons.auto_graph_rounded,
                   color: scheme.secondary,
-                  onTap: () => _push(context, const SpectrumOptimizationPage()),
+                  onTap: () => context.push(AppRoutes.spectrum),
                   delay: nextDelay(),
                 ),
                 _OperationRow(
@@ -115,7 +109,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: l10n.opsHeatmapSubtitle,
                   icon: Icons.map_rounded,
                   color: context.semantic.category(0),
-                  onTap: () => _push(context, const HeatmapPage()),
+                  onTap: () => context.push(AppRoutes.heatmap),
                   delay: nextDelay(),
                 ),
 
@@ -128,7 +122,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: l10n.opsReportsSubtitle,
                   icon: Icons.analytics_outlined,
                   color: scheme.outline,
-                  onTap: () => _push(context, const ReportsPage()),
+                  onTap: () => context.push(AppRoutes.reports),
                   delay: nextDelay(),
                 ),
 
@@ -144,7 +138,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: l10n.opsProfileSubtitle,
                   icon: Icons.badge_outlined,
                   color: scheme.secondary,
-                  onTap: () => _push(context, const ProfileHubPage()),
+                  onTap: () => context.push(AppRoutes.profile),
                   delay: nextDelay(),
                 ),
                 _OperationRow(
@@ -152,7 +146,7 @@ class _OperationsHubView extends StatelessWidget {
                   subtitle: l10n.opsSettingsSubtitle,
                   icon: Icons.settings_outlined,
                   color: scheme.onSurfaceVariant,
-                  onTap: () => _push(context, const SettingsPage()),
+                  onTap: () => context.push(AppRoutes.settings),
                   delay: nextDelay(),
                 ),
               ],
@@ -178,10 +172,6 @@ class _OperationsHubView extends StatelessWidget {
       RelativeTime.format(l10n, last.recordedAt),
       last.downloadMbps.toStringAsFixed(last.downloadMbps >= 100 ? 0 : 1),
     );
-  }
-
-  void _push(BuildContext context, Widget page) {
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
   }
 }
 

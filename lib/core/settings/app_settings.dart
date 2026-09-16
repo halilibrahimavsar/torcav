@@ -60,6 +60,10 @@ class AppSettings extends Equatable {
   /// Off by default — opt-in, like every background behavior.
   final bool scheduledSpeedTestEnabled;
 
+  /// Whether the user has enabled Pro Mode (displaying raw dBm, CIDR,
+  /// full spectrum channels, and advanced telemetry instead of simplified guidance).
+  final bool isProMode;
+
   const AppSettings({
     this.scanIntervalSeconds = 30,
     this.defaultScanPasses = 3,
@@ -79,6 +83,7 @@ class AppSettings extends Equatable {
     this.backgroundMonitoringEnabled = false,
     this.planDownloadMbps,
     this.scheduledSpeedTestEnabled = false,
+    this.isProMode = false,
   });
 
   AppSettings copyWith({
@@ -101,6 +106,7 @@ class AppSettings extends Equatable {
     double? planDownloadMbps,
     bool clearPlanDownloadMbps = false,
     bool? scheduledSpeedTestEnabled,
+    bool? isProMode,
   }) {
     return AppSettings(
       scanIntervalSeconds: scanIntervalSeconds ?? this.scanIntervalSeconds,
@@ -132,6 +138,7 @@ class AppSettings extends Equatable {
               : (planDownloadMbps ?? this.planDownloadMbps),
       scheduledSpeedTestEnabled:
           scheduledSpeedTestEnabled ?? this.scheduledSpeedTestEnabled,
+      isProMode: isProMode ?? this.isProMode,
     );
   }
 
@@ -155,6 +162,7 @@ class AppSettings extends Equatable {
     backgroundMonitoringEnabled,
     planDownloadMbps,
     scheduledSpeedTestEnabled,
+    isProMode,
   ];
 
   Map<String, dynamic> toJson() {
@@ -177,6 +185,7 @@ class AppSettings extends Equatable {
       'backgroundMonitoringEnabled': backgroundMonitoringEnabled,
       'planDownloadMbps': planDownloadMbps,
       'scheduledSpeedTestEnabled': scheduledSpeedTestEnabled,
+      'isProMode': isProMode,
     };
   }
 
@@ -226,6 +235,7 @@ class AppSettings extends Equatable {
         json['scheduledSpeedTestEnabled'],
         fallback: false,
       ),
+      isProMode: _readBool(json['isProMode'], fallback: false),
     );
   }
 

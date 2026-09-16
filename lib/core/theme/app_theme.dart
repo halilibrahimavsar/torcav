@@ -130,9 +130,29 @@ class AppColors {
 class AppSpacing {
   const AppSpacing._();
 
+  static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;
   static const double lg = 24;
+  static const double xl = 32;
+  static const double xxl = 48;
+}
+
+// ── Radius Tokens ────────────────────────────────────────────────────
+/// Standardized corner radius tokens for cards, buttons, and sheets.
+class AppRadius {
+  const AppRadius._();
+
+  static const double sm = 8;
+  static const double md = 14;
+  static const double lg = 18;
+  static const double xl = 24;
+  static const double full = 999;
+
+  static const BorderRadius roundedSm = BorderRadius.all(Radius.circular(sm));
+  static const BorderRadius roundedMd = BorderRadius.all(Radius.circular(md));
+  static const BorderRadius roundedLg = BorderRadius.all(Radius.circular(lg));
+  static const BorderRadius roundedXl = BorderRadius.all(Radius.circular(xl));
 }
 
 // ── Legacy Compatibility Aliases ─────────────────────────────────────

@@ -1,10 +1,12 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/di/injection.dart';
 import 'package:torcav/core/extensions/notification_context_extensions.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/core/router/routes.dart';
 import 'package:torcav/core/storage/app_database.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -12,17 +14,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../dashboard/presentation/pages/dashboard_page.dart';
 import '../../../network_scan/presentation/pages/lan_discovery_page.dart';
-import '../../../reports/presentation/pages/reports_page.dart';
-import '../../../security/presentation/pages/router_hardening_wizard_page.dart';
-import '../../../security/presentation/pages/security_center_page.dart';
-import '../../../settings/presentation/pages/settings_page.dart';
-import '../../../monitoring/presentation/pages/spectrum_optimization_page.dart';
-import '../../../performance/presentation/pages/speed_hub_page.dart';
-import '../../../ping_stabilizer/presentation/pages/ping_stabilizer_page.dart';
-import '../../../heatmap/presentation/pages/heatmap_page.dart';
 import '../../../wifi_scan/presentation/pages/wifi_scan_page.dart';
 import 'operations_hub_page.dart';
-import 'profile_hub_page.dart';
 
 /// Root shell: simplified 3-tab navigation with neon bottom bar.
 ///
@@ -30,7 +23,9 @@ import 'profile_hub_page.dart';
 /// Secondary features (Security, Reports, Settings) are consolidated
 /// into the Operations hub.
 class AppShellPage extends StatefulWidget {
-  const AppShellPage({super.key});
+  final StatefulNavigationShell? navigationShell;
+
+  const AppShellPage({super.key, this.navigationShell});
 
   @override
   State<AppShellPage> createState() => _AppShellPageState();
@@ -73,33 +68,43 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   }
 
   void _onTabSelected(int index) {
-    setState(() => _index.value = index);
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOutCubic,
-    );
+    if (widget.navigationShell != null) {
+      widget.navigationShell!.goBranch(
+        index,
+        initialLocation: index == widget.navigationShell!.currentIndex,
+      );
+    } else {
+      setState(() => _index.value = index);
+      _pageController.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutCubic,
+      );
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final currentIndex = widget.navigationShell?.currentIndex ?? _index.value;
 
     return Scaffold(
       restorationId: 'app_shell_scaffold',
       backgroundColor: Colors.transparent,
-      body: PageView(
-        controller: _pageController,
-        physics: const NeverScrollableScrollPhysics(),
-        children: [
-          DashboardPage(onNavigate: _navigateTo),
-          const _DiscoveryTabPage(),
-          const OperationsHubPage(),
-        ],
-      ),
+      body:
+          widget.navigationShell ??
+          PageView(
+            controller: _pageController,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              DashboardPage(onNavigate: _navigateTo),
+              const DiscoveryTabPage(),
+              const OperationsHubPage(),
+            ],
+          ),
       extendBody: true,
       bottomNavigationBar: _NeonBottomBar(
-        currentIndex: _index.value,
+        currentIndex: currentIndex,
         onTap: _onTabSelected,
         items: [
           _NeonBarItem(
@@ -132,57 +137,27 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
       case 'operations':
         _onTabSelected(2);
       case 'monitor/topology':
-        // Topology is now the Map view of the LAN discovery tab.
         _onTabSelected(1);
       case 'monitor/channels':
       case 'monitor/signal':
-        // Signal Graph requires a selected network; route to the Spectrum
-        // page which surfaces the connected radio across bands.
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => const SpectrumOptimizationPage(),
-          ),
-        );
+        context.push(AppRoutes.spectrum);
       case 'performance':
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (context) => const SpeedHubPage()));
+        context.push(AppRoutes.speedHub);
       case 'heatmap':
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (context) => const HeatmapPage()));
+        context.push(AppRoutes.heatmap);
       case 'security':
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const SecurityCenterPage()),
-        );
+        context.push(AppRoutes.security);
       case 'reports':
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (context) => const ReportsPage()));
+        context.push(AppRoutes.reports);
       case 'settings':
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (context) => const SettingsPage()));
+        context.push(AppRoutes.settings);
       case 'profile':
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (context) => const ProfileHubPage()));
+        context.push(AppRoutes.profile);
       case 'ping_stabilizer':
-        Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const PingStabilizerPage()),
-        );
+        context.push(AppRoutes.pingStabilizer);
       case 'router-hardening':
-        // Produced by GetNetworkHealthScoreUseCase for dashboard security
-        // tasks. Without this case the switch fell through and tapping a
-        // security task did nothing at all.
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => const RouterHardeningWizardPage(),
-          ),
-        );
+        context.push(AppRoutes.routerHardening);
       default:
-        // Every route produced anywhere in the app must have a case above;
-        // a silent fall-through reads to the user as a broken button.
         assert(false, 'Unhandled navigation destination: $destination');
     }
   }
@@ -190,14 +165,14 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
 
 // ── Discovery Tab (Wi-Fi + LAN combined) ──────────────────────────────
 
-class _DiscoveryTabPage extends StatefulWidget {
-  const _DiscoveryTabPage();
+class DiscoveryTabPage extends StatefulWidget {
+  const DiscoveryTabPage({super.key});
 
   @override
-  State<_DiscoveryTabPage> createState() => _DiscoveryTabPageState();
+  State<DiscoveryTabPage> createState() => _DiscoveryTabPageState();
 }
 
-class _DiscoveryTabPageState extends State<_DiscoveryTabPage>
+class _DiscoveryTabPageState extends State<DiscoveryTabPage>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 

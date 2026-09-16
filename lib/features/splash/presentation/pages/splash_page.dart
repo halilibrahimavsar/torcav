@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'package:go_router/go_router.dart';
 import 'package:torcav/core/di/injection.dart';
+import 'package:torcav/core/router/routes.dart';
 import 'package:torcav/core/services/data_retention_service.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/core/theme/app_theme.dart';
-import 'package:torcav/features/app_shell/presentation/pages/app_shell_page.dart';
 import 'package:torcav/features/app_shell/presentation/pages/onboarding_page.dart';
 import 'package:torcav/features/monitoring/domain/services/background_monitor.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
@@ -144,19 +145,9 @@ class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
     final hasOnboarded =
         getIt<HiveStorageService>().get<bool>(OnboardingPage.completionKey) ??
         false;
-    unawaited(
-      Navigator.of(context).pushReplacement(
-        PageRouteBuilder(
-          pageBuilder:
-              (_, __, ___) =>
-                  hasOnboarded ? const AppShellPage() : const OnboardingPage(),
-          transitionsBuilder:
-              (_, animation, __, child) =>
-                  FadeTransition(opacity: animation, child: child),
-          transitionDuration: const Duration(milliseconds: 600),
-        ),
-      ),
-    );
+    if (mounted) {
+      context.go(hasOnboarded ? AppRoutes.dashboard : AppRoutes.onboarding);
+    }
   }
 
   /// Re-arms the background monitoring schedule when the user has it
