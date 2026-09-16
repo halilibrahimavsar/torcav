@@ -172,11 +172,24 @@ class PingStabilizerVpnService : VpnService() {
     }
 
     private fun cycleTunnel() {
+        // A stale notification action can arrive after the service has been
+        // stopped. Never resurrect a half-configured tunnel in that case.
+        if (!running.get()) return
+        dispatcher.clear()
         try { workerThread?.interrupt() } catch (_: Exception) {}
         try { tunInterface?.close() } catch (_: Exception) {}
         tunInterface = null
         // Re-establish without dropping the foreground state.
-        val tun = buildTunnel() ?: return
+        val tun = buildTunnel()
+        if (tun == null) {
+            // Leaving `running` true here used to keep the stats loop and
+            // foreground HUD alive even though there was no VPN interface.
+            // Dart then displayed an active stabilizer until its watchdog
+            // eventually timed out.
+            Log.e(TAG, "Failed to re-establish VPN tunnel")
+            tearDown()
+            return
+        }
         tunInterface = tun
         workerThread = Thread({ runDnsInterceptor(tun) }, "TorcavStabilizer-tun").apply { start() }
     }
@@ -237,6 +250,17 @@ class PingStabilizerVpnService : VpnService() {
 
         if (tun == null) {
             Log.e(TAG, "VpnService.Builder.establish() returned null")
+            // `startForeground` has already run above. Complete the same
+            // lifecycle as a normal stop so the UI gets an immediate stopped
+            // event instead of remaining in "active" for the watchdog's
+            // 35-second timeout.
+            PingStabilizerStatsSink.emit(mapOf("stopped" to true))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+            } else {
+                @Suppress("DEPRECATION")
+                stopForeground(true)
+            }
             stopSelf()
             return
         }
@@ -291,6 +315,7 @@ class PingStabilizerVpnService : VpnService() {
                 when (parsed.packetClass) {
                     PacketClass.DNS -> {
                         dispatcher.offerPriority(buffer.array().copyOf(len))
+                        dispatcher.poll()
                         packetsDeprioritized.incrementAndGet()
 
                         val payload = extractUdpPayload(buffer.array(), len) ?: continue
@@ -316,11 +341,13 @@ class PingStabilizerVpnService : VpnService() {
                     PacketClass.GAME_PRIORITY -> {
                         // Phase 1.5: Expedited Forwarding for identified game packets
                         dispatcher.offerPriority(buffer.array().copyOf(len))
+                        dispatcher.poll()
                         gamePacketsPrioritized.incrementAndGet()
                         packetsAccepted.incrementAndGet()
                     }
                     PacketClass.BULK -> {
                         dispatcher.offerBulk(buffer.array().copyOf(len))
+                        dispatcher.poll()
                         packetsAccepted.incrementAndGet()
                     }
                     PacketClass.UNSUPPORTED -> {
@@ -563,6 +590,7 @@ class PingStabilizerVpnService : VpnService() {
 
     private fun tearDown() {
         if (!running.getAndSet(false)) return
+        dispatcher.clear()
         // Notify Flutter so the Cubit transitions back to idle when the user
         // stops the tunnel from the notification action (or via VpnService.revoke).
         try {

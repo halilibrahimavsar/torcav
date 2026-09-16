@@ -74,27 +74,34 @@ class _QosHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Icon(
-              isConference
-                  ? Icons.video_camera_front_rounded
-                  : Icons.bolt_rounded,
-              size: 20,
-              color: isActive ? scheme.primary : scheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              context.l10n.stabilizerQosCardTitle,
-              style: GoogleFonts.orbitron(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-                color: scheme.onSurface,
+        Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                isConference
+                    ? Icons.video_camera_front_rounded
+                    : Icons.bolt_rounded,
+                size: 20,
+                color: isActive ? scheme.primary : scheme.onSurfaceVariant,
               ),
-            ),
-          ],
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  context.l10n.stabilizerQosCardTitle,
+                  style: GoogleFonts.orbitron(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1,
+                    color: scheme.onSurface,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(width: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
@@ -266,25 +273,32 @@ class _QosProfileInfo extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Text(
-              '${context.l10n.stabilizerQosActiveProfile}: ',
-              style: GoogleFonts.rajdhani(
-                fontSize: 12,
-                color: scheme.onSurfaceVariant,
+        Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${context.l10n.stabilizerQosActiveProfile}: ',
+                style: GoogleFonts.rajdhani(
+                  fontSize: 12,
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            Text(
-              profileName,
-              style: GoogleFonts.rajdhani(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                color: isActive ? scheme.primary : scheme.onSurface,
+              Flexible(
+                child: Text(
+                  profileName,
+                  style: GoogleFonts.rajdhani(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: isActive ? scheme.primary : scheme.onSurface,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        const SizedBox(width: 8),
         Text(
           isConference
               ? context.l10n.stabilizerQosEngineConference

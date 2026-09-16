@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../bloc/call_health_cubit.dart';
 import '../bloc/ping_stabilizer_cubit.dart';
 import '../bloc/ping_stabilizer_state.dart';
 import '../widgets/call_health_card.dart';
@@ -23,8 +24,15 @@ class PingStabilizerPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<PingStabilizerCubit>.value(
-      value: GetIt.I<PingStabilizerCubit>()..bootstrap(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<PingStabilizerCubit>.value(
+          value: GetIt.I<PingStabilizerCubit>()..bootstrap(),
+        ),
+        BlocProvider<CallHealthCubit>(
+          create: (_) => GetIt.I<CallHealthCubit>(),
+        ),
+      ],
       child: const _PingStabilizerView(),
     );
   }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -17,18 +16,6 @@ import '../bloc/ping_stabilizer_state.dart';
 /// STUN NAT traversal suitability, and real-time media jitter.
 class CallHealthCard extends StatelessWidget {
   const CallHealthCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider<CallHealthCubit>(
-      create: (_) => GetIt.I<CallHealthCubit>(),
-      child: const _CallHealthCardContent(),
-    );
-  }
-}
-
-class _CallHealthCardContent extends StatelessWidget {
-  const _CallHealthCardContent();
 
   @override
   Widget build(BuildContext context) {
@@ -91,55 +78,69 @@ class _Header extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            Icon(
-              Icons.health_and_safety_rounded,
-              size: 20,
-              color: scheme.secondary,
-            ),
-            const SizedBox(width: 8),
-            Text(
-              context.l10n.callHealthTitle,
-              style: GoogleFonts.orbitron(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1,
-                color: scheme.onSurface,
+        Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.health_and_safety_rounded,
+                size: 20,
+                color: scheme.secondary,
               ),
-            ),
-          ],
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  context.l10n.callHealthTitle,
+                  style: GoogleFonts.orbitron(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1,
+                    color: scheme.onSurface,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
         ),
-        if (state is! CallHealthInitial)
-          FilledButton.tonalIcon(
-            onPressed:
-                isTesting
-                    ? null
-                    : () => context.read<CallHealthCubit>().runAssessment(),
-            style: FilledButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            icon:
-                isTesting
-                    ? SizedBox(
-                      width: 12,
-                      height: 12,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: scheme.onSecondaryContainer,
-                      ),
-                    )
-                    : const Icon(Icons.refresh_rounded, size: 14),
-            label: Text(
-              context.l10n.callHealthRunTest,
-              style: GoogleFonts.rajdhani(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
+        if (state is! CallHealthInitial) ...[
+          const SizedBox(width: 8),
+          Flexible(
+            child: FilledButton.tonalIcon(
+              onPressed:
+                  isTesting
+                      ? null
+                      : () => context.read<CallHealthCubit>().runAssessment(),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              icon:
+                  isTesting
+                      ? SizedBox(
+                        width: 12,
+                        height: 12,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: scheme.onSecondaryContainer,
+                        ),
+                      )
+                      : const Icon(Icons.refresh_rounded, size: 14),
+              label: Text(
+                context.l10n.callHealthRunTest,
+                style: GoogleFonts.rajdhani(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
+        ],
       ],
     );
   }

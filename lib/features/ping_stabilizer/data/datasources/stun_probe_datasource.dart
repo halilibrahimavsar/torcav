@@ -38,8 +38,27 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
   @override
   Future<StunProbeRawResult> performProbe() async {
     RawDatagramSocket? socket;
+    StreamSubscription<RawSocketEvent>? subscription;
+    final pendingProbes = <String, Completer<_StunResponseData?>>{};
+
     try {
       socket = await RawDatagramSocket.bind(InternetAddress.anyIPv4, 0);
+
+      subscription = socket.listen((event) {
+        if (event == RawSocketEvent.read) {
+          Datagram? dg;
+          while ((dg = socket?.receive()) != null) {
+            final parsed = _parseStunResponse(dg!.data);
+            if (parsed != null) {
+              final completer = pendingProbes.remove(parsed.txIdKey);
+              if (completer != null && !completer.isCompleted) {
+                completer.complete(parsed.data);
+              }
+            }
+          }
+        }
+      });
+
       final host1Lookup = await InternetAddress.lookup(
         serverHost1,
       ).timeout(const Duration(seconds: 3));
@@ -59,7 +78,12 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
       }
 
       // Step 1: Probe Server 1
-      final res1 = await _probeServer(socket, target1, serverPort1);
+      final res1 = await _probeServer(
+        socket: socket,
+        target: target1,
+        port: serverPort1,
+        pendingProbes: pendingProbes,
+      );
       if (res1 == null) {
         return const StunProbeRawResult(
           rttMs: 0,
@@ -72,7 +96,12 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
       // Step 2: Probe Server 2 from the SAME socket to test port mapping consistency
       NatType natType = NatType.coneNat;
       if (target2 != null) {
-        final res2 = await _probeServer(socket, target2, serverPort2);
+        final res2 = await _probeServer(
+          socket: socket,
+          target: target2,
+          port: serverPort2,
+          pendingProbes: pendingProbes,
+        );
         if (res2 != null) {
           if (res1.port == res2.port) {
             natType = NatType.coneNat;
@@ -90,7 +119,12 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
       for (int i = 0; i < 4; i++) {
         await Future.delayed(const Duration(milliseconds: 30));
         sent++;
-        final probe = await _probeServer(socket, target1, serverPort1);
+        final probe = await _probeServer(
+          socket: socket,
+          target: target1,
+          port: serverPort1,
+          pendingProbes: pendingProbes,
+        );
         if (probe != null) {
           received++;
           rtts.add(probe.rttMs);
@@ -128,54 +162,51 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
         natType: NatType.unknown,
       );
     } finally {
+      await subscription?.cancel();
       socket?.close();
     }
   }
 
-  Future<_StunResponseData?> _probeServer(
-    RawDatagramSocket socket,
-    InternetAddress target,
-    int port,
-  ) async {
+  String _txIdKey(List<int> txId) =>
+      txId.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+
+  Future<_StunResponseData?> _probeServer({
+    required RawDatagramSocket socket,
+    required InternetAddress target,
+    required int port,
+    required Map<String, Completer<_StunResponseData?>> pendingProbes,
+  }) async {
     final txId = List<int>.generate(12, (_) => _rng.nextInt(256));
+    final txKey = _txIdKey(txId);
     final req = _buildStunRequest(txId);
 
     final completer = Completer<_StunResponseData?>();
-    StreamSubscription? sub;
+    pendingProbes[txKey] = completer;
 
     final stopwatch = Stopwatch()..start();
     socket.send(req, target, port);
 
-    sub = socket.listen((event) {
-      if (event == RawSocketEvent.read) {
-        final dg = socket.receive();
-        if (dg != null) {
-          final parsed = _parseStunResponse(dg.data, txId);
-          if (parsed != null && !completer.isCompleted) {
-            stopwatch.stop();
-            completer.complete(
-              _StunResponseData(
-                ip: parsed.ip,
-                port: parsed.port,
-                rttMs: stopwatch.elapsedMilliseconds.toDouble(),
-              ),
-            );
-          }
-        }
-      }
-    });
-
     final timer = Timer(const Duration(milliseconds: 1500), () {
+      pendingProbes.remove(txKey);
       if (!completer.isCompleted) {
         completer.complete(null);
       }
     });
 
     try {
-      return await completer.future;
+      final response = await completer.future;
+      if (response != null) {
+        stopwatch.stop();
+        return _StunResponseData(
+          ip: response.ip,
+          port: response.port,
+          rttMs: stopwatch.elapsedMilliseconds.toDouble(),
+        );
+      }
+      return null;
     } finally {
       timer.cancel();
-      await sub.cancel();
+      pendingProbes.remove(txKey);
     }
   }
 
@@ -190,10 +221,7 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
     return buffer.buffer.asUint8List();
   }
 
-  _StunResponseAddress? _parseStunResponse(
-    Uint8List data,
-    List<int> expectedTxId,
-  ) {
+  _ParsedStunPacket? _parseStunResponse(Uint8List data) {
     if (data.length < 20) return null;
     final byteData = ByteData.sublistView(data);
     final msgType = byteData.getUint16(0);
@@ -201,9 +229,8 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
     final magicCookie = byteData.getUint32(4);
     if (magicCookie != 0x2112A442) return null;
 
-    for (int i = 0; i < 12; i++) {
-      if (byteData.getUint8(8 + i) != expectedTxId[i]) return null;
-    }
+    final txId = data.sublist(8, 20);
+    final txKey = _txIdKey(txId);
 
     final msgLen = byteData.getUint16(2);
     int offset = 20;
@@ -225,7 +252,10 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
             final ipInt = xIp ^ 0x2112A442;
             final ip =
                 '${(ipInt >> 24) & 0xFF}.${(ipInt >> 16) & 0xFF}.${(ipInt >> 8) & 0xFF}.${ipInt & 0xFF}';
-            return _StunResponseAddress(ip: ip, port: port);
+            return _ParsedStunPacket(
+              txIdKey: txKey,
+              data: _StunResponseData(ip: ip, port: port, rttMs: 0),
+            );
           }
         }
       } else if (attrType == 0x0001) {
@@ -237,7 +267,10 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
             final ipInt = byteData.getUint32(valOffset + 4);
             final ip =
                 '${(ipInt >> 24) & 0xFF}.${(ipInt >> 16) & 0xFF}.${(ipInt >> 8) & 0xFF}.${ipInt & 0xFF}';
-            return _StunResponseAddress(ip: ip, port: port);
+            return _ParsedStunPacket(
+              txIdKey: txKey,
+              data: _StunResponseData(ip: ip, port: port, rttMs: 0),
+            );
           }
         }
       }
@@ -245,6 +278,13 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
     }
     return null;
   }
+}
+
+class _ParsedStunPacket {
+  final String txIdKey;
+  final _StunResponseData data;
+
+  const _ParsedStunPacket({required this.txIdKey, required this.data});
 }
 
 class _StunResponseData {
@@ -257,11 +297,4 @@ class _StunResponseData {
     required this.port,
     required this.rttMs,
   });
-}
-
-class _StunResponseAddress {
-  final String ip;
-  final int port;
-
-  const _StunResponseAddress({required this.ip, required this.port});
 }

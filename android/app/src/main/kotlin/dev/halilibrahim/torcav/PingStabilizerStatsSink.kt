@@ -25,7 +25,12 @@ object PingStabilizerStatsSink : EventChannel.StreamHandler {
         sink = null
     }
 
+    fun reset() {
+        sink = null
+    }
+
     fun emit(payload: Map<String, Any?>) {
+        if (sink == null) return
         mainHandler.post {
             try {
                 sink?.success(payload)

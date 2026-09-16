@@ -190,4 +190,14 @@ class MainActivity : FlutterActivity() {
             "timestampMs" to System.currentTimeMillis(),
         )
     }
+
+    override fun cleanUpFlutterEngine(flutterEngine: io.flutter.embedding.engine.FlutterEngine) {
+        PingStabilizerStatsSink.reset()
+        super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    override fun onDestroy() {
+        PingStabilizerStatsSink.reset()
+        super.onDestroy()
+    }
 }
