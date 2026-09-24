@@ -5,7 +5,7 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:printing/printing.dart';
+import '../../../../core/fonts/bundled_fonts.dart';
 
 import '../../../../core/errors/failures.dart';
 import '../../../wifi_scan/domain/entities/scan_snapshot.dart';
@@ -132,11 +132,12 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
     ReportLabels labels,
   ) async {
     try {
-      final base = await PdfGoogleFonts.notoSansRegular();
-      final bold = await PdfGoogleFonts.notoSansBold();
-      final italic = await PdfGoogleFonts.notoSansItalic();
+      // Bundled, so exporting works offline and contacts no font CDN.
+      // Outfit has no italic cut; the regular face stands in for it.
+      final base = pw.Font.ttf(await BundledFonts.load('Outfit-Regular.ttf'));
+      final bold = pw.Font.ttf(await BundledFonts.load('Outfit-Bold.ttf'));
       final document = pw.Document(
-        theme: pw.ThemeData.withFont(base: base, bold: bold, italic: italic),
+        theme: pw.ThemeData.withFont(base: base, bold: bold, italic: base),
       );
       document.addPage(
         pw.Page(

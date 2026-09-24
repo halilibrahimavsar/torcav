@@ -128,6 +128,7 @@ flutter:
   assets:
     - assets/models/
     - assets/data/
+    - assets/google_fonts/
 
   shaders:
     - shaders/neomorphic.frag

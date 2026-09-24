@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
 
 import 'package:torcav/core/bloc/app_bloc_observer.dart';
+import 'package:torcav/core/fonts/bundled_fonts.dart';
 import 'package:torcav/core/logging/app_logger.dart';
 import 'package:torcav/core/notifications/app_notifier.dart';
 import 'package:torcav/core/notifications/in_app_alert_listener.dart';
@@ -28,6 +29,7 @@ void main() {
   runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+      BundledFonts.register();
 
       FlutterError.onError = (details) {
         FlutterError.presentError(details);
