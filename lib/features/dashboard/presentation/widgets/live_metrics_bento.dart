@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/theme/semantic_colors.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/presentation/widgets/cyber_neomorphic_button.dart';
+import '../../../../core/presentation/widgets/hud_telemetry_wave.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../security/domain/entities/security_event.dart';
 import '../../../wifi_scan/domain/entities/channel_rating.dart';
@@ -142,14 +143,26 @@ class LiveMetricsBento extends StatelessWidget {
       ),
     ];
 
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      crossAxisSpacing: 12,
-      mainAxisSpacing: 12,
-      childAspectRatio: 1.35,
-      children: tiles,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final double aspectRatio =
+            width < 380
+                ? 1.20
+                : width < 500
+                ? 1.28
+                : 1.35;
+
+        return GridView.count(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisCount: 2,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          childAspectRatio: aspectRatio,
+          children: tiles,
+        );
+      },
     );
   }
 }
@@ -228,10 +241,14 @@ class _MetricTile extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        Text(
-                          title,
-                          style: context.type.label.copyWith(
-                            color: accent.withValues(alpha: 0.9),
+                        Expanded(
+                          child: Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.type.label.copyWith(
+                              color: accent.withValues(alpha: 0.9),
+                            ),
                           ),
                         ),
                       ],
@@ -251,31 +268,21 @@ class _MetricTile extends StatelessWidget {
 
 // ── Tile contents ────────────────────────────────────────────────────
 
-class _SignalWaveform extends StatelessWidget {
+/// Cyberpunk live signal telemetry waveform with normalized RSSI.
+class SignalWaveform extends StatelessWidget {
   final List<int> rssiHistory;
   final int? qualityPct;
 
-  const _SignalWaveform({required this.rssiHistory, required this.qualityPct});
+  const SignalWaveform({
+    super.key,
+    required this.rssiHistory,
+    required this.qualityPct,
+  });
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final pct = qualityPct;
-
-    final spots =
-        rssiHistory.isEmpty
-            ? <FlSpot>[
-              const FlSpot(0, 50),
-              const FlSpot(1, 55),
-              const FlSpot(2, 52),
-              const FlSpot(3, 58),
-            ]
-            : rssiHistory.asMap().entries.map((e) {
-              // Map RSSI dBm (-100..-30) to 0..100 percentage
-              final rssi = e.value.toDouble();
-              final mapped = ((rssi + 100) / 70 * 100).clamp(0.0, 100.0);
-              return FlSpot(e.key.toDouble(), mapped);
-            }).toList();
 
     final color = context.semantic.of(
       (pct ?? 60) >= 60
@@ -285,38 +292,28 @@ class _SignalWaveform extends StatelessWidget {
           : SemanticTone.critical,
     );
 
+    final telemetryValues =
+        rssiHistory.isEmpty
+            ? const <double>[]
+            : rssiHistory
+                .map((rssi) => ((rssi + 100) / 70.0 * 100.0).clamp(0.0, 100.0))
+                .toList();
+
     return Stack(
       children: [
         Positioned.fill(
-          child: LineChart(
-            LineChartData(
-              minY: 0,
-              maxY: 100,
-              gridData: const FlGridData(show: false),
-              borderData: FlBorderData(show: false),
-              titlesData: const FlTitlesData(show: false),
-              lineTouchData: const LineTouchData(enabled: false),
-              lineBarsData: [
-                LineChartBarData(
-                  spots: spots,
-                  isCurved: true,
-                  curveSmoothness: 0.4,
-                  color: color,
-                  dotData: const FlDotData(show: false),
-                  belowBarData: BarAreaData(
-                    show: true,
-                    gradient: LinearGradient(
-                      colors: [
-                        color.withValues(alpha: 0.25),
-                        color.withValues(alpha: 0.0),
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return HudTelemetryWave(
+                values: telemetryValues,
+                waveColor: color,
+                height: constraints.maxHeight,
+                minValue: 0,
+                maxValue: 100,
+                showGrid: false,
+                showLeadDot: telemetryValues.isNotEmpty,
+              );
+            },
           ),
         ),
         Align(
@@ -334,6 +331,8 @@ class _SignalWaveform extends StatelessWidget {
     );
   }
 }
+
+typedef _SignalWaveform = SignalWaveform;
 
 class _ScoreSparkline extends StatelessWidget {
   final List<int> scores;
@@ -356,6 +355,8 @@ class _ScoreSparkline extends StatelessWidget {
           children: [
             Text(
               scores.isEmpty ? '—' : '${scores.last}%',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: GoogleFonts.orbitron(
                 color: scheme.onSurface,
                 fontSize: 22,
@@ -364,6 +365,8 @@ class _ScoreSparkline extends StatelessWidget {
             ),
             Text(
               context.l10n.waitingForHistory,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -454,6 +457,8 @@ class _ChannelBars extends StatelessWidget {
       return Center(
         child: Text(
           context.l10n.noScanData,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: context.type.caption.copyWith(color: scheme.onSurfaceVariant),
         ),
       );
@@ -555,6 +560,8 @@ class _NewDeviceCounter extends StatelessWidget {
             count == 0
                 ? context.l10n.noChangeLabel
                 : context.l10n.sinceLastScanLabel,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: context.type.caption.copyWith(
               color: scheme.onSurfaceVariant,
             ),
@@ -618,6 +625,8 @@ class _ThreatSeverity extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               context.l10n.allClearLabel,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -651,11 +660,15 @@ class _ThreatSeverity extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  Text(
-                    e.label,
-                    style: context.type.label.copyWith(color: e.color),
+                  Expanded(
+                    child: Text(
+                      e.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.type.label.copyWith(color: e.color),
+                    ),
                   ),
-                  const Spacer(),
+                  const SizedBox(width: 4),
                   Text(
                     '${e.count}',
                     style: GoogleFonts.orbitron(
@@ -699,6 +712,8 @@ class _SpeedSnapshot extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               context.l10n.tapToTestLabel,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: context.type.caption.copyWith(
                 color: scheme.onSurfaceVariant,
               ),
@@ -716,12 +731,18 @@ class _SpeedSnapshot extends StatelessWidget {
           children: [
             Icon(Icons.arrow_downward_rounded, size: 12, color: scheme.primary),
             const SizedBox(width: 2),
-            Text(
-              downloadMbps!.toStringAsFixed(1),
-              style: GoogleFonts.orbitron(
-                color: scheme.primary,
-                fontSize: 16,
-                fontWeight: FontWeight.w900,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  downloadMbps!.toStringAsFixed(1),
+                  style: GoogleFonts.orbitron(
+                    color: scheme.primary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 2),
@@ -742,12 +763,18 @@ class _SpeedSnapshot extends StatelessWidget {
           children: [
             Icon(Icons.arrow_upward_rounded, size: 12, color: scheme.secondary),
             const SizedBox(width: 2),
-            Text(
-              (uploadMbps ?? 0).toStringAsFixed(1),
-              style: GoogleFonts.orbitron(
-                color: scheme.secondary,
-                fontSize: 14,
-                fontWeight: FontWeight.w900,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  (uploadMbps ?? 0).toStringAsFixed(1),
+                  style: GoogleFonts.orbitron(
+                    color: scheme.secondary,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 2),
@@ -766,6 +793,8 @@ class _SpeedSnapshot extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             _formatRelative(recordedAt!, context),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: context.type.caption.copyWith(
               color: scheme.onSurfaceVariant,
             ),

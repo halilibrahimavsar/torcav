@@ -93,6 +93,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
       builder: (context, state) {
         final progress = _getProgressFromState(state);
         final isRunning = state is PerformanceRunning;
+        final isCompact = MediaQuery.sizeOf(context).height < 800;
 
         return Column(
           children: [
@@ -101,17 +102,23 @@ class _PerformanceViewState extends State<_PerformanceView> {
 
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(24),
+                padding: EdgeInsets.symmetric(
+                  horizontal: isCompact ? 16 : 24,
+                  vertical: isCompact ? 12 : 24,
+                ),
                 child: Column(
                   children: [
                     // ── Main Gauge (tap to start/stop) ──
                     Container(
-                      padding: const EdgeInsets.symmetric(vertical: 40),
+                      padding: EdgeInsets.symmetric(
+                        vertical: isCompact ? 12 : 40,
+                      ),
                       child: SpeedometerArc(
                         download: progress.downloadMbps,
                         upload: progress.uploadMbps,
                         phase: progress.phase,
                         maxSpeed: _autoScale(progress),
+                        aspectRatio: isCompact ? 1.05 : 1.0,
                         onTap:
                             isRunning
                                 ? () => context.read<PerformanceBloc>().add(
@@ -124,7 +131,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
                     // ── Phase Indicator ──
                     _buildPhaseIndicator(context, progress, isDark, scheme),
 
-                    const SizedBox(height: 32),
+                    SizedBox(height: isCompact ? 16 : 32),
 
                     // ── Stats Grid ──
                     _buildStatsGrid(context, progress),

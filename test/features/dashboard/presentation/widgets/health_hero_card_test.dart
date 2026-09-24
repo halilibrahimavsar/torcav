@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/security_core.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_result.dart';
 import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
@@ -117,4 +120,72 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'mounts SecurityCore reticle when isConnected is true and ensures no duplicate score text',
+    (tester) async {
+      await pumpAppWidget(
+        tester,
+        _hero(diagnosis: _diagnosis(RootCauseCategory.healthy)),
+        surfaceSize: const Size(800, 900),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(SecurityCore), findsOneWidget);
+      expect(find.text('92'), findsOneWidget);
+      expect(find.text('/100'), findsOneWidget);
+      expect(find.text('NETWORK HEALTHY'), findsOneWidget);
+    },
+  );
+
+  testWidgets('does not mount SecurityCore reticle when isConnected is false', (
+    tester,
+  ) async {
+    await pumpAppWidget(
+      tester,
+      _hero(isConnected: false),
+      surfaceSize: const Size(800, 900),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(SecurityCore), findsNothing);
+  });
+
+  testWidgets('SecurityCore passes score tone color matching health score', (
+    tester,
+  ) async {
+    await pumpAppWidget(
+      tester,
+      _hero(diagnosis: _diagnosis(RootCauseCategory.healthy)),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+
+    final BuildContext context = tester.element(find.byType(HealthHeroCard));
+    final core = tester.widget<SecurityCore>(find.byType(SecurityCore));
+    expect(core.statusColor, context.semantic.good);
+    expect(core.size, 96.0);
+  });
+
+  testWidgets(
+    'renders cleanly on 360x780 across TR, EN, DE, KU without overflow',
+    (tester) async {
+      for (final locale in AppLocalizations.supportedLocales) {
+        await pumpAppWidget(
+          tester,
+          _hero(
+            score: 82,
+            diagnosis: _diagnosis(RootCauseCategory.crowdedChannel),
+          ),
+          surfaceSize: const Size(360, 780),
+          locale: locale,
+        );
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: 'Locale ${locale.languageCode} overflowed or threw',
+        );
+      }
+    },
+  );
 }

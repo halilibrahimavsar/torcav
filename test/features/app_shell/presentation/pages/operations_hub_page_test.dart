@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/core/presentation/widgets/hud_bracket_container.dart';
+import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/app_shell/presentation/bloc/operations_status_cubit.dart';
 import 'package:torcav/features/app_shell/presentation/pages/operations_hub_page.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
@@ -192,5 +194,37 @@ void main() {
         );
       }
     }
+  });
+
+  testWidgets('wraps operation rows with HudBracketContainer', (tester) async {
+    await pump(tester);
+
+    expect(find.byType(HudBracketContainer), findsNWidgets(8));
+  });
+
+  testWidgets(
+    'renders pulsing status beacon on security row when unreadAlerts > 0',
+    (tester) async {
+      when(
+        () => statusCubit.state,
+      ).thenReturn(const OperationsStatus(unreadAlerts: 3));
+
+      await pump(tester);
+
+      // 8 rows each have an ambient 6px beacon, plus the highlighted security row has an 8px beacon = 9 PulsingDots
+      expect(find.byType(PulsingDot), findsAtLeastNWidgets(9));
+    },
+  );
+
+  testWidgets('operation row guards against text overflow with ellipsis', (
+    tester,
+  ) async {
+    final l10n = await pump(tester);
+
+    final titleFinder = find.text(l10n.spectrumOptimizationCaps);
+    expect(titleFinder, findsOneWidget);
+    final titleWidget = tester.widget<Text>(titleFinder);
+    expect(titleWidget.maxLines, 1);
+    expect(titleWidget.overflow, TextOverflow.ellipsis);
   });
 }

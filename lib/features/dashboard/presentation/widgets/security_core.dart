@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../core/theme/backgrounds/ambient_animation.dart';
 import '../../../../core/theme/neon_widgets.dart';
 
 /// A dynamic, animated "Security Core" that represents the real-time
@@ -11,15 +12,19 @@ class SecurityCore extends StatefulWidget {
   final String label;
   final String subLabel;
   final bool isLoading;
+  final double size;
+  final Widget? child;
 
   const SecurityCore({
     super.key,
     // Null means "use the theme's primary" — a fixed neon default was
     // unreadable on the light theme for any caller that did not pass one.
     this.statusColor,
-    required this.label,
-    required this.subLabel,
+    this.label = '',
+    this.subLabel = '',
     this.isLoading = false,
+    this.size = 280.0,
+    this.child,
   });
 
   @override
@@ -37,12 +42,43 @@ class _SecurityCoreState extends State<SecurityCore>
     _rotationController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 10),
-    )..repeat();
+    );
 
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2000),
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncAnimations();
+  }
+
+  @override
+  void didUpdateWidget(covariant SecurityCore oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncAnimations();
+  }
+
+  void _syncAnimations() {
+    final muted = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (muted) {
+      if (_rotationController.isAnimating) {
+        _rotationController.stop();
+      }
+      if (_pulseController.isAnimating) {
+        _pulseController.stop();
+      }
+    } else {
+      if (!_rotationController.isAnimating) {
+        _rotationController.repeat();
+      }
+      if (!_pulseController.isAnimating) {
+        _pulseController.repeat(reverse: true);
+      }
+    }
   }
 
   @override
@@ -55,9 +91,15 @@ class _SecurityCoreState extends State<SecurityCore>
   @override
   Widget build(BuildContext context) {
     final status = widget.statusColor ?? Theme.of(context).colorScheme.primary;
+    final scale = widget.size / 280.0;
+    final outerGlowBase = 220.0 * scale;
+    final outerGlowPulse = 20.0 * scale;
+    final canvasSize = Size(260.0 * scale, 260.0 * scale);
+    final innerCoreSize = 160.0 * scale;
+
     return SizedBox(
-      width: 280,
-      height: 280,
+      width: widget.size,
+      height: widget.size,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -66,8 +108,10 @@ class _SecurityCoreState extends State<SecurityCore>
             animation: _pulseController,
             builder:
                 (context, _) => Container(
-                  width: 220 + (_pulseController.value * 20),
-                  height: 220 + (_pulseController.value * 20),
+                  width:
+                      outerGlowBase + (_pulseController.value * outerGlowPulse),
+                  height:
+                      outerGlowBase + (_pulseController.value * outerGlowPulse),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     boxShadow: [
@@ -75,8 +119,8 @@ class _SecurityCoreState extends State<SecurityCore>
                         color: status.withValues(
                           alpha: 0.1 * (1 - _pulseController.value),
                         ),
-                        blurRadius: 40,
-                        spreadRadius: 10,
+                        blurRadius: 40 * scale,
+                        spreadRadius: 10 * scale,
                       ),
                     ],
                   ),
@@ -85,76 +129,85 @@ class _SecurityCoreState extends State<SecurityCore>
 
           // Custom Painted Rings
           AnimatedBuilder(
-            animation: _rotationController,
+            animation: Listenable.merge([
+              _rotationController,
+              _pulseController,
+            ]),
             builder:
-                (context, _) => CustomPaint(
-                  size: const Size(260, 260),
-                  painter: _CorePainter(
-                    rotation: _rotationController.value,
-                    pulse: _pulseController.value,
-                    color: status,
+                (context, _) => RepaintBoundary(
+                  child: CustomPaint(
+                    size: canvasSize,
+                    painter: _CorePainter(
+                      rotation: _rotationController.value,
+                      pulse: _pulseController.value,
+                      color: status,
+                    ),
                   ),
                 ),
           ),
 
           // Inner Glassy Core
           GlassmorphicContainer(
-            borderRadius: BorderRadius.circular(100),
+            borderRadius: BorderRadius.circular(innerCoreSize / 2),
             padding: EdgeInsets.zero,
-            blurSigma: 15,
+            blurSigma: math.max(4.0, 15 * scale),
             borderColor: status.withValues(alpha: 0.3),
             backgroundColor: Theme.of(
               context,
             ).colorScheme.surfaceContainerHigh.withValues(alpha: 0.4),
             child: Container(
-              width: 160,
-              height: 160,
+              width: innerCoreSize,
+              height: innerCoreSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [status.withValues(alpha: 0.15), Colors.transparent],
                 ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (widget.isLoading)
-                    SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation(status),
+              child:
+                  widget.child ??
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (widget.isLoading)
+                        SizedBox(
+                          width: 24 * scale,
+                          height: 24 * scale,
+                          child: CircularProgressIndicator(
+                            strokeWidth: math.max(1.0, 2 * scale),
+                            valueColor: AlwaysStoppedAnimation(status),
+                          ),
+                        )
+                      else
+                        PulsingDot(color: status),
+                      SizedBox(height: 12 * scale),
+                      Text(
+                        widget.label.toUpperCase(),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.type.label.copyWith(
+                          color: status,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    )
-                  else
-                    PulsingDot(color: status),
-                  const SizedBox(height: 12),
-                  Text(
-                    widget.label.toUpperCase(),
-                    textAlign: TextAlign.center,
-                    style: context.type.label.copyWith(
-                      color: status,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Text(
-                      widget.subLabel,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.orbitron(
-                        color: Theme.of(context).colorScheme.onSurface,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                      SizedBox(height: 4 * scale),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 20 * scale),
+                        child: Text(
+                          widget.subLabel,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.orbitron(
+                            color: Theme.of(context).colorScheme.onSurface,
+                            fontSize: math.max(12.0, 16 * scale),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
             ),
           ),
         ],
@@ -182,10 +235,12 @@ class _CorePainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round;
 
+    final scale = size.width / 260.0;
+
     // ── Outer Dashed Ring ──────────────────────────────────────────────
-    paint.strokeWidth = 1.5;
+    paint.strokeWidth = math.max(1.0, 1.5 * scale);
     paint.color = color.withValues(alpha: 0.2 + (pulse * 0.1));
-    final outerRadius = size.width / 2 - 10;
+    final outerRadius = size.width * 0.46;
 
     _drawDashedArc(
       canvas,
@@ -207,9 +262,9 @@ class _CorePainter extends CustomPainter {
     );
 
     // ── Middle Solid Accent Ring ───────────────────────────────────────
-    paint.strokeWidth = 3;
+    paint.strokeWidth = math.max(1.0, 3.0 * scale);
     paint.color = color.withValues(alpha: 0.4);
-    final midRadius = size.width / 2 - 30;
+    final midRadius = size.width * 0.38;
 
     // Rotating accent arcs
     canvas.drawArc(
@@ -228,9 +283,9 @@ class _CorePainter extends CustomPainter {
     );
 
     // ── Inner Scanner Line ─────────────────────────────────────────────
-    paint.strokeWidth = 1;
+    paint.strokeWidth = math.max(0.75, 1.0 * scale);
     paint.color = color.withValues(alpha: 0.6);
-    final innerRadius = size.width / 2 - 45;
+    final innerRadius = size.width * 0.32;
 
     final scannerX = center.dx + math.cos(rotation * 8 * math.pi) * innerRadius;
     final scannerY = center.dy + math.sin(rotation * 8 * math.pi) * innerRadius;
@@ -242,7 +297,7 @@ class _CorePainter extends CustomPainter {
     );
     canvas.drawCircle(
       Offset(scannerX, scannerY),
-      3,
+      math.max(1.5, 3.0 * scale),
       paint
         ..style = PaintingStyle.fill
         ..color = color,
@@ -271,6 +326,17 @@ class _CorePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _CorePainter oldDelegate) =>
-      oldDelegate.rotation != rotation || oldDelegate.pulse != pulse;
+  bool shouldRepaint(covariant _CorePainter oldDelegate) {
+    return oldDelegate.color != color ||
+        ambientProgressAdvanced(
+          oldDelegate.rotation,
+          rotation,
+          const Duration(seconds: 10),
+        ) ||
+        ambientProgressAdvanced(
+          oldDelegate.pulse,
+          pulse,
+          const Duration(milliseconds: 2000),
+        );
+  }
 }

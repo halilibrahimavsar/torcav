@@ -9,7 +9,12 @@ import 'package:torcav/core/theme/app_typography.dart';
 class SpeedometerArc extends StatefulWidget {
   final double download;
   final double upload;
+  final double? value;
   final double maxSpeed;
+  final double? maxValue;
+  final String unit;
+  final String? quality;
+  final double aspectRatio;
   final SpeedTestPhase phase;
   final Color? downloadColor;
   final Color? uploadColor;
@@ -17,9 +22,14 @@ class SpeedometerArc extends StatefulWidget {
 
   const SpeedometerArc({
     super.key,
-    required this.download,
-    required this.upload,
+    this.download = 0.0,
+    this.upload = 0.0,
+    this.value,
     this.maxSpeed = 100.0,
+    this.maxValue,
+    this.unit = 'MBPS',
+    this.quality,
+    this.aspectRatio = 1.0,
     this.phase = SpeedTestPhase.idle,
     this.downloadColor,
     this.uploadColor,
@@ -70,10 +80,13 @@ class _SpeedometerArcState extends State<SpeedometerArc>
     final dlColor = widget.downloadColor ?? scheme.primary;
     final ulColor = widget.uploadColor ?? scheme.secondary;
 
+    final effectiveDl = widget.value ?? widget.download;
+    final effectiveMaxSpeed = widget.maxValue ?? widget.maxSpeed;
+
     return TweenAnimationBuilder<double>(
       duration: const Duration(milliseconds: 800),
       curve: Curves.easeOutCubic,
-      tween: Tween<double>(begin: 0, end: widget.download),
+      tween: Tween<double>(begin: 0, end: effectiveDl),
       builder: (context, dlValue, _) {
         return TweenAnimationBuilder<double>(
           duration: const Duration(milliseconds: 800),
@@ -89,10 +102,10 @@ class _SpeedometerArcState extends State<SpeedometerArc>
                     ? l10n.speedTestSemanticsIdle
                     : isRunning
                     ? l10n.speedTestSemanticsRunning(
-                      widget.download.toStringAsFixed(1),
+                      effectiveDl.toStringAsFixed(1),
                     )
                     : l10n.speedTestSemanticsComplete(
-                      widget.download.toStringAsFixed(1),
+                      effectiveDl.toStringAsFixed(1),
                       widget.upload.toStringAsFixed(1),
                     );
             return Semantics(
@@ -101,7 +114,7 @@ class _SpeedometerArcState extends State<SpeedometerArc>
               child: GestureDetector(
                 onTap: widget.onTap,
                 child: AspectRatio(
-                  aspectRatio: 1,
+                  aspectRatio: widget.aspectRatio,
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -128,7 +141,7 @@ class _SpeedometerArcState extends State<SpeedometerArc>
                             painter: _SpeedometerPainter(
                               download: dlValue,
                               upload: ulValue,
-                              maxSpeed: widget.maxSpeed,
+                              maxSpeed: effectiveMaxSpeed,
                               animationValue: _controller.value,
                               phase: widget.phase,
                               dlColor: dlColor,
@@ -141,6 +154,31 @@ class _SpeedometerArcState extends State<SpeedometerArc>
                                           Brightness.dark
                                       ? Colors.white
                                       : scheme.onSurface,
+                            ),
+                          );
+                        },
+                      ),
+
+                      // ── Needle Pointer ──
+                      AnimatedBuilder(
+                        animation: _controller,
+                        builder: (context, _) {
+                          final isUpload =
+                              widget.phase == SpeedTestPhase.upload;
+                          final centerValue = isUpload ? ulValue : dlValue;
+                          final centerColor = isUpload ? ulColor : dlColor;
+
+                          return CustomPaint(
+                            size: Size.infinite,
+                            painter: _SpeedometerNeedlePainter(
+                              value: centerValue,
+                              maxSpeed: effectiveMaxSpeed,
+                              animationValue: _controller.value,
+                              phase: widget.phase,
+                              color: centerColor,
+                              isDark:
+                                  Theme.of(context).brightness ==
+                                  Brightness.dark,
                             ),
                           );
                         },
@@ -213,7 +251,7 @@ class _SpeedometerArcState extends State<SpeedometerArc>
           glowRadius: 6,
         ),
         Text(
-          'MBPS $centerLabel',
+          '${widget.unit} $centerLabel',
           style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: centerColor.withValues(alpha: 0.8),
@@ -307,7 +345,7 @@ class _SpeedometerPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2;
+    final radius = math.min(size.width, size.height) / 2;
     const startAngle = math.pi * 0.75;
     const sweepAngle = math.pi * 1.5;
 
@@ -518,3 +556,135 @@ class _SpeedometerPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _SpeedometerPainter oldDelegate) => true;
 }
+
+class _SpeedometerNeedlePainter extends CustomPainter {
+  final double value;
+  final double maxSpeed;
+  final double animationValue;
+  final SpeedTestPhase phase;
+  final Color color;
+  final bool isDark;
+
+  _SpeedometerNeedlePainter({
+    required this.value,
+    required this.maxSpeed,
+    required this.animationValue,
+    required this.phase,
+    required this.color,
+    required this.isDark,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (phase == SpeedTestPhase.idle && value == 0) return;
+
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = math.min(size.width, size.height) / 2;
+    const startAngle = math.pi * 0.75;
+    const sweepAngle = math.pi * 1.5;
+
+    final rawProgress = (value / maxSpeed).clamp(0.0, 1.0);
+    // Micro-tremor dynamics during active live transfers
+    final tremor =
+        (phase == SpeedTestPhase.download || phase == SpeedTestPhase.upload)
+            ? math.sin(animationValue * math.pi * 8) * 0.003
+            : 0.0;
+    final progress = (rawProgress + tremor).clamp(0.0, 1.0);
+    final needleAngle = startAngle + (sweepAngle * progress);
+
+    final needleLength = radius - 26;
+    final hubRadius = radius * 0.30;
+
+    final cosA = math.cos(needleAngle);
+    final sinA = math.sin(needleAngle);
+    final normCos = math.cos(needleAngle - math.pi / 2);
+    final normSin = math.sin(needleAngle - math.pi / 2);
+
+    final tip = Offset(
+      center.dx + needleLength * cosA,
+      center.dy + needleLength * sinA,
+    );
+    final shoulderLeft = Offset(
+      center.dx + hubRadius * cosA + 3.8 * normCos,
+      center.dy + hubRadius * sinA + 3.8 * normSin,
+    );
+    final shoulderRight = Offset(
+      center.dx + hubRadius * cosA - 3.8 * normCos,
+      center.dy + hubRadius * sinA - 3.8 * normSin,
+    );
+    final tail = Offset(
+      center.dx - (hubRadius * 0.18) * cosA,
+      center.dy - (hubRadius * 0.18) * sinA,
+    );
+
+    // 1. Neon flare ambient glow
+    canvas.drawLine(
+      Offset(center.dx + hubRadius * cosA, center.dy + hubRadius * sinA),
+      tip,
+      Paint()
+        ..color = color.withValues(alpha: 0.45)
+        ..strokeWidth = 6.0
+        ..strokeCap = StrokeCap.round
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+    );
+
+    // 2. Tapered needle blade polygon
+    final needlePath =
+        Path()
+          ..moveTo(tail.dx, tail.dy)
+          ..lineTo(shoulderLeft.dx, shoulderLeft.dy)
+          ..lineTo(tip.dx, tip.dy)
+          ..lineTo(shoulderRight.dx, shoulderRight.dy)
+          ..close();
+
+    final bladePaint =
+        Paint()
+          ..shader = LinearGradient(
+            colors: [color.withValues(alpha: 0.65), Colors.white],
+            begin: Alignment.center,
+            end: Alignment(cosA, sinA),
+          ).createShader(Rect.fromCircle(center: center, radius: radius))
+          ..style = PaintingStyle.fill;
+    canvas.drawPath(needlePath, bladePaint);
+
+    // 3. Central luminous spine
+    canvas.drawLine(
+      Offset(center.dx + hubRadius * cosA, center.dy + hubRadius * sinA),
+      tip,
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.9)
+        ..strokeWidth = 1.2
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // 4. Tactical flare head / reticle at tip
+    canvas.drawCircle(tip, 2.2, Paint()..color = Colors.white);
+    canvas.drawCircle(
+      tip,
+      5.0,
+      Paint()
+        ..color = color.withValues(alpha: 0.8)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+    );
+
+    // 5. Pivot cap rim
+    canvas.drawCircle(
+      center,
+      hubRadius + 2.0,
+      Paint()
+        ..color = color.withValues(alpha: 0.15)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.0,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _SpeedometerNeedlePainter oldDelegate) =>
+      oldDelegate.value != value ||
+      oldDelegate.maxSpeed != maxSpeed ||
+      oldDelegate.animationValue != animationValue ||
+      oldDelegate.phase != phase ||
+      oldDelegate.color != color ||
+      oldDelegate.isDark != isDark;
+}
+

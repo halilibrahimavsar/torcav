@@ -1,18 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:fl_chart/fl_chart.dart';
 
 import '../../domain/entities/live_stats.dart';
+import 'hud_oscilloscope_chart.dart';
 
+/// Cyberpunk HUD live jitter and latency chart.
+///
+/// Delegates to hardware-accelerated [HudOscilloscopeChart] while preserving
+/// backward-compatible props: [stats], [jitterHistory], [currentJitter], and [baselineJitter].
 class LiveJitterChart extends StatelessWidget {
   final LiveStats stats;
+  final List<double>? jitterHistory;
+  final double? currentJitter;
+  final double? baselineJitter;
 
-  const LiveJitterChart({super.key, required this.stats});
+  const LiveJitterChart({
+    super.key,
+    required this.stats,
+    this.jitterHistory,
+    this.currentJitter,
+    this.baselineJitter,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final samples = stats.samples;
-    if (samples.isEmpty) {
+    final values =
+        jitterHistory ?? stats.samples.map((s) => s.latencyMs).toList();
+
+    if (values.isEmpty) {
+      final scheme = Theme.of(context).colorScheme;
       return SizedBox(
         height: 140,
         child: Center(
@@ -21,36 +36,13 @@ class LiveJitterChart extends StatelessWidget {
       );
     }
 
-    final spots = <FlSpot>[];
-    for (var i = 0; i < samples.length; i++) {
-      spots.add(FlSpot(i.toDouble(), samples[i].latencyMs));
-    }
-    final maxY =
-        samples.map((s) => s.latencyMs).reduce((a, b) => a > b ? a : b) * 1.2;
+    final effectiveCurrentJitter =
+        currentJitter ?? (stats.samples.isNotEmpty ? stats.ewmaJitterMs : null);
 
-    return SizedBox(
-      height: 140,
-      child: LineChart(
-        LineChartData(
-          minY: 0,
-          maxY: maxY < 50 ? 50 : maxY,
-          gridData: const FlGridData(show: false),
-          titlesData: const FlTitlesData(show: false),
-          borderData: FlBorderData(show: false),
-          lineBarsData: [
-            LineChartBarData(
-              spots: spots,
-              isCurved: true,
-              color: scheme.primary,
-              dotData: const FlDotData(show: false),
-              belowBarData: BarAreaData(
-                show: true,
-                color: scheme.primary.withValues(alpha: 0.12),
-              ),
-            ),
-          ],
-        ),
-      ),
+    return HudOscilloscopeChart(
+      jitterHistory: values,
+      currentJitter: effectiveCurrentJitter,
+      baselineJitter: baselineJitter,
     );
   }
 }

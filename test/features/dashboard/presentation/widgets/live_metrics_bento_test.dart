@@ -182,4 +182,74 @@ void main() {
 
     handle.dispose();
   });
+
+  testWidgets(
+    'renders on 360x780 in German (DE) with zero RenderFlex overflow',
+    (tester) async {
+      await pumpAppWidget(
+        tester,
+        buildSubject(
+          signalQualityPct: 85,
+          rssiHistory: const [-65, -60, -55],
+          scoreHistory: const [70, 75, 80],
+          newDeviceCount: 2,
+          lastDownloadMbps: 120.5,
+          lastUploadMbps: 25.0,
+          lastSpeedTestAt: DateTime(2026, 5, 25, 11),
+        ),
+        surfaceSize: const Size(360, 780),
+        locale: const Locale('de'),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 1500));
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(GridView), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'renders on 360x780 in Kurdish (KU) with zero RenderFlex overflow',
+    (tester) async {
+      await pumpAppWidget(
+        tester,
+        buildSubject(
+          signalQualityPct: 85,
+          rssiHistory: const [-65, -60, -55],
+          scoreHistory: const [70, 75, 80],
+          newDeviceCount: 2,
+          lastDownloadMbps: 120.5,
+          lastUploadMbps: 25.0,
+          lastSpeedTestAt: DateTime(2026, 5, 25, 11),
+        ),
+        surfaceSize: const Size(360, 780),
+        locale: const Locale('ku'),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 1500));
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(GridView), findsOneWidget);
+    },
+  );
+
+  testWidgets('truncates metric tile titles with maxLines: 1 and ellipsis', (
+    tester,
+  ) async {
+    await pumpAppWidget(
+      tester,
+      buildSubject(),
+      surfaceSize: const Size(360, 780),
+      locale: const Locale('de'),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 1500));
+
+    // German GESCHWINDIGKEIT must have maxLines 1 and TextOverflow.ellipsis
+    final speedTitleFinder = find.text('GESCHWINDIGKEIT');
+    expect(speedTitleFinder, findsOneWidget);
+    final speedText = tester.widget<Text>(speedTitleFinder);
+    expect(speedText.maxLines, 1);
+    expect(speedText.overflow, TextOverflow.ellipsis);
+  });
 }

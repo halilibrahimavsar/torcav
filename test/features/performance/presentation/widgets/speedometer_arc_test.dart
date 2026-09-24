@@ -14,7 +14,7 @@ void main() {
   testWidgets('idle phase shows the "tap to start" affordance and an icon', (
     tester,
   ) async {
-    await pumpAppWidget(tester, const SpeedometerArc(download: 0, upload: 0));
+    await pumpAppWidget(tester, const SpeedometerArc());
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
@@ -27,7 +27,6 @@ void main() {
         tester,
         const SpeedometerArc(
           download: 50,
-          upload: 0,
           phase: SpeedTestPhase.download,
         ),
       );
@@ -84,7 +83,7 @@ void main() {
     var tapped = 0;
     await pumpAppWidget(
       tester,
-      SpeedometerArc(download: 0, upload: 0, onTap: () => tapped++),
+      SpeedometerArc(onTap: () => tapped++),
     );
     await tester.pump(const Duration(milliseconds: 50));
 

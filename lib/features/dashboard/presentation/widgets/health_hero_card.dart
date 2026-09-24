@@ -8,6 +8,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../../diagnostics/domain/entities/diagnosis_result.dart';
 import '../../../diagnostics/domain/entities/root_cause_category.dart';
 import '../../../diagnostics/presentation/extensions/root_cause_labels.dart';
+import 'security_core.dart';
 
 /// First-screen hero: health score + ONE plain-language verdict + ONE action.
 ///
@@ -229,32 +230,40 @@ class _VerdictRow extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: onTapScore,
-          child: Column(
-            children: [
-              NeonText(
-                '$score',
-                style: GoogleFonts.orbitron(
-                  color: scoreColor,
-                  fontSize: 44,
-                  fontWeight: FontWeight.w900,
-                  height: 1,
-                ),
-                glowColor: scoreColor,
-                glowRadius: 14,
+          child: SecurityCore(
+            size: 96,
+            statusColor: scoreColor,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  NeonText(
+                    '$score',
+                    style: GoogleFonts.orbitron(
+                      color: scoreColor,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w900,
+                      height: 1,
+                    ),
+                    glowColor: scoreColor,
+                    glowRadius: 10,
+                  ),
+                  const SizedBox(height: 1),
+                  Text(
+                    '/100',
+                    style: GoogleFonts.rajdhani(
+                      color: scheme.onSurfaceVariant,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 2),
-              Text(
-                '/100',
-                style: GoogleFonts.rajdhani(
-                  color: scheme.onSurfaceVariant,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-        const SizedBox(width: 18),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

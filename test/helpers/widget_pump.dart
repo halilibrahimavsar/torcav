@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/core/l10n/delegates/fallback_localization_delegate.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 /// Pump [child] inside a [MaterialApp] wired with the app's localization
@@ -33,6 +34,8 @@ Future<void> pumpAppWidget(
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
+        FallbackMaterialLocalizationsDelegate(),
+        FallbackCupertinoLocalizationsDelegate(),
       ],
       home: Scaffold(body: child),
     ),

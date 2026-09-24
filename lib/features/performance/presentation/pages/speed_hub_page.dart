@@ -33,22 +33,24 @@ class _SpeedHubPageState extends State<SpeedHubPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isCompact = MediaQuery.sizeOf(context).height < 800;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        toolbarHeight: isCompact ? 44.0 : 56.0,
         title: Text(
           l10n.speedHubTitle,
           style: GoogleFonts.orbitron(
             fontWeight: FontWeight.w900,
             letterSpacing: 2.0,
-            fontSize: 18,
+            fontSize: isCompact ? 16 : 18,
           ),
         ),
         centerTitle: true,
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(48),
+          preferredSize: Size.fromHeight(isCompact ? 40.0 : 48.0),
           child: _ModeToggle(
             diagnose: _diagnose,
             onChanged: (v) => setState(() => _diagnose = v),
@@ -88,11 +90,12 @@ class _CompareSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    final isCompact = MediaQuery.sizeOf(context).height < 800;
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: EdgeInsets.fromLTRB(16, isCompact ? 4 : 8, 16, 0),
           child: Material(
             color: scheme.surfaceContainer.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(14),
@@ -180,10 +183,14 @@ class _ModeToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    final isCompact = MediaQuery.sizeOf(context).height < 800;
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      height: 40,
+      margin: EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: isCompact ? 2 : 4,
+      ),
+      height: isCompact ? 36 : 40,
       decoration: BoxDecoration(
         color: scheme.surfaceContainer.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(14),
@@ -260,11 +267,15 @@ class _Segment extends StatelessWidget {
               children: [
                 Icon(icon, size: 16, color: color),
                 const SizedBox(width: 6),
-                Text(
-                  label,
-                  style: context.type.label.copyWith(
-                    fontWeight: selected ? FontWeight.bold : FontWeight.w500,
-                    color: color,
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.type.label.copyWith(
+                      fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+                      color: color,
+                    ),
                   ),
                 ),
               ],

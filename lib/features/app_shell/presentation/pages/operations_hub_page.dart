@@ -10,6 +10,7 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/presentation/widgets/hud_bracket_container.dart';
 import '../bloc/operations_status_cubit.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 
@@ -228,63 +229,106 @@ class _OperationRow extends StatelessWidget {
       delay: Duration(milliseconds: delay),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(16),
-            child: Ink(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: scheme.surface.withValues(alpha: 0.4),
-                border: Border.all(color: color.withValues(alpha: 0.28)),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(9),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.12),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: color.withValues(alpha: 0.25)),
-                    ),
-                    child: Icon(icon, color: color, size: 22),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+        child: HudBracketContainer(
+          bracketColor: highlighted ? color : color.withValues(alpha: 0.65),
+          bracketSize: 10.0,
+          bracketStrokeWidth: 1.5,
+          showGlow: highlighted,
+          backgroundColor: scheme.surface.withValues(alpha: 0.35),
+          padding: EdgeInsets.zero,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(4),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 14,
+                ),
+                child: Row(
+                  children: [
+                    Stack(
+                      clipBehavior: Clip.none,
                       children: [
-                        Text(
-                          title,
-                          style: context.type.section.copyWith(
-                            color:
-                                Theme.of(context).brightness == Brightness.dark
-                                    ? color.withValues(alpha: 0.95)
-                                    : AppColors.textPrimaryLight,
+                        Container(
+                          padding: const EdgeInsets.all(9),
+                          decoration: BoxDecoration(
+                            color: color.withValues(alpha: 0.12),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: color.withValues(alpha: 0.25),
+                            ),
                           ),
+                          child: Icon(icon, color: color, size: 22),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          subtitle,
-                          style: context.type.bodySmall.copyWith(
-                            color:
-                                highlighted ? color : scheme.onSurfaceVariant,
-                            fontWeight:
-                                highlighted ? FontWeight.w700 : FontWeight.w600,
+                        if (highlighted)
+                          Positioned(
+                            top: -1,
+                            right: -1,
+                            child: PulsingDot(size: 8, color: color),
                           ),
-                        ),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
-                    size: 22,
-                  ),
-                ],
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.type.section.copyWith(
+                              color:
+                                  Theme.of(context).brightness ==
+                                          Brightness.dark
+                                      ? color.withValues(alpha: 0.95)
+                                      : AppColors.textPrimaryLight,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              PulsingDot(
+                                color:
+                                    highlighted
+                                        ? color
+                                        : color.withValues(alpha: 0.75),
+                                size: 6,
+                              ),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  subtitle,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.type.bodySmall.copyWith(
+                                    color:
+                                        highlighted
+                                            ? color
+                                            : scheme.onSurfaceVariant,
+                                    fontWeight:
+                                        highlighted
+                                            ? FontWeight.w700
+                                            : FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
+                      size: 22,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
