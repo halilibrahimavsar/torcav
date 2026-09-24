@@ -3,6 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:torcav/features/security/data/datasources/breach_data_source.dart';
 
 void main() {
+  group('BreachDataSource.hashPassword', () {
+    test('matches the HIBP SHA-1 for ASCII passwords', () {
+      expect(
+        BreachDataSource.hashPassword('password'),
+        '5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8',
+      );
+    });
+
+    test('hashes UTF-8 bytes, not UTF-16 code units', () {
+      // A codeUnits-based hash gives ED574136… here and misses the corpus.
+      expect(
+        BreachDataSource.hashPassword('şifre123'),
+        'FD22937BA4BEA3C66CBBB270B14F603F28ABA7F0',
+      );
+    });
+  });
+
   group('BreachDataSource.matchExposureCount', () {
     // A Pwned Passwords range response is a list of `SUFFIX:COUNT` lines.
     const sampleBody =

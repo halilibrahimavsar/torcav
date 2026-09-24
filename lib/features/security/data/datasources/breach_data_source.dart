@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
@@ -20,8 +21,7 @@ class BreachDataSource {
 
   /// Checks [password] against the breach corpus. Throws on network failure.
   Future<BreachCheckResult> checkPassword(String password) async {
-    // SHA-1 the password on-device; HIBP keys the corpus on uppercase SHA-1.
-    final digest = sha1.convert(password.codeUnits).toString().toUpperCase();
+    final digest = hashPassword(password);
     final prefix = digest.substring(0, 5);
     final suffix = digest.substring(5);
 
@@ -40,7 +40,7 @@ class BreachDataSource {
         );
       }
       final body =
-          await response.transform(const SystemEncoding().decoder).join();
+          await response.transform(utf8.decoder).join();
 
       final exposureCount = matchExposureCount(body, suffix);
 
@@ -53,6 +53,14 @@ class BreachDataSource {
       client.close(force: true);
     }
   }
+
+  /// Uppercase hex SHA-1 of [password]'s UTF-8 bytes — the key HIBP uses.
+  ///
+  /// Must be UTF-8, not `codeUnits`: UTF-16 code units hash differently for
+  /// any non-ASCII character (ş, ğ, ı, …), so a leaked Turkish password
+  /// would silently come back "not found".
+  static String hashPassword(String password) =>
+      sha1.convert(utf8.encode(password)).toString().toUpperCase();
 
   /// Resolves the breach exposure count for [hashSuffix] from a Pwned
   /// Passwords range [responseBody] (lines of `SUFFIX:COUNT`). Returns 0
