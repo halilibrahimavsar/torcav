@@ -41,8 +41,9 @@ import java.util.concurrent.TimeUnit
  * and persistence across reboots. Problem 4 is handled by awaiting the
  * SCAN_RESULTS_AVAILABLE broadcast with a timeout.
  *
- * Tick state (last BSSID / visible count) and the Dart-supplied localized
- * notification strings live in SharedPreferences.
+ * Tick state (known access points / visible count) and the Dart-supplied
+ * localized notification strings live in SharedPreferences. What counts as
+ * worth an alert is decided by [MonitorRules].
  */
 class MonitoringWorker(
     appContext: Context,
@@ -57,7 +58,8 @@ class MonitoringWorker(
         private const val UNIQUE_PRIME = "torcav_monitor_prime"
 
         private const val PREFS = "torcav_monitor"
-        private const val KEY_LAST_BSSID = "lastBssid"
+        private const val KEY_LAST_BSSID = "lastBssid" // legacy, cleared on cancel
+        private const val KEY_KNOWN_APS = "knownAccessPoints"
         private const val KEY_LAST_COUNT = "lastCount"
         private const val STRING_PREFIX = "str_"
 
@@ -98,6 +100,7 @@ class MonitoringWorker(
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()
                 .remove(KEY_LAST_BSSID)
+                .remove(KEY_KNOWN_APS)
                 .remove(KEY_LAST_COUNT)
                 .apply()
         }
@@ -119,32 +122,35 @@ class MonitoringWorker(
             .getSystemService(Context.WIFI_SERVICE) as WifiManager
 
         val visible = freshScanResults(wifi)
-        val connectedBssid = readConnectedBssid(wifi)
+        val (ssid, bssid) = readConnection(wifi)
 
         val prefs = applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val previousBssid = prefs.getString(KEY_LAST_BSSID, null)
         val previousCount = prefs.getInt(KEY_LAST_COUNT, -1)
+        val decision = MonitorRules.evaluate(
+            previousCount = previousCount,
+            known = MonitorRules.decode(prefs.getString(KEY_KNOWN_APS, null)),
+            ssid = ssid,
+            bssid = bssid,
+            visibleCount = visible.size,
+        )
 
         // Persist the new snapshot up-front so a dismissed notification
         // isn't re-fired for the same state on the next tick.
-        prefs.edit()
-            .putString(KEY_LAST_BSSID, connectedBssid)
-            .putInt(KEY_LAST_COUNT, visible.size)
-            .apply()
+        prefs.edit().apply {
+            putString(KEY_KNOWN_APS, MonitorRules.encode(decision.known))
+            decision.countToStore?.let { putInt(KEY_LAST_COUNT, it) }
+            remove(KEY_LAST_BSSID)
+        }.apply()
 
-        // First tick — nothing to compare against.
-        if (previousBssid == null && previousCount == -1) return
-
-        if (connectedBssid != null && previousBssid != null &&
-            connectedBssid != previousBssid
-        ) {
+        if (decision.unfamiliarAccessPoint) {
             notify(
                 id = 4241,
-                title = s("bssidChangedTitle", "Connected access point changed"),
+                title = s("bssidChangedTitle", "Unfamiliar access point"),
                 body = s(
                     "bssidChangedBody",
-                    "Your device switched to a different access point. " +
-                        "Open Torcav to verify it's still your network.",
+                    "Your device joined an access point it has not seen on this " +
+                        "network before. If you did not add a router or mesh node, " +
+                        "check it in Torcav.",
                 ),
             )
         }
@@ -152,20 +158,17 @@ class MonitoringWorker(
         // A swing of >50% in visible-network count is unusual at home and
         // worth a glance — a new mesh node, a neighbour's router, or a
         // rogue AP.
-        if (previousCount > 0) {
-            val delta = kotlin.math.abs(visible.size - previousCount)
-            if (delta * 2 > previousCount) {
-                notify(
-                    id = 4242,
-                    title = s("envChangedTitle", "Wi-Fi environment changed"),
-                    body = s(
-                        "envChangedBody",
-                        "Nearby networks moved from {from} to {to}. Open Torcav to review.",
-                    )
-                        .replace("{from}", previousCount.toString())
-                        .replace("{to}", visible.size.toString()),
+        if (decision.environmentShift) {
+            notify(
+                id = 4242,
+                title = s("envChangedTitle", "Wi-Fi environment changed"),
+                body = s(
+                    "envChangedBody",
+                    "Nearby networks moved from {from} to {to}. Open Torcav to review.",
                 )
-            }
+                    .replace("{from}", previousCount.toString())
+                    .replace("{to}", visible.size.toString()),
+            )
         }
     }
 
@@ -210,14 +213,17 @@ class MonitoringWorker(
         }
     }
 
+    /** (ssid, bssid) of the current Wi-Fi link, or nulls when unknown/redacted. */
     @Suppress("DEPRECATION")
-    private fun readConnectedBssid(wifi: WifiManager): String? {
-        val raw = wifi.connectionInfo?.bssid
-        return if (raw.isNullOrBlank() || raw == "02:00:00:00:00:00") {
-            null
-        } else {
-            raw.uppercase()
-        }
+    private fun readConnection(wifi: WifiManager): Pair<String?, String?> {
+        val info = wifi.connectionInfo ?: return null to null
+        val bssid = info.bssid
+            ?.takeUnless { it.isBlank() || it == "02:00:00:00:00:00" }
+            ?.uppercase()
+        val ssid = info.ssid
+            ?.removeSurrounding("\"")
+            ?.takeUnless { it.isBlank() || it == "<unknown ssid>" }
+        return ssid to bssid
     }
 
     // ── Notification plumbing ───────────────────────────────────────────

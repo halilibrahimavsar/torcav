@@ -6609,11 +6609,11 @@
     "@monitorChannelDesc": {
         "description": "Label for monitorChannelDesc"
     },
-    "monitorBssidChangedTitle": "Xala gihîştinê ya girêdayî hate guhertin",
+    "monitorBssidChangedTitle": "Xala gihîştinê ya nenas",
     "@monitorBssidChangedTitle": {
         "description": "Label for monitorBssidChangedTitle"
     },
-    "monitorBssidChangedBody": "Cîhaza te derbasî xaleke gihîştinê ya cuda bû. Torcav veke da ku piştrast bikî ku hîn tora te ye.",
+    "monitorBssidChangedBody": "Cîhaza we bi xaleke gihîştinê ve girêdayî bû ku berê li ser vê torê nedîtibû. Heke we modem an cîhazeke mesh lê zêde nekiribe, di Torcav de kontrol bikin.",
     "@monitorBssidChangedBody": {
         "description": "Label for monitorBssidChangedBody"
     },

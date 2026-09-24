@@ -6609,11 +6609,11 @@
     "@monitorChannelDesc": {
         "description": "Label for monitorChannelDesc"
     },
-    "monitorBssidChangedTitle": "Connected access point changed",
+    "monitorBssidChangedTitle": "Unfamiliar access point",
     "@monitorBssidChangedTitle": {
         "description": "Label for monitorBssidChangedTitle"
     },
-    "monitorBssidChangedBody": "Your device switched to a different access point. Open Torcav to verify it's still your network.",
+    "monitorBssidChangedBody": "Your device joined an access point it has not seen on this network before. If you did not add a router or mesh node, check it in Torcav.",
     "@monitorBssidChangedBody": {
         "description": "Label for monitorBssidChangedBody"
     },

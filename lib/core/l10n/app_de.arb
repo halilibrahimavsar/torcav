@@ -6609,11 +6609,11 @@
     "@monitorChannelDesc": {
         "description": "Label for monitorChannelDesc"
     },
-    "monitorBssidChangedTitle": "Verbundener Access Point gewechselt",
+    "monitorBssidChangedTitle": "Unbekannter Zugangspunkt",
     "@monitorBssidChangedTitle": {
         "description": "Label for monitorBssidChangedTitle"
     },
-    "monitorBssidChangedBody": "Ihr Gerät hat zu einem anderen Access Point gewechselt. Öffnen Sie Torcav, um Ihr Netzwerk zu prüfen.",
+    "monitorBssidChangedBody": "Ihr Gerät hat sich mit einem Zugangspunkt verbunden, den es in diesem Netzwerk noch nie gesehen hat. Wenn Sie keinen Router oder Mesh-Knoten hinzugefügt haben, prüfen Sie ihn in Torcav.",
     "@monitorBssidChangedBody": {
         "description": "Label for monitorBssidChangedBody"
     },

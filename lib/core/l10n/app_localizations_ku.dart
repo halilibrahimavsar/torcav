@@ -5101,12 +5101,11 @@ class AppLocalizationsKu extends AppLocalizations {
       'Hişyariyên kontrola Wi-Fi ya paşxanê ya periyodîk.';
 
   @override
-  String get monitorBssidChangedTitle =>
-      'Xala gihîştinê ya girêdayî hate guhertin';
+  String get monitorBssidChangedTitle => 'Xala gihîştinê ya nenas';
 
   @override
   String get monitorBssidChangedBody =>
-      'Cîhaza te derbasî xaleke gihîştinê ya cuda bû. Torcav veke da ku piştrast bikî ku hîn tora te ye.';
+      'Cîhaza we bi xaleke gihîştinê ve girêdayî bû ku berê li ser vê torê nedîtibû. Heke we modem an cîhazeke mesh lê zêde nekiribe, di Torcav de kontrol bikin.';
 
   @override
   String get monitorEnvironmentChangedTitle => 'Derdora Wi-Fi hate guhertin';

@@ -5107,11 +5107,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Warnungen der periodischen Wi-Fi-Hintergrundprüfung.';
 
   @override
-  String get monitorBssidChangedTitle => 'Verbundener Access Point gewechselt';
+  String get monitorBssidChangedTitle => 'Unbekannter Zugangspunkt';
 
   @override
   String get monitorBssidChangedBody =>
-      'Ihr Gerät hat zu einem anderen Access Point gewechselt. Öffnen Sie Torcav, um Ihr Netzwerk zu prüfen.';
+      'Ihr Gerät hat sich mit einem Zugangspunkt verbunden, den es in diesem Netzwerk noch nie gesehen hat. Wenn Sie keinen Router oder Mesh-Knoten hinzugefügt haben, prüfen Sie ihn in Torcav.';
 
   @override
   String get monitorEnvironmentChangedTitle => 'WLAN-Umgebung verändert';

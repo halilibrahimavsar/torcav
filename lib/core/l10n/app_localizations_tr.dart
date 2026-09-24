@@ -5107,11 +5107,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Periyodik arka plan Wi-Fi denetiminden gelen uyarılar.';
 
   @override
-  String get monitorBssidChangedTitle => 'Bağlı erişim noktası değişti';
+  String get monitorBssidChangedTitle => 'Tanınmayan erişim noktası';
 
   @override
   String get monitorBssidChangedBody =>
-      'Cihazınız farklı bir erişim noktasına geçti. Hâlâ sizin ağınız olduğunu doğrulamak için Torcav\'ı açın.';
+      'Cihazınız bu ağda daha önce görmediği bir erişim noktasına bağlandı. Yeni bir modem veya mesh cihazı eklemediyseniz Torcav\'da kontrol edin.';
 
   @override
   String get monitorEnvironmentChangedTitle => 'Wi-Fi ortamı değişti';

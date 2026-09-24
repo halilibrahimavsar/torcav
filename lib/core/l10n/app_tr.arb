@@ -6609,11 +6609,11 @@
     "@monitorChannelDesc": {
         "description": "Label for monitorChannelDesc"
     },
-    "monitorBssidChangedTitle": "Bağlı erişim noktası değişti",
+    "monitorBssidChangedTitle": "Tanınmayan erişim noktası",
     "@monitorBssidChangedTitle": {
         "description": "Label for monitorBssidChangedTitle"
     },
-    "monitorBssidChangedBody": "Cihazınız farklı bir erişim noktasına geçti. Hâlâ sizin ağınız olduğunu doğrulamak için Torcav'ı açın.",
+    "monitorBssidChangedBody": "Cihazınız bu ağda daha önce görmediği bir erişim noktasına bağlandı. Yeni bir modem veya mesh cihazı eklemediyseniz Torcav'da kontrol edin.",
     "@monitorBssidChangedBody": {
         "description": "Label for monitorBssidChangedBody"
     },

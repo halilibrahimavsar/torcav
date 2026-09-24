@@ -5095,11 +5095,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Alerts from the periodic background Wi-Fi check.';
 
   @override
-  String get monitorBssidChangedTitle => 'Connected access point changed';
+  String get monitorBssidChangedTitle => 'Unfamiliar access point';
 
   @override
   String get monitorBssidChangedBody =>
-      'Your device switched to a different access point. Open Torcav to verify it\'s still your network.';
+      'Your device joined an access point it has not seen on this network before. If you did not add a router or mesh node, check it in Torcav.';
 
   @override
   String get monitorEnvironmentChangedTitle => 'Wi-Fi environment changed';

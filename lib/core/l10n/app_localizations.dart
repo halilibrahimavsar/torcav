@@ -8822,13 +8822,13 @@ abstract class AppLocalizations {
   /// Label for monitorBssidChangedTitle
   ///
   /// In en, this message translates to:
-  /// **'Connected access point changed'**
+  /// **'Unfamiliar access point'**
   String get monitorBssidChangedTitle;
 
   /// Label for monitorBssidChangedBody
   ///
   /// In en, this message translates to:
-  /// **'Your device switched to a different access point. Open Torcav to verify it\'s still your network.'**
+  /// **'Your device joined an access point it has not seen on this network before. If you did not add a router or mesh node, check it in Torcav.'**
   String get monitorBssidChangedBody;
 
   /// Label for monitorEnvironmentChangedTitle
