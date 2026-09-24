@@ -14,6 +14,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Periodic background download probe feeding the paying-vs-getting trend
@@ -23,8 +24,8 @@ import java.util.concurrent.TimeUnit
  * Guardrails, in keeping with the app's conservative posture:
  *  - UNMETERED networks only — never burns mobile data quota;
  *  - requires battery-not-low;
- *  - downloads a fixed 10 MB — enough for a stable Mbps estimate on home
- *    links, small enough to be negligible on any home plan;
+ *  - bounded download: parallel streams for up to [MEASURE_MS] after a
+ *    short warm-up, capped at [BYTE_BUDGET] in total;
  *  - no upload leg and no notification: this worker only collects evidence.
  *
  * Results are queued as JSON in SharedPreferences; the app drains the queue
@@ -46,9 +47,24 @@ class SpeedProbeWorker(
         /** Bound the queue so an unopened app doesn't grow prefs forever. */
         private const val MAX_QUEUE = 48
 
-        private const val DOWNLOAD_BYTES = 10_000_000
+        /** Per-request size; streams re-request until time or budget runs out. */
+        private const val CHUNK_BYTES = 25_000_000
         private const val DOWNLOAD_URL =
-            "https://speed.cloudflare.com/__down?bytes=$DOWNLOAD_BYTES"
+            "https://speed.cloudflare.com/__down?bytes=$CHUNK_BYTES"
+
+        /** Same shape as the foreground test so both land on one trend line. */
+        private const val STREAMS = 4
+
+        /**
+         * Bytes before this point are discarded: they cover TLS handshakes
+         * and TCP slow start, which made the old single 10 MB fetch report
+         * a fraction of the real speed on fast links.
+         */
+        private const val WARMUP_MS = 1_000L
+        private const val MEASURE_MS = 6_000L
+
+        /** Hard cap on data per run, warm-up included. */
+        private const val BYTE_BUDGET = 150_000_000L
         private const val LATENCY_URL = "https://speed.cloudflare.com/__down?bytes=0"
 
         /** Twice a day is plenty for a trend; don't allow tighter loops. */
@@ -117,25 +133,48 @@ class SpeedProbeWorker(
     }
 
     private fun measureDownload(): Double {
-        val conn = URL(DOWNLOAD_URL).openConnection() as HttpURLConnection
-        conn.connectTimeout = 10_000
-        conn.readTimeout = 60_000
-        return try {
-            val buffer = ByteArray(64 * 1024)
-            var total = 0L
-            val start = System.nanoTime()
-            conn.inputStream.use { input ->
-                while (true) {
-                    val read = input.read(buffer)
-                    if (read < 0) break
-                    total += read
+        val total = AtomicLong(0)
+        val measured = AtomicLong(0)
+        val start = System.nanoTime()
+        val warmupEnd = start + WARMUP_MS * 1_000_000
+        val deadline = warmupEnd + MEASURE_MS * 1_000_000
+
+        val workers = List(STREAMS) {
+            Thread {
+                val buffer = ByteArray(64 * 1024)
+                try {
+                    while (System.nanoTime() < deadline && total.get() < BYTE_BUDGET) {
+                        val conn = URL(DOWNLOAD_URL).openConnection() as HttpURLConnection
+                        conn.connectTimeout = 10_000
+                        conn.readTimeout = 10_000
+                        try {
+                            conn.inputStream.use { input ->
+                                while (true) {
+                                    val read = input.read(buffer)
+                                    if (read < 0) break
+                                    total.addAndGet(read.toLong())
+                                    val now = System.nanoTime()
+                                    if (now >= warmupEnd) measured.addAndGet(read.toLong())
+                                    if (now >= deadline || total.get() >= BYTE_BUDGET) return@use
+                                }
+                            }
+                        } finally {
+                            conn.disconnect()
+                        }
+                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Probe stream failed", e)
                 }
-            }
-            val seconds = (System.nanoTime() - start) / 1_000_000_000.0
-            if (seconds <= 0 || total <= 0) 0.0 else (total * 8) / (seconds * 1_000_000)
-        } finally {
-            conn.disconnect()
+            }.apply { start() }
         }
+        workers.forEach { it.join() }
+
+        // Measure against the time actually spent after warm-up: the budget
+        // can end the run early on very fast links.
+        val end = minOf(System.nanoTime(), deadline)
+        val seconds = (end - warmupEnd) / 1_000_000_000.0
+        val bytes = measured.get()
+        return if (seconds <= 0.2 || bytes <= 0) 0.0 else (bytes * 8) / (seconds * 1_000_000)
     }
 
     private fun enqueueResult(latencyMs: Double, downloadMbps: Double) {
