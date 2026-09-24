@@ -33,7 +33,9 @@ Torcav hiçbir ağa/cihaza müdahale etmez (pasif-only). Yönetim = görünürl�
 teşhis + kullanıcının kendisinin uyguladığı rehberli aksiyon (sihirbaz,
 tek-tık yönlendirme, hazır rapor). Tek istisna: kullanıcının açıkça başlattığı,
 yalnızca kendi cihazındaki trafiği etkileyen lokal-VPN iyileştirmeleri
-(DNS değişimi, QoS önceliklendirme).
+(DNS değişimi). Stabilizer başka uygulamaların trafiğini önceliklendirmez
+(QoS yok) — tünele yalnızca bilinen DNS çözücülerine giden /32 rotalar girer;
+UI bunun ötesini iddia etmez.
 
 ### Başarı ölçütleri
 
