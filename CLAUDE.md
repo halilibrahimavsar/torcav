@@ -81,7 +81,11 @@ flutter pub get
 flutter pub run build_runner build --delete-conflicting-outputs  # DI kod üretimi
 dart analyze        # DİKKAT: `flutter analyze` bu makinede non-ASCII yol
                     # ("Masaüstü") yüzünden çöküyor — `dart analyze` kullan
-flutter test        # 425+ test
+flutter test        # ~880 test. DİKKAT: bu yolda Dart derleyicisi de çöküyor
+                    # (symlink işe yaramaz, flutter gerçek yolu çözüyor);
+                    # projeyi ASCII bir yola rsync'leyip orada çalıştır.
+                    # gen-l10n ve build_runner için de aynısı geçerli.
+cd android && ./gradlew :app:testDebugUnitTest   # native JVM testleri
 ```
 
 ### Mimari

@@ -29,6 +29,18 @@ val keystoreProperties = Properties().apply {
 }
 val hasReleaseKeystore = keystoreProperties.getProperty("storeFile") != null
 
+// A Play upload (`flutter build appbundle`) signed with the debug key is
+// rejected by the console, and discovering that after the build is slow.
+// Fail the bundle up front; APK/`flutter run --release` keep the fallback.
+if (!hasReleaseKeystore &&
+    gradle.startParameter.taskNames.any { it.contains("bundleRelease", ignoreCase = true) }
+) {
+    throw GradleException(
+        "android/key.properties is missing: refusing to build a debug-signed " +
+            "release bundle. See the comment above for how to create it.",
+    )
+}
+
 android {
     namespace = "dev.halilibrahim.torcav"
     compileSdk = 36
