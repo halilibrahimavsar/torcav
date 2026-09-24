@@ -52,6 +52,10 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   }
 
   Future<void> _showHealNoticeIfAny() async {
+    if (HiveStorageService.isEphemeral) {
+      context.showWarning(AppLocalizations.of(context)!.storageEphemeralNotice);
+      return;
+    }
     final hive = getIt<HiveStorageService>();
     final healedAt = hive.get<String>(AppDatabase.healedFlagKey);
     if (healedAt == null || !mounted) return;

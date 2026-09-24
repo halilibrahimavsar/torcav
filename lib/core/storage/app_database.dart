@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -79,18 +80,30 @@ class AppDatabase {
       if (isCorruption) {
         AppLogger.e(
           'Vault mismatch/corruption detected ($errorStr). Healing — '
-          'local user data is being reset.',
+          'the old file is quarantined and a fresh vault is created.',
           error: e,
         );
-        final file = File(dbPath);
-        if (await file.exists()) {
-          await file.delete();
-        }
+        await quarantine(dbPath);
         // Flag for the splash page to surface a one-time user notice next run.
         await _hive.save(healedFlagKey, DateTime.now().toIso8601String());
         return await _openDatabase(dbPath, password);
       }
       rethrow;
+    }
+  }
+
+  /// Moves an unopenable vault (and its journal) aside instead of deleting
+  /// it. The heuristic above cannot tell a key mismatch from a transient
+  /// `open_failed` (full disk, locked file), so the bytes are kept: one
+  /// quarantined copy, replaced on the next heal, recoverable by support.
+  @visibleForTesting
+  static Future<void> quarantine(String dbPath) async {
+    for (final suffix in const ['', '-journal', '-wal', '-shm']) {
+      final file = File('$dbPath$suffix');
+      if (!await file.exists()) continue;
+      final target = File('$dbPath.quarantine$suffix');
+      if (await target.exists()) await target.delete();
+      await file.rename(target.path);
     }
   }
 

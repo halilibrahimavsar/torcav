@@ -10084,6 +10084,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Call quality is limited by jitter or loss on your connection. Move closer to the router, prefer 5 GHz or cable, and pause large downloads during the call.'**
   String get callHealthAdviceJitter;
+
+  /// Warning when Hive runs in-memory because the Keystore failed
+  ///
+  /// In en, this message translates to:
+  /// **'Secure storage could not be opened, so settings changed now will not be saved. Your earlier data is untouched; restarting the phone usually fixes this.'**
+  String get storageEphemeralNotice;
 }
 
 class _AppLocalizationsDelegate

@@ -5926,4 +5926,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get callHealthAdviceJitter =>
       'Die Anrufqualität wird durch Jitter oder Verluste Ihrer Verbindung begrenzt. Näher an den Router gehen, 5 GHz oder Kabel bevorzugen und große Downloads während des Anrufs pausieren.';
+
+  @override
+  String get storageEphemeralNotice =>
+      'Der sichere Speicher konnte nicht geöffnet werden, daher werden jetzt geänderte Einstellungen nicht gespeichert. Ihre bisherigen Daten sind unverändert; ein Neustart des Telefons behebt das meist.';
 }

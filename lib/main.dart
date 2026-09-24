@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -67,27 +66,17 @@ void main() {
       const secureStorage = FlutterSecureStorage(
         iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
       );
-      List<int> hiveKey;
-      try {
-        hiveKey =
-            await const SecureStorageService(
-              secureStorage,
-            ).getOrCreateHiveBoxKey();
-      } catch (e, stack) {
-        // Keystore tamamen başarısız olursa (örn. Android keychain bozulması,
-        // iOS Keychain access denied) uygulamayı çökertmek yerine ephemeral
-        // (session-only) anahtarla devam et. Önceki session verisi okunamaz
-        // ama uygulama açılır ve kullanıcı yeniden yapılandırabilir.
-        AppLogger.e(
-          'SecureStorage init failed — using ephemeral Hive key '
-          '(previous session data will be unreadable)',
-          error: e,
-          stackTrace: stack,
-        );
-        final rng = Random.secure();
-        hiveKey = List<int>.generate(32, (_) => rng.nextInt(256));
+      final hiveKey = await _readHiveKey(
+        const SecureStorageService(secureStorage),
+      );
+      if (hiveKey != null) {
+        await HiveStorageService.init(hiveKey);
+      } else {
+        // Keystore okunamadı. Geçici bir anahtarla diskteki kutuyu açmak
+        // canary kontrolünü tetikleyip gerçek tercihleri silerdi; bunun
+        // yerine bu oturum bellekte çalışır, disk dokunulmadan kalır.
+        await HiveStorageService.initEphemeral();
       }
-      await HiveStorageService.init(hiveKey);
       await configureDependencies();
 
       // Uygulama ön plandayken native uyarılar bildirim yerine snackbar
@@ -101,6 +90,28 @@ void main() {
       AppLogger.e('Zone error', error: error, stackTrace: stack);
     },
   );
+}
+
+/// Reads the Hive key, retrying briefly: right after boot or unlock the
+/// Android Keystore can fail transiently. Returns null only when it keeps
+/// failing, so the caller can avoid touching on-disk data.
+Future<List<int>?> _readHiveKey(SecureStorageService storage) async {
+  const attempts = 3;
+  for (var i = 1; i <= attempts; i++) {
+    try {
+      return await storage.getOrCreateHiveBoxKey();
+    } catch (e, stack) {
+      AppLogger.e(
+        'SecureStorage read failed (attempt $i/$attempts)',
+        error: e,
+        stackTrace: stack,
+      );
+      if (i < attempts) {
+        await Future<void>.delayed(Duration(milliseconds: 300 * i));
+      }
+    }
+  }
+  return null;
 }
 
 class _NeonErrorWidget extends StatelessWidget {

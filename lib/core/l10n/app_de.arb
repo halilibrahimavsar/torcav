@@ -7399,5 +7399,6 @@
     },
     "risksBullet7": "Während er läuft, können andere Apps die abgefangenen Resolver (z. B. 8.8.8.8) nicht anpingen, und verschlüsseltes DNS (DoH/DoT) zu ihnen wird abgelehnt – Browser fallen auf normales DNS zurück.",
     "callHealthAdviceSymmetricNat": "Ihr Router nutzt symmetrisches NAT, was Anrufe über Relays zwingen kann. UPnP im Router aktivieren oder für den Anruf Mobilfunk nutzen hilft meist.",
-    "callHealthAdviceJitter": "Die Anrufqualität wird durch Jitter oder Verluste Ihrer Verbindung begrenzt. Näher an den Router gehen, 5 GHz oder Kabel bevorzugen und große Downloads während des Anrufs pausieren."
+    "callHealthAdviceJitter": "Die Anrufqualität wird durch Jitter oder Verluste Ihrer Verbindung begrenzt. Näher an den Router gehen, 5 GHz oder Kabel bevorzugen und große Downloads während des Anrufs pausieren.",
+    "storageEphemeralNotice": "Der sichere Speicher konnte nicht geöffnet werden, daher werden jetzt geänderte Einstellungen nicht gespeichert. Ihre bisherigen Daten sind unverändert; ein Neustart des Telefons behebt das meist."
 }

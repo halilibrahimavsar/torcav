@@ -5919,4 +5919,8 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get callHealthAdviceJitter =>
       'Görüşme kalitesini bağlantınızdaki jitter veya kayıp sınırlıyor. Modeme yaklaşın, 5 GHz ya da kablo tercih edin ve görüşme sırasında büyük indirmeleri duraklatın.';
+
+  @override
+  String get storageEphemeralNotice =>
+      'Güvenli depolama açılamadı; bu oturumda değiştirdiğiniz ayarlar kaydedilmeyecek. Önceki verileriniz yerinde; telefonu yeniden başlatmak genellikle sorunu çözer.';
 }

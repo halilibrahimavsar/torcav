@@ -33,6 +33,32 @@ void main() {
     if (dir.existsSync()) dir.deleteSync(recursive: true);
   });
 
+  group('ephemeral fallback', () {
+    test('never touches the on-disk box when the key is unavailable', () async {
+      final real = await Hive.openBox(
+        _boxName,
+        encryptionCipher: HiveAesCipher(_key(1)),
+      );
+      await real.put('ssid', 'HomeNet');
+      await real.close();
+      final onDisk = File('${dir.path}/$_boxName.hive');
+      final before = onDisk.readAsBytesSync();
+
+      await HiveStorageService.openEphemeral();
+      await service.save('ssid', 'Other');
+      expect(service.get<String>('ssid'), 'Other');
+      expect(HiveStorageService.isEphemeral, isTrue);
+      await Hive.close();
+
+      expect(onDisk.readAsBytesSync(), before);
+      final reopened = await Hive.openBox(
+        _boxName,
+        encryptionCipher: HiveAesCipher(_key(1)),
+      );
+      expect(reopened.get('ssid'), 'HomeNet');
+    });
+  });
+
   group('bootstrap guard', () {
     test('accessing storage before init explains the bootstrap order', () {
       expect(

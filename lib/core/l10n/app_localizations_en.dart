@@ -5906,4 +5906,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get callHealthAdviceJitter =>
       'Call quality is limited by jitter or loss on your connection. Move closer to the router, prefer 5 GHz or cable, and pause large downloads during the call.';
+
+  @override
+  String get storageEphemeralNotice =>
+      'Secure storage could not be opened, so settings changed now will not be saved. Your earlier data is untouched; restarting the phone usually fixes this.';
 }

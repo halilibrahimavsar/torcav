@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
@@ -80,6 +81,30 @@ class HiveStorageService {
     );
     await box.close();
     await openFresh();
+  }
+
+  /// Whether preferences live only in memory for this session — set when
+  /// the encryption key could not be read. The UI tells the user their
+  /// settings will not be saved; the file on disk is left untouched.
+  static bool get isEphemeral => _ephemeral;
+  static bool _ephemeral = false;
+
+  /// Boot path for when secure storage is unavailable.
+  ///
+  /// Opening the on-disk box with a stand-in key would trip the canary
+  /// check in [init] and delete the user's real preferences over what may
+  /// be a transient Keystore failure. An in-memory box keeps the app usable
+  /// and the next launch with a working Keystore finds the data intact.
+  static Future<void> initEphemeral() async {
+    await Hive.initFlutter();
+    await openEphemeral();
+  }
+
+  /// [initEphemeral] minus the platform-channel setup, for tests.
+  @visibleForTesting
+  static Future<void> openEphemeral() async {
+    await Hive.openBox(_defaultBoxName, bytes: Uint8List(0));
+    _ephemeral = true;
   }
 
   /// Whether the box file on disk holds any records.

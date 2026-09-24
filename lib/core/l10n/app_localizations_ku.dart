@@ -5916,4 +5916,8 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get callHealthAdviceJitter =>
       'Kalîteya axaftinê ji ber jitter an windabûna li ser girêdana we sînordar e. Nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û di dema axaftinê de daxistinên mezin rawestînin.';
+
+  @override
+  String get storageEphemeralNotice =>
+      'Embara ewle nehat vekirin, ji ber vê yekê mîhengên ku niha têne guhertin nayên tomarkirin. Daneyên we yên berê saxlem in; ji nû ve destpêkirina telefonê bi gelemperî vê çareser dike.';
 }
