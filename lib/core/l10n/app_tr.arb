@@ -7400,5 +7400,10 @@
     "risksBullet7": "Çalışırken diğer uygulamalar yakalanan çözücülere (ör. 8.8.8.8) ping atamaz ve bunlara giden şifreli DNS (DoH/DoT) reddedilir; tarayıcılar normal DNS'e geri döner.",
     "callHealthAdviceSymmetricNat": "Modeminiz simetrik NAT kullanıyor; bu, görüşmeleri aracı sunuculara zorlayabilir. Modemde UPnP'yi açmak veya görüşme için mobil veriyi kullanmak genellikle işe yarar.",
     "callHealthAdviceJitter": "Görüşme kalitesini bağlantınızdaki jitter veya kayıp sınırlıyor. Modeme yaklaşın, 5 GHz ya da kablo tercih edin ve görüşme sırasında büyük indirmeleri duraklatın.",
-    "storageEphemeralNotice": "Güvenli depolama açılamadı; bu oturumda değiştirdiğiniz ayarlar kaydedilmeyecek. Önceki verileriniz yerinde; telefonu yeniden başlatmak genellikle sorunu çözer."
+    "storageEphemeralNotice": "Güvenli depolama açılamadı; bu oturumda değiştirdiğiniz ayarlar kaydedilmeyecek. Önceki verileriniz yerinde; telefonu yeniden başlatmak genellikle sorunu çözer.",
+    "deviceNicknameAdd": "Bu cihaza ad ver",
+    "deviceNicknameEdit": "Adı değiştir",
+    "deviceNicknameDialogTitle": "Cihaz adı",
+    "deviceNicknameHint": "ör. Ayşe'nin tableti",
+    "deviceNicknameClear": "Adı kaldır"
 }

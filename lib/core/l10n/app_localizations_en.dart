@@ -5910,4 +5910,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get storageEphemeralNotice =>
       'Secure storage could not be opened, so settings changed now will not be saved. Your earlier data is untouched; restarting the phone usually fixes this.';
+
+  @override
+  String get deviceNicknameAdd => 'Name this device';
+
+  @override
+  String get deviceNicknameEdit => 'Rename';
+
+  @override
+  String get deviceNicknameDialogTitle => 'Device name';
+
+  @override
+  String get deviceNicknameHint => 'e.g. Ayşe\'s tablet';
+
+  @override
+  String get deviceNicknameClear => 'Remove name';
 }

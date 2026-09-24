@@ -5930,4 +5930,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get storageEphemeralNotice =>
       'Der sichere Speicher konnte nicht geöffnet werden, daher werden jetzt geänderte Einstellungen nicht gespeichert. Ihre bisherigen Daten sind unverändert; ein Neustart des Telefons behebt das meist.';
+
+  @override
+  String get deviceNicknameAdd => 'Gerät benennen';
+
+  @override
+  String get deviceNicknameEdit => 'Umbenennen';
+
+  @override
+  String get deviceNicknameDialogTitle => 'Gerätename';
+
+  @override
+  String get deviceNicknameHint => 'z. B. Aylas Tablet';
+
+  @override
+  String get deviceNicknameClear => 'Namen entfernen';
 }

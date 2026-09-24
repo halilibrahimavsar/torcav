@@ -118,6 +118,8 @@ import '../../features/network_scan/data/repositories/network_scan_repository_im
     as _i551;
 import '../../features/network_scan/data/repositories/port_scan_repository_impl.dart'
     as _i27;
+import '../../features/network_scan/data/stores/device_nickname_store.dart'
+    as _i15;
 import '../../features/network_scan/domain/repositories/arp_table_reader.dart'
     as _i220;
 import '../../features/network_scan/domain/repositories/lan_scan_history_repository.dart'
@@ -476,6 +478,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i652.HeatmapLocalDataSource>(
       () => _i652.HeatmapLocalDataSource(gh<_i131.HiveStorageService>()),
     );
+    gh.lazySingleton<_i15.DeviceNicknameStore>(
+      () => _i15.DeviceNicknameStore(gh<_i131.HiveStorageService>()),
+    );
     gh.lazySingleton<_i505.NewDeviceDetector>(
       () => _i505.NewDeviceDetector(gh<_i131.HiveStorageService>()),
     );
@@ -714,6 +719,27 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i797.ScanSessionStore>(),
       ),
     );
+    gh.lazySingleton<_i533.DataRetentionService>(
+      () => _i533.DataRetentionService(
+        gh<_i690.AppDatabase>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i499.SecurityLocalDataSource>(),
+        gh<_i305.ChannelRatingLocalDataSource>(),
+        gh<_i239.WifiScanHistoryLocalDataSource>(),
+        gh<_i652.HeatmapLocalDataSource>(),
+        gh<_i512.LanScanHistoryRepository>(),
+        gh<_i391.DeviceLabelOverrideStore>(),
+        gh<_i696.FavoritesStore>(),
+        gh<_i955.ScoreHistoryLocalDataSource>(),
+        gh<_i256.NetworkContextOverrideStore>(),
+        gh<_i172.RouterHardeningStore>(),
+        gh<_i394.DiagnosisHistoryRepository>(),
+        gh<_i15.DeviceNicknameStore>(),
+        gh<_i505.NewDeviceDetector>(),
+      ),
+    );
     gh.factory<_i529.HomeHealthCubit>(
       () => _i529.HomeHealthCubit(
         gh<_i648.HomeHealthReportBuilder>(),
@@ -784,25 +810,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i646.BaselinePingUseCase>(),
         gh<_i852.PingStabilizerRepository>(),
         gh<_i544.PingStabilizerSettingsStore>(),
-      ),
-    );
-    gh.lazySingleton<_i533.DataRetentionService>(
-      () => _i533.DataRetentionService(
-        gh<_i690.AppDatabase>(),
-        gh<_i6.AppSettingsStore>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-        gh<_i499.SecurityLocalDataSource>(),
-        gh<_i305.ChannelRatingLocalDataSource>(),
-        gh<_i239.WifiScanHistoryLocalDataSource>(),
-        gh<_i652.HeatmapLocalDataSource>(),
-        gh<_i512.LanScanHistoryRepository>(),
-        gh<_i391.DeviceLabelOverrideStore>(),
-        gh<_i696.FavoritesStore>(),
-        gh<_i955.ScoreHistoryLocalDataSource>(),
-        gh<_i256.NetworkContextOverrideStore>(),
-        gh<_i172.RouterHardeningStore>(),
-        gh<_i394.DiagnosisHistoryRepository>(),
       ),
     );
     gh.factory<_i58.DashboardCubit>(

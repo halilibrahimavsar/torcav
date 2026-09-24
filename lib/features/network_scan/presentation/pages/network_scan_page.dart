@@ -9,6 +9,7 @@ import '../../../../core/extensions/notification_context_extensions.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../../data/stores/device_nickname_store.dart';
 import '../../domain/entities/host_scan_result.dart';
 
 import '../../../../features/network_scan/presentation/widgets/network_scanner_radar.dart';
@@ -251,6 +252,7 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                 const SizedBox(height: 12),
 
                 ...() {
+                  final nicknames = getIt<DeviceNicknameStore>();
                   final hosts =
                       loaded.hosts.where((h) {
                         if (_vulnOnly && h.vulnerabilities.isEmpty) {
@@ -261,7 +263,9 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                               !h.hostName.toLowerCase().contains(
                                 _searchQuery,
                               ) &&
-                              !h.vendor.toLowerCase().contains(_searchQuery)) {
+                              !h.vendor.toLowerCase().contains(_searchQuery) &&
+                              !(nicknames.get(h.mac)?.toLowerCase() ?? '')
+                                  .contains(_searchQuery)) {
                             return false;
                           }
                         }

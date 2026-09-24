@@ -7519,5 +7519,25 @@
     "storageEphemeralNotice": "Secure storage could not be opened, so settings changed now will not be saved. Your earlier data is untouched; restarting the phone usually fixes this.",
     "@storageEphemeralNotice": {
         "description": "Warning when Hive runs in-memory because the Keystore failed"
+    },
+    "deviceNicknameAdd": "Name this device",
+    "@deviceNicknameAdd": {
+        "description": "Button to give a LAN device a nickname"
+    },
+    "deviceNicknameEdit": "Rename",
+    "@deviceNicknameEdit": {
+        "description": "Button to change a LAN device nickname"
+    },
+    "deviceNicknameDialogTitle": "Device name",
+    "@deviceNicknameDialogTitle": {
+        "description": "Title of the device nickname dialog"
+    },
+    "deviceNicknameHint": "e.g. Ayşe's tablet",
+    "@deviceNicknameHint": {
+        "description": "Hint text for device nickname"
+    },
+    "deviceNicknameClear": "Remove name",
+    "@deviceNicknameClear": {
+        "description": "Clears a device nickname"
     }
 }

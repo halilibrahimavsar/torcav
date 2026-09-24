@@ -10090,6 +10090,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Secure storage could not be opened, so settings changed now will not be saved. Your earlier data is untouched; restarting the phone usually fixes this.'**
   String get storageEphemeralNotice;
+
+  /// Button to give a LAN device a nickname
+  ///
+  /// In en, this message translates to:
+  /// **'Name this device'**
+  String get deviceNicknameAdd;
+
+  /// Button to change a LAN device nickname
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get deviceNicknameEdit;
+
+  /// Title of the device nickname dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Device name'**
+  String get deviceNicknameDialogTitle;
+
+  /// Hint text for device nickname
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ayşe\'s tablet'**
+  String get deviceNicknameHint;
+
+  /// Clears a device nickname
+  ///
+  /// In en, this message translates to:
+  /// **'Remove name'**
+  String get deviceNicknameClear;
 }
 
 class _AppLocalizationsDelegate

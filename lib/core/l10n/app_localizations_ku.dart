@@ -5919,4 +5919,19 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get storageEphemeralNotice =>
       'Embara ewle nehat vekirin, ji ber vê yekê mîhengên ku niha têne guhertin nayên tomarkirin. Daneyên we yên berê saxlem in; ji nû ve destpêkirina telefonê bi gelemperî vê çareser dike.';
+
+  @override
+  String get deviceNicknameAdd => 'Navê vê cîhazê deyne';
+
+  @override
+  String get deviceNicknameEdit => 'Navê biguherîne';
+
+  @override
+  String get deviceNicknameDialogTitle => 'Navê cîhazê';
+
+  @override
+  String get deviceNicknameHint => 'mînak tableta Ayşê';
+
+  @override
+  String get deviceNicknameClear => 'Navê rake';
 }

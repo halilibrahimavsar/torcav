@@ -4,7 +4,9 @@ import 'package:torcav/features/ai/data/stores/device_label_override_store.dart'
 import 'package:torcav/features/dashboard/data/datasources/score_history_local_data_source.dart';
 import 'package:torcav/features/diagnostics/domain/repositories/diagnosis_history_repository.dart';
 import 'package:torcav/features/heatmap/data/datasources/heatmap_local_data_source.dart';
+import 'package:torcav/features/network_scan/data/stores/device_nickname_store.dart';
 import 'package:torcav/features/network_scan/domain/repositories/lan_scan_history_repository.dart';
+import 'package:torcav/features/network_scan/domain/services/new_device_detector.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
 import 'package:torcav/features/security/data/datasources/security_local_data_source.dart';
 import 'package:torcav/features/security/data/stores/network_context_override_store.dart';
@@ -40,6 +42,8 @@ class DataRetentionService {
     this._networkContexts,
     this._routerHardening,
     this._diagnoses,
+    this._nicknames,
+    this._knownDevices,
   );
 
   final AppDatabase _database;
@@ -57,6 +61,8 @@ class DataRetentionService {
   final NetworkContextOverrideStore _networkContexts;
   final RouterHardeningStore _routerHardening;
   final DiagnosisHistoryRepository _diagnoses;
+  final DeviceNicknameStore _nicknames;
+  final NewDeviceDetector _knownDevices;
 
   /// Deletes every record the user has accumulated, in memory and on disk.
   ///
@@ -77,6 +83,8 @@ class DataRetentionService {
       _networkContexts.clearAll(),
       _routerHardening.clearAll(),
       _diagnoses.deleteAll(),
+      _nicknames.clearAll(),
+      _knownDevices.clear(),
     ]);
   }
 

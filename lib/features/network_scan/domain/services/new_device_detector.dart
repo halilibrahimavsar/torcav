@@ -12,6 +12,9 @@ class NewDeviceDetector {
 
   NewDeviceDetector(this._storage);
 
+  /// Forgets every MAC seen so far (part of "delete all my data").
+  Future<void> clear() => _storage.delete(_key);
+
   /// Returns the list of [HostScanResult]s whose MAC was not previously seen.
   /// Also adds all new MACs to the persisted set.
   List<HostScanResult> detectNew(List<HostScanResult> hosts) {

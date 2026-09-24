@@ -5923,4 +5923,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get storageEphemeralNotice =>
       'Güvenli depolama açılamadı; bu oturumda değiştirdiğiniz ayarlar kaydedilmeyecek. Önceki verileriniz yerinde; telefonu yeniden başlatmak genellikle sorunu çözer.';
+
+  @override
+  String get deviceNicknameAdd => 'Bu cihaza ad ver';
+
+  @override
+  String get deviceNicknameEdit => 'Adı değiştir';
+
+  @override
+  String get deviceNicknameDialogTitle => 'Cihaz adı';
+
+  @override
+  String get deviceNicknameHint => 'ör. Ayşe\'nin tableti';
+
+  @override
+  String get deviceNicknameClear => 'Adı kaldır';
 }

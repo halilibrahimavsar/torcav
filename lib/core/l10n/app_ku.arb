@@ -7400,5 +7400,10 @@
     "risksBullet7": "Dema dimeşe, sepanên din nikarin ping bişînin resolverên hatine girtin (mînak 8.8.8.8) û DNS-a şîfrekirî (DoH/DoT) ber bi wan ve tê redkirin; gerok vedigerin DNS-a asayî.",
     "callHealthAdviceSymmetricNat": "Modema we NAT-a sîmetrîk bikar tîne, ku dikare axaftinan bi ser relayan re derbas bike. Çalakkirina UPnP li ser modemê an bikaranîna daneya mobîl ji bo axaftinê bi gelemperî dibe alîkar.",
     "callHealthAdviceJitter": "Kalîteya axaftinê ji ber jitter an windabûna li ser girêdana we sînordar e. Nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û di dema axaftinê de daxistinên mezin rawestînin.",
-    "storageEphemeralNotice": "Embara ewle nehat vekirin, ji ber vê yekê mîhengên ku niha têne guhertin nayên tomarkirin. Daneyên we yên berê saxlem in; ji nû ve destpêkirina telefonê bi gelemperî vê çareser dike."
+    "storageEphemeralNotice": "Embara ewle nehat vekirin, ji ber vê yekê mîhengên ku niha têne guhertin nayên tomarkirin. Daneyên we yên berê saxlem in; ji nû ve destpêkirina telefonê bi gelemperî vê çareser dike.",
+    "deviceNicknameAdd": "Navê vê cîhazê deyne",
+    "deviceNicknameEdit": "Navê biguherîne",
+    "deviceNicknameDialogTitle": "Navê cîhazê",
+    "deviceNicknameHint": "mînak tableta Ayşê",
+    "deviceNicknameClear": "Navê rake"
 }

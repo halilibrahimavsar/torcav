@@ -6,6 +6,7 @@ import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../features/ai/data/stores/device_label_override_store.dart';
 import '../../../../features/ai/domain/services/device_classifier.dart';
+import '../../data/stores/device_nickname_store.dart';
 import '../../domain/entities/host_scan_result.dart';
 import '../../domain/services/host_trust_classifier.dart';
 import 'host_trust_badge.dart';
@@ -24,12 +25,27 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
   bool _isExpanded = false;
 
   final _overrideStore = getIt<DeviceLabelOverrideStore>();
+  final _nicknameStore = getIt<DeviceNicknameStore>();
   String? _customLabel;
+  String? _nickname;
 
   @override
   void initState() {
     super.initState();
+    _nickname = _nicknameStore.get(widget.host.mac);
     _loadOverride();
+  }
+
+  Future<void> _showNicknameDialog(BuildContext context) async {
+    final result = await showDialog<String>(
+      context: context,
+      builder: (_) => _NicknameDialog(initial: _nickname),
+    );
+    if (result == null) return;
+    await _nicknameStore.set(widget.host.mac, result);
+    if (mounted) {
+      setState(() => _nickname = _nicknameStore.get(widget.host.mac));
+    }
   }
 
   Future<void> _loadOverride() async {
@@ -182,9 +198,10 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                         children: [
                           Flexible(
                             child: Text(
-                              widget.host.hostName.isEmpty
-                                  ? '${widget.host.ip} (${context.translateDeviceType(widget.host.deviceType).toUpperCase()})'
-                                  : widget.host.hostName.toUpperCase(),
+                              _nickname ??
+                                  (widget.host.hostName.isEmpty
+                                      ? '${widget.host.ip} (${context.translateDeviceType(widget.host.deviceType).toUpperCase()})'
+                                      : widget.host.hostName.toUpperCase()),
                               style: GoogleFonts.orbitron(
                                 color: scheme.onSurface,
                                 fontSize: 13,
@@ -322,6 +339,22 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
             if (_isExpanded) ...[
               const SizedBox(height: 16),
               const NeonDivider(height: 0.5),
+              if (DeviceNicknameStore.canName(widget.host.mac))
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => _showNicknameDialog(context),
+                    icon: const Icon(
+                      Icons.drive_file_rename_outline_rounded,
+                      size: 18,
+                    ),
+                    label: Text(
+                      _nickname == null
+                          ? context.l10n.deviceNicknameAdd
+                          : context.l10n.deviceNicknameEdit,
+                    ),
+                  ),
+                ),
               const SizedBox(height: 12),
               PortScanPanel(
                 ip: widget.host.ip,
@@ -336,6 +369,56 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
 }
 
 // ── Shared sub-widgets ────────────────────────────────────────────
+
+/// Owns its controller so it outlives the dialog's exit animation; the
+/// result is the new name, '' to clear, or null when cancelled.
+class _NicknameDialog extends StatefulWidget {
+  final String? initial;
+  const _NicknameDialog({required this.initial});
+
+  @override
+  State<_NicknameDialog> createState() => _NicknameDialogState();
+}
+
+class _NicknameDialogState extends State<_NicknameDialog> {
+  late final _controller = TextEditingController(text: widget.initial ?? '');
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(context.l10n.deviceNicknameDialogTitle),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: DeviceNicknameStore.maxLength,
+        textCapitalization: TextCapitalization.sentences,
+        decoration: InputDecoration(hintText: context.l10n.deviceNicknameHint),
+        onSubmitted: (v) => Navigator.pop(context, v),
+      ),
+      actions: [
+        if (widget.initial != null)
+          TextButton(
+            onPressed: () => Navigator.pop(context, ''),
+            child: Text(context.l10n.deviceNicknameClear),
+          ),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(context.l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text),
+          child: Text(context.l10n.save),
+        ),
+      ],
+    );
+  }
+}
 
 class _Badge extends StatelessWidget {
   final String label;
