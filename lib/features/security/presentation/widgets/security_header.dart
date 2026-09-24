@@ -182,28 +182,33 @@ class SecurityCenterBentoHeader extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            _BottomStat(
-                              label: context.l10n.shieldIntegrityLabel,
-                              value:
-                                  hasCritical
-                                      ? context.l10n.shieldStatusCritical
-                                      : (hasHigh
-                                          ? context.l10n.shieldStatusWarning
-                                          : context.l10n.shieldStatusOptimal),
-                              color:
-                                  hasCritical
-                                      ? scheme.error
-                                      : (hasHigh
-                                          ? const Color(0xFFFFB300)
-                                          : scheme.tertiary),
-                              opacity: 0.7,
+                            Expanded(
+                              child: _BottomStat(
+                                label: context.l10n.shieldIntegrityLabel,
+                                value:
+                                    hasCritical
+                                        ? context.l10n.shieldStatusCritical
+                                        : (hasHigh
+                                            ? context.l10n.shieldStatusWarning
+                                            : context.l10n.shieldStatusOptimal),
+                                color:
+                                    hasCritical
+                                        ? scheme.error
+                                        : (hasHigh
+                                            ? const Color(0xFFFFB300)
+                                            : scheme.tertiary),
+                                opacity: 0.7,
+                              ),
                             ),
-                            _BottomStat(
-                              label: context.l10n.activeThreatsLabel,
-                              value: '${loaded?.recentEvents.length ?? 0}',
-                              color:
-                                  hasCritical ? scheme.error : scheme.primary,
-                              opacity: 0.7,
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: _BottomStat(
+                                label: context.l10n.activeThreatsLabel,
+                                value: '${loaded?.recentEvents.length ?? 0}',
+                                color:
+                                    hasCritical ? scheme.error : scheme.primary,
+                                opacity: 0.7,
+                              ),
                             ),
                           ],
                         ),
@@ -353,6 +358,9 @@ class _BottomStat extends StatelessWidget {
         children: [
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: context.type.caption.copyWith(
               fontWeight: FontWeight.w800,
               color: color.withValues(alpha: 0.6),
@@ -361,6 +369,9 @@ class _BottomStat extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             value.toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
             style: GoogleFonts.orbitron(
               fontSize: 13,
               fontWeight: FontWeight.w900,

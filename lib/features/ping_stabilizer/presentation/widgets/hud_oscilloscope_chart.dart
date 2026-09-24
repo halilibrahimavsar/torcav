@@ -1,9 +1,10 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/presentation/widgets/hud_bracket_container.dart';
 import '../../../../core/presentation/widgets/hud_telemetry_wave.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/live_stats.dart';
 
 /// Hardware-accelerated cyberpunk HUD oscilloscope chart for real-time
@@ -118,15 +119,17 @@ class HudOscilloscopeChart extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    'LATENCY OSCILLOSCOPE',
-                    style: GoogleFonts.orbitron(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.2,
-                      color: scheme.onSurface.withValues(alpha: 0.7),
+                  Flexible(
+                    child: Text(
+                      context.l10n.latencyLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.type.label.copyWith(
+                        color: scheme.onSurface.withValues(alpha: 0.7),
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 6,
@@ -158,9 +161,8 @@ class HudOscilloscopeChart extends StatelessWidget {
                         ),
                         const SizedBox(width: 5),
                         Text(
-                          'JIT: ${currentJitter != null ? currentJitter!.toStringAsFixed(1) : '—'}ms',
-                          style: GoogleFonts.shareTechMono(
-                            fontSize: 11,
+                          '±${currentJitter != null ? currentJitter!.toStringAsFixed(1) : '—'} ms',
+                          style: context.type.data.copyWith(
                             fontWeight: FontWeight.bold,
                             color: activeColor,
                           ),
@@ -217,12 +219,7 @@ class _BaselineMarkerPainter extends CustomPainter {
     final textPainter = TextPainter(
       text: TextSpan(
         text: 'BL ${baseline.toStringAsFixed(1)}ms',
-        style: TextStyle(
-          fontFamily: 'ShareTechMono',
-          fontSize: 9,
-          fontWeight: FontWeight.bold,
-          color: color,
-        ),
+        style: AppTypography.standard.caption.copyWith(color: color),
       ),
       textDirection: TextDirection.ltr,
     )..layout();

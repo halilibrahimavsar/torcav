@@ -260,8 +260,11 @@ void main() {
           () => pingStabilizerCubit.state,
         ).thenReturn(PingStabilizerState(stats: LiveStats.empty()));
 
+        // Fresh key per state: BlocBuilder reads a mocked cubit's state once
+        // at mount, so re-pumping the same tree would keep the first state.
         Widget buildCallHealthCard() {
           return MultiBlocProvider(
+            key: UniqueKey(),
             providers: [
               BlocProvider<CallHealthCubit>.value(value: callHealthCubit),
               BlocProvider<PingStabilizerCubit>.value(
@@ -353,10 +356,7 @@ void main() {
         // Phase 2: Download active
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
-            download: 182.5,
-            phase: SpeedTestPhase.download,
-          ),
+          const SpeedometerArc(download: 182.5, phase: SpeedTestPhase.download),
           surfaceSize: compact,
         );
         await tester.pump(const Duration(milliseconds: 900));
