@@ -20,6 +20,7 @@ import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/app_shell/presentation/pages/profile_hub_page.dart';
 import '../../features/settings/presentation/pages/privacy_policy_page.dart';
 import '../../features/settings/presentation/pages/terms_of_service_page.dart';
+import '../../features/wifi_share/presentation/pages/wifi_share_page.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
@@ -150,6 +151,11 @@ final GoRouter appRouter = GoRouter(
       parentNavigatorKey: rootNavigatorKey,
       path: AppRoutes.reports,
       builder: (context, state) => const ReportsPage(),
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: AppRoutes.wifiShare,
+      builder: (context, state) => const WifiSharePage(),
     ),
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,

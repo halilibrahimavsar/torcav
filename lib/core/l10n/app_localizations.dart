@@ -10120,6 +10120,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove name'**
   String get deviceNicknameClear;
+
+  /// Operations hub group header for guest features
+  ///
+  /// In en, this message translates to:
+  /// **'HAVING GUESTS?'**
+  String get opsGroupGuests;
+
+  /// Operations hub subtitle for Wi-Fi QR sharing
+  ///
+  /// In en, this message translates to:
+  /// **'Guests join by scanning — no typing the password'**
+  String get opsWifiShareSubtitle;
+
+  /// Title of the Wi-Fi QR sharing page
+  ///
+  /// In en, this message translates to:
+  /// **'Share Wi-Fi'**
+  String get wifiShareTitle;
+
+  /// Intro text on Wi-Fi share page
+  ///
+  /// In en, this message translates to:
+  /// **'Create a QR code for your network. Guests point their phone camera at it and join with one tap.'**
+  String get wifiShareIntro;
+
+  /// SSID field label
+  ///
+  /// In en, this message translates to:
+  /// **'Network name (SSID)'**
+  String get wifiShareSsidLabel;
+
+  /// Security dropdown label
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get wifiShareSecurityLabel;
+
+  /// WPA option
+  ///
+  /// In en, this message translates to:
+  /// **'WPA / WPA2 / WPA3'**
+  String get wifiShareSecurityWpa;
+
+  /// WEP option
+  ///
+  /// In en, this message translates to:
+  /// **'WEP (outdated)'**
+  String get wifiShareSecurityWep;
+
+  /// Open network option
+  ///
+  /// In en, this message translates to:
+  /// **'Open (no password)'**
+  String get wifiShareSecurityOpen;
+
+  /// Password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi password'**
+  String get wifiSharePasswordLabel;
+
+  /// Tooltip for password visibility toggle
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide password'**
+  String get wifiShareTogglePassword;
+
+  /// Hidden SSID switch
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden network'**
+  String get wifiShareHiddenLabel;
+
+  /// Shown instead of QR when SSID is empty
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the network name to create the code.'**
+  String get wifiShareMissingSsid;
+
+  /// Shown when WPA password is too short
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi passwords are at least 8 characters.'**
+  String get wifiSharePasswordShort;
+
+  /// Shown when WPA password is too long
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi passwords are at most 64 characters.'**
+  String get wifiSharePasswordLong;
+
+  /// Hint under the QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Open the camera on the guest\'s phone and point it at the code.'**
+  String get wifiShareScanHint;
+
+  /// Share QR image button
+  ///
+  /// In en, this message translates to:
+  /// **'Share code'**
+  String get wifiShareButton;
+
+  /// Text accompanying the shared QR image
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to join \"{ssid}\"'**
+  String wifiShareMessage(String ssid);
+
+  /// Privacy note on Wi-Fi share page
+  ///
+  /// In en, this message translates to:
+  /// **'The password is never saved or sent anywhere by Torcav. Note that anyone with the code or its image can join your network.'**
+  String get wifiSharePrivacyNote;
 }
 
 class _AppLocalizationsDelegate

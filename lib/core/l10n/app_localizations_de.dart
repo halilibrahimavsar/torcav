@@ -5945,4 +5945,70 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deviceNicknameClear => 'Namen entfernen';
+
+  @override
+  String get opsGroupGuests => 'BESUCH DA?';
+
+  @override
+  String get opsWifiShareSubtitle =>
+      'Gäste verbinden sich per Scan – ohne Passwort-Eintippen';
+
+  @override
+  String get wifiShareTitle => 'WLAN teilen';
+
+  @override
+  String get wifiShareIntro =>
+      'Erstellen Sie einen QR-Code für Ihr Netzwerk. Gäste richten die Handykamera darauf und verbinden sich mit einem Tipp.';
+
+  @override
+  String get wifiShareSsidLabel => 'Netzwerkname (SSID)';
+
+  @override
+  String get wifiShareSecurityLabel => 'Sicherheit';
+
+  @override
+  String get wifiShareSecurityWpa => 'WPA / WPA2 / WPA3';
+
+  @override
+  String get wifiShareSecurityWep => 'WEP (veraltet)';
+
+  @override
+  String get wifiShareSecurityOpen => 'Offen (ohne Passwort)';
+
+  @override
+  String get wifiSharePasswordLabel => 'WLAN-Passwort';
+
+  @override
+  String get wifiShareTogglePassword => 'Passwort ein-/ausblenden';
+
+  @override
+  String get wifiShareHiddenLabel => 'Verstecktes Netzwerk';
+
+  @override
+  String get wifiShareMissingSsid =>
+      'Geben Sie den Netzwerknamen ein, um den Code zu erstellen.';
+
+  @override
+  String get wifiSharePasswordShort =>
+      'WLAN-Passwörter haben mindestens 8 Zeichen.';
+
+  @override
+  String get wifiSharePasswordLong =>
+      'WLAN-Passwörter haben höchstens 64 Zeichen.';
+
+  @override
+  String get wifiShareScanHint =>
+      'Kamera auf dem Handy des Gastes öffnen und auf den Code richten.';
+
+  @override
+  String get wifiShareButton => 'Code teilen';
+
+  @override
+  String wifiShareMessage(String ssid) {
+    return 'Scannen, um \"$ssid\" beizutreten';
+  }
+
+  @override
+  String get wifiSharePrivacyNote =>
+      'Das Passwort wird von Torcav weder gespeichert noch irgendwohin gesendet. Beachten Sie: Wer den Code oder sein Bild hat, kann sich mit Ihrem Netzwerk verbinden.';
 }

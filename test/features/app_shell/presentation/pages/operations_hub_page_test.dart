@@ -95,11 +95,12 @@ void main() {
     expect(find.byIcon(Icons.auto_graph_rounded), findsOneWidget);
     expect(find.byIcon(Icons.map_rounded), findsOneWidget);
     expect(find.byIcon(Icons.analytics_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.qr_code_2_rounded), findsOneWidget);
     // Profile and Settings moved here when the side drawer was removed.
     expect(find.byIcon(Icons.badge_outlined), findsOneWidget);
     expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     // Every row is a destination, so every row shows it leads somewhere.
-    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(8));
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(9));
   });
 
   testWidgets('falls back to the static subtitle while status is unknown', (
@@ -199,7 +200,7 @@ void main() {
   testWidgets('wraps operation rows with HudBracketContainer', (tester) async {
     await pump(tester);
 
-    expect(find.byType(HudBracketContainer), findsNWidgets(8));
+    expect(find.byType(HudBracketContainer), findsNWidgets(9));
   });
 
   testWidgets(

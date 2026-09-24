@@ -115,6 +115,19 @@ class _OperationsHubView extends StatelessWidget {
                 ),
 
                 _GroupHeader(
+                  label: l10n.opsGroupGuests,
+                  color: scheme.secondary,
+                ),
+                _OperationRow(
+                  title: l10n.wifiShareTitle,
+                  subtitle: l10n.opsWifiShareSubtitle,
+                  icon: Icons.qr_code_2_rounded,
+                  color: scheme.secondary,
+                  onTap: () => context.push(AppRoutes.wifiShare),
+                  delay: nextDelay(),
+                ),
+
+                _GroupHeader(
                   label: l10n.opsGroupReports,
                   color: scheme.outline,
                 ),

@@ -5938,4 +5938,68 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deviceNicknameClear => 'Adı kaldır';
+
+  @override
+  String get opsGroupGuests => 'MİSAFİRİN Mİ VAR?';
+
+  @override
+  String get opsWifiShareSubtitle =>
+      'Misafirler parola yazmadan, tarayarak bağlansın';
+
+  @override
+  String get wifiShareTitle => 'Wi-Fi\'ı paylaş';
+
+  @override
+  String get wifiShareIntro =>
+      'Ağınız için bir QR kodu oluşturun. Misafirler telefon kamerasını tutup tek dokunuşla bağlanır.';
+
+  @override
+  String get wifiShareSsidLabel => 'Ağ adı (SSID)';
+
+  @override
+  String get wifiShareSecurityLabel => 'Güvenlik';
+
+  @override
+  String get wifiShareSecurityWpa => 'WPA / WPA2 / WPA3';
+
+  @override
+  String get wifiShareSecurityWep => 'WEP (eskimiş)';
+
+  @override
+  String get wifiShareSecurityOpen => 'Açık (parolasız)';
+
+  @override
+  String get wifiSharePasswordLabel => 'Wi-Fi parolası';
+
+  @override
+  String get wifiShareTogglePassword => 'Parolayı göster/gizle';
+
+  @override
+  String get wifiShareHiddenLabel => 'Gizli ağ';
+
+  @override
+  String get wifiShareMissingSsid => 'Kodu oluşturmak için ağ adını girin.';
+
+  @override
+  String get wifiSharePasswordShort => 'Wi-Fi parolaları en az 8 karakterdir.';
+
+  @override
+  String get wifiSharePasswordLong =>
+      'Wi-Fi parolaları en fazla 64 karakterdir.';
+
+  @override
+  String get wifiShareScanHint =>
+      'Misafirin telefonunda kamerayı açıp koda doğru tutun.';
+
+  @override
+  String get wifiShareButton => 'Kodu paylaş';
+
+  @override
+  String wifiShareMessage(String ssid) {
+    return '\"$ssid\" ağına bağlanmak için tarayın';
+  }
+
+  @override
+  String get wifiSharePrivacyNote =>
+      'Parola Torcav tarafından hiçbir yere kaydedilmez veya gönderilmez. Kodu ya da görüntüsünü alan herkesin ağınıza bağlanabileceğini unutmayın.';
 }

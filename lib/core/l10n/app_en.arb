@@ -7539,5 +7539,86 @@
     "deviceNicknameClear": "Remove name",
     "@deviceNicknameClear": {
         "description": "Clears a device nickname"
+    },
+    "opsGroupGuests": "HAVING GUESTS?",
+    "@opsGroupGuests": {
+        "description": "Operations hub group header for guest features"
+    },
+    "opsWifiShareSubtitle": "Guests join by scanning — no typing the password",
+    "@opsWifiShareSubtitle": {
+        "description": "Operations hub subtitle for Wi-Fi QR sharing"
+    },
+    "wifiShareTitle": "Share Wi-Fi",
+    "@wifiShareTitle": {
+        "description": "Title of the Wi-Fi QR sharing page"
+    },
+    "wifiShareIntro": "Create a QR code for your network. Guests point their phone camera at it and join with one tap.",
+    "@wifiShareIntro": {
+        "description": "Intro text on Wi-Fi share page"
+    },
+    "wifiShareSsidLabel": "Network name (SSID)",
+    "@wifiShareSsidLabel": {
+        "description": "SSID field label"
+    },
+    "wifiShareSecurityLabel": "Security",
+    "@wifiShareSecurityLabel": {
+        "description": "Security dropdown label"
+    },
+    "wifiShareSecurityWpa": "WPA / WPA2 / WPA3",
+    "@wifiShareSecurityWpa": {
+        "description": "WPA option"
+    },
+    "wifiShareSecurityWep": "WEP (outdated)",
+    "@wifiShareSecurityWep": {
+        "description": "WEP option"
+    },
+    "wifiShareSecurityOpen": "Open (no password)",
+    "@wifiShareSecurityOpen": {
+        "description": "Open network option"
+    },
+    "wifiSharePasswordLabel": "Wi-Fi password",
+    "@wifiSharePasswordLabel": {
+        "description": "Password field label"
+    },
+    "wifiShareTogglePassword": "Show or hide password",
+    "@wifiShareTogglePassword": {
+        "description": "Tooltip for password visibility toggle"
+    },
+    "wifiShareHiddenLabel": "Hidden network",
+    "@wifiShareHiddenLabel": {
+        "description": "Hidden SSID switch"
+    },
+    "wifiShareMissingSsid": "Enter the network name to create the code.",
+    "@wifiShareMissingSsid": {
+        "description": "Shown instead of QR when SSID is empty"
+    },
+    "wifiSharePasswordShort": "Wi-Fi passwords are at least 8 characters.",
+    "@wifiSharePasswordShort": {
+        "description": "Shown when WPA password is too short"
+    },
+    "wifiSharePasswordLong": "Wi-Fi passwords are at most 64 characters.",
+    "@wifiSharePasswordLong": {
+        "description": "Shown when WPA password is too long"
+    },
+    "wifiShareScanHint": "Open the camera on the guest's phone and point it at the code.",
+    "@wifiShareScanHint": {
+        "description": "Hint under the QR code"
+    },
+    "wifiShareButton": "Share code",
+    "@wifiShareButton": {
+        "description": "Share QR image button"
+    },
+    "wifiShareMessage": "Scan to join \"{ssid}\"",
+    "@wifiShareMessage": {
+        "description": "Text accompanying the shared QR image",
+        "placeholders": {
+            "ssid": {
+                "type": "String"
+            }
+        }
+    },
+    "wifiSharePrivacyNote": "The password is never saved or sent anywhere by Torcav. Note that anyone with the code or its image can join your network.",
+    "@wifiSharePrivacyNote": {
+        "description": "Privacy note on Wi-Fi share page"
     }
 }

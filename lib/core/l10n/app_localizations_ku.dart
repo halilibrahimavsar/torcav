@@ -5934,4 +5934,67 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get deviceNicknameClear => 'Navê rake';
+
+  @override
+  String get opsGroupGuests => 'MÊVANÊN TE HENE?';
+
+  @override
+  String get opsWifiShareSubtitle =>
+      'Mêvan bi skenkirinê girê bidin — bêyî nivîsandina şîfreyê';
+
+  @override
+  String get wifiShareTitle => 'Wi-Fi parve bike';
+
+  @override
+  String get wifiShareIntro =>
+      'Ji bo tora xwe koda QR çêbikin. Mêvan kameraya telefonê ber bi wê ve digirin û bi yek pêlêkirinê girê didin.';
+
+  @override
+  String get wifiShareSsidLabel => 'Navê torê (SSID)';
+
+  @override
+  String get wifiShareSecurityLabel => 'Ewlehî';
+
+  @override
+  String get wifiShareSecurityWpa => 'WPA / WPA2 / WPA3';
+
+  @override
+  String get wifiShareSecurityWep => 'WEP (kevn)';
+
+  @override
+  String get wifiShareSecurityOpen => 'Vekirî (bê şîfre)';
+
+  @override
+  String get wifiSharePasswordLabel => 'Şîfreya Wi-Fi';
+
+  @override
+  String get wifiShareTogglePassword => 'Şîfreyê nîşan bide/veşêre';
+
+  @override
+  String get wifiShareHiddenLabel => 'Tora veşartî';
+
+  @override
+  String get wifiShareMissingSsid => 'Ji bo çêkirina kodê navê torê binivîsin.';
+
+  @override
+  String get wifiSharePasswordShort => 'Şîfreyên Wi-Fi herî kêm 8 tîp in.';
+
+  @override
+  String get wifiSharePasswordLong => 'Şîfreyên Wi-Fi herî zêde 64 tîp in.';
+
+  @override
+  String get wifiShareScanHint =>
+      'Kameraya li ser telefona mêvan vekin û ber bi kodê ve bigirin.';
+
+  @override
+  String get wifiShareButton => 'Kodê parve bike';
+
+  @override
+  String wifiShareMessage(String ssid) {
+    return 'Ji bo girêdana bi \"$ssid\" re skan bikin';
+  }
+
+  @override
+  String get wifiSharePrivacyNote =>
+      'Şîfre ji aliyê Torcav ve li tu derê nayê tomarkirin an şandin. Ji bîr nekin ku her kesê ku kod an wêneya wê hebe dikare bi tora we ve girê bide.';
 }

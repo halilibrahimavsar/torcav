@@ -5925,4 +5925,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deviceNicknameClear => 'Remove name';
+
+  @override
+  String get opsGroupGuests => 'HAVING GUESTS?';
+
+  @override
+  String get opsWifiShareSubtitle =>
+      'Guests join by scanning — no typing the password';
+
+  @override
+  String get wifiShareTitle => 'Share Wi-Fi';
+
+  @override
+  String get wifiShareIntro =>
+      'Create a QR code for your network. Guests point their phone camera at it and join with one tap.';
+
+  @override
+  String get wifiShareSsidLabel => 'Network name (SSID)';
+
+  @override
+  String get wifiShareSecurityLabel => 'Security';
+
+  @override
+  String get wifiShareSecurityWpa => 'WPA / WPA2 / WPA3';
+
+  @override
+  String get wifiShareSecurityWep => 'WEP (outdated)';
+
+  @override
+  String get wifiShareSecurityOpen => 'Open (no password)';
+
+  @override
+  String get wifiSharePasswordLabel => 'Wi-Fi password';
+
+  @override
+  String get wifiShareTogglePassword => 'Show or hide password';
+
+  @override
+  String get wifiShareHiddenLabel => 'Hidden network';
+
+  @override
+  String get wifiShareMissingSsid =>
+      'Enter the network name to create the code.';
+
+  @override
+  String get wifiSharePasswordShort =>
+      'Wi-Fi passwords are at least 8 characters.';
+
+  @override
+  String get wifiSharePasswordLong =>
+      'Wi-Fi passwords are at most 64 characters.';
+
+  @override
+  String get wifiShareScanHint =>
+      'Open the camera on the guest\'s phone and point it at the code.';
+
+  @override
+  String get wifiShareButton => 'Share code';
+
+  @override
+  String wifiShareMessage(String ssid) {
+    return 'Scan to join \"$ssid\"';
+  }
+
+  @override
+  String get wifiSharePrivacyNote =>
+      'The password is never saved or sent anywhere by Torcav. Note that anyone with the code or its image can join your network.';
 }
