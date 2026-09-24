@@ -18,7 +18,6 @@ import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_resu
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/nat_type.dart';
-import 'package:torcav/features/ping_stabilizer/domain/entities/stabilization_profile.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/call_health_cubit.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/call_health_state.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_cubit.dart';
@@ -260,12 +259,9 @@ void main() {
     testWidgets(
       'CallHealthCard handles extreme latency boundary (9999.9 ms, 5000 ms jitter, 100% loss, MOS 1.0)',
       (tester) async {
-        when(() => pingStabilizerCubit.state).thenReturn(
-          PingStabilizerState(
-            profiles: StabilizationProfile.builtIns(),
-            stats: LiveStats.empty(),
-          ),
-        );
+        when(
+          () => pingStabilizerCubit.state,
+        ).thenReturn(PingStabilizerState(stats: LiveStats.empty()));
 
         final extremeResult = CallHealthResult(
           mosScore: 1.0,
@@ -341,10 +337,7 @@ void main() {
     ) async {
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(
-          maxSpeed: 1000.0,
-          phase: SpeedTestPhase.download,
-        ),
+        const SpeedometerArc(maxSpeed: 1000.0, phase: SpeedTestPhase.download),
         surfaceSize: compactViewport,
       );
       await tester.pump(const Duration(milliseconds: 900));

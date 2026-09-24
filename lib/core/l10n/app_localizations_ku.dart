@@ -2940,7 +2940,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get whatItDoesBullet3 =>
-      'Her saniyeyê gecikîn/jitterê dişopîne û dema pêketinek berdewam dike hişyar dike, dikare tunelê ji nû ve ava bike da ku rêyeke xerab a sipartî bişkîne.';
+      'Her saniyeyê derengî/jitterê dişopîne û dema zêdebûnek berdewam bike hişyar dike û dibêje hûn dikarin çi bikin.';
 
   @override
   String get whatItDoesBullet4 =>
@@ -2959,7 +2959,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get whatItDoesNotBullet3 =>
-      'Şandina \"pêşî-here\" ya pir-rê li ser Wi-Fi + mobîl li ser rêçikê ye (Qonaxa 2) û niha neçalak e.';
+      'Ew trafîka sepanên din pêşîn nake û nîşan nake (QoS tune): pakêtên lîstik û axaftinê wekî berê diçin.';
 
   @override
   String get risksAndThingsToKnowTitle =>
@@ -2975,7 +2975,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get risksBullet3 =>
-      'Dema tunel dimeşe agahdariyeke zindî ya berdewam (pinga niha + bişkokên Rawestandin / Zivirandin) di şerîdê de dimîne — ev HUD ya we ya di-lîstikê ye; wê meşînin.';
+      'Dema tunel dimeşe agahdariyeke zindî ya berdewam (pinga niha + bişkoka Rawestandinê) di şerîdê de dimîne — ev HUD ya we ya di-lîstikê ye; wê ranekin.';
 
   @override
   String get risksBullet4 =>
@@ -4909,15 +4909,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get tapToTestLabel => 'ji bo testê bitikîne';
 
   @override
-  String get gameProfileLabel => 'Profîla lîstikê';
-
-  @override
-  String get profileGeneric => 'Lîstika UDP ya Giştî';
-
-  @override
-  String get profileConference => 'Civîn & Bangên Vîdyoyî';
-
-  @override
   String get notificationChannelSecurityCritical => 'Hişyariyên Kirîtîk';
 
   @override
@@ -4960,7 +4951,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String stabilizerJitterSpikeBody(String threshold, int window) {
-    return 'Jitter ji $threshold ms ji bo $window nimûneyan derbas kir. Zivirandina tunelê dibe ku rêyeke xerab a sipartî bişkîne.';
+    return 'Jitter ji bo $window nimûneyan ji $threshold ms derbas bû. Pirsgirêk ne di vê cîhazê de ye, di rêya torê de ye: nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û daxistinên mezin rawestînin.';
   }
 
   @override
@@ -4970,7 +4961,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String stabilizerPacketLossBody(String loss) {
-    return 'Windabûna pakêtan %$loss e. Nûkirina tunelê an derbasbûna toreke bihêztir dikare bibe alîkar.';
+    return 'Windabûna pakêtan %$loss e. Derbasbûna toreke bihêztir (nêzîkî modemê an daneya mobîl) bi gelemperî dibe alîkar.';
   }
 
   @override
@@ -5006,7 +4997,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String stabilizerNativeJitterBody(String jitter, String threshold) {
-    return 'Jitter $jitter ms e (sînor $threshold ms). Nûkirina tunelê dikare rêyeke xirab bişkîne.';
+    return 'Jitter $jitter ms e (sînor $threshold ms). Nêzîkî modemê bibin an daxistinên mezin rawestînin.';
   }
 
   @override
@@ -5033,38 +5024,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String stabilizerHudBody(String dns) {
-    return 'DNS $dns · ji bo kontrolê bişkokan bikar bîne';
+    return 'DNS $dns';
   }
 
   @override
-  String get stabilizerActionCycle => 'Nû bike';
-
-  @override
   String get stabilizerActionStop => 'Rawestîne';
-
-  @override
-  String get stabilizerQosCardTitle => 'Pêşengiya Trafîkê ya QoS';
-
-  @override
-  String get stabilizerQosActiveProfile => 'Profîla Çalak';
-
-  @override
-  String get stabilizerQosGamePackets => 'Pakêtên Lîstikê (DSCP 46)';
-
-  @override
-  String get stabilizerQosTotalPackets => 'Tevahiya Pakêtên Şandî';
-
-  @override
-  String get stabilizerQosModeExpedited => 'Veguhastina Lezgîn (EF)';
-
-  @override
-  String get stabilizerQosEngineActive => 'Motora Derengmayîna Kêm a Du-Dizî';
-
-  @override
-  String get stabilizerQosCallPackets => 'Pakêtên Hevdîtinê (DSCP 46/34)';
-
-  @override
-  String get stabilizerQosEngineConference => 'Pêşengiya VoIP & WebRTC';
 
   @override
   String get callHealthTitle => 'Testa Tenduristiya Hevdîtinê';
@@ -5111,13 +5075,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get callHealthNatBlocked => 'UDP Hat Astengkirin (Dîwarê Ewlehiyê)';
-
-  @override
-  String get callHealthRecommendationSymmetric =>
-      'Symmetric NAT an jî jittera bilind hat dîtin. Ji kerema xwe profîla civînê çalak bike.';
-
-  @override
-  String get callHealthActivateConference => 'Moda Civînê Çalak Bike';
 
   @override
   String get batteryOptimizationTitle => 'Destûra xebata paşxanê bide';
@@ -5947,4 +5904,16 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get dataCatRouterHardening => 'Pêşketina hişkkirina rûterê';
+
+  @override
+  String get risksBullet7 =>
+      'Dema dimeşe, sepanên din nikarin ping bişînin resolverên hatine girtin (mînak 8.8.8.8) û DNS-a şîfrekirî (DoH/DoT) ber bi wan ve tê redkirin; gerok vedigerin DNS-a asayî.';
+
+  @override
+  String get callHealthAdviceSymmetricNat =>
+      'Modema we NAT-a sîmetrîk bikar tîne, ku dikare axaftinan bi ser relayan re derbas bike. Çalakkirina UPnP li ser modemê an bikaranîna daneya mobîl ji bo axaftinê bi gelemperî dibe alîkar.';
+
+  @override
+  String get callHealthAdviceJitter =>
+      'Kalîteya axaftinê ji ber jitter an windabûna li ser girêdana we sînordar e. Nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û di dema axaftinê de daxistinên mezin rawestînin.';
 }

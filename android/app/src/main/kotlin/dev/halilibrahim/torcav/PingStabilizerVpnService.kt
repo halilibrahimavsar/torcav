@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
@@ -17,34 +18,26 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.InetSocketAddress
-import java.nio.ByteBuffer
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
-import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
-import dev.halilibrahim.torcav.qos.DualQueueDispatcher
-import dev.halilibrahim.torcav.qos.NativeQosRule
-import dev.halilibrahim.torcav.qos.PacketClass
-import dev.halilibrahim.torcav.qos.QosPacketClassifier
 
 /**
  * On-device ping stabilizer tunnel.
  *
- * Phase 1 focus:
- *   - Establish a system VPN tunnel that captures device traffic.
- *   - Intercept UDP/53 (DNS) and forward to the user-selected resolver,
- *     so DNS swap is live and does not require tearing the tunnel down.
- *   - Emit 1 Hz EWMA-style latency/jitter samples to Flutter via the
- *     PingStabilizerStatsSink.
- *   - Run as foreground service (mandatory for VpnService).
+ * What it actually does — and the UI must not claim more:
+ *   - Captures DNS sent to well-known public resolvers (and the system
+ *     resolver, which the tunnel sets to the active one) and forwards it to
+ *     the user-selected resolver, so a DNS swap is live without reconnects.
+ *   - Emits 1 Hz latency/jitter/loss samples to Flutter and feeds the
+ *     native [StabilizerAlertEngine].
+ *   - Runs as a foreground service (mandatory for VpnService).
  *
- * Phase 1.5 (next iteration):
- *   - Full IP packet parsing + dual-queue QoS for arbitrary game UDP ports.
- *
- * Phase 2:
- *   - Dual-interface "first-wins" UDP send across Wi-Fi + cellular.
- *
- * No remote server is required: stabilization is achieved on-device through
- * AQM-style pacing, fast DNS routing, and reactive tunnel cycling.
+ * It does not reroute, prioritise or mark other apps' traffic: only /32
+ * routes to the resolver IPs enter the TUN, everything else uses the normal
+ * interface untouched.
  */
 class PingStabilizerVpnService : VpnService() {
 
@@ -55,14 +48,21 @@ class PingStabilizerVpnService : VpnService() {
 
         const val ACTION_START = "dev.halilibrahim.torcav.STABILIZER_START"
         const val ACTION_STOP = "dev.halilibrahim.torcav.STABILIZER_STOP"
-        const val ACTION_CYCLE = "dev.halilibrahim.torcav.STABILIZER_CYCLE"
-        const val EXTRA_PROFILE_ID = "profileId"
+
+        /** Upstream resolver wait. Clients retry on their own after this. */
+        private const val DNS_UPSTREAM_TIMEOUT_MS = 2_000
+
+        /** Concurrent in-flight DNS forwards; excess queries are dropped (clients retry). */
+        private const val DNS_WORKERS = 8
+        private const val DNS_QUEUE = 64
+
+        /** Largest UDP payload; EDNS0 answers routinely exceed the old 2 KB buffer. */
+        private const val MAX_UDP_PAYLOAD = 65_507
 
         /**
-         * Well-known public DNS resolvers we know how to intercept. Only
-         * traffic to these IPs is routed through the TUN; everything else
-         * uses the normal physical interface, so the user's internet keeps
-         * working while DNS swap remains live.
+         * Well-known public DNS resolvers we intercept. Only traffic to these
+         * IPs is routed through the TUN; everything else uses the normal
+         * physical interface.
          */
         private val PUBLIC_DNS_TARGETS = listOf(
             "1.1.1.1", "1.0.0.1",        // Cloudflare
@@ -76,27 +76,12 @@ class PingStabilizerVpnService : VpnService() {
             InetAddress.getByName("1.1.1.1"),
         )
         private val running = AtomicBoolean(false)
-        private val packetsAccepted = AtomicInteger(0)
-        private val packetsDeprioritized = AtomicInteger(0)
-
-        private val activeProfileName = AtomicReference<String>("Generic")
-        private val activeRules = AtomicReference<List<NativeQosRule>>(emptyList())
-        private val gamePacketsPrioritized = AtomicInteger(0)
 
         fun activeDnsIp(): String? = activeDns.get().hostAddress
-        fun activeProfile(): String = activeProfileName.get()
 
-        fun start(
-            context: Context,
-            profileId: String,
-            profileName: String = "Generic",
-            rules: List<NativeQosRule> = emptyList(),
-        ) {
-            activeProfileName.set(profileName)
-            activeRules.set(rules)
+        fun start(context: Context) {
             val intent = Intent(context, PingStabilizerVpnService::class.java).apply {
                 action = ACTION_START
-                putExtra(EXTRA_PROFILE_ID, profileId)
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(intent)
@@ -112,35 +97,23 @@ class PingStabilizerVpnService : VpnService() {
             context.startService(intent)
         }
 
-        @Volatile private var activeService: PingStabilizerVpnService? = null
-
-        fun updateQos(profileName: String, rules: List<NativeQosRule>) {
-            activeProfileName.set(profileName)
-            activeRules.set(rules)
-            activeService?.classifier?.updateRules(rules)
-        }
-
-        fun setActiveDns(ip: String) {
+        /** Switches the forward target and persists it for STICKY restarts. */
+        fun setActiveDns(context: Context, ip: String) {
             try {
                 activeDns.set(InetAddress.getByName(ip))
+                StabilizerConfig.rememberActiveDns(context, ip)
             } catch (e: Exception) {
                 Log.w(TAG, "Bad DNS ip $ip", e)
             }
         }
 
         fun isRunning(): Boolean = running.get()
-
-        fun acceptedDelta(): Int = packetsAccepted.getAndSet(0)
-        fun deprioritizedDelta(): Int = packetsDeprioritized.getAndSet(0)
-        fun gamePacketsDelta(): Int = gamePacketsPrioritized.getAndSet(0)
     }
-
-    private val classifier by lazy { QosPacketClassifier(activeRules.get()) }
-    private val dispatcher = DualQueueDispatcher()
 
     private var tunInterface: ParcelFileDescriptor? = null
     @Volatile private var workerThread: Thread? = null
     @Volatile private var statsThread: Thread? = null
+    @Volatile private var dnsPool: ThreadPoolExecutor? = null
 
     /**
      * Rule engine living in this process so jitter/loss/DNS alerts and the
@@ -149,66 +122,25 @@ class PingStabilizerVpnService : VpnService() {
      */
     @Volatile private var alertEngine: StabilizerAlertEngine? = null
 
-    override fun onCreate() {
-        super.onCreate()
-        activeService = this
-    }
-
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        when (intent?.action) {
-            ACTION_STOP -> {
-                tearDown()
-                return START_NOT_STICKY
-            }
-            ACTION_CYCLE -> {
-                // Quick cycle from the notification action: tear down the
-                // current tunnel and re-establish to break a sticky bad path.
-                cycleTunnel()
-                return START_STICKY
-            }
-            else -> establish()
-        }
-        return START_STICKY
-    }
-
-    private fun cycleTunnel() {
-        // A stale notification action can arrive after the service has been
-        // stopped. Never resurrect a half-configured tunnel in that case.
-        if (!running.get()) return
-        dispatcher.clear()
-        try { workerThread?.interrupt() } catch (_: Exception) {}
-        try { tunInterface?.close() } catch (_: Exception) {}
-        tunInterface = null
-        // Re-establish without dropping the foreground state.
-        val tun = buildTunnel()
-        if (tun == null) {
-            // Leaving `running` true here used to keep the stats loop and
-            // foreground HUD alive even though there was no VPN interface.
-            // Dart then displayed an active stabilizer until its watchdog
-            // eventually timed out.
-            Log.e(TAG, "Failed to re-establish VPN tunnel")
+        if (intent?.action == ACTION_STOP) {
             tearDown()
-            return
+            return START_NOT_STICKY
         }
-        tunInterface = tun
-        workerThread = Thread({ runDnsInterceptor(tun) }, "TorcavStabilizer-tun").apply { start() }
+        establish()
+        return START_STICKY
     }
 
     /**
      * Builds the TUN interface.
      *
-     * **Critical:** we deliberately DO NOT add a catch-all `0.0.0.0/0` route.
-     * Phase 1 only knows how to forward UDP/53 (DNS) packets — if we routed
-     * everything through the TUN, all non-DNS traffic (HTTP, gaming UDP,
-     * push, …) would be silently dropped, breaking the user's internet.
+     * **Critical:** no catch-all `0.0.0.0/0` route. Only /32 routes to the
+     * resolvers above enter the TUN; everything else uses the device's normal
+     * route. Queries to other resolvers (e.g. the ISP's) bypass us.
      *
-     * Instead we add /32 routes only for the major public DNS resolvers we
-     * know how to handle. DNS queries to those IPs flow through the
-     * interceptor and get rewritten to the active resolver; everything else
-     * uses the device's normal physical route. Trade-off: DNS queries to
-     * resolvers outside this allow-list (e.g. an obscure ISP DNS) bypass
-     * our interception. Phase 1.5 lifts this restriction by implementing
-     * full per-protocol forwarding.
+     * Torcav itself is excluded from the tunnel: its own diagnostics (DNS
+     * security test, resolver benchmark, pings to 8.8.8.8) must measure the
+     * real network, not our rewrite of it.
      */
     private fun buildTunnel(): ParcelFileDescriptor? {
         val builder = Builder()
@@ -218,6 +150,12 @@ class PingStabilizerVpnService : VpnService() {
             .setSession("Torcav Stabilizer")
             .setBlocking(true)
 
+        try {
+            builder.addDisallowedApplication(packageName)
+        } catch (e: PackageManager.NameNotFoundException) {
+            Log.w(TAG, "Could not exclude own package from tunnel", e)
+        }
+
         for (dns in PUBLIC_DNS_TARGETS) {
             try {
                 builder.addRoute(dns, 32)
@@ -225,29 +163,22 @@ class PingStabilizerVpnService : VpnService() {
                 Log.w(TAG, "Failed to add DNS route $dns", e)
             }
         }
-        // Known limitations of the /32 allow-list approach:
-        //  - Queries to the LAN gateway resolver (192.168.x.1:53) bypass us.
-        //    We deliberately do NOT route private ranges: the interceptor
-        //    drops non-DNS packets, so routing 192.168.1.1 would break the
-        //    router's admin web UI.
-        //  - Non-DNS traffic to the listed IPs (DoH/DoQ on 1.1.1.1:443,
-        //    8.8.8.8:443, …) enters the TUN and is dropped by the
-        //    interceptor. Browsers with hard-coded DoH fall back to system
-        //    DNS (which we do serve); a full TCP forward-proxy lifts this
-        //    in Phase 1.5.
         return builder.establish()
     }
 
     private fun establish() {
         if (running.get()) return
-        // Restore thresholds + localized strings first: after a START_STICKY
-        // restart there is no Dart side to re-push them.
+        // Restore thresholds, localized strings and the chosen resolver
+        // first: after a START_STICKY restart there is no Dart side to
+        // re-push them.
         StabilizerConfig.load(applicationContext)
+        StabilizerConfig.activeDnsIp?.let { ip ->
+            try { activeDns.set(InetAddress.getByName(ip)) } catch (_: Exception) {}
+        }
         ensureNotificationChannel()
-        startForeground(NOTIFICATION_ID, buildNotification())
+        startForeground(NOTIFICATION_ID, buildLiveNotification(-1.0, 0.0))
 
         val tun = buildTunnel()
-
         if (tun == null) {
             Log.e(TAG, "VpnService.Builder.establish() returned null")
             // `startForeground` has already run above. Complete the same
@@ -255,22 +186,24 @@ class PingStabilizerVpnService : VpnService() {
             // event instead of remaining in "active" for the watchdog's
             // 35-second timeout.
             PingStabilizerStatsSink.emit(mapOf("stopped" to true))
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                stopForeground(STOP_FOREGROUND_REMOVE)
-            } else {
-                @Suppress("DEPRECATION")
-                stopForeground(true)
-            }
+            stopForegroundCompat()
             stopSelf()
             return
         }
         tunInterface = tun
         running.set(true)
 
+        dnsPool = ThreadPoolExecutor(
+            DNS_WORKERS, DNS_WORKERS, 30, TimeUnit.SECONDS,
+            ArrayBlockingQueue(DNS_QUEUE),
+            { r -> Thread(r, "TorcavStabilizer-dns").apply { isDaemon = true } },
+            ThreadPoolExecutor.DiscardPolicy(),
+        ).apply { allowCoreThreadTimeOut(true) }
+
         alertEngine = StabilizerAlertEngine(applicationContext) { protect(it) }
             .also { it.start() }
 
-        workerThread = Thread({ runDnsInterceptor(tun) }, "TorcavStabilizer-tun").apply {
+        workerThread = Thread({ runInterceptor(tun) }, "TorcavStabilizer-tun").apply {
             start()
         }
         statsThread = Thread({ runStatsLoop() }, "TorcavStabilizer-stats").apply {
@@ -279,223 +212,71 @@ class PingStabilizerVpnService : VpnService() {
     }
 
     /**
-     * Reads packets off the TUN interface and rewrites UDP/53 (DNS) to the
-     * currently active upstream resolver. Non-DNS packets are written out
-     * via a protected DatagramSocket so they don't loop back through us.
-     *
-     * This is intentionally minimal — full IP-stack proxying with QoS
-     * queues is Phase 1.5. For now, the kernel does the routing for
-     * everything except DNS, and we get the most impactful win (fast DNS)
-     * without the complexity.
+     * Reads packets off the TUN. DNS queries are forwarded concurrently to
+     * the active resolver (one slow answer never stalls the others). Any
+     * other traffic to the intercepted resolver IPs cannot be forwarded, so
+     * it is refused explicitly — a TCP reset or ICMP port-unreachable — which
+     * makes DoT/DoH clients fall back to plain DNS at once instead of
+     * hanging until their own timeout.
      */
-    private fun runDnsInterceptor(tun: ParcelFileDescriptor) {
+    private fun runInterceptor(tun: ParcelFileDescriptor) {
         val input = FileInputStream(tun.fileDescriptor)
         val output = FileOutputStream(tun.fileDescriptor)
-        val buffer = ByteBuffer.allocate(32767)
+        val buffer = ByteArray(32767)
 
-        val dnsSocket = DatagramSocket().also {
-            protect(it)
-            try {
-                // Set Expedited Forwarding (DSCP 46: 0x2E shl 2 = 0xB8)
-                it.trafficClass = 0xB8
-            } catch (_: Exception) {}
+        fun writeBack(packet: ByteArray) {
+            synchronized(output) { output.write(packet) }
         }
-        dnsSocket.soTimeout = 1000
-
-        classifier.updateRules(activeRules.get())
 
         try {
             while (running.get()) {
-                buffer.clear()
-                val len = input.read(buffer.array())
+                val len = input.read(buffer)
                 if (len <= 0) continue
 
-                val parsed = classifier.classify(buffer.array(), len)
-
-                when (parsed.packetClass) {
-                    PacketClass.DNS -> {
-                        dispatcher.offerPriority(buffer.array().copyOf(len))
-                        dispatcher.poll()
-                        packetsDeprioritized.incrementAndGet()
-
-                        val payload = extractUdpPayload(buffer.array(), len) ?: continue
-                        val request = DatagramPacket(payload, payload.size, activeDns.get(), 53)
-                        dnsSocket.send(request)
-
-                        val response = ByteArray(2048)
-                        val reply = DatagramPacket(response, response.size)
-                        try {
-                            dnsSocket.receive(reply)
-                        } catch (_: Exception) {
-                            continue
-                        }
-
-                        val rebuilt = wrapUdpResponse(
-                            originalIpHeader = buffer.array(),
-                            originalLen = len,
-                            payload = response.copyOf(reply.length),
-                        ) ?: continue
-
-                        output.write(rebuilt)
+                when (TunPackets.classify(buffer, len)) {
+                    TunPackets.Kind.DNS_QUERY -> {
+                        val query = buffer.copyOf(len)
+                        dnsPool?.execute { forwardDns(query, len, ::writeBack) }
                     }
-                    PacketClass.GAME_PRIORITY -> {
-                        // Phase 1.5: Expedited Forwarding for identified game packets
-                        dispatcher.offerPriority(buffer.array().copyOf(len))
-                        dispatcher.poll()
-                        gamePacketsPrioritized.incrementAndGet()
-                        packetsAccepted.incrementAndGet()
-                    }
-                    PacketClass.BULK -> {
-                        dispatcher.offerBulk(buffer.array().copyOf(len))
-                        dispatcher.poll()
-                        packetsAccepted.incrementAndGet()
-                    }
-                    PacketClass.UNSUPPORTED -> {
-                        // Ignored / dropped
-                    }
+                    TunPackets.Kind.TCP ->
+                        TunPackets.tcpReset(buffer, len)?.let(::writeBack)
+                    TunPackets.Kind.UDP_OTHER ->
+                        writeBack(TunPackets.icmpPortUnreachable(buffer, len))
+                    TunPackets.Kind.OTHER -> Unit
                 }
             }
         } catch (e: Exception) {
             if (running.get()) {
                 Log.e(TAG, "Tun loop died", e)
+                // A dead interceptor means DNS to the routed resolvers is
+                // black-holed. Stopping is safer than pretending to run.
+                tearDown()
             } else {
                 Log.i(TAG, "Tun loop stopped (shutdown)")
             }
+        }
+    }
+
+    private fun forwardDns(query: ByteArray, len: Int, writeBack: (ByteArray) -> Unit) {
+        val payload = TunPackets.udpPayload(query, len) ?: return
+        val socket = DatagramSocket()
+        try {
+            protect(socket)
+            socket.soTimeout = DNS_UPSTREAM_TIMEOUT_MS
+            socket.send(DatagramPacket(payload, payload.size, activeDns.get(), 53))
+            val response = ByteArray(MAX_UDP_PAYLOAD)
+            val reply = DatagramPacket(response, response.size)
+            socket.receive(reply)
+            // Each forward owns its socket, so the reply cannot belong to a
+            // different query — no ID/port mix-ups after a timeout.
+            TunPackets.udpReply(query, response.copyOf(reply.length))?.let {
+                if (running.get()) writeBack(it)
+            }
+        } catch (_: Exception) {
+            // Timeout/unreachable: drop; the client's resolver retries.
         } finally {
-            try { dnsSocket.close() } catch (_: Exception) {}
+            socket.close()
         }
-    }
-
-    /**
-     * Lightweight check: is this an IPv4 UDP packet to port 53?
-     */
-    private fun isUdpDnsPacket(buf: ByteArray, len: Int): Boolean {
-        if (len < 28) return false
-        val version = (buf[0].toInt() ushr 4) and 0x0F
-        if (version != 4) return false
-        val protocol = buf[9].toInt() and 0xFF
-        if (protocol != 17) return false // UDP
-        val ihl = (buf[0].toInt() and 0x0F) * 4
-        if (len < ihl + 8) return false
-        val dstPort = ((buf[ihl + 2].toInt() and 0xFF) shl 8) or
-            (buf[ihl + 3].toInt() and 0xFF)
-        return dstPort == 53
-    }
-
-    private fun extractUdpPayload(buf: ByteArray, len: Int): ByteArray? {
-        val ihl = (buf[0].toInt() and 0x0F) * 4
-        val udpStart = ihl
-        val payloadStart = udpStart + 8
-        if (payloadStart >= len) return null
-        return buf.copyOfRange(payloadStart, len)
-    }
-
-    /**
-     * Builds a synthetic IPv4+UDP packet that echoes the upstream DNS
-     * response back to the original querying app via the TUN.
-     *
-     * Strategy: clone the original 5-tuple but swap source<->dest and
-     * substitute the new payload. Both the IPv4 header checksum and the
-     * UDP checksum (with pseudo-header) are recomputed.
-     */
-    private fun wrapUdpResponse(
-        originalIpHeader: ByteArray,
-        originalLen: Int,
-        payload: ByteArray,
-    ): ByteArray? {
-        val ihl = (originalIpHeader[0].toInt() and 0x0F) * 4
-        if (ihl < 20) return null
-        val udpStart = ihl
-        if (originalLen < udpStart + 8) return null
-
-        val totalLen = ihl + 8 + payload.size
-        if (totalLen > 65535) return null
-
-        val out = ByteArray(totalLen)
-        // ── IPv4 header ──
-        System.arraycopy(originalIpHeader, 0, out, 0, ihl)
-        out[2] = ((totalLen ushr 8) and 0xFF).toByte()
-        out[3] = (totalLen and 0xFF).toByte()
-        // Swap source/dest IPs
-        val srcIp = ByteArray(4) { originalIpHeader[12 + it] }
-        val dstIp = ByteArray(4) { originalIpHeader[16 + it] }
-        for (i in 0..3) {
-            out[12 + i] = dstIp[i]
-            out[16 + i] = srcIp[i]
-        }
-        out[10] = 0; out[11] = 0
-        val ipChecksum = computeChecksum(out, 0, ihl)
-        out[10] = ((ipChecksum ushr 8) and 0xFF).toByte()
-        out[11] = (ipChecksum and 0xFF).toByte()
-
-        // ── UDP header ──
-        val srcPort = ((originalIpHeader[udpStart].toInt() and 0xFF) shl 8) or
-            (originalIpHeader[udpStart + 1].toInt() and 0xFF)
-        val dstPort = ((originalIpHeader[udpStart + 2].toInt() and 0xFF) shl 8) or
-            (originalIpHeader[udpStart + 3].toInt() and 0xFF)
-        val udpLen = 8 + payload.size
-        // Swap ports: response source is :53 (dst of the original), dest is the app's ephemeral src
-        out[udpStart] = ((dstPort ushr 8) and 0xFF).toByte()
-        out[udpStart + 1] = (dstPort and 0xFF).toByte()
-        out[udpStart + 2] = ((srcPort ushr 8) and 0xFF).toByte()
-        out[udpStart + 3] = (srcPort and 0xFF).toByte()
-        out[udpStart + 4] = ((udpLen ushr 8) and 0xFF).toByte()
-        out[udpStart + 5] = (udpLen and 0xFF).toByte()
-        out[udpStart + 6] = 0; out[udpStart + 7] = 0
-        System.arraycopy(payload, 0, out, udpStart + 8, payload.size)
-
-        val udpChecksum = computeUdpChecksum(out, ihl, udpLen, dstIp, srcIp)
-        // RFC 768: when computed checksum is 0, transmit as 0xFFFF.
-        val sent = if (udpChecksum == 0) 0xFFFF else udpChecksum
-        out[udpStart + 6] = ((sent ushr 8) and 0xFF).toByte()
-        out[udpStart + 7] = (sent and 0xFF).toByte()
-
-        return out
-    }
-
-    /** One's-complement 16-bit Internet checksum. */
-    private fun computeChecksum(data: ByteArray, offset: Int, length: Int): Int {
-        var sum = 0L
-        var i = offset
-        val end = offset + length
-        while (i + 1 < end) {
-            sum += ((data[i].toInt() and 0xFF) shl 8) or
-                (data[i + 1].toInt() and 0xFF)
-            i += 2
-        }
-        if (i < end) sum += (data[i].toInt() and 0xFF) shl 8
-        while ((sum ushr 16) != 0L) sum = (sum and 0xFFFF) + (sum ushr 16)
-        return (sum.inv().toInt() and 0xFFFF)
-    }
-
-    private fun computeUdpChecksum(
-        packet: ByteArray,
-        udpOffset: Int,
-        udpLen: Int,
-        outSrcIp: ByteArray,
-        outDstIp: ByteArray,
-    ): Int {
-        var sum = 0L
-        // Pseudo-header: src ip, dst ip, zero, protocol(17), udp length
-        for (i in 0..3 step 2) {
-            sum += ((outSrcIp[i].toInt() and 0xFF) shl 8) or
-                (outSrcIp[i + 1].toInt() and 0xFF)
-            sum += ((outDstIp[i].toInt() and 0xFF) shl 8) or
-                (outDstIp[i + 1].toInt() and 0xFF)
-        }
-        sum += 17L
-        sum += udpLen.toLong()
-        // UDP header + data
-        var i = udpOffset
-        val end = udpOffset + udpLen
-        while (i + 1 < end) {
-            sum += ((packet[i].toInt() and 0xFF) shl 8) or
-                (packet[i + 1].toInt() and 0xFF)
-            i += 2
-        }
-        if (i < end) sum += (packet[i].toInt() and 0xFF) shl 8
-        while ((sum ushr 16) != 0L) sum = (sum and 0xFFFF) + (sum ushr 16)
-        return (sum.inv().toInt() and 0xFFFF)
     }
 
     private fun runStatsLoop() {
@@ -529,10 +310,6 @@ class PingStabilizerVpnService : VpnService() {
                         // Lets the Dart cubit mirror native auto-DNS switches
                         // into its UI state when the app comes back.
                         "activeDnsIp" to activeDns.get().hostAddress,
-                        "accepted" to acceptedDelta(),
-                        "deprioritized" to deprioritizedDelta(),
-                        "gamePackets" to gamePacketsDelta(),
-                        "profile" to activeProfileName.get(),
                     ),
                 )
                 // Push live HUD into the persistent notification so the user
@@ -590,7 +367,6 @@ class PingStabilizerVpnService : VpnService() {
 
     private fun tearDown() {
         if (!running.getAndSet(false)) return
-        dispatcher.clear()
         // Notify Flutter so the Cubit transitions back to idle when the user
         // stops the tunnel from the notification action (or via VpnService.revoke).
         try {
@@ -598,17 +374,23 @@ class PingStabilizerVpnService : VpnService() {
         } catch (_: Exception) {}
         try { alertEngine?.stop() } catch (_: Exception) {}
         alertEngine = null
+        try { dnsPool?.shutdownNow() } catch (_: Exception) {}
+        dnsPool = null
         try { workerThread?.interrupt() } catch (_: Exception) {}
         try { statsThread?.interrupt() } catch (_: Exception) {}
         try { tunInterface?.close() } catch (_: Exception) {}
         tunInterface = null
+        stopForegroundCompat()
+        stopSelf()
+    }
+
+    private fun stopForegroundCompat() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } else {
             @Suppress("DEPRECATION")
             stopForeground(true)
         }
-        stopSelf()
     }
 
     override fun onRevoke() {
@@ -617,7 +399,6 @@ class PingStabilizerVpnService : VpnService() {
     }
 
     override fun onDestroy() {
-        activeService = null
         tearDown()
         super.onDestroy()
     }
@@ -640,14 +421,12 @@ class PingStabilizerVpnService : VpnService() {
         )
     }
 
-    private fun buildNotification(): Notification = buildLiveNotification(-1.0, 0.0)
-
     /**
      * Persistent foreground HUD. While the stabilizer is active this is the
      * single notification users see — they can read the live ping from the
-     * shade and tap action buttons without opening the app.
+     * shade and stop the tunnel without opening the app.
      *
-     * [latencyMs] < 0 means "no sample yet" and we render a placeholder.
+     * [latencyMs] <= 0 means "no sample yet" and we render a placeholder.
      */
     private fun buildLiveNotification(latencyMs: Double, jitterMs: Double): Notification {
         val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
@@ -666,24 +445,18 @@ class PingStabilizerVpnService : VpnService() {
         }
         val stopPending = PendingIntent.getService(this, 1, stopIntent, pendingFlags)
 
-        val cycleIntent = Intent(this, PingStabilizerVpnService::class.java).apply {
-            action = ACTION_CYCLE
-        }
-        val cyclePending = PendingIntent.getService(this, 2, cycleIntent, pendingFlags)
-
         val title: String
         val text: String
-        val profileName = activeProfileName.get()
         if (latencyMs <= 0) {
-            title = "Torcav · $profileName"
+            title = "Torcav"
             text = StabilizerConfig.s("hudMeasuring", "Measuring…")
         } else {
             val dnsLabel = activeDns.get().hostAddress ?: "—"
             // Integer jitter keeps the title stable between seconds so the
             // dedup in [refreshNotification] can actually skip updates.
-            title = "🛡 $profileName · ${latencyMs.toInt()} ms (±${jitterMs.toInt()} ms)"
+            title = "Torcav · ${latencyMs.toInt()} ms (±${jitterMs.toInt()} ms)"
             text = StabilizerConfig
-                .s("hudBody", "DNS {dns} · QoS active")
+                .s("hudBody", "DNS {dns}")
                 .replace("{dns}", dnsLabel)
         }
 
@@ -698,11 +471,6 @@ class PingStabilizerVpnService : VpnService() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setContentIntent(openPending)
-            .addAction(
-                R.drawable.ic_stat_torcav,
-                StabilizerConfig.s("actionCycle", "Cycle"),
-                cyclePending,
-            )
             .addAction(
                 R.drawable.ic_stat_torcav,
                 StabilizerConfig.s("actionStop", "Stop"),

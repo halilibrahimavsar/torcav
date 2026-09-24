@@ -5,7 +5,6 @@ import 'package:injectable/injectable.dart';
 
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/jitter_sample.dart';
-import '../../domain/entities/stabilization_profile.dart';
 
 /// Dart-side bridge to the `torcav/ping_stabilizer` method channel and the
 /// `torcav/ping_stabilizer/stats` event channel implemented by
@@ -46,15 +45,9 @@ class PingStabilizerChannel {
     }
   }
 
-  Future<bool> start(StabilizationProfile profile) async {
+  Future<bool> start() async {
     try {
-      final ok = await _method.invokeMethod<bool>('start', {
-        'id': profile.id,
-        'displayName': profile.displayName,
-        'gameKey': profile.gameKey,
-        'qosRules': profile.qosRules.map((r) => r.toMap()).toList(),
-        'dualInterface': profile.dualInterface,
-      });
+      final ok = await _method.invokeMethod<bool>('start');
       return ok ?? false;
     } on PlatformException {
       return false;
@@ -80,19 +73,6 @@ class PingStabilizerChannel {
       // Ignored: surfaced as repo Failure upstream when needed.
     } on MissingPluginException {
       // No native impl.
-    }
-  }
-
-  /// Re-establishes the active tunnel to break a sticky bad path — same
-  /// operation as the notification "Cycle tunnel" action. No-op when the
-  /// stabilizer isn't running.
-  Future<void> cycle() async {
-    try {
-      await _method.invokeMethod<void>('cycle');
-    } on PlatformException {
-      // Best effort — service may already be torn down.
-    } on MissingPluginException {
-      // No native impl on this platform.
     }
   }
 
@@ -142,21 +122,6 @@ class PingStabilizerChannel {
     }
   }
 
-  /// Dynamically updates active QoS rules in the running native VPN service
-  /// without dropping the tunnel.
-  Future<void> updateQos(StabilizationProfile profile) async {
-    try {
-      await _method.invokeMethod<void>('updateQos', {
-        'displayName': profile.displayName,
-        'qosRules': profile.qosRules.map((r) => r.toMap()).toList(),
-      });
-    } on PlatformException {
-      // Non-fatal.
-    } on MissingPluginException {
-      // No native impl on this platform.
-    }
-  }
-
   Stream<JitterSample> samples() {
     _ensureListening();
     return _samplesCtrl.stream;
@@ -192,10 +157,6 @@ class PingStabilizerChannel {
             jitterMs: (m['jitterMs'] as num?)?.toDouble() ?? 0,
             lossPct: (m['lossPct'] as num?)?.toDouble() ?? 0,
             activeDnsIp: m['activeDnsIp'] as String?,
-            gamePacketsDelta: (m['gamePackets'] as num?)?.toInt() ?? 0,
-            packetsAcceptedDelta: (m['accepted'] as num?)?.toInt() ?? 0,
-            packetsDeprioritizedDelta:
-                (m['deprioritized'] as num?)?.toInt() ?? 0,
           ),
         );
       },

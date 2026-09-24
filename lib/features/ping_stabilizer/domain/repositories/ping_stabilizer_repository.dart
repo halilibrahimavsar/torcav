@@ -3,7 +3,6 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/errors/failures.dart';
 import '../entities/dns_candidate.dart';
 import '../entities/jitter_sample.dart';
-import '../entities/stabilization_profile.dart';
 import '../entities/stabilization_session.dart';
 
 /// Domain-level facade for the on-device VPN tunnel that performs ping
@@ -16,9 +15,7 @@ abstract class PingStabilizerRepository {
   /// (or denies) permission.
   Future<Either<Failure, bool>> requestVpnPermission();
 
-  Future<Either<Failure, StabilizationSession>> start(
-    StabilizationProfile profile,
-  );
+  Future<Either<Failure, StabilizationSession>> start();
 
   Future<Either<Failure, void>> stop();
 
@@ -46,10 +43,4 @@ abstract class PingStabilizerRepository {
     required List<DnsCandidate> candidates,
     required Map<String, String> notificationStrings,
   });
-
-  Future<Either<Failure, List<StabilizationProfile>>> listProfiles();
-
-  Future<Either<Failure, void>> upsertProfile(StabilizationProfile profile);
-
-  Future<Either<Failure, void>> updateProfile(StabilizationProfile profile);
 }

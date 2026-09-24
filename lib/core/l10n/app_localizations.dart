@@ -5217,7 +5217,7 @@ abstract class AppLocalizations {
   /// Label for whatItDoesBullet3
   ///
   /// In en, this message translates to:
-  /// **'Watches latency / jitter every second and warns you when a spike persists, optionally cycling the tunnel to break a sticky bad path.'**
+  /// **'Watches latency / jitter every second and warns you when a spike persists, with what you can do about it.'**
   String get whatItDoesBullet3;
 
   /// Label for whatItDoesBullet4
@@ -5247,7 +5247,7 @@ abstract class AppLocalizations {
   /// Label for whatItDoesNotBullet3
   ///
   /// In en, this message translates to:
-  /// **'Multi-path \"first-wins\" send across Wi-Fi + cellular is on the roadmap (Phase 2) and currently disabled.'**
+  /// **'It does not prioritise or mark other apps\' traffic (no QoS): game and call packets travel exactly as before.'**
   String get whatItDoesNotBullet3;
 
   /// Label for risksAndThingsToKnowTitle
@@ -5271,7 +5271,7 @@ abstract class AppLocalizations {
   /// Label for risksBullet3
   ///
   /// In en, this message translates to:
-  /// **'A persistent live notification (current ping + Stop / Cycle buttons) stays in the shade while the tunnel runs — that is your in-game HUD; do not swipe it away.'**
+  /// **'A persistent live notification (current ping + Stop button) stays in the shade while the tunnel runs — that is your in-game HUD; do not swipe it away.'**
   String get risksBullet3;
 
   /// Label for risksBullet4
@@ -8484,24 +8484,6 @@ abstract class AppLocalizations {
   /// **'tap to test'**
   String get tapToTestLabel;
 
-  /// Label for gameProfileLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Game profile'**
-  String get gameProfileLabel;
-
-  /// Label for profileGeneric
-  ///
-  /// In en, this message translates to:
-  /// **'Generic UDP Game'**
-  String get profileGeneric;
-
-  /// Label for Video Conference & Calls profile
-  ///
-  /// In en, this message translates to:
-  /// **'Video Conference & Calls'**
-  String get profileConference;
-
   /// Label for notificationChannelSecurityCritical
   ///
   /// In en, this message translates to:
@@ -8576,7 +8558,7 @@ abstract class AppLocalizations {
   /// Label for stabilizerJitterSpikeBody
   ///
   /// In en, this message translates to:
-  /// **'Jitter exceeded {threshold} ms for {window} samples. Cycling the tunnel may break a sticky bad path.'**
+  /// **'Jitter exceeded {threshold} ms for {window} samples. The cause is on the network path, not this device: move closer to the router, prefer 5 GHz or cable, and pause large downloads.'**
   String stabilizerJitterSpikeBody(String threshold, int window);
 
   /// Label for stabilizerFasterDnsBody
@@ -8588,7 +8570,7 @@ abstract class AppLocalizations {
   /// Label for stabilizerPacketLossBody
   ///
   /// In en, this message translates to:
-  /// **'Packet loss is {loss}%. Cycling the tunnel or moving to a stronger network may help.'**
+  /// **'Packet loss is {loss}%. Moving to a stronger network (closer to the router, or cellular) usually helps.'**
   String stabilizerPacketLossBody(String loss);
 
   /// Label for connCompareTitle
@@ -8654,7 +8636,7 @@ abstract class AppLocalizations {
   /// Label for stabilizerNativeJitterBody
   ///
   /// In en, this message translates to:
-  /// **'Jitter is {jitter} ms (threshold {threshold} ms). Cycling the tunnel may break a sticky bad path.'**
+  /// **'Jitter is {jitter} ms (threshold {threshold} ms). Move closer to the router or pause large downloads.'**
   String stabilizerNativeJitterBody(String jitter, String threshold);
 
   /// Label for stabilizerDnsSwitchedTitle
@@ -8693,71 +8675,17 @@ abstract class AppLocalizations {
   /// **'Measuring…'**
   String get stabilizerHudMeasuring;
 
-  /// Label for stabilizerHudBody
+  /// Persistent stabilizer notification body
   ///
   /// In en, this message translates to:
-  /// **'DNS {dns} · tap actions to control'**
+  /// **'DNS {dns}'**
   String stabilizerHudBody(String dns);
-
-  /// Label for stabilizerActionCycle
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle'**
-  String get stabilizerActionCycle;
 
   /// Label for stabilizerActionStop
   ///
   /// In en, this message translates to:
   /// **'Stop'**
   String get stabilizerActionStop;
-
-  /// Title for QoS traffic prioritization card
-  ///
-  /// In en, this message translates to:
-  /// **'QoS Traffic Prioritization'**
-  String get stabilizerQosCardTitle;
-
-  /// Label for active profile in QoS card
-  ///
-  /// In en, this message translates to:
-  /// **'Active Profile'**
-  String get stabilizerQosActiveProfile;
-
-  /// Label for game priority packets in QoS card
-  ///
-  /// In en, this message translates to:
-  /// **'Game Packets (DSCP 46)'**
-  String get stabilizerQosGamePackets;
-
-  /// Label for total routed packets in QoS card
-  ///
-  /// In en, this message translates to:
-  /// **'Total Routed Packets'**
-  String get stabilizerQosTotalPackets;
-
-  /// Label for DSCP 46 Expedited Forwarding mode
-  ///
-  /// In en, this message translates to:
-  /// **'Expedited Forwarding (EF)'**
-  String get stabilizerQosModeExpedited;
-
-  /// Status text for active Dual-Queue engine
-  ///
-  /// In en, this message translates to:
-  /// **'Dual-Queue Low-Latency Engine'**
-  String get stabilizerQosEngineActive;
-
-  /// Label for call priority packets in QoS card
-  ///
-  /// In en, this message translates to:
-  /// **'Call Packets (DSCP 46/34)'**
-  String get stabilizerQosCallPackets;
-
-  /// Status text for active conference engine
-  ///
-  /// In en, this message translates to:
-  /// **'VoIP & WebRTC Priority Engine'**
-  String get stabilizerQosEngineConference;
 
   /// Title for Pre-Call Health Check card
   ///
@@ -8848,18 +8776,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UDP Blocked (Firewall Drop)'**
   String get callHealthNatBlocked;
-
-  /// Recommendation text when call health is sub-optimal
-  ///
-  /// In en, this message translates to:
-  /// **'Symmetric NAT or high jitter detected. Activate the Conference profile to prioritize voice and video packets.'**
-  String get callHealthRecommendationSymmetric;
-
-  /// Button to activate conference mode from call health check
-  ///
-  /// In en, this message translates to:
-  /// **'Activate Conference Mode'**
-  String get callHealthActivateConference;
 
   /// Label for batteryOptimizationTitle
   ///
@@ -10150,6 +10066,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Router hardening progress'**
   String get dataCatRouterHardening;
+
+  /// Explainer risk bullet: side effects of intercepting resolver IPs
+  ///
+  /// In en, this message translates to:
+  /// **'While it runs, other apps cannot ping the intercepted resolvers (e.g. 8.8.8.8) and encrypted DNS to them (DoH/DoT) is refused, so browsers fall back to regular DNS.'**
+  String get risksBullet7;
+
+  /// Call health advice when NAT is symmetric
+  ///
+  /// In en, this message translates to:
+  /// **'Your router uses symmetric NAT, which can force calls through relays. Enabling UPnP on the router, or using mobile data for the call, usually helps.'**
+  String get callHealthAdviceSymmetricNat;
+
+  /// Call health advice when rating is below excellent
+  ///
+  /// In en, this message translates to:
+  /// **'Call quality is limited by jitter or loss on your connection. Move closer to the router, prefer 5 GHz or cable, and pause large downloads during the call.'**
+  String get callHealthAdviceJitter;
 }
 
 class _AppLocalizationsDelegate

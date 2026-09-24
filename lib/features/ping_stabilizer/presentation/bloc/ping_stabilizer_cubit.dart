@@ -13,13 +13,11 @@ import '../../data/datasources/ping_stabilizer_settings_store.dart';
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/jitter_sample.dart';
 import '../../domain/entities/live_stats.dart';
-import '../../domain/entities/stabilization_profile.dart';
 import '../../domain/entities/stabilizer_recommendation.dart';
 import '../../domain/repositories/ping_stabilizer_repository.dart';
 import '../../domain/usecases/apply_dns_usecase.dart';
 import '../../domain/usecases/baseline_ping_usecase.dart';
 import '../../domain/usecases/benchmark_dns_usecase.dart';
-import '../../domain/usecases/list_profiles_usecase.dart';
 import '../../domain/usecases/observe_live_stats_usecase.dart';
 import '../../domain/usecases/start_stabilization_usecase.dart';
 import '../../domain/usecases/stop_stabilization_usecase.dart';
@@ -35,7 +33,6 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
   final ObserveLiveStatsUseCase _observe;
   final BenchmarkDnsUseCase _benchmarkDns;
   final ApplyDnsUseCase _applyDns;
-  final ListProfilesUseCase _listProfiles;
   final BaselinePingUseCase _baseline;
   final PingStabilizerRepository _repository;
   final PingStabilizerSettingsStore _settings;
@@ -64,7 +61,6 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     this._observe,
     this._benchmarkDns,
     this._applyDns,
-    this._listProfiles,
     this._baseline,
     this._repository,
     this._settings,
@@ -105,27 +101,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     if (_bootstrapped || isClosed) return;
     _bootstrapped = true;
 
-    final profilesEither = await _listProfiles();
-    if (isClosed) return;
-    final profiles = profilesEither.getOrElse(
-      () => StabilizationProfile.builtIns(),
-    );
-    // Restore the last-selected profile from disk; falls back to first.
-    final savedId = _settings.selectedProfileId;
-    final initialProfile =
-        (savedId == null)
-            ? profiles.first
-            : profiles.firstWhere(
-              (p) => p.id == savedId,
-              orElse: () => profiles.first,
-            );
-    emit(
-      state.copyWith(
-        profiles: profiles,
-        profile: state.profile ?? initialProfile,
-        dnsCandidates: DnsCandidate.defaults,
-      ),
-    );
+    emit(state.copyWith(dnsCandidates: DnsCandidate.defaults));
 
     // Pre-tunnel baseline so the user sees a "before/after" delta on start.
     final baseline = await _baseline();
@@ -150,8 +126,6 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
   }
 
   Future<void> startStabilizer() async {
-    final profile = state.profile;
-    if (profile == null) return;
     emit(state.copyWith(status: StabilizerStatus.starting, clearError: true));
 
     // Android 13+ requires POST_NOTIFICATIONS at runtime; without it the
@@ -172,7 +146,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
       emit(state.copyWith(notificationsBlocked: !status.isGranted));
     }
 
-    final result = await _start(profile);
+    final result = await _start();
     result.fold(
       (failure) => emit(
         state.copyWith(
@@ -247,7 +221,6 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
         'hudChannelDesc': l10n.stabilizerHudChannelDesc,
         'hudMeasuring': l10n.stabilizerHudMeasuring,
         'hudBody': l10n.stabilizerHudBody('{dns}'),
-        'actionCycle': l10n.stabilizerActionCycle,
         'actionStop': l10n.stabilizerActionStop,
       };
     } catch (_) {
@@ -295,14 +268,6 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     await openAppSettings();
   }
 
-  void selectProfile(StabilizationProfile profile) {
-    emit(state.copyWith(profile: profile));
-    unawaited(_settings.setSelectedProfileId(profile.id));
-    if (state.status == StabilizerStatus.active) {
-      unawaited(_repository.updateProfile(profile));
-    }
-  }
-
   Future<void> selectDns(DnsCandidate candidate) async {
     emit(state.copyWith(activeDns: candidate));
     await _applyDns(candidate);
@@ -335,15 +300,11 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
           orElse: () => DnsCandidate(ip: ip, label: ip),
         );
         await selectDns(candidate);
-      case RecommendationType.reconnectTunnel:
-        await stopStabilizer();
-        await startStabilizer();
-      case RecommendationType.suggestDual:
-        // Dual-interface send doesn't exist yet (Phase 2). The honest
-        // action for sustained loss today is a tunnel cycle — matching the
-        // updated recommendation copy.
-        await stopStabilizer();
-        await startStabilizer();
+      case RecommendationType.jitterSpike:
+      case RecommendationType.packetLoss:
+        // Informational: the path causing it is outside this device's
+        // control, so "applying" only acknowledges the card.
+        break;
     }
     dismissRecommendation(rec);
   }
@@ -383,7 +344,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     if (s.jitterBreached(state.jitterThresholdMs, _breachWindow)) {
       recs.add(
         StabilizerRecommendation(
-          type: RecommendationType.reconnectTunnel,
+          type: RecommendationType.jitterSpike,
           severity: RecommendationSeverity.warning,
           message: l10n.stabilizerJitterSpikeBody(
             state.jitterThresholdMs.toStringAsFixed(0),
@@ -414,7 +375,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     if (s.lossPct > 1.0) {
       recs.add(
         StabilizerRecommendation(
-          type: RecommendationType.suggestDual,
+          type: RecommendationType.packetLoss,
           severity: RecommendationSeverity.info,
           message: l10n.stabilizerPacketLossBody(s.lossPct.toStringAsFixed(1)),
         ),

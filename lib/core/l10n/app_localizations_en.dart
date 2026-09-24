@@ -2939,7 +2939,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatItDoesBullet3 =>
-      'Watches latency / jitter every second and warns you when a spike persists, optionally cycling the tunnel to break a sticky bad path.';
+      'Watches latency / jitter every second and warns you when a spike persists, with what you can do about it.';
 
   @override
   String get whatItDoesBullet4 =>
@@ -2958,7 +2958,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatItDoesNotBullet3 =>
-      'Multi-path \"first-wins\" send across Wi-Fi + cellular is on the roadmap (Phase 2) and currently disabled.';
+      'It does not prioritise or mark other apps\' traffic (no QoS): game and call packets travel exactly as before.';
 
   @override
   String get risksAndThingsToKnowTitle => 'Risks & things to know';
@@ -2973,7 +2973,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get risksBullet3 =>
-      'A persistent live notification (current ping + Stop / Cycle buttons) stays in the shade while the tunnel runs — that is your in-game HUD; do not swipe it away.';
+      'A persistent live notification (current ping + Stop button) stays in the shade while the tunnel runs — that is your in-game HUD; do not swipe it away.';
 
   @override
   String get risksBullet4 =>
@@ -4903,15 +4903,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapToTestLabel => 'tap to test';
 
   @override
-  String get gameProfileLabel => 'Game profile';
-
-  @override
-  String get profileGeneric => 'Generic UDP Game';
-
-  @override
-  String get profileConference => 'Video Conference & Calls';
-
-  @override
   String get notificationChannelSecurityCritical => 'Critical Alerts';
 
   @override
@@ -4954,7 +4945,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stabilizerJitterSpikeBody(String threshold, int window) {
-    return 'Jitter exceeded $threshold ms for $window samples. Cycling the tunnel may break a sticky bad path.';
+    return 'Jitter exceeded $threshold ms for $window samples. The cause is on the network path, not this device: move closer to the router, prefer 5 GHz or cable, and pause large downloads.';
   }
 
   @override
@@ -4964,7 +4955,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stabilizerPacketLossBody(String loss) {
-    return 'Packet loss is $loss%. Cycling the tunnel or moving to a stronger network may help.';
+    return 'Packet loss is $loss%. Moving to a stronger network (closer to the router, or cellular) usually helps.';
   }
 
   @override
@@ -5000,7 +4991,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stabilizerNativeJitterBody(String jitter, String threshold) {
-    return 'Jitter is $jitter ms (threshold $threshold ms). Cycling the tunnel may break a sticky bad path.';
+    return 'Jitter is $jitter ms (threshold $threshold ms). Move closer to the router or pause large downloads.';
   }
 
   @override
@@ -5027,38 +5018,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stabilizerHudBody(String dns) {
-    return 'DNS $dns · tap actions to control';
+    return 'DNS $dns';
   }
 
   @override
-  String get stabilizerActionCycle => 'Cycle';
-
-  @override
   String get stabilizerActionStop => 'Stop';
-
-  @override
-  String get stabilizerQosCardTitle => 'QoS Traffic Prioritization';
-
-  @override
-  String get stabilizerQosActiveProfile => 'Active Profile';
-
-  @override
-  String get stabilizerQosGamePackets => 'Game Packets (DSCP 46)';
-
-  @override
-  String get stabilizerQosTotalPackets => 'Total Routed Packets';
-
-  @override
-  String get stabilizerQosModeExpedited => 'Expedited Forwarding (EF)';
-
-  @override
-  String get stabilizerQosEngineActive => 'Dual-Queue Low-Latency Engine';
-
-  @override
-  String get stabilizerQosCallPackets => 'Call Packets (DSCP 46/34)';
-
-  @override
-  String get stabilizerQosEngineConference => 'VoIP & WebRTC Priority Engine';
 
   @override
   String get callHealthTitle => 'Pre-Call Health Check';
@@ -5105,13 +5069,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get callHealthNatBlocked => 'UDP Blocked (Firewall Drop)';
-
-  @override
-  String get callHealthRecommendationSymmetric =>
-      'Symmetric NAT or high jitter detected. Activate the Conference profile to prioritize voice and video packets.';
-
-  @override
-  String get callHealthActivateConference => 'Activate Conference Mode';
 
   @override
   String get batteryOptimizationTitle => 'Allow background operation';
@@ -5937,4 +5894,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataCatRouterHardening => 'Router hardening progress';
+
+  @override
+  String get risksBullet7 =>
+      'While it runs, other apps cannot ping the intercepted resolvers (e.g. 8.8.8.8) and encrypted DNS to them (DoH/DoT) is refused, so browsers fall back to regular DNS.';
+
+  @override
+  String get callHealthAdviceSymmetricNat =>
+      'Your router uses symmetric NAT, which can force calls through relays. Enabling UPnP on the router, or using mobile data for the call, usually helps.';
+
+  @override
+  String get callHealthAdviceJitter =>
+      'Call quality is limited by jitter or loss on your connection. Move closer to the router, prefer 5 GHz or cable, and pause large downloads during the call.';
 }

@@ -2942,7 +2942,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get whatItDoesBullet3 =>
-      'Gecikme ve jitter değerlerini saniye saniye izler; ani bir artış olduğunda sizi uyarır veya kötüleşen yolu düzeltmek için tüneli yenileyebilir.';
+      'Gecikme ve jitter değerlerini saniye saniye izler; bir artış sürerse sizi uyarır ve neler yapabileceğinizi söyler.';
 
   @override
   String get whatItDoesBullet4 =>
@@ -2961,7 +2961,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get whatItDoesNotBullet3 =>
-      'Wi-Fi + Mobil veri üzerinden eşzamanlı gönderim (Phase 2) geliştirme aşamasındadır ve şu an devre dışıdır.';
+      'Diğer uygulamaların trafiğini önceliklendirmez veya işaretlemez (QoS yok): oyun ve görüşme paketleri eskisi gibi iletilir.';
 
   @override
   String get risksAndThingsToKnowTitle => 'Riskler ve Bilinmesi Gerekenler';
@@ -2976,7 +2976,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get risksBullet3 =>
-      'Tünel çalışırken bildirim panelinde kalıcı bir bildirim (güncel ping + Durdur / Yenile butonları) kalır — bu sizin oyun içi panelinizdir; kapatmayın.';
+      'Tünel çalışırken bildirim panelinde kalıcı bir bildirim (güncel ping + Durdur butonu) kalır — bu sizin oyun içi panelinizdir; kapatmayın.';
 
   @override
   String get risksBullet4 =>
@@ -4915,15 +4915,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tapToTestLabel => 'test et';
 
   @override
-  String get gameProfileLabel => 'Oyun profili';
-
-  @override
-  String get profileGeneric => 'Genel UDP Oyun';
-
-  @override
-  String get profileConference => 'Görüntülü Görüşme & Toplantı';
-
-  @override
   String get notificationChannelSecurityCritical => 'Kritik Uyarılar';
 
   @override
@@ -4966,7 +4957,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stabilizerJitterSpikeBody(String threshold, int window) {
-    return 'Jitter $window örnek için $threshold ms\'yi aştı. Tüneli yenilemek sorunlu yolu düzeltebilir.';
+    return 'Jitter $window örnek boyunca $threshold ms\'yi aştı. Sorun bu cihazda değil, ağ yolunda: modeme yaklaşın, 5 GHz ya da kablo tercih edin ve büyük indirmeleri duraklatın.';
   }
 
   @override
@@ -4976,7 +4967,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stabilizerPacketLossBody(String loss) {
-    return 'Paket kaybı %$loss. Tüneli yenilemek veya daha güçlü bir ağa geçmek yardımcı olabilir.';
+    return 'Paket kaybı %$loss. Daha güçlü bir ağa geçmek (modeme yaklaşmak veya mobil veri) genellikle işe yarar.';
   }
 
   @override
@@ -5012,7 +5003,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stabilizerNativeJitterBody(String jitter, String threshold) {
-    return 'Jitter $jitter ms (eşik $threshold ms). Tüneli yenilemek kötü rotayı kırabilir.';
+    return 'Jitter $jitter ms (eşik $threshold ms). Modeme yaklaşın veya büyük indirmeleri duraklatın.';
   }
 
   @override
@@ -5039,38 +5030,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String stabilizerHudBody(String dns) {
-    return 'DNS $dns · kontrol için düğmelere dokunun';
+    return 'DNS $dns';
   }
 
   @override
-  String get stabilizerActionCycle => 'Yenile';
-
-  @override
   String get stabilizerActionStop => 'Durdur';
-
-  @override
-  String get stabilizerQosCardTitle => 'QoS Trafik Önceliklendirme';
-
-  @override
-  String get stabilizerQosActiveProfile => 'Aktif Profil';
-
-  @override
-  String get stabilizerQosGamePackets => 'Oyun Paketleri (DSCP 46)';
-
-  @override
-  String get stabilizerQosTotalPackets => 'Toplam İletilen Paket';
-
-  @override
-  String get stabilizerQosModeExpedited => 'Hızlandırılmış İletim (EF)';
-
-  @override
-  String get stabilizerQosEngineActive => 'Çift Kuyruk Düşük Gecikme Motoru';
-
-  @override
-  String get stabilizerQosCallPackets => 'Görüşme Paketleri (DSCP 46/34)';
-
-  @override
-  String get stabilizerQosEngineConference => 'VoIP & WebRTC Önceliklendirme';
 
   @override
   String get callHealthTitle => 'Görüşme Hazırlık & Kalite Testi';
@@ -5117,13 +5081,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get callHealthNatBlocked => 'UDP Engelli (Güvenlik Duvarı)';
-
-  @override
-  String get callHealthRecommendationSymmetric =>
-      'Simetrik NAT veya gecikme dalgalanması tespit edildi. Ses ve video paketlerini önceliklendirmek için Görüşme profilini aktif edebilirsiniz.';
-
-  @override
-  String get callHealthActivateConference => 'Görüşme Modunu Başlat';
 
   @override
   String get batteryOptimizationTitle => 'Arka planda çalışmaya izin ver';
@@ -5950,4 +5907,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dataCatRouterHardening => 'Modem sıkılaştırma ilerlemesi';
+
+  @override
+  String get risksBullet7 =>
+      'Çalışırken diğer uygulamalar yakalanan çözücülere (ör. 8.8.8.8) ping atamaz ve bunlara giden şifreli DNS (DoH/DoT) reddedilir; tarayıcılar normal DNS\'e geri döner.';
+
+  @override
+  String get callHealthAdviceSymmetricNat =>
+      'Modeminiz simetrik NAT kullanıyor; bu, görüşmeleri aracı sunuculara zorlayabilir. Modemde UPnP\'yi açmak veya görüşme için mobil veriyi kullanmak genellikle işe yarar.';
+
+  @override
+  String get callHealthAdviceJitter =>
+      'Görüşme kalitesini bağlantınızdaki jitter veya kayıp sınırlıyor. Modeme yaklaşın, 5 GHz ya da kablo tercih edin ve görüşme sırasında büyük indirmeleri duraklatın.';
 }

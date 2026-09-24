@@ -11,8 +11,6 @@ import '../bloc/ping_stabilizer_state.dart';
 import '../widgets/call_health_card.dart';
 import '../widgets/dns_picker_section.dart';
 import '../widgets/live_jitter_chart.dart';
-import '../widgets/profile_picker_section.dart';
-import '../widgets/qos_stats_card.dart';
 import '../widgets/recommendation_banner.dart';
 import '../widgets/stabilizer_explainer.dart';
 import '../widgets/stabilizer_toggle_card.dart';
@@ -189,20 +187,11 @@ class _PingStabilizerView extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const QosStatsCard(),
-                const SizedBox(height: 16),
                 const CallHealthCard(),
                 const SizedBox(height: 16),
                 NeonCard(
                   glowColor: scheme.secondary,
-                  child: const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ProfilePickerSection(),
-                      SizedBox(height: 16),
-                      DnsPickerSection(),
-                    ],
-                  ),
+                  child: const DnsPickerSection(),
                 ),
                 const SizedBox(height: 16),
                 NeonCard(

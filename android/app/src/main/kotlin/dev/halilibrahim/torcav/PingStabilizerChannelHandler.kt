@@ -2,7 +2,6 @@ package dev.halilibrahim.torcav
 
 import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.net.VpnService
 import android.os.Handler
 import android.os.Looper
@@ -13,14 +12,13 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.InetSocketAddress
-import dev.halilibrahim.torcav.qos.NativeQosRule
 
 /**
  * MethodChannel + EventChannel handler for the Ping Stabilizer feature.
  *
  * Wires:
  *   - `torcav/ping_stabilizer` (method): prepare, isPrepared, start, stop,
- *     setDns, benchmarkDns
+ *     setDns, updateConfig, benchmarkDns
  *   - `torcav/ping_stabilizer/stats` (event): 1 Hz JitterSample stream
  */
 class PingStabilizerChannelHandler(
@@ -58,31 +56,11 @@ class PingStabilizerChannelHandler(
                 }
             }
             "start" -> {
-                val profileId = call.argument<String>("id") ?: "generic"
-                val profileName = call.argument<String>("displayName") ?: profileId
-                val rawRules = call.argument<List<Map<String, Any?>>>("qosRules") ?: emptyList()
-                val parsedRules = parseQosRules(rawRules)
-                PingStabilizerVpnService.start(context, profileId, profileName, parsedRules)
-                result.success(true)
-            }
-            "updateQos" -> {
-                val profileName = call.argument<String>("displayName") ?: "Generic"
-                val rawRules = call.argument<List<Map<String, Any?>>>("qosRules") ?: emptyList()
-                val parsedRules = parseQosRules(rawRules)
-                PingStabilizerVpnService.updateQos(profileName, parsedRules)
+                PingStabilizerVpnService.start(context)
                 result.success(true)
             }
             "stop" -> {
                 PingStabilizerVpnService.stop(context)
-                result.success(null)
-            }
-            "cycle" -> {
-                // Same tunnel re-establish the notification action triggers,
-                // exposed so the in-app snackbar action can invoke it too.
-                val intent = Intent(context, PingStabilizerVpnService::class.java).apply {
-                    action = PingStabilizerVpnService.ACTION_CYCLE
-                }
-                context.startService(intent)
                 result.success(null)
             }
             "setDns" -> {
@@ -90,7 +68,7 @@ class PingStabilizerChannelHandler(
                 if (ip == null) {
                     result.error("BAD_ARG", "ip required", null)
                 } else {
-                    PingStabilizerVpnService.setActiveDns(ip)
+                    PingStabilizerVpnService.setActiveDns(context, ip)
                     result.success(null)
                 }
             }
@@ -149,6 +127,10 @@ class PingStabilizerChannelHandler(
     /**
      * Synchronous DNS RTT probe — sends a tiny `A example.com` query to the
      * candidate resolver and times the response. Returns -1 on failure.
+     *
+     * Runs in the app process, which the tunnel excludes via
+     * `addDisallowedApplication`, so each candidate is measured directly
+     * even while the stabilizer is up.
      */
     private fun probeDns(ip: String): Double {
         val socket = DatagramSocket()
@@ -175,20 +157,4 @@ class PingStabilizerChannelHandler(
             try { socket.close() } catch (_: Exception) {}
         }
     }
-
-    private fun parseQosRules(rawRules: List<Map<String, Any?>>): List<NativeQosRule> =
-        rawRules.mapNotNull { m ->
-            val proto = m["protocol"] as? String ?: "udp"
-            val start = (m["portStart"] as? Number)?.toInt() ?: return@mapNotNull null
-            val end = (m["portEnd"] as? Number)?.toInt() ?: start
-            val queue = m["queue"] as? String ?: "lowLatency"
-            val dscp = (m["dscp"] as? Number)?.toInt() ?: 46
-            NativeQosRule(
-                protocol = proto,
-                portStart = start,
-                portEnd = end,
-                isLowLatency = queue == "lowLatency",
-                dscp = dscp,
-            )
-        }
 }

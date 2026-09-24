@@ -4,13 +4,12 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/semantic_colors.dart';
 import '../../domain/entities/call_health_result.dart';
 import '../../domain/entities/nat_type.dart';
 import '../bloc/call_health_cubit.dart';
 import '../bloc/call_health_state.dart';
-import '../bloc/ping_stabilizer_cubit.dart';
-import '../bloc/ping_stabilizer_state.dart';
 
 /// Interactive pre-call diagnostics widget evaluating ITU-T G.107 MOS score,
 /// STUN NAT traversal suitability, and real-time media jitter.
@@ -358,7 +357,7 @@ class _SuccessView extends StatelessWidget {
           ],
         ),
         // Recommendation Section if sub-optimal
-        _ConferenceRecommendationBanner(result: result),
+        _CallAdviceBanner(result: result),
       ],
     );
   }
@@ -451,101 +450,54 @@ class _MetricChip extends StatelessWidget {
   }
 }
 
-class _ConferenceRecommendationBanner extends StatelessWidget {
+class _CallAdviceBanner extends StatelessWidget {
   final CallHealthResult result;
 
-  const _ConferenceRecommendationBanner({required this.result});
+  const _CallAdviceBanner({required this.result});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PingStabilizerCubit, PingStabilizerState>(
-      builder: (context, stabilizerState) {
-        final isConfActive =
-            stabilizerState.profile?.isConference == true &&
-            stabilizerState.status == StabilizerStatus.active;
+    final needsHelp =
+        result.rating != CallQualityRating.excellent ||
+        result.natType == NatType.symmetricNat;
+    if (!needsHelp) return const SizedBox.shrink();
 
-        if (isConfActive) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    final advice =
+        result.natType == NatType.symmetricNat
+            ? context.l10n.callHealthAdviceSymmetricNat
+            : context.l10n.callHealthAdviceJitter;
 
-        final needsHelp =
-            result.rating != CallQualityRating.excellent ||
-            result.natType == NatType.symmetricNat;
-
-        if (!needsHelp) return const SizedBox.shrink();
-
-        final scheme = Theme.of(context).colorScheme;
-
-        return Padding(
-          padding: const EdgeInsets.only(top: 12),
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: scheme.secondary.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: scheme.secondary.withValues(alpha: 0.3),
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: scheme.secondary.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: scheme.secondary.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              Icons.tips_and_updates_rounded,
+              size: 16,
+              color: scheme.secondary,
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                advice,
+                style: context.type.bodySmall.copyWith(
+                  color: scheme.onSurface,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.tips_and_updates_rounded,
-                      size: 16,
-                      color: scheme.secondary,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        context.l10n.callHealthRecommendationSymmetric,
-                        style: GoogleFonts.rajdhani(
-                          fontSize: 12,
-                          color: scheme.onSurface,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: FilledButton.tonalIcon(
-                    onPressed: () {
-                      final conf = stabilizerState.profiles.firstWhere(
-                        (p) => p.isConference,
-                        orElse: () => stabilizerState.profiles.first,
-                      );
-                      context.read<PingStabilizerCubit>().selectProfile(conf);
-                      if (stabilizerState.status == StabilizerStatus.idle) {
-                        context.read<PingStabilizerCubit>().startStabilizer();
-                      }
-                    },
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      minimumSize: Size.zero,
-                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                    icon: const Icon(Icons.video_call_rounded, size: 16),
-                    label: Text(
-                      context.l10n.callHealthActivateConference,
-                      style: GoogleFonts.rajdhani(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 }

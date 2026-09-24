@@ -18,14 +18,12 @@ import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_resu
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/nat_type.dart';
-import 'package:torcav/features/ping_stabilizer/domain/entities/stabilization_profile.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/call_health_cubit.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/call_health_state.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_cubit.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_state.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/widgets/call_health_card.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/widgets/live_jitter_chart.dart';
-import 'package:torcav/features/ping_stabilizer/presentation/widgets/qos_stats_card.dart';
 import 'package:torcav/features/security/domain/entities/security_event.dart';
 import 'package:torcav/features/security/presentation/bloc/security_bloc.dart'
     hide SecurityEvent;
@@ -253,10 +251,7 @@ void main() {
       tester,
     ) async {
       // 1. Idle Phase
-      await pumpAppWidget(
-        tester,
-        const SpeedometerArc(maxSpeed: 200.0),
-      );
+      await pumpAppWidget(tester, const SpeedometerArc(maxSpeed: 200.0));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -494,45 +489,6 @@ void main() {
       await pumpAppWidget(tester, LiveJitterChart(stats: LiveStats.empty()));
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('—'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('QosStatsCard displays dual-queue telemetry and DSCP badge', (
-      tester,
-    ) async {
-      final confProfile = StabilizationProfile.builtIns().firstWhere(
-        (p) => p.isConference,
-      );
-
-      when(() => pingStabilizerCubit.state).thenReturn(
-        PingStabilizerState(
-          status: StabilizerStatus.active,
-          profile: confProfile,
-          stats: LiveStats.empty().add(
-            JitterSample(
-              ts: DateTime.now(),
-              latencyMs: 22.0,
-              jitterMs: 1.5,
-              lossPct: 0.0,
-              gamePacketsDelta: 2450,
-              packetsAcceptedDelta: 8900,
-            ),
-          ),
-        ),
-      );
-
-      await pumpAppWidget(
-        tester,
-        BlocProvider<PingStabilizerCubit>.value(
-          value: pingStabilizerCubit,
-          child: const QosStatsCard(),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-
-      expect(find.text('DSCP 46/34 • EF/AF41'), findsOneWidget);
-      expect(find.text('2.5k'), findsOneWidget);
-      expect(find.text('8.9k'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

@@ -79,6 +79,7 @@ class StabilizerExplainer extends StatelessWidget {
                 l10n.risksBullet4,
                 l10n.risksBullet5,
                 l10n.risksBullet6,
+                l10n.risksBullet7,
               ],
             ),
           ],

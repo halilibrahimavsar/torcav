@@ -9,13 +9,11 @@ import 'package:torcav/features/monitoring/domain/usecases/ping_node_usecase.dar
 import 'package:torcav/features/ping_stabilizer/data/datasources/ping_stabilizer_settings_store.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/dns_candidate.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
-import 'package:torcav/features/ping_stabilizer/domain/entities/stabilization_profile.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/stabilization_session.dart';
 import 'package:torcav/features/ping_stabilizer/domain/repositories/ping_stabilizer_repository.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/apply_dns_usecase.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/baseline_ping_usecase.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/benchmark_dns_usecase.dart';
-import 'package:torcav/features/ping_stabilizer/domain/usecases/list_profiles_usecase.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/observe_live_stats_usecase.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/start_stabilization_usecase.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/stop_stabilization_usecase.dart';
@@ -40,19 +38,13 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
       const Right(true);
 
   @override
-  Future<Either<Failure, StabilizationSession>> start(
-    StabilizationProfile profile,
-  ) async {
+  Future<Either<Failure, StabilizationSession>> start() async {
     startCount++;
     if (!startSucceeds) {
       return const Left(ServerFailure('boom'));
     }
     return Right(
-      StabilizationSession(
-        id: 'sess-$startCount',
-        startedAt: DateTime.now(),
-        profile: profile,
-      ),
+      StabilizationSession(id: 'sess-$startCount', startedAt: DateTime.now()),
     );
   }
 
@@ -89,22 +81,6 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
     lastPushedAutoSwitch = autoSwitchDns;
   }
 
-  @override
-  Future<Either<Failure, List<StabilizationProfile>>> listProfiles() async =>
-      Right(StabilizationProfile.builtIns());
-
-  int updateProfileCount = 0;
-  StabilizationProfile? lastUpdatedProfile;
-
-  @override
-  Future<Either<Failure, void>> updateProfile(
-    StabilizationProfile profile,
-  ) async {
-    updateProfileCount++;
-    lastUpdatedProfile = profile;
-    return const Right(null);
-  }
-
   void emitStopped() => _stoppedCtrl.add(null);
 
   Future<void> dispose() async {
@@ -118,8 +94,6 @@ class _FakeTopology extends Mock implements TopologyRepository {}
 class _InMemorySettings extends Fake implements PingStabilizerSettingsStore {
   bool _autoDns = false;
   double _threshold = 30;
-  String? _selectedId;
-  List<StabilizationProfile> _custom = const [];
 
   @override
   bool get autoSwitchDns => _autoDns;
@@ -130,17 +104,6 @@ class _InMemorySettings extends Fake implements PingStabilizerSettingsStore {
   double get jitterThresholdMs => _threshold;
   @override
   Future<void> setJitterThresholdMs(double v) async => _threshold = v;
-
-  @override
-  String? get selectedProfileId => _selectedId;
-  @override
-  Future<void> setSelectedProfileId(String id) async => _selectedId = id;
-
-  @override
-  List<StabilizationProfile> loadCustomProfiles() => _custom;
-  @override
-  Future<void> saveCustomProfiles(List<StabilizationProfile> profiles) async =>
-      _custom = List.of(profiles);
 }
 
 PingStabilizerCubit _build(_FakeRepo repo, {_InMemorySettings? settings}) {
@@ -156,7 +119,6 @@ PingStabilizerCubit _build(_FakeRepo repo, {_InMemorySettings? settings}) {
     ObserveLiveStatsUseCase(repo),
     BenchmarkDnsUseCase(repo),
     ApplyDnsUseCase(repo),
-    ListProfilesUseCase(repo),
     BaselinePingUseCase(PingNodeUseCase(topo)),
     repo,
     s,
@@ -283,51 +245,15 @@ void main() {
       await repo.dispose();
     });
 
-    test('selectProfile persists selection id', () async {
-      final settings = _InMemorySettings();
+    test('bootstrap needs no profile to start the stabilizer', () async {
       final repo = _FakeRepo();
-      final cubit = _build(repo, settings: settings);
+      final cubit = _build(repo);
       await cubit.bootstrap();
-      final cs2 = StabilizationProfile.builtIns().firstWhere(
-        (p) => p.id == 'cs2',
-      );
-      cubit.selectProfile(cs2);
-      await Future<void>.delayed(Duration.zero);
-      expect(settings.selectedProfileId, 'cs2');
+      await cubit.startStabilizer();
+      expect(repo.startCount, 1);
+      expect(cubit.state.status, StabilizerStatus.active);
       await cubit.close();
       await repo.dispose();
     });
-
-    test('bootstrap restores last selected profile from settings', () async {
-      final settings = _InMemorySettings().._selectedId = 'pubg_mobile';
-      final repo = _FakeRepo();
-      final cubit = _build(repo, settings: settings);
-      await cubit.bootstrap();
-      expect(cubit.state.profile?.id, 'pubg_mobile');
-      await cubit.close();
-      await repo.dispose();
-    });
-
-    test(
-      'selectProfile while active dynamically updates native profile',
-      () async {
-        final repo = _FakeRepo();
-        final cubit = _build(repo);
-        await cubit.bootstrap();
-        await cubit.startStabilizer();
-
-        final cs2 = StabilizationProfile.builtIns().firstWhere(
-          (p) => p.id == 'cs2',
-        );
-        cubit.selectProfile(cs2);
-        await Future<void>.delayed(Duration.zero);
-
-        expect(repo.updateProfileCount, 1);
-        expect(repo.lastUpdatedProfile?.id, 'cs2');
-
-        await cubit.close();
-        await repo.dispose();
-      },
-    );
   });
 }

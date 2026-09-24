@@ -46,14 +46,16 @@ class RecommendationBanner extends StatelessWidget {
                                       .dismissRecommendation(r),
                               child: Text(context.l10n.dismissLabel),
                             ),
-                            const SizedBox(width: 8),
-                            FilledButton(
-                              onPressed:
-                                  () => context
-                                      .read<PingStabilizerCubit>()
-                                      .acceptRecommendation(r),
-                              child: Text(context.l10n.applyLabel),
-                            ),
+                            if (r.type.isActionable) ...[
+                              const SizedBox(width: 8),
+                              FilledButton(
+                                onPressed:
+                                    () => context
+                                        .read<PingStabilizerCubit>()
+                                        .acceptRecommendation(r),
+                                child: Text(context.l10n.applyLabel),
+                              ),
+                            ],
                           ],
                         ),
                       ],

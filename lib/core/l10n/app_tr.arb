@@ -3735,7 +3735,7 @@
     "@whatItDoesBullet2": {
         "description": "Label for whatItDoesBullet2"
     },
-    "whatItDoesBullet3": "Gecikme ve jitter değerlerini saniye saniye izler; ani bir artış olduğunda sizi uyarır veya kötüleşen yolu düzeltmek için tüneli yenileyebilir.",
+    "whatItDoesBullet3": "Gecikme ve jitter değerlerini saniye saniye izler; bir artış sürerse sizi uyarır ve neler yapabileceğinizi söyler.",
     "@whatItDoesBullet3": {
         "description": "Label for whatItDoesBullet3"
     },
@@ -3755,7 +3755,7 @@
     "@whatItDoesNotBullet2": {
         "description": "Label for whatItDoesNotBullet2"
     },
-    "whatItDoesNotBullet3": "Wi-Fi + Mobil veri üzerinden eşzamanlı gönderim (Phase 2) geliştirme aşamasındadır ve şu an devre dışıdır.",
+    "whatItDoesNotBullet3": "Diğer uygulamaların trafiğini önceliklendirmez veya işaretlemez (QoS yok): oyun ve görüşme paketleri eskisi gibi iletilir.",
     "@whatItDoesNotBullet3": {
         "description": "Label for whatItDoesNotBullet3"
     },
@@ -3771,7 +3771,7 @@
     "@risksBullet2": {
         "description": "Label for risksBullet2"
     },
-    "risksBullet3": "Tünel çalışırken bildirim panelinde kalıcı bir bildirim (güncel ping + Durdur / Yenile butonları) kalır — bu sizin oyun içi panelinizdir; kapatmayın.",
+    "risksBullet3": "Tünel çalışırken bildirim panelinde kalıcı bir bildirim (güncel ping + Durdur butonu) kalır — bu sizin oyun içi panelinizdir; kapatmayın.",
     "@risksBullet3": {
         "description": "Label for risksBullet3"
     },
@@ -6336,18 +6336,6 @@
     "@tapToTestLabel": {
         "description": "Label for tapToTestLabel"
     },
-    "gameProfileLabel": "Oyun profili",
-    "@gameProfileLabel": {
-        "description": "Label for gameProfileLabel"
-    },
-    "profileGeneric": "Genel UDP Oyun",
-    "@profileGeneric": {
-        "description": "Label for profileGeneric"
-    },
-    "profileConference": "Görüntülü Görüşme & Toplantı",
-    "@profileConference": {
-        "description": "Label for Video Conference & Calls profile"
-    },
     "notificationChannelSecurityCritical": "Kritik Uyarılar",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6406,7 +6394,7 @@
     "@stabilizerPacketLossTitle": {
         "description": "Label for stabilizerPacketLossTitle"
     },
-    "stabilizerJitterSpikeBody": "Jitter {window} örnek için {threshold} ms'yi aştı. Tüneli yenilemek sorunlu yolu düzeltebilir.",
+    "stabilizerJitterSpikeBody": "Jitter {window} örnek boyunca {threshold} ms'yi aştı. Sorun bu cihazda değil, ağ yolunda: modeme yaklaşın, 5 GHz ya da kablo tercih edin ve büyük indirmeleri duraklatın.",
     "@stabilizerJitterSpikeBody": {
         "placeholders": {
             "threshold": {
@@ -6427,7 +6415,7 @@
         },
         "description": "Label for stabilizerFasterDnsBody"
     },
-    "stabilizerPacketLossBody": "Paket kaybı %{loss}. Tüneli yenilemek veya daha güçlü bir ağa geçmek yardımcı olabilir.",
+    "stabilizerPacketLossBody": "Paket kaybı %{loss}. Daha güçlü bir ağa geçmek (modeme yaklaşmak veya mobil veri) genellikle işe yarar.",
     "@stabilizerPacketLossBody": {
         "placeholders": {
             "loss": {
@@ -6476,7 +6464,7 @@
     "@connCompareInUse": {
         "description": "Label for connCompareInUse"
     },
-    "stabilizerNativeJitterBody": "Jitter {jitter} ms (eşik {threshold} ms). Tüneli yenilemek kötü rotayı kırabilir.",
+    "stabilizerNativeJitterBody": "Jitter {jitter} ms (eşik {threshold} ms). Modeme yaklaşın veya büyük indirmeleri duraklatın.",
     "@stabilizerNativeJitterBody": {
         "placeholders": {
             "jitter": {
@@ -6520,7 +6508,7 @@
     "@stabilizerHudMeasuring": {
         "description": "Label for stabilizerHudMeasuring"
     },
-    "stabilizerHudBody": "DNS {dns} · kontrol için düğmelere dokunun",
+    "stabilizerHudBody": "DNS {dns}",
     "@stabilizerHudBody": {
         "placeholders": {
             "dns": {
@@ -6529,45 +6517,9 @@
         },
         "description": "Label for stabilizerHudBody"
     },
-    "stabilizerActionCycle": "Yenile",
-    "@stabilizerActionCycle": {
-        "description": "Label for stabilizerActionCycle"
-    },
     "stabilizerActionStop": "Durdur",
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
-    },
-    "stabilizerQosCardTitle": "QoS Trafik Önceliklendirme",
-    "@stabilizerQosCardTitle": {
-        "description": "Title for QoS traffic prioritization card"
-    },
-    "stabilizerQosActiveProfile": "Aktif Profil",
-    "@stabilizerQosActiveProfile": {
-        "description": "Label for active profile in QoS card"
-    },
-    "stabilizerQosGamePackets": "Oyun Paketleri (DSCP 46)",
-    "@stabilizerQosGamePackets": {
-        "description": "Label for game priority packets in QoS card"
-    },
-    "stabilizerQosTotalPackets": "Toplam İletilen Paket",
-    "@stabilizerQosTotalPackets": {
-        "description": "Label for total routed packets in QoS card"
-    },
-    "stabilizerQosModeExpedited": "Hızlandırılmış İletim (EF)",
-    "@stabilizerQosModeExpedited": {
-        "description": "Label for DSCP 46 Expedited Forwarding mode"
-    },
-    "stabilizerQosEngineActive": "Çift Kuyruk Düşük Gecikme Motoru",
-    "@stabilizerQosEngineActive": {
-        "description": "Status text for active Dual-Queue engine"
-    },
-    "stabilizerQosCallPackets": "Görüşme Paketleri (DSCP 46/34)",
-    "@stabilizerQosCallPackets": {
-        "description": "Label for call priority packets in QoS card"
-    },
-    "stabilizerQosEngineConference": "VoIP & WebRTC Önceliklendirme",
-    "@stabilizerQosEngineConference": {
-        "description": "Status text for active conference engine"
     },
     "callHealthTitle": "Görüşme Hazırlık & Kalite Testi",
     "@callHealthTitle": {
@@ -6628,14 +6580,6 @@
     "callHealthNatBlocked": "UDP Engelli (Güvenlik Duvarı)",
     "@callHealthNatBlocked": {
         "description": "Label for blocked UDP NAT"
-    },
-    "callHealthRecommendationSymmetric": "Simetrik NAT veya gecikme dalgalanması tespit edildi. Ses ve video paketlerini önceliklendirmek için Görüşme profilini aktif edebilirsiniz.",
-    "@callHealthRecommendationSymmetric": {
-        "description": "Recommendation text when call health is sub-optimal"
-    },
-    "callHealthActivateConference": "Görüşme Modunu Başlat",
-    "@callHealthActivateConference": {
-        "description": "Button to activate conference mode from call health check"
     },
     "batteryOptimizationTitle": "Arka planda çalışmaya izin ver",
     "@batteryOptimizationTitle": {
@@ -7452,5 +7396,8 @@
     "dataCatRouterHardening": "Modem sıkılaştırma ilerlemesi",
     "@dataCatRouterHardening": {
         "description": "Local data category name"
-    }
+    },
+    "risksBullet7": "Çalışırken diğer uygulamalar yakalanan çözücülere (ör. 8.8.8.8) ping atamaz ve bunlara giden şifreli DNS (DoH/DoT) reddedilir; tarayıcılar normal DNS'e geri döner.",
+    "callHealthAdviceSymmetricNat": "Modeminiz simetrik NAT kullanıyor; bu, görüşmeleri aracı sunuculara zorlayabilir. Modemde UPnP'yi açmak veya görüşme için mobil veriyi kullanmak genellikle işe yarar.",
+    "callHealthAdviceJitter": "Görüşme kalitesini bağlantınızdaki jitter veya kayıp sınırlıyor. Modeme yaklaşın, 5 GHz ya da kablo tercih edin ve görüşme sırasında büyük indirmeleri duraklatın."
 }

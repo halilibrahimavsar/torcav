@@ -1,6 +1,13 @@
 import 'package:equatable/equatable.dart';
 
-enum RecommendationType { switchDns, suggestDual, reconnectTunnel }
+/// Only [switchDns] is something the stabilizer can act on. Jitter and loss
+/// come from the network path, which a local tunnel cannot change — those
+/// cards explain the cause and what the user can do, nothing more.
+enum RecommendationType { switchDns, jitterSpike, packetLoss }
+
+extension RecommendationTypeX on RecommendationType {
+  bool get isActionable => this == RecommendationType.switchDns;
+}
 
 enum RecommendationSeverity { info, warning, critical }
 

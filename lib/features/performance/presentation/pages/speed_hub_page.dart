@@ -186,10 +186,7 @@ class _ModeToggle extends StatelessWidget {
     final isCompact = MediaQuery.sizeOf(context).height < 800;
 
     return Container(
-      margin: EdgeInsets.symmetric(
-        horizontal: 16,
-        vertical: isCompact ? 2 : 4,
-      ),
+      margin: EdgeInsets.symmetric(horizontal: 16, vertical: isCompact ? 2 : 4),
       height: isCompact ? 36 : 40,
       decoration: BoxDecoration(
         color: scheme.surfaceContainer.withValues(alpha: 0.9),

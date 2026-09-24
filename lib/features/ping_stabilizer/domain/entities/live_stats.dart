@@ -19,9 +19,6 @@ class LiveStats extends Equatable {
   final double ewmaJitterMs;
   final double lossPct;
   final DnsCandidate? activeDns;
-  final int packetsAccepted;
-  final int packetsDeprioritized;
-  final int gamePackets;
 
   LiveStats._({
     required List<JitterSample> samples,
@@ -29,9 +26,6 @@ class LiveStats extends Equatable {
     required this.ewmaJitterMs,
     required this.lossPct,
     required this.activeDns,
-    required this.packetsAccepted,
-    required this.packetsDeprioritized,
-    required this.gamePackets,
   }) : samples = UnmodifiableListView(samples);
 
   factory LiveStats.empty() => LiveStats._(
@@ -40,18 +34,9 @@ class LiveStats extends Equatable {
     ewmaJitterMs: 0,
     lossPct: 0,
     activeDns: null,
-    packetsAccepted: 0,
-    packetsDeprioritized: 0,
-    gamePackets: 0,
   );
 
-  LiveStats add(
-    JitterSample s, {
-    DnsCandidate? activeDns,
-    int? packetsAccepted,
-    int? packetsDeprioritized,
-    int? gamePackets,
-  }) {
+  LiveStats add(JitterSample s, {DnsCandidate? activeDns}) {
     final next = List<JitterSample>.from(samples)..add(s);
     if (next.length > windowSize) {
       next.removeRange(0, next.length - windowSize);
@@ -65,26 +50,18 @@ class LiveStats extends Equatable {
             ? s.jitterMs
             : alpha * s.jitterMs + (1 - alpha) * ewmaJitterMs;
 
-    final acceptedDelta = packetsAccepted ?? s.packetsAcceptedDelta;
-    final deprioritizedDelta =
-        packetsDeprioritized ?? s.packetsDeprioritizedDelta;
-    final gameDelta = gamePackets ?? s.gamePacketsDelta;
-
     return LiveStats._(
       samples: next,
       ewmaLatencyMs: newEwmaLatency,
       ewmaJitterMs: newEwmaJitter,
       lossPct: s.lossPct,
       activeDns: activeDns ?? this.activeDns,
-      packetsAccepted: this.packetsAccepted + acceptedDelta,
-      packetsDeprioritized: this.packetsDeprioritized + deprioritizedDelta,
-      gamePackets: this.gamePackets + gameDelta,
     );
   }
 
   /// Returns true when the rolling jitter has crossed the supplied threshold
   /// for at least [consecutiveSamples] samples — used by the recommendation
-  /// engine to trigger a tunnel reconnect.
+  /// engine to raise a jitter card.
   bool jitterBreached(double thresholdMs, int consecutiveSamples) {
     if (samples.length < consecutiveSamples) return false;
     final tail = samples.sublist(samples.length - consecutiveSamples);
@@ -98,8 +75,5 @@ class LiveStats extends Equatable {
     ewmaJitterMs,
     lossPct,
     activeDns,
-    packetsAccepted,
-    packetsDeprioritized,
-    gamePackets,
   ];
 }

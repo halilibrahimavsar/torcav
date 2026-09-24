@@ -2,7 +2,6 @@ import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/live_stats.dart';
-import '../../domain/entities/stabilization_profile.dart';
 import '../../domain/entities/stabilization_session.dart';
 import '../../domain/entities/stabilizer_recommendation.dart';
 
@@ -17,8 +16,6 @@ enum StabilizerStatus {
 
 class PingStabilizerState extends Equatable {
   final StabilizerStatus status;
-  final StabilizationProfile? profile;
-  final List<StabilizationProfile> profiles;
   final StabilizationSession? session;
   final LiveStats stats;
   final List<DnsCandidate> dnsCandidates;
@@ -32,8 +29,6 @@ class PingStabilizerState extends Equatable {
 
   const PingStabilizerState({
     this.status = StabilizerStatus.idle,
-    this.profile,
-    this.profiles = const [],
     this.session,
     required this.stats,
     this.dnsCandidates = const [],
@@ -51,8 +46,6 @@ class PingStabilizerState extends Equatable {
 
   PingStabilizerState copyWith({
     StabilizerStatus? status,
-    StabilizationProfile? profile,
-    List<StabilizationProfile>? profiles,
     StabilizationSession? session,
     LiveStats? stats,
     List<DnsCandidate>? dnsCandidates,
@@ -68,8 +61,6 @@ class PingStabilizerState extends Equatable {
   }) {
     return PingStabilizerState(
       status: status ?? this.status,
-      profile: profile ?? this.profile,
-      profiles: profiles ?? this.profiles,
       session: clearSession ? null : (session ?? this.session),
       stats: stats ?? this.stats,
       dnsCandidates: dnsCandidates ?? this.dnsCandidates,
@@ -86,8 +77,6 @@ class PingStabilizerState extends Equatable {
   @override
   List<Object?> get props => [
     status,
-    profile,
-    profiles,
     session,
     stats,
     dnsCandidates,

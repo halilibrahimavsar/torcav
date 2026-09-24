@@ -3735,7 +3735,7 @@
     "@whatItDoesBullet2": {
         "description": "Label for whatItDoesBullet2"
     },
-    "whatItDoesBullet3": "Her saniyeyê gecikîn/jitterê dişopîne û dema pêketinek berdewam dike hişyar dike, dikare tunelê ji nû ve ava bike da ku rêyeke xerab a sipartî bişkîne.",
+    "whatItDoesBullet3": "Her saniyeyê derengî/jitterê dişopîne û dema zêdebûnek berdewam bike hişyar dike û dibêje hûn dikarin çi bikin.",
     "@whatItDoesBullet3": {
         "description": "Label for whatItDoesBullet3"
     },
@@ -3755,7 +3755,7 @@
     "@whatItDoesNotBullet2": {
         "description": "Label for whatItDoesNotBullet2"
     },
-    "whatItDoesNotBullet3": "Şandina \"pêşî-here\" ya pir-rê li ser Wi-Fi + mobîl li ser rêçikê ye (Qonaxa 2) û niha neçalak e.",
+    "whatItDoesNotBullet3": "Ew trafîka sepanên din pêşîn nake û nîşan nake (QoS tune): pakêtên lîstik û axaftinê wekî berê diçin.",
     "@whatItDoesNotBullet3": {
         "description": "Label for whatItDoesNotBullet3"
     },
@@ -3771,7 +3771,7 @@
     "@risksBullet2": {
         "description": "Label for risksBullet2"
     },
-    "risksBullet3": "Dema tunel dimeşe agahdariyeke zindî ya berdewam (pinga niha + bişkokên Rawestandin / Zivirandin) di şerîdê de dimîne — ev HUD ya we ya di-lîstikê ye; wê meşînin.",
+    "risksBullet3": "Dema tunel dimeşe agahdariyeke zindî ya berdewam (pinga niha + bişkoka Rawestandinê) di şerîdê de dimîne — ev HUD ya we ya di-lîstikê ye; wê ranekin.",
     "@risksBullet3": {
         "description": "Label for risksBullet3"
     },
@@ -6336,18 +6336,6 @@
     "@tapToTestLabel": {
         "description": "Label for tapToTestLabel"
     },
-    "gameProfileLabel": "Profîla lîstikê",
-    "@gameProfileLabel": {
-        "description": "Label for gameProfileLabel"
-    },
-    "profileGeneric": "Lîstika UDP ya Giştî",
-    "@profileGeneric": {
-        "description": "Label for profileGeneric"
-    },
-    "profileConference": "Civîn & Bangên Vîdyoyî",
-    "@profileConference": {
-        "description": "Label for Video Conference & Calls profile"
-    },
     "notificationChannelSecurityCritical": "Hişyariyên Kirîtîk",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6406,7 +6394,7 @@
     "@stabilizerPacketLossTitle": {
         "description": "Label for stabilizerPacketLossTitle"
     },
-    "stabilizerJitterSpikeBody": "Jitter ji {threshold} ms ji bo {window} nimûneyan derbas kir. Zivirandina tunelê dibe ku rêyeke xerab a sipartî bişkîne.",
+    "stabilizerJitterSpikeBody": "Jitter ji bo {window} nimûneyan ji {threshold} ms derbas bû. Pirsgirêk ne di vê cîhazê de ye, di rêya torê de ye: nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û daxistinên mezin rawestînin.",
     "@stabilizerJitterSpikeBody": {
         "placeholders": {
             "threshold": {
@@ -6427,7 +6415,7 @@
         },
         "description": "Label for stabilizerFasterDnsBody"
     },
-    "stabilizerPacketLossBody": "Windabûna pakêtan %{loss} e. Nûkirina tunelê an derbasbûna toreke bihêztir dikare bibe alîkar.",
+    "stabilizerPacketLossBody": "Windabûna pakêtan %{loss} e. Derbasbûna toreke bihêztir (nêzîkî modemê an daneya mobîl) bi gelemperî dibe alîkar.",
     "@stabilizerPacketLossBody": {
         "placeholders": {
             "loss": {
@@ -6476,7 +6464,7 @@
     "@connCompareInUse": {
         "description": "Label for connCompareInUse"
     },
-    "stabilizerNativeJitterBody": "Jitter {jitter} ms e (sînor {threshold} ms). Nûkirina tunelê dikare rêyeke xirab bişkîne.",
+    "stabilizerNativeJitterBody": "Jitter {jitter} ms e (sînor {threshold} ms). Nêzîkî modemê bibin an daxistinên mezin rawestînin.",
     "@stabilizerNativeJitterBody": {
         "placeholders": {
             "jitter": {
@@ -6520,7 +6508,7 @@
     "@stabilizerHudMeasuring": {
         "description": "Label for stabilizerHudMeasuring"
     },
-    "stabilizerHudBody": "DNS {dns} · ji bo kontrolê bişkokan bikar bîne",
+    "stabilizerHudBody": "DNS {dns}",
     "@stabilizerHudBody": {
         "placeholders": {
             "dns": {
@@ -6529,45 +6517,9 @@
         },
         "description": "Label for stabilizerHudBody"
     },
-    "stabilizerActionCycle": "Nû bike",
-    "@stabilizerActionCycle": {
-        "description": "Label for stabilizerActionCycle"
-    },
     "stabilizerActionStop": "Rawestîne",
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
-    },
-    "stabilizerQosCardTitle": "Pêşengiya Trafîkê ya QoS",
-    "@stabilizerQosCardTitle": {
-        "description": "Title for QoS traffic prioritization card"
-    },
-    "stabilizerQosActiveProfile": "Profîla Çalak",
-    "@stabilizerQosActiveProfile": {
-        "description": "Label for active profile in QoS card"
-    },
-    "stabilizerQosGamePackets": "Pakêtên Lîstikê (DSCP 46)",
-    "@stabilizerQosGamePackets": {
-        "description": "Label for game priority packets in QoS card"
-    },
-    "stabilizerQosCallPackets": "Pakêtên Hevdîtinê (DSCP 46/34)",
-    "@stabilizerQosCallPackets": {
-        "description": "Label for call priority packets in QoS card"
-    },
-    "stabilizerQosTotalPackets": "Tevahiya Pakêtên Şandî",
-    "@stabilizerQosTotalPackets": {
-        "description": "Label for total routed packets in QoS card"
-    },
-    "stabilizerQosModeExpedited": "Veguhastina Lezgîn (EF)",
-    "@stabilizerQosModeExpedited": {
-        "description": "Label for DSCP 46 Expedited Forwarding mode"
-    },
-    "stabilizerQosEngineActive": "Motora Derengmayîna Kêm a Du-Dizî",
-    "@stabilizerQosEngineActive": {
-        "description": "Status text for active Dual-Queue engine"
-    },
-    "stabilizerQosEngineConference": "Pêşengiya VoIP & WebRTC",
-    "@stabilizerQosEngineConference": {
-        "description": "Status text for active conference engine"
     },
     "callHealthTitle": "Testa Tenduristiya Hevdîtinê",
     "@callHealthTitle": {
@@ -6628,14 +6580,6 @@
     "callHealthNatBlocked": "UDP Hat Astengkirin (Dîwarê Ewlehiyê)",
     "@callHealthNatBlocked": {
         "description": "Label for blocked UDP NAT"
-    },
-    "callHealthRecommendationSymmetric": "Symmetric NAT an jî jittera bilind hat dîtin. Ji kerema xwe profîla civînê çalak bike.",
-    "@callHealthRecommendationSymmetric": {
-        "description": "Recommendation text when call health is sub-optimal"
-    },
-    "callHealthActivateConference": "Moda Civînê Çalak Bike",
-    "@callHealthActivateConference": {
-        "description": "Button to activate conference mode from call health check"
     },
     "batteryOptimizationTitle": "Destûra xebata paşxanê bide",
     "@batteryOptimizationTitle": {
@@ -7452,5 +7396,8 @@
     "dataCatRouterHardening": "Pêşketina hişkkirina rûterê",
     "@dataCatRouterHardening": {
         "description": "Local data category name"
-    }
+    },
+    "risksBullet7": "Dema dimeşe, sepanên din nikarin ping bişînin resolverên hatine girtin (mînak 8.8.8.8) û DNS-a şîfrekirî (DoH/DoT) ber bi wan ve tê redkirin; gerok vedigerin DNS-a asayî.",
+    "callHealthAdviceSymmetricNat": "Modema we NAT-a sîmetrîk bikar tîne, ku dikare axaftinan bi ser relayan re derbas bike. Çalakkirina UPnP li ser modemê an bikaranîna daneya mobîl ji bo axaftinê bi gelemperî dibe alîkar.",
+    "callHealthAdviceJitter": "Kalîteya axaftinê ji ber jitter an windabûna li ser girêdana we sînordar e. Nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û di dema axaftinê de daxistinên mezin rawestînin."
 }

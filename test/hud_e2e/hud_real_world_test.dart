@@ -357,9 +357,7 @@ void main() {
         // Stage 1: Idle state (0 Mbps)
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
-            key: ValueKey('speed_idle'),
-          ),
+          const SpeedometerArc(key: ValueKey('speed_idle')),
           surfaceSize: compactViewport,
         );
         await tester.pump();

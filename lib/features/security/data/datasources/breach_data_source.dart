@@ -39,8 +39,7 @@ class BreachDataSource {
           'Pwned Passwords API returned ${response.statusCode}',
         );
       }
-      final body =
-          await response.transform(utf8.decoder).join();
+      final body = await response.transform(utf8.decoder).join();
 
       final exposureCount = matchExposureCount(body, suffix);
 

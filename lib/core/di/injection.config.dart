@@ -178,8 +178,6 @@ import '../../features/ping_stabilizer/domain/usecases/baseline_ping_usecase.dar
     as _i646;
 import '../../features/ping_stabilizer/domain/usecases/benchmark_dns_usecase.dart'
     as _i886;
-import '../../features/ping_stabilizer/domain/usecases/list_profiles_usecase.dart'
-    as _i613;
 import '../../features/ping_stabilizer/domain/usecases/observe_live_stats_usecase.dart'
     as _i761;
 import '../../features/ping_stabilizer/domain/usecases/start_stabilization_usecase.dart'
@@ -324,6 +322,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
     );
+    gh.lazySingleton<_i726.InAppAlertListener>(
+      () => _i726.InAppAlertListener(),
+    );
     gh.lazySingleton<_i429.ImageWatermarkService>(
       () => _i429.ImageWatermarkService(),
     );
@@ -401,6 +402,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i969.ChannelRatingEngine>(
       () => _i969.ChannelRatingEngine(),
     );
+    gh.lazySingleton<_i852.PingStabilizerRepository>(
+      () => _i934.PingStabilizerRepositoryImpl(
+        gh<_i1014.PingStabilizerChannel>(),
+      ),
+    );
     gh.lazySingleton<_i683.OuiLookup>(
       () => _i683.OuiLookup(gh<_i1050.OuiDatabaseService>()),
     );
@@ -440,9 +446,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i822.PositionDataSource>(
       () => _i989.PositionDataSourceImpl(),
-    );
-    gh.lazySingleton<_i726.InAppAlertListener>(
-      () => _i726.InAppAlertListener(gh<_i1014.PingStabilizerChannel>()),
     );
     gh.lazySingleton<_i333.EvilTwinClassifier>(
       () => _i333.EvilTwinClassifier(meshDb: gh<_i641.MeshVendorDatabase>()),
@@ -485,6 +488,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i696.FavoritesStore>(
       () => _i696.FavoritesStore(gh<_i131.HiveStorageService>()),
       dispose: (i) => i.dispose(),
+    );
+    gh.lazySingleton<_i577.ApplyDnsUseCase>(
+      () => _i577.ApplyDnsUseCase(gh<_i852.PingStabilizerRepository>()),
+    );
+    gh.lazySingleton<_i886.BenchmarkDnsUseCase>(
+      () => _i886.BenchmarkDnsUseCase(gh<_i852.PingStabilizerRepository>()),
+    );
+    gh.lazySingleton<_i761.ObserveLiveStatsUseCase>(
+      () => _i761.ObserveLiveStatsUseCase(gh<_i852.PingStabilizerRepository>()),
+    );
+    gh.lazySingleton<_i875.StartStabilizationUseCase>(
+      () =>
+          _i875.StartStabilizationUseCase(gh<_i852.PingStabilizerRepository>()),
+    );
+    gh.lazySingleton<_i932.StopStabilizationUseCase>(
+      () =>
+          _i932.StopStabilizationUseCase(gh<_i852.PingStabilizerRepository>()),
     );
     gh.lazySingleton<_i978.PortScanDataSource>(
       () => _i978.PortScanDataSource(gh<_i6.AppSettingsStore>()),
@@ -562,12 +582,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i6.AppSettingsStore>(),
       ),
     );
-    gh.lazySingleton<_i852.PingStabilizerRepository>(
-      () => _i934.PingStabilizerRepositoryImpl(
-        gh<_i1014.PingStabilizerChannel>(),
-        gh<_i544.PingStabilizerSettingsStore>(),
-      ),
-    );
     gh.lazySingleton<_i510.RunSpeedTestUseCase>(
       () => _i510.RunSpeedTestUseCase(gh<_i389.SpeedTestRepository>()),
     );
@@ -609,26 +623,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i840.CallHealthCubit>(
       () => _i840.CallHealthCubit(gh<_i579.AssessCallHealthUseCase>()),
-    );
-    gh.lazySingleton<_i577.ApplyDnsUseCase>(
-      () => _i577.ApplyDnsUseCase(gh<_i852.PingStabilizerRepository>()),
-    );
-    gh.lazySingleton<_i886.BenchmarkDnsUseCase>(
-      () => _i886.BenchmarkDnsUseCase(gh<_i852.PingStabilizerRepository>()),
-    );
-    gh.lazySingleton<_i613.ListProfilesUseCase>(
-      () => _i613.ListProfilesUseCase(gh<_i852.PingStabilizerRepository>()),
-    );
-    gh.lazySingleton<_i761.ObserveLiveStatsUseCase>(
-      () => _i761.ObserveLiveStatsUseCase(gh<_i852.PingStabilizerRepository>()),
-    );
-    gh.lazySingleton<_i875.StartStabilizationUseCase>(
-      () =>
-          _i875.StartStabilizationUseCase(gh<_i852.PingStabilizerRepository>()),
-    );
-    gh.lazySingleton<_i932.StopStabilizationUseCase>(
-      () =>
-          _i932.StopStabilizationUseCase(gh<_i852.PingStabilizerRepository>()),
     );
     gh.lazySingleton<_i716.GetHeatmapSessionsUsecase>(
       () => _i716.GetHeatmapSessionsUsecase(gh<_i747.HeatmapRepository>()),
@@ -780,6 +774,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i233.BarometerDataSource>(),
       ),
     );
+    gh.lazySingleton<_i548.PingStabilizerCubit>(
+      () => _i548.PingStabilizerCubit(
+        gh<_i875.StartStabilizationUseCase>(),
+        gh<_i932.StopStabilizationUseCase>(),
+        gh<_i761.ObserveLiveStatsUseCase>(),
+        gh<_i886.BenchmarkDnsUseCase>(),
+        gh<_i577.ApplyDnsUseCase>(),
+        gh<_i646.BaselinePingUseCase>(),
+        gh<_i852.PingStabilizerRepository>(),
+        gh<_i544.PingStabilizerSettingsStore>(),
+      ),
+    );
     gh.lazySingleton<_i533.DataRetentionService>(
       () => _i533.DataRetentionService(
         gh<_i690.AppDatabase>(),
@@ -827,19 +833,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i869.HeatmapManager>(),
         gh<_i1072.SignalTracker>(),
         gh<_i904.SurveyGuidanceService>(),
-      ),
-    );
-    gh.lazySingleton<_i548.PingStabilizerCubit>(
-      () => _i548.PingStabilizerCubit(
-        gh<_i875.StartStabilizationUseCase>(),
-        gh<_i932.StopStabilizationUseCase>(),
-        gh<_i761.ObserveLiveStatsUseCase>(),
-        gh<_i886.BenchmarkDnsUseCase>(),
-        gh<_i577.ApplyDnsUseCase>(),
-        gh<_i613.ListProfilesUseCase>(),
-        gh<_i646.BaselinePingUseCase>(),
-        gh<_i852.PingStabilizerRepository>(),
-        gh<_i544.PingStabilizerSettingsStore>(),
       ),
     );
     gh.factory<_i194.OperationsStatusCubit>(

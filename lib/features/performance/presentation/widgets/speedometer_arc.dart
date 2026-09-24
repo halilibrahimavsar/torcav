@@ -687,4 +687,3 @@ class _SpeedometerNeedlePainter extends CustomPainter {
       oldDelegate.color != color ||
       oldDelegate.isDark != isDark;
 }
-

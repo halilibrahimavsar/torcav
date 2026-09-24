@@ -3735,7 +3735,7 @@
     "@whatItDoesBullet2": {
         "description": "Label for whatItDoesBullet2"
     },
-    "whatItDoesBullet3": "Beobachtet Latenz/Jitter jede Sekunde und warnt bei anhaltenden Spitzen; optional wird der Tunnel neu aufgebaut, um einen hängenden schlechten Pfad zu brechen.",
+    "whatItDoesBullet3": "Beobachtet Latenz/Jitter jede Sekunde und warnt bei anhaltenden Spitzen – mit Hinweisen, was Sie tun können.",
     "@whatItDoesBullet3": {
         "description": "Label for whatItDoesBullet3"
     },
@@ -3755,7 +3755,7 @@
     "@whatItDoesNotBullet2": {
         "description": "Label for whatItDoesNotBullet2"
     },
-    "whatItDoesNotBullet3": "Multi-Path-\"First-wins\"-Versand über Wi-Fi + Mobilfunk steht auf der Roadmap (Phase 2) und ist derzeit deaktiviert.",
+    "whatItDoesNotBullet3": "Er priorisiert oder markiert den Verkehr anderer Apps nicht (kein QoS): Spiel- und Anrufpakete laufen genau wie vorher.",
     "@whatItDoesNotBullet3": {
         "description": "Label for whatItDoesNotBullet3"
     },
@@ -3771,7 +3771,7 @@
     "@risksBullet2": {
         "description": "Label for risksBullet2"
     },
-    "risksBullet3": "Eine dauerhafte Live-Benachrichtigung (aktueller Ping + Stop-/Cycle-Buttons) bleibt in der Leiste, solange der Tunnel läuft — das ist Ihr In-Game-HUD; nicht wegwischen.",
+    "risksBullet3": "Eine dauerhafte Live-Benachrichtigung (aktueller Ping + Stopp-Button) bleibt in der Leiste, solange der Tunnel läuft — das ist Ihr In-Game-HUD; nicht wegwischen.",
     "@risksBullet3": {
         "description": "Label for risksBullet3"
     },
@@ -6336,18 +6336,6 @@
     "@tapToTestLabel": {
         "description": "Label for tapToTestLabel"
     },
-    "gameProfileLabel": "Spielprofil",
-    "@gameProfileLabel": {
-        "description": "Label for gameProfileLabel"
-    },
-    "profileGeneric": "Allgemeines UDP-Spiel",
-    "@profileGeneric": {
-        "description": "Label for profileGeneric"
-    },
-    "profileConference": "Videokonferenzen & Anrufe",
-    "@profileConference": {
-        "description": "Label for Video Conference & Calls profile"
-    },
     "notificationChannelSecurityCritical": "Kritische Warnungen",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
@@ -6406,7 +6394,7 @@
     "@stabilizerPacketLossTitle": {
         "description": "Label for stabilizerPacketLossTitle"
     },
-    "stabilizerJitterSpikeBody": "Jitter überschritt {threshold} ms für {window} Messwerte. Ein Tunnel-Neuaufbau kann einen hängenden schlechten Pfad beheben.",
+    "stabilizerJitterSpikeBody": "Jitter überschritt {threshold} ms für {window} Messwerte. Die Ursache liegt auf dem Netzwerkpfad, nicht auf diesem Gerät: näher an den Router gehen, 5 GHz oder Kabel bevorzugen und große Downloads pausieren.",
     "@stabilizerJitterSpikeBody": {
         "placeholders": {
             "threshold": {
@@ -6427,7 +6415,7 @@
         },
         "description": "Label for stabilizerFasterDnsBody"
     },
-    "stabilizerPacketLossBody": "Paketverlust liegt bei {loss}%. Ein Tunnel-Neustart oder ein stärkeres Netzwerk kann helfen.",
+    "stabilizerPacketLossBody": "Paketverlust liegt bei {loss}%. Ein stärkeres Netzwerk (näher am Router oder Mobilfunk) hilft meist.",
     "@stabilizerPacketLossBody": {
         "placeholders": {
             "loss": {
@@ -6476,7 +6464,7 @@
     "@connCompareInUse": {
         "description": "Label for connCompareInUse"
     },
-    "stabilizerNativeJitterBody": "Jitter liegt bei {jitter} ms (Schwelle {threshold} ms). Ein Tunnel-Neustart kann einen schlechten Pfad aufbrechen.",
+    "stabilizerNativeJitterBody": "Jitter liegt bei {jitter} ms (Schwelle {threshold} ms). Näher an den Router gehen oder große Downloads pausieren.",
     "@stabilizerNativeJitterBody": {
         "placeholders": {
             "jitter": {
@@ -6520,7 +6508,7 @@
     "@stabilizerHudMeasuring": {
         "description": "Label for stabilizerHudMeasuring"
     },
-    "stabilizerHudBody": "DNS {dns} · Aktionen zum Steuern antippen",
+    "stabilizerHudBody": "DNS {dns}",
     "@stabilizerHudBody": {
         "placeholders": {
             "dns": {
@@ -6529,45 +6517,9 @@
         },
         "description": "Label for stabilizerHudBody"
     },
-    "stabilizerActionCycle": "Neu aufbauen",
-    "@stabilizerActionCycle": {
-        "description": "Label for stabilizerActionCycle"
-    },
     "stabilizerActionStop": "Stopp",
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
-    },
-    "stabilizerQosCardTitle": "QoS-Verkehrspriorisierung",
-    "@stabilizerQosCardTitle": {
-        "description": "Title for QoS traffic prioritization card"
-    },
-    "stabilizerQosActiveProfile": "Aktives Profil",
-    "@stabilizerQosActiveProfile": {
-        "description": "Label for active profile in QoS card"
-    },
-    "stabilizerQosGamePackets": "Spielpakete (DSCP 46)",
-    "@stabilizerQosGamePackets": {
-        "description": "Label for game priority packets in QoS card"
-    },
-    "stabilizerQosCallPackets": "Anrufpakete (DSCP 46/34)",
-    "@stabilizerQosCallPackets": {
-        "description": "Label for call priority packets in QoS card"
-    },
-    "stabilizerQosTotalPackets": "Gesamt weitergeleitete Pakete",
-    "@stabilizerQosTotalPackets": {
-        "description": "Label for total routed packets in QoS card"
-    },
-    "stabilizerQosModeExpedited": "Beschleunigte Weiterleitung (EF)",
-    "@stabilizerQosModeExpedited": {
-        "description": "Label for DSCP 46 Expedited Forwarding mode"
-    },
-    "stabilizerQosEngineActive": "Dual-Queue-Engine mit niedriger Latenz",
-    "@stabilizerQosEngineActive": {
-        "description": "Status text for active Dual-Queue engine"
-    },
-    "stabilizerQosEngineConference": "VoIP- & WebRTC-Priorisierung",
-    "@stabilizerQosEngineConference": {
-        "description": "Status text for active conference engine"
     },
     "callHealthTitle": "Vorab-Anrufprüfung",
     "@callHealthTitle": {
@@ -6628,14 +6580,6 @@
     "callHealthNatBlocked": "UDP blockiert (Firewall)",
     "@callHealthNatBlocked": {
         "description": "Label for blocked UDP NAT"
-    },
-    "callHealthRecommendationSymmetric": "Symmetrisches NAT oder hoher Jitter erkannt. Aktivieren Sie das Konferenzprofil.",
-    "@callHealthRecommendationSymmetric": {
-        "description": "Recommendation text when call health is sub-optimal"
-    },
-    "callHealthActivateConference": "Konferenzmodus aktivieren",
-    "@callHealthActivateConference": {
-        "description": "Button to activate conference mode from call health check"
     },
     "batteryOptimizationTitle": "Hintergrundbetrieb erlauben",
     "@batteryOptimizationTitle": {
@@ -7452,5 +7396,8 @@
     "dataCatRouterHardening": "Fortschritt der Router-Härtung",
     "@dataCatRouterHardening": {
         "description": "Local data category name"
-    }
+    },
+    "risksBullet7": "Während er läuft, können andere Apps die abgefangenen Resolver (z. B. 8.8.8.8) nicht anpingen, und verschlüsseltes DNS (DoH/DoT) zu ihnen wird abgelehnt – Browser fallen auf normales DNS zurück.",
+    "callHealthAdviceSymmetricNat": "Ihr Router nutzt symmetrisches NAT, was Anrufe über Relays zwingen kann. UPnP im Router aktivieren oder für den Anruf Mobilfunk nutzen hilft meist.",
+    "callHealthAdviceJitter": "Die Anrufqualität wird durch Jitter oder Verluste Ihrer Verbindung begrenzt. Näher an den Router gehen, 5 GHz oder Kabel bevorzugen und große Downloads während des Anrufs pausieren."
 }

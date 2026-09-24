@@ -30,6 +30,7 @@ object StabilizerConfig {
     private const val KEY_JITTER = "jitterThresholdMs"
     private const val KEY_AUTO_DNS = "autoSwitchDns"
     private const val KEY_CANDIDATES = "candidates"
+    private const val KEY_ACTIVE_DNS = "activeDnsIp"
     private const val STRING_PREFIX = "str_"
 
     @Volatile var jitterThresholdMs: Double = 30.0
@@ -42,6 +43,20 @@ object StabilizerConfig {
         private set
 
     @Volatile private var strings: Map<String, String> = emptyMap()
+
+    /**
+     * Resolver the tunnel should forward to. Persisted separately from the
+     * Dart-pushed config because the native auto-switch changes it too, and
+     * a STICKY restart must not silently fall back to 1.1.1.1.
+     */
+    @Volatile var activeDnsIp: String? = null
+        private set
+
+    fun rememberActiveDns(context: Context, ip: String) {
+        activeDnsIp = ip
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putString(KEY_ACTIVE_DNS, ip).apply()
+    }
 
     private fun defaultCandidates() = listOf(
         "1.1.1.1" to "Cloudflare",
@@ -72,6 +87,7 @@ object StabilizerConfig {
             p.getLong(KEY_JITTER, jitterThresholdMs.toRawBits()),
         )
         autoSwitchDns = p.getBoolean(KEY_AUTO_DNS, autoSwitchDns)
+        activeDnsIp = p.getString(KEY_ACTIVE_DNS, activeDnsIp)
         p.getString(KEY_CANDIDATES, null)?.let { raw ->
             val parsed = raw.split('\n').mapNotNull { line ->
                 val idx = line.indexOf('|')
@@ -199,12 +215,10 @@ class StabilizerAlertEngine(
                     body = StabilizerConfig
                         .s(
                             "jitterBody",
-                            "Jitter is {jitter} ms (threshold {threshold} ms). " +
-                                "Cycling the tunnel may break a sticky bad path.",
+                            "Jitter is {jitter} ms (threshold {threshold} ms).",
                         )
                         .replace("{jitter}", fmt(alert.jitterMs))
                         .replace("{threshold}", fmt(alert.thresholdMs)),
-                    withCycleAction = true,
                 )
 
             is StabilizerAlert.PacketLoss ->
@@ -214,7 +228,6 @@ class StabilizerAlertEngine(
                     body = StabilizerConfig
                         .s("lossBody", "Packet loss is {loss}%.")
                         .replace("{loss}", fmt(alert.lossPct)),
-                    withCycleAction = true,
                 )
         }
     }
@@ -268,7 +281,7 @@ class StabilizerAlertEngine(
             val now = System.currentTimeMillis()
             if (now - lastSwitchAtMs < SWITCH_COOLDOWN_MS) return
             lastSwitchAtMs = now
-            PingStabilizerVpnService.setActiveDns(bestIp)
+            PingStabilizerVpnService.setActiveDns(context, bestIp)
             Log.i(TAG, "Auto-switched DNS to $bestIp (${fmt(bestRtt)} ms vs ${fmt(activeRtt)} ms)")
             notify(
                 id = ID_DNS_SWITCHED,
@@ -277,7 +290,6 @@ class StabilizerAlertEngine(
                     .s("dnsSwitchedBody", "Now using {dns} — it responded {delta} ms faster.")
                     .replace("{dns}", bestLabel)
                     .replace("{delta}", fmt(activeRtt - bestRtt)),
-                withCycleAction = false,
                 lowPriority = true,
             )
         } else {
@@ -292,7 +304,6 @@ class StabilizerAlertEngine(
                 body = StabilizerConfig
                     .s("dnsBody", "A faster DNS ({dns}) is available.")
                     .replace("{dns}", bestLabel),
-                withCycleAction = false,
             )
         }
     }
@@ -346,33 +357,23 @@ class StabilizerAlertEngine(
         id: Int,
         title: String,
         body: String,
-        withCycleAction: Boolean,
         lowPriority: Boolean = false,
     ) {
-        // App visible → in-app snackbar; otherwise system notification. The
-        // cycle action travels as a flag + localized label so the Dart side
-        // can render a matching SnackBarAction.
+        // App visible → in-app snackbar; otherwise system notification.
         InAppAlertBridge.deliver(
             mapOf(
                 "source" to "stabilizer",
                 "severity" to if (lowPriority) "info" else "warning",
                 "title" to title,
                 "body" to body,
-                "action" to if (withCycleAction) "cycleTunnel" else null,
-                "actionLabel" to if (withCycleAction) {
-                    StabilizerConfig.s("actionCycle", "Cycle tunnel")
-                } else {
-                    null
-                },
             ),
-        ) { postNotification(id, title, body, withCycleAction, lowPriority) }
+        ) { postNotification(id, title, body, lowPriority) }
     }
 
     private fun postNotification(
         id: Int,
         title: String,
         body: String,
-        withCycleAction: Boolean,
         lowPriority: Boolean,
     ) {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
@@ -395,17 +396,6 @@ class StabilizerAlertEngine(
             )
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setContentIntent(openPending)
-
-        if (withCycleAction) {
-            val cycleIntent = Intent(context, PingStabilizerVpnService::class.java).apply {
-                action = PingStabilizerVpnService.ACTION_CYCLE
-            }
-            builder.addAction(
-                R.drawable.ic_stat_torcav,
-                StabilizerConfig.s("actionCycle", "Cycle tunnel"),
-                PendingIntent.getService(context, id, cycleIntent, pendingFlags),
-            )
-        }
 
         try {
             NotificationManagerCompat.from(context).notify(id, builder.build())

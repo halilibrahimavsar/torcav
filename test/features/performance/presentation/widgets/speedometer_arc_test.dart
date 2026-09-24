@@ -25,10 +25,7 @@ void main() {
     (tester) async {
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(
-          download: 50,
-          phase: SpeedTestPhase.download,
-        ),
+        const SpeedometerArc(download: 50, phase: SpeedTestPhase.download),
       );
       // TweenAnimationBuilder needs ≥ 800ms to settle on the end value.
       await tester.pump(const Duration(milliseconds: 900));
@@ -81,10 +78,7 @@ void main() {
 
   testWidgets('onTap is invoked when the gauge is tapped', (tester) async {
     var tapped = 0;
-    await pumpAppWidget(
-      tester,
-      SpeedometerArc(onTap: () => tapped++),
-    );
+    await pumpAppWidget(tester, SpeedometerArc(onTap: () => tapped++));
     await tester.pump(const Duration(milliseconds: 50));
 
     await tester.tap(find.byType(SpeedometerArc));
