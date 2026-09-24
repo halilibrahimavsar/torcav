@@ -22,6 +22,7 @@ import 'package:torcav/core/theme/theme_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/core/storage/secure_storage_service.dart';
+import 'package:torcav/core/router/launch_routes.dart';
 import 'package:torcav/core/router/router.dart';
 import 'package:torcav/core/theme/backgrounds/cyber_grid_background.dart';
 
@@ -85,6 +86,7 @@ void main() {
       // olarak gelir — dinleyiciyi ilk frame'den önce bağla ki açılış
       // anındaki bir uyarı kaçmasın.
       getIt<InAppAlertListener>().start();
+      getIt<LaunchRoutes>().start();
 
       runApp(const TorcavApp());
     },

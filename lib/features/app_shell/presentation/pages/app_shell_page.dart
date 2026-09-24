@@ -6,6 +6,7 @@ import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/di/injection.dart';
 import 'package:torcav/core/extensions/notification_context_extensions.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/core/router/launch_routes.dart';
 import 'package:torcav/core/router/routes.dart';
 import 'package:torcav/core/storage/app_database.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
@@ -48,7 +49,24 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
     super.initState();
     // If the database had to be auto-healed on boot, surface a one-time
     // notice to the user. The flag is set by [AppDatabase._open].
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showHealNoticeIfAny());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _showHealNoticeIfAny();
+      if (getIt.isRegistered<LaunchRoutes>()) {
+        getIt<LaunchRoutes>().attach(_openLaunchRoute);
+      }
+    });
+  }
+
+  /// Launcher shortcut targets: shell tabs are switched to, everything else
+  /// is pushed so Back returns to where the user was.
+  void _openLaunchRoute(String route) {
+    if (!mounted) return;
+    final router = GoRouter.of(context);
+    if (route.startsWith(AppRoutes.discovery)) {
+      router.go(route);
+    } else {
+      router.push(route);
+    }
   }
 
   Future<void> _showHealNoticeIfAny() async {
@@ -66,6 +84,7 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
 
   @override
   void dispose() {
+    if (getIt.isRegistered<LaunchRoutes>()) getIt<LaunchRoutes>().detach();
     _pageController.dispose();
     _index.dispose();
     super.dispose();
@@ -170,7 +189,11 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
 // ── Discovery Tab (Wi-Fi + LAN combined) ──────────────────────────────
 
 class DiscoveryTabPage extends StatefulWidget {
-  const DiscoveryTabPage({super.key});
+  const DiscoveryTabPage({super.key, this.showLan = false});
+
+  /// Opens (or switches to) the LAN "who's connected" tab — used by the
+  /// launcher shortcut.
+  final bool showLan;
 
   @override
   State<DiscoveryTabPage> createState() => _DiscoveryTabPageState();
@@ -183,7 +206,20 @@ class _DiscoveryTabPageState extends State<DiscoveryTabPage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(
+      length: 2,
+      vsync: this,
+      initialIndex: widget.showLan ? 1 : 0,
+    );
+  }
+
+  @override
+  void didUpdateWidget(DiscoveryTabPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // The shell keeps this page alive, so a later shortcut arrives as an
+    // update rather than a fresh page. Only the transition counts: any
+    // other rebuild must not yank the user off the tab they chose.
+    if (widget.showLan && !oldWidget.showLan) _tabController.animateTo(1);
   }
 
   @override

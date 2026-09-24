@@ -297,6 +297,7 @@ import '../../features/wifi_scan/presentation/bloc/wifi_scan_bloc.dart'
     as _i968;
 import '../l10n/locale_cubit.dart' as _i171;
 import '../notifications/in_app_alert_listener.dart' as _i726;
+import '../router/launch_routes.dart' as _i598;
 import '../services/data_retention_service.dart' as _i533;
 import '../services/image_watermark_service.dart' as _i429;
 import '../services/notification_service.dart' as _i941;
@@ -327,6 +328,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i726.InAppAlertListener>(
       () => _i726.InAppAlertListener(),
     );
+    gh.lazySingleton<_i598.LaunchRoutes>(() => _i598.LaunchRoutes());
     gh.lazySingleton<_i429.ImageWatermarkService>(
       () => _i429.ImageWatermarkService(),
     );

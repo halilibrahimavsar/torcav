@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_speed_short">Testa lezê</string>
+    <string name="shortcut_speed_long">Leza min test bike</string>
+    <string name="shortcut_diagnose_short">Çima hêdî ye?</string>
+    <string name="shortcut_diagnose_long">Çima înterneta min hêdî ye?</string>
+    <string name="shortcut_devices_short">Kî girêdayî ye?</string>
+    <string name="shortcut_devices_long">Kî bi Wi-Fi ya min ve girêdayî ye?</string>
+    <string name="shortcut_wifi_share_short">Wi-Fi parve bike</string>
+    <string name="shortcut_wifi_share_long">Wi-Fi bi QR parve bike</string>
+</resources>

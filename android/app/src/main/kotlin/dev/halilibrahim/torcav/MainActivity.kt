@@ -3,6 +3,7 @@ package dev.halilibrahim.torcav
 import android.content.Intent
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
 import android.text.TextUtils
 import dev.halilibrahim.torcav.ar.ArScenePlugin
 import io.flutter.embedding.android.FlutterActivity
@@ -16,7 +17,33 @@ class MainActivity : FlutterActivity() {
     private val MONITORING_CHANNEL = "torcav/background_monitor"
     private val SPEED_PROBE_CHANNEL = "torcav/speed_probe"
 
+    private val LAUNCH_CHANNEL = "torcav/launch"
+
     private var pingStabilizerHandler: PingStabilizerChannelHandler? = null
+
+    /**
+     * In-app route from a launcher shortcut, held until Dart is ready to
+     * navigate (splash finished). Dart validates it against an allowlist.
+     */
+    private var pendingRoute: String? = null
+    private var launchChannel: MethodChannel? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // Before super: configureFlutterEngine runs inside it. Skip on
+        // recreation so restoring the task does not replay the shortcut.
+        if (savedInstanceState == null) pendingRoute = routeFrom(intent)
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val route = routeFrom(intent) ?: return
+        // App already running (singleTop): navigate now.
+        launchChannel?.invokeMethod("open", route) ?: run { pendingRoute = route }
+    }
+
+    private fun routeFrom(intent: Intent?): String? =
+        intent?.getStringExtra("route")?.takeIf { it.startsWith("/") }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -37,6 +64,21 @@ class MainActivity : FlutterActivity() {
             flutterEngine.dartExecutor.binaryMessenger,
             InAppAlertBridge.EVENT_CHANNEL,
         ).setStreamHandler(InAppAlertBridge)
+
+        launchChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            LAUNCH_CHANNEL,
+        ).also {
+            it.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "takePendingRoute" -> {
+                        result.success(pendingRoute)
+                        pendingRoute = null
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
 
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -192,6 +234,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: io.flutter.embedding.engine.FlutterEngine) {
+        launchChannel = null
         PingStabilizerStatsSink.reset()
         super.cleanUpFlutterEngine(flutterEngine)
     }

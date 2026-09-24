@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_speed_short">Hız testi</string>
+    <string name="shortcut_speed_long">Hızımı test et</string>
+    <string name="shortcut_diagnose_short">Neden yavaş?</string>
+    <string name="shortcut_diagnose_long">İnternetim neden yavaş?</string>
+    <string name="shortcut_devices_short">Kim bağlı?</string>
+    <string name="shortcut_devices_long">Wi-Fi\'ıma kim bağlı?</string>
+    <string name="shortcut_wifi_share_short">Wi-Fi paylaş</string>
+    <string name="shortcut_wifi_share_long">Wi-Fi\'ı QR ile paylaş</string>
+</resources>

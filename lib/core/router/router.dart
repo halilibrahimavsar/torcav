@@ -89,7 +89,10 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.discovery,
-              builder: (context, state) => const DiscoveryTabPage(),
+              builder:
+                  (context, state) => DiscoveryTabPage(
+                    showLan: state.uri.queryParameters['view'] == 'lan',
+                  ),
             ),
           ],
         ),
@@ -130,7 +133,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,
       path: AppRoutes.speedHub,
-      builder: (context, state) => const SpeedHubPage(),
+      builder:
+          (context, state) => SpeedHubPage(
+            initialDiagnose: state.uri.queryParameters['mode'] == 'diagnose',
+          ),
     ),
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,

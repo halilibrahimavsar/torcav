@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_speed_short">Speed test</string>
+    <string name="shortcut_speed_long">Test my speed</string>
+    <string name="shortcut_diagnose_short">Why slow?</string>
+    <string name="shortcut_diagnose_long">Why is my internet slow?</string>
+    <string name="shortcut_devices_short">Who\'s on?</string>
+    <string name="shortcut_devices_long">Who is on my Wi-Fi?</string>
+    <string name="shortcut_wifi_share_short">Share Wi-Fi</string>
+    <string name="shortcut_wifi_share_long">Share Wi-Fi with a QR code</string>
+</resources>

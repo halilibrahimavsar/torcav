@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press launcher shortcuts. Each carries an in-app route that
+     MainActivity hands to Dart; Dart only follows allowlisted routes
+     (LaunchRoutes.allowed), since the activity is exported. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="speed_test"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_speed"
+        android:shortcutShortLabel="@string/shortcut_speed_short"
+        android:shortcutLongLabel="@string/shortcut_speed_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.halilibrahim.torcav"
+            android:targetClass="dev.halilibrahim.torcav.MainActivity">
+            <extra android:name="route" android:value="/speed-hub" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="diagnose"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_diagnose"
+        android:shortcutShortLabel="@string/shortcut_diagnose_short"
+        android:shortcutLongLabel="@string/shortcut_diagnose_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.halilibrahim.torcav"
+            android:targetClass="dev.halilibrahim.torcav.MainActivity">
+            <extra android:name="route" android:value="/speed-hub?mode=diagnose" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="devices"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_devices"
+        android:shortcutShortLabel="@string/shortcut_devices_short"
+        android:shortcutLongLabel="@string/shortcut_devices_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.halilibrahim.torcav"
+            android:targetClass="dev.halilibrahim.torcav.MainActivity">
+            <extra android:name="route" android:value="/discovery?view=lan" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="wifi_share"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_qr"
+        android:shortcutShortLabel="@string/shortcut_wifi_share_short"
+        android:shortcutLongLabel="@string/shortcut_wifi_share_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="dev.halilibrahim.torcav"
+            android:targetClass="dev.halilibrahim.torcav.MainActivity">
+            <extra android:name="route" android:value="/wifi-share" />
+        </intent>
+    </shortcut>
+</shortcuts>
