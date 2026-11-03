@@ -6011,4 +6011,301 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get wifiSharePrivacyNote =>
       'Das Passwort wird von Torcav weder gespeichert noch irgendwohin gesendet. Beachten Sie: Wer den Code oder sein Bild hat, kann sich mit Ihrem Netzwerk verbinden.';
+
+  @override
+  String get statusLevelGood => 'Gut';
+
+  @override
+  String get statusLevelAttention => 'Achtung';
+
+  @override
+  String get statusLevelProblem => 'Problem';
+
+  @override
+  String get statusLevelUnknown => 'Unbekannt';
+
+  @override
+  String get statusTitleHealthy => 'Alles in Ordnung';
+
+  @override
+  String get statusTitleDisconnected =>
+      'Du bist nicht mit einem WLAN verbunden';
+
+  @override
+  String get statusBodyDisconnected =>
+      'Verbinde dich mit einem WLAN, dann siehst du hier seinen Zustand.';
+
+  @override
+  String get statusTitleWeakSignal => 'Dein WLAN-Signal ist schwach';
+
+  @override
+  String get statusTitleCrowdedChannel =>
+      'Der Kanal deines Routers ist überfüllt';
+
+  @override
+  String get statusTitleBufferbloat => 'Unter Last stockt deine Verbindung';
+
+  @override
+  String get statusTitleIspSlow =>
+      'Du bekommst womöglich nicht das bezahlte Tempo';
+
+  @override
+  String get statusTitleSlowDns => 'Seiten brauchen lange zum Laden';
+
+  @override
+  String get statusCauseHealthy =>
+      'Signal und Verbindung sehen gerade gut aus.';
+
+  @override
+  String get statusCauseWeakSignal =>
+      'Dein Handy ist weit vom Router entfernt oder es sind zu viele Wände dazwischen.';
+
+  @override
+  String get statusCauseCrowdedChannel =>
+      'Netze in der Nähe teilen sich deinen Kanal – das bremst dich.';
+
+  @override
+  String get statusCauseBufferbloat =>
+      'Während etwas lädt, ruckeln Anrufe und Spiele.';
+
+  @override
+  String get statusCauseIspSlow =>
+      'Dein WLAN ist in Ordnung; die Bremse scheint beim Anbieter zu liegen.';
+
+  @override
+  String get statusCauseSlowDns =>
+      'Das Nachschlagen von Webadressen (DNS) dauert zu lange.';
+
+  @override
+  String statusMeasured(String metric) {
+    return 'Gemessen: $metric';
+  }
+
+  @override
+  String get statusFixCta => 'Wie behebe ich das?';
+
+  @override
+  String get statusFixCtaSub => 'Schritt-für-Schritt-Anleitung';
+
+  @override
+  String get statusSpeedTestCta => 'Tempo messen';
+
+  @override
+  String get statusSpeedTestCtaSub => 'Etwa 20 Sekunden';
+
+  @override
+  String statusOtherIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count weitere kleine Probleme',
+      one: '+1 weiteres kleines Problem',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusHideOtherIssues => 'Kleine Probleme ausblenden';
+
+  @override
+  String get statusFixShort => 'Beheben';
+
+  @override
+  String get statusRecheck => 'Erneut prüfen';
+
+  @override
+  String get statusConnectedNetwork => 'Verbundenes Netz';
+
+  @override
+  String get statusRevealSsid => 'Erlauben, um den Netznamen zu sehen';
+
+  @override
+  String statusHealthScore(int score) {
+    return 'Gesundheitswert $score/100';
+  }
+
+  @override
+  String get statusExpertDetails => 'Expertendetails';
+
+  @override
+  String get tileSignal => 'Signal';
+
+  @override
+  String get tileSpeed => 'Tempo';
+
+  @override
+  String get tileSecurity => 'Sicherheit';
+
+  @override
+  String get signalStrong => 'Stark';
+
+  @override
+  String get signalFair => 'Mittel';
+
+  @override
+  String get signalWeak => 'Schwach';
+
+  @override
+  String get signalCaptionStrong => 'Guter Empfang';
+
+  @override
+  String get signalCaptionFair => 'Kann zeitweise langsam sein';
+
+  @override
+  String get signalCaptionWeak => 'Tempo kann sinken';
+
+  @override
+  String get speedGood => 'Gut';
+
+  @override
+  String get speedLow => 'Niedrig';
+
+  @override
+  String get speedVeryLow => 'Sehr niedrig';
+
+  @override
+  String get speedNotMeasured => 'Nicht gemessen';
+
+  @override
+  String speedCaptionVsPlan(int pct) {
+    return '$pct % deines Tarifs';
+  }
+
+  @override
+  String get speedCaptionRunTest => 'Zum Testen tippen';
+
+  @override
+  String get securityCaptionNoAlerts => 'Keine Warnungen';
+
+  @override
+  String securityCaptionAlerts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Warnungen',
+      one: '1 Warnung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get securityCaptionModerate => 'Ausbaufähig';
+
+  @override
+  String get securityCaptionAtRisk => 'Schwacher Schutz';
+
+  @override
+  String get securityCaptionUnknown => 'Noch nicht geprüft';
+
+  @override
+  String get connCompareBasis =>
+      'Verglichen wird die Signalstärke, nicht das Tempo.';
+
+  @override
+  String get fixGuideLabel => 'Lösungshilfe';
+
+  @override
+  String get fixGuideTitleWeakSignal => 'Signal verbessern';
+
+  @override
+  String get fixGuideTitleCrowdedChannel => 'Kanal wechseln';
+
+  @override
+  String get fixGuideTitleBufferbloat => 'Verzögerung unter Last senken';
+
+  @override
+  String get fixGuideTitleIspSlow => 'Beim Anbieter melden';
+
+  @override
+  String get fixGuideTitleSlowDns => 'DNS beschleunigen';
+
+  @override
+  String get fixWhatHappened => 'Was ist los?';
+
+  @override
+  String get fixStepsTitle => 'Schritte · tippe erledigte an';
+
+  @override
+  String fixStepsProgress(int done, int total) {
+    return '$done / $total Schritte';
+  }
+
+  @override
+  String get fixOpenRouterPage => 'Router-Seite öffnen';
+
+  @override
+  String fixRecommendedChannel(int channel) {
+    return 'Empfohlener Kanal: $channel';
+  }
+
+  @override
+  String get fixOpenDnsOptimizer => 'DNS auf diesem Handy ändern';
+
+  @override
+  String get fixOpenPlanReport => 'Anbieter-Bericht öffnen';
+
+  @override
+  String get fixOpenHeatmap => 'Schwache Räume auf der Karte finden';
+
+  @override
+  String get fixOpenHardening => 'Router-Einstellungsassistent';
+
+  @override
+  String get fixOpenExpertTool => 'Experte: Detailwerkzeug öffnen';
+
+  @override
+  String get fixHandsOffNote =>
+      'Torcav greift nie in deinen Router ein; die Änderung machst du. Dein Router-Passwort gelangt nie in die App – die Seite öffnet sich in deinem eigenen Browser.';
+
+  @override
+  String get fixRecheckCta => 'Erledigt – neu messen';
+
+  @override
+  String get fixRecheckRunning => 'Wird neu gemessen…';
+
+  @override
+  String get fixRecheckRunningBody =>
+      'Dieselben Messungen zeigen, ob die Änderung geholfen hat.';
+
+  @override
+  String get fixRecheckFailed =>
+      'Die Messung konnte nicht abgeschlossen werden.';
+
+  @override
+  String get fixResultFixed => 'Behoben';
+
+  @override
+  String get fixResultFixedBody =>
+      'Das Problem taucht in den Messungen nicht mehr auf.';
+
+  @override
+  String get fixResultImproved => 'Etwas besser';
+
+  @override
+  String get fixResultImprovedBody =>
+      'Es ist kleiner, aber nicht weg. Probier auch die übrigen Schritte.';
+
+  @override
+  String get fixResultUnchanged => 'Noch unverändert';
+
+  @override
+  String get fixResultUnchangedBody =>
+      'Die Messwerte sind gleich. Prüfe, ob die Einstellung gespeichert wurde, oder probier den nächsten Schritt.';
+
+  @override
+  String fixNextCause(String cause) {
+    return 'Als Nächstes prüfen: $cause';
+  }
+
+  @override
+  String get fixBefore => 'Vorher';
+
+  @override
+  String get fixAfter => 'Jetzt';
+
+  @override
+  String get fixBackToStatus => 'Zurück zum Status';
+
+  @override
+  String get fixTryAgain => 'Neu messen';
 }

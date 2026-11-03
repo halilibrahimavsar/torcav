@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/errors/failures.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
+import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
 import 'package:torcav/features/performance/presentation/widgets/speedometer_arc.dart';
@@ -49,13 +50,12 @@ void main() {
             return SingleChildScrollView(
               child: Column(
                 children: [
-                  HealthHeroCard(
-                    score: 89,
-                    isConnected: true,
-                    diagnosis: null,
-                    onTapScore: () {},
-                    onAction: (_) {},
-                    onFullDiagnosis: () {},
+                  StatusHeroCard(
+                    summary: const StatusSummaryBuilder().build(
+                      isConnected: true,
+                    ),
+                    onFix: (_) {},
+                    onSpeedTest: () {},
                   ),
                   const SizedBox(height: 12),
                   const SpeedometerArc(
@@ -79,7 +79,7 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 900));
 
-          expect(find.text('89'), findsOneWidget);
+          expect(find.byType(StatusHeroCard), findsOneWidget);
           expect(tester.takeException(), isNull);
 
           // 2. Switch to Light Mode
@@ -92,7 +92,7 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 900));
 
-          expect(find.text('89'), findsOneWidget);
+          expect(find.byType(StatusHeroCard), findsOneWidget);
           expect(tester.takeException(), isNull);
 
           // 3. Switch back to Dark Mode

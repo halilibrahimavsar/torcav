@@ -44,7 +44,17 @@ class DashboardSuccess extends DashboardState {
   final ChannelRating? bestChannel;
   final int? currentChannel;
   final List<ChannelRating> channelRatings;
+
+  /// Weakest assessment among every visible network — neighbours included.
+  /// Kept for the expert view; the Status screen judges [connectedAssessment].
   final SecurityAssessment? worstAssessment;
+
+  /// Assessment of the network the user is actually on, when it was found in
+  /// the scan.
+  final SecurityAssessment? connectedAssessment;
+
+  /// Live RSSI of the connected network (dBm), when the platform reports it.
+  final int? connectedRssi;
   final NetworkContextType? connectedContext;
   final String? connectedBssid;
   final List<int> scoreHistory;
@@ -70,6 +80,8 @@ class DashboardSuccess extends DashboardState {
     this.currentChannel,
     required this.channelRatings,
     this.worstAssessment,
+    this.connectedAssessment,
+    this.connectedRssi,
     this.connectedContext,
     this.connectedBssid,
     required this.scoreHistory,
@@ -97,6 +109,8 @@ class DashboardSuccess extends DashboardState {
     currentChannel,
     channelRatings,
     worstAssessment,
+    connectedAssessment,
+    connectedRssi,
     connectedContext,
     connectedBssid,
     scoreHistory,

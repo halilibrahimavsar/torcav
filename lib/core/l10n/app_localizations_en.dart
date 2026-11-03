@@ -5991,4 +5991,298 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wifiSharePrivacyNote =>
       'The password is never saved or sent anywhere by Torcav. Note that anyone with the code or its image can join your network.';
+
+  @override
+  String get statusLevelGood => 'Good';
+
+  @override
+  String get statusLevelAttention => 'Attention';
+
+  @override
+  String get statusLevelProblem => 'Problem';
+
+  @override
+  String get statusLevelUnknown => 'Unknown';
+
+  @override
+  String get statusTitleHealthy => 'All good';
+
+  @override
+  String get statusTitleDisconnected => 'You\'re not on Wi-Fi';
+
+  @override
+  String get statusBodyDisconnected =>
+      'Connect to a Wi-Fi network and its status shows up here.';
+
+  @override
+  String get statusTitleWeakSignal => 'Your Wi-Fi signal is weak';
+
+  @override
+  String get statusTitleCrowdedChannel => 'Your router\'s channel is crowded';
+
+  @override
+  String get statusTitleBufferbloat => 'Your connection lags when it\'s busy';
+
+  @override
+  String get statusTitleIspSlow =>
+      'You may not be getting the speed you pay for';
+
+  @override
+  String get statusTitleSlowDns => 'Pages are slow to start loading';
+
+  @override
+  String get statusCauseHealthy =>
+      'Your signal and connection look fine right now.';
+
+  @override
+  String get statusCauseWeakSignal =>
+      'Your phone is far from the router, or there are too many walls in between.';
+
+  @override
+  String get statusCauseCrowdedChannel =>
+      'Nearby networks share your channel, and that slows you down.';
+
+  @override
+  String get statusCauseBufferbloat =>
+      'While something downloads, calls and games lag.';
+
+  @override
+  String get statusCauseIspSlow =>
+      'Your Wi-Fi is healthy; the slowdown looks to be on your provider\'s side.';
+
+  @override
+  String get statusCauseSlowDns =>
+      'Looking up web addresses (DNS) takes too long.';
+
+  @override
+  String statusMeasured(String metric) {
+    return 'Measured: $metric';
+  }
+
+  @override
+  String get statusFixCta => 'How do I fix it?';
+
+  @override
+  String get statusFixCtaSub => 'Step-by-step guide';
+
+  @override
+  String get statusSpeedTestCta => 'Run a speed test';
+
+  @override
+  String get statusSpeedTestCtaSub => 'About 20 seconds';
+
+  @override
+  String statusOtherIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count more minor issues',
+      one: '+1 more minor issue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusHideOtherIssues => 'Hide minor issues';
+
+  @override
+  String get statusFixShort => 'Fix';
+
+  @override
+  String get statusRecheck => 'Check again';
+
+  @override
+  String get statusConnectedNetwork => 'Connected network';
+
+  @override
+  String get statusRevealSsid => 'Allow to see the network name';
+
+  @override
+  String statusHealthScore(int score) {
+    return 'Health score $score/100';
+  }
+
+  @override
+  String get statusExpertDetails => 'Expert details';
+
+  @override
+  String get tileSignal => 'Signal';
+
+  @override
+  String get tileSpeed => 'Speed';
+
+  @override
+  String get tileSecurity => 'Security';
+
+  @override
+  String get signalStrong => 'Strong';
+
+  @override
+  String get signalFair => 'Fair';
+
+  @override
+  String get signalWeak => 'Weak';
+
+  @override
+  String get signalCaptionStrong => 'Good reception';
+
+  @override
+  String get signalCaptionFair => 'May slow down at times';
+
+  @override
+  String get signalCaptionWeak => 'Speed may drop';
+
+  @override
+  String get speedGood => 'Good';
+
+  @override
+  String get speedLow => 'Low';
+
+  @override
+  String get speedVeryLow => 'Very low';
+
+  @override
+  String get speedNotMeasured => 'Not measured';
+
+  @override
+  String speedCaptionVsPlan(int pct) {
+    return '$pct% of your plan';
+  }
+
+  @override
+  String get speedCaptionRunTest => 'Tap to test';
+
+  @override
+  String get securityCaptionNoAlerts => 'No alerts';
+
+  @override
+  String securityCaptionAlerts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count alerts',
+      one: '1 alert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get securityCaptionModerate => 'Could be stronger';
+
+  @override
+  String get securityCaptionAtRisk => 'Weak protection';
+
+  @override
+  String get securityCaptionUnknown => 'Not checked yet';
+
+  @override
+  String get connCompareBasis =>
+      'Compared by signal strength, not by a speed test.';
+
+  @override
+  String get fixGuideLabel => 'Fix guide';
+
+  @override
+  String get fixGuideTitleWeakSignal => 'Strengthen the signal';
+
+  @override
+  String get fixGuideTitleCrowdedChannel => 'Change the channel';
+
+  @override
+  String get fixGuideTitleBufferbloat => 'Cut lag under load';
+
+  @override
+  String get fixGuideTitleIspSlow => 'Raise it with your provider';
+
+  @override
+  String get fixGuideTitleSlowDns => 'Speed up DNS';
+
+  @override
+  String get fixWhatHappened => 'What happened?';
+
+  @override
+  String get fixStepsTitle => 'Steps · tap the ones you\'ve done';
+
+  @override
+  String fixStepsProgress(int done, int total) {
+    return '$done / $total steps';
+  }
+
+  @override
+  String get fixOpenRouterPage => 'Open the router page';
+
+  @override
+  String fixRecommendedChannel(int channel) {
+    return 'Recommended channel: $channel';
+  }
+
+  @override
+  String get fixOpenDnsOptimizer => 'Change DNS on this phone';
+
+  @override
+  String get fixOpenPlanReport => 'Open the provider report';
+
+  @override
+  String get fixOpenHeatmap => 'Find weak rooms on a map';
+
+  @override
+  String get fixOpenHardening => 'Router settings wizard';
+
+  @override
+  String get fixOpenExpertTool => 'Expert: open the detailed tool';
+
+  @override
+  String get fixHandsOffNote =>
+      'Torcav never touches your router; you make the change. Your router password never enters the app — the page opens in your own browser.';
+
+  @override
+  String get fixRecheckCta => 'Done — measure again';
+
+  @override
+  String get fixRecheckRunning => 'Measuring again…';
+
+  @override
+  String get fixRecheckRunningBody =>
+      'Running the same checks to see whether the change helped.';
+
+  @override
+  String get fixRecheckFailed => 'The measurement couldn\'t finish.';
+
+  @override
+  String get fixResultFixed => 'Fixed';
+
+  @override
+  String get fixResultFixedBody =>
+      'This issue no longer shows up in the measurements.';
+
+  @override
+  String get fixResultImproved => 'A bit better';
+
+  @override
+  String get fixResultImprovedBody =>
+      'It\'s smaller, but not gone. Try the remaining steps too.';
+
+  @override
+  String get fixResultUnchanged => 'No change yet';
+
+  @override
+  String get fixResultUnchangedBody =>
+      'The measurements haven\'t changed. Make sure the setting was saved, or try the next step.';
+
+  @override
+  String fixNextCause(String cause) {
+    return 'Next thing to look at: $cause';
+  }
+
+  @override
+  String get fixBefore => 'Before';
+
+  @override
+  String get fixAfter => 'Now';
+
+  @override
+  String get fixBackToStatus => 'Back to status';
+
+  @override
+  String get fixTryAgain => 'Measure again';
 }

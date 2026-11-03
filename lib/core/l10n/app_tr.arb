@@ -7424,5 +7424,148 @@
     "wifiShareScanHint": "Misafirin telefonunda kamerayı açıp koda doğru tutun.",
     "wifiShareButton": "Kodu paylaş",
     "wifiShareMessage": "\"{ssid}\" ağına bağlanmak için tarayın",
-    "wifiSharePrivacyNote": "Parola Torcav tarafından hiçbir yere kaydedilmez veya gönderilmez. Kodu ya da görüntüsünü alan herkesin ağınıza bağlanabileceğini unutmayın."
+    "wifiSharePrivacyNote": "Parola Torcav tarafından hiçbir yere kaydedilmez veya gönderilmez. Kodu ya da görüntüsünü alan herkesin ağınıza bağlanabileceğini unutmayın.",
+    "statusLevelGood": "İyi",
+    "statusLevelAttention": "Dikkat",
+    "statusLevelProblem": "Sorun",
+    "statusLevelUnknown": "Bilinmiyor",
+    "statusTitleHealthy": "Her şey yolunda",
+    "statusTitleDisconnected": "Wi-Fi'a bağlı değilsin",
+    "statusBodyDisconnected": "Bir Wi-Fi ağına bağlandığında durumu burada göreceksin.",
+    "statusTitleWeakSignal": "Wi-Fi sinyalin zayıf",
+    "statusTitleCrowdedChannel": "Modeminin kanalı kalabalık",
+    "statusTitleBufferbloat": "Yoğunken bağlantın takılıyor",
+    "statusTitleIspSlow": "Ödediğin hızı alamıyor olabilirsin",
+    "statusTitleSlowDns": "Sayfalar geç açılıyor",
+    "statusCauseHealthy": "Sinyalin ve bağlantın şu an iyi görünüyor.",
+    "statusCauseWeakSignal": "Telefonun modemden uzak ya da arada çok duvar var.",
+    "statusCauseCrowdedChannel": "Çevrendeki ağlar aynı kanalı paylaşıyor; bu hızını düşürür.",
+    "statusCauseBufferbloat": "Bir şey inerken görüntülü aramalar ve oyunlar gecikiyor.",
+    "statusCauseIspSlow": "Wi-Fi'ın sağlıklı; yavaşlık operatör tarafında görünüyor.",
+    "statusCauseSlowDns": "İnternet adreslerini bulmak (DNS) uzun sürüyor.",
+    "statusMeasured": "Ölçülen: {metric}",
+    "@statusMeasured": {
+        "placeholders": {
+            "metric": {
+                "type": "String"
+            }
+        }
+    },
+    "statusFixCta": "Nasıl düzeltirim?",
+    "statusFixCtaSub": "Adım adım rehber",
+    "statusSpeedTestCta": "Hız testi yap",
+    "statusSpeedTestCtaSub": "Yaklaşık 20 saniye",
+    "statusOtherIssues": "{count, plural, =1{+1 küçük sorun daha} other{+{count} küçük sorun daha}}",
+    "@statusOtherIssues": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statusHideOtherIssues": "Küçük sorunları gizle",
+    "statusFixShort": "Düzelt",
+    "statusRecheck": "Tekrar kontrol et",
+    "statusConnectedNetwork": "Bağlı olduğun ağ",
+    "statusRevealSsid": "Ağ adını görmek için izin ver",
+    "statusHealthScore": "Sağlık skoru {score}/100",
+    "@statusHealthScore": {
+        "placeholders": {
+            "score": {
+                "type": "int"
+            }
+        }
+    },
+    "statusExpertDetails": "Uzman ayrıntıları",
+    "tileSignal": "Sinyal",
+    "tileSpeed": "Hız",
+    "tileSecurity": "Güvenlik",
+    "signalStrong": "Güçlü",
+    "signalFair": "Orta",
+    "signalWeak": "Zayıf",
+    "signalCaptionStrong": "İyi çekiyor",
+    "signalCaptionFair": "Ara sıra yavaşlayabilir",
+    "signalCaptionWeak": "Hız düşebilir",
+    "speedGood": "İyi",
+    "speedLow": "Düşük",
+    "speedVeryLow": "Çok düşük",
+    "speedNotMeasured": "Ölçülmedi",
+    "speedCaptionVsPlan": "Pakete göre %{pct}",
+    "@speedCaptionVsPlan": {
+        "placeholders": {
+            "pct": {
+                "type": "int"
+            }
+        }
+    },
+    "speedCaptionRunTest": "Test için dokun",
+    "securityCaptionNoAlerts": "Uyarı yok",
+    "securityCaptionAlerts": "{count, plural, =1{1 uyarı} other{{count} uyarı}}",
+    "@securityCaptionAlerts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "securityCaptionModerate": "Güçlendirilebilir",
+    "securityCaptionAtRisk": "Koruma zayıf",
+    "securityCaptionUnknown": "Henüz bakılmadı",
+    "connCompareBasis": "Karşılaştırma sinyal gücüne göre; hız ölçümü değil.",
+    "fixGuideLabel": "Çözüm rehberi",
+    "fixGuideTitleWeakSignal": "Sinyali güçlendir",
+    "fixGuideTitleCrowdedChannel": "Kanalı değiştir",
+    "fixGuideTitleBufferbloat": "Yoğunluktaki gecikmeyi azalt",
+    "fixGuideTitleIspSlow": "Operatörüne bildir",
+    "fixGuideTitleSlowDns": "DNS'i hızlandır",
+    "fixWhatHappened": "Ne oldu?",
+    "fixStepsTitle": "Adımlar · bitirdiklerine dokun",
+    "fixStepsProgress": "{done} / {total} adım",
+    "@fixStepsProgress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenRouterPage": "Modem sayfasını aç",
+    "fixRecommendedChannel": "Önerilen kanal: {channel}",
+    "@fixRecommendedChannel": {
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenDnsOptimizer": "Bu telefonda DNS'i değiştir",
+    "fixOpenPlanReport": "Operatör raporunu aç",
+    "fixOpenHeatmap": "Zayıf odaları haritada bul",
+    "fixOpenHardening": "Modem ayarları sihirbazı",
+    "fixOpenExpertTool": "Uzman: ayrıntılı aracı aç",
+    "fixHandsOffNote": "Torcav modemine dokunmaz; değişikliği sen yaparsın. Modem şifren uygulamaya girmez, sayfa kendi tarayıcında açılır.",
+    "fixRecheckCta": "Yaptım, tekrar ölç",
+    "fixRecheckRunning": "Tekrar ölçülüyor…",
+    "fixRecheckRunningBody": "Değişikliğin işe yarayıp yaramadığını aynı testlerle kontrol ediyoruz.",
+    "fixRecheckFailed": "Ölçüm tamamlanamadı.",
+    "fixResultFixed": "Düzeldi",
+    "fixResultFixedBody": "Bu sorun artık ölçümlerde görünmüyor.",
+    "fixResultImproved": "Biraz iyileşti",
+    "fixResultImprovedBody": "Sorun azaldı ama tamamen gitmedi. Kalan adımları da dene.",
+    "fixResultUnchanged": "Hâlâ aynı",
+    "fixResultUnchangedBody": "Ölçümler değişmedi. Ayarın kaydedildiğinden emin ol ya da bir sonraki adımı dene.",
+    "fixNextCause": "Sıradaki olası neden: {cause}",
+    "@fixNextCause": {
+        "placeholders": {
+            "cause": {
+                "type": "String"
+            }
+        }
+    },
+    "fixBefore": "Önce",
+    "fixAfter": "Şimdi",
+    "fixBackToStatus": "Durum ekranına dön",
+    "fixTryAgain": "Tekrar ölç"
 }

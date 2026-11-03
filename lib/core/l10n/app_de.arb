@@ -7424,5 +7424,148 @@
     "wifiShareScanHint": "Kamera auf dem Handy des Gastes öffnen und auf den Code richten.",
     "wifiShareButton": "Code teilen",
     "wifiShareMessage": "Scannen, um \"{ssid}\" beizutreten",
-    "wifiSharePrivacyNote": "Das Passwort wird von Torcav weder gespeichert noch irgendwohin gesendet. Beachten Sie: Wer den Code oder sein Bild hat, kann sich mit Ihrem Netzwerk verbinden."
+    "wifiSharePrivacyNote": "Das Passwort wird von Torcav weder gespeichert noch irgendwohin gesendet. Beachten Sie: Wer den Code oder sein Bild hat, kann sich mit Ihrem Netzwerk verbinden.",
+    "statusLevelGood": "Gut",
+    "statusLevelAttention": "Achtung",
+    "statusLevelProblem": "Problem",
+    "statusLevelUnknown": "Unbekannt",
+    "statusTitleHealthy": "Alles in Ordnung",
+    "statusTitleDisconnected": "Du bist nicht mit einem WLAN verbunden",
+    "statusBodyDisconnected": "Verbinde dich mit einem WLAN, dann siehst du hier seinen Zustand.",
+    "statusTitleWeakSignal": "Dein WLAN-Signal ist schwach",
+    "statusTitleCrowdedChannel": "Der Kanal deines Routers ist überfüllt",
+    "statusTitleBufferbloat": "Unter Last stockt deine Verbindung",
+    "statusTitleIspSlow": "Du bekommst womöglich nicht das bezahlte Tempo",
+    "statusTitleSlowDns": "Seiten brauchen lange zum Laden",
+    "statusCauseHealthy": "Signal und Verbindung sehen gerade gut aus.",
+    "statusCauseWeakSignal": "Dein Handy ist weit vom Router entfernt oder es sind zu viele Wände dazwischen.",
+    "statusCauseCrowdedChannel": "Netze in der Nähe teilen sich deinen Kanal – das bremst dich.",
+    "statusCauseBufferbloat": "Während etwas lädt, ruckeln Anrufe und Spiele.",
+    "statusCauseIspSlow": "Dein WLAN ist in Ordnung; die Bremse scheint beim Anbieter zu liegen.",
+    "statusCauseSlowDns": "Das Nachschlagen von Webadressen (DNS) dauert zu lange.",
+    "statusMeasured": "Gemessen: {metric}",
+    "@statusMeasured": {
+        "placeholders": {
+            "metric": {
+                "type": "String"
+            }
+        }
+    },
+    "statusFixCta": "Wie behebe ich das?",
+    "statusFixCtaSub": "Schritt-für-Schritt-Anleitung",
+    "statusSpeedTestCta": "Tempo messen",
+    "statusSpeedTestCtaSub": "Etwa 20 Sekunden",
+    "statusOtherIssues": "{count, plural, =1{+1 weiteres kleines Problem} other{+{count} weitere kleine Probleme}}",
+    "@statusOtherIssues": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statusHideOtherIssues": "Kleine Probleme ausblenden",
+    "statusFixShort": "Beheben",
+    "statusRecheck": "Erneut prüfen",
+    "statusConnectedNetwork": "Verbundenes Netz",
+    "statusRevealSsid": "Erlauben, um den Netznamen zu sehen",
+    "statusHealthScore": "Gesundheitswert {score}/100",
+    "@statusHealthScore": {
+        "placeholders": {
+            "score": {
+                "type": "int"
+            }
+        }
+    },
+    "statusExpertDetails": "Expertendetails",
+    "tileSignal": "Signal",
+    "tileSpeed": "Tempo",
+    "tileSecurity": "Sicherheit",
+    "signalStrong": "Stark",
+    "signalFair": "Mittel",
+    "signalWeak": "Schwach",
+    "signalCaptionStrong": "Guter Empfang",
+    "signalCaptionFair": "Kann zeitweise langsam sein",
+    "signalCaptionWeak": "Tempo kann sinken",
+    "speedGood": "Gut",
+    "speedLow": "Niedrig",
+    "speedVeryLow": "Sehr niedrig",
+    "speedNotMeasured": "Nicht gemessen",
+    "speedCaptionVsPlan": "{pct} % deines Tarifs",
+    "@speedCaptionVsPlan": {
+        "placeholders": {
+            "pct": {
+                "type": "int"
+            }
+        }
+    },
+    "speedCaptionRunTest": "Zum Testen tippen",
+    "securityCaptionNoAlerts": "Keine Warnungen",
+    "securityCaptionAlerts": "{count, plural, =1{1 Warnung} other{{count} Warnungen}}",
+    "@securityCaptionAlerts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "securityCaptionModerate": "Ausbaufähig",
+    "securityCaptionAtRisk": "Schwacher Schutz",
+    "securityCaptionUnknown": "Noch nicht geprüft",
+    "connCompareBasis": "Verglichen wird die Signalstärke, nicht das Tempo.",
+    "fixGuideLabel": "Lösungshilfe",
+    "fixGuideTitleWeakSignal": "Signal verbessern",
+    "fixGuideTitleCrowdedChannel": "Kanal wechseln",
+    "fixGuideTitleBufferbloat": "Verzögerung unter Last senken",
+    "fixGuideTitleIspSlow": "Beim Anbieter melden",
+    "fixGuideTitleSlowDns": "DNS beschleunigen",
+    "fixWhatHappened": "Was ist los?",
+    "fixStepsTitle": "Schritte · tippe erledigte an",
+    "fixStepsProgress": "{done} / {total} Schritte",
+    "@fixStepsProgress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenRouterPage": "Router-Seite öffnen",
+    "fixRecommendedChannel": "Empfohlener Kanal: {channel}",
+    "@fixRecommendedChannel": {
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenDnsOptimizer": "DNS auf diesem Handy ändern",
+    "fixOpenPlanReport": "Anbieter-Bericht öffnen",
+    "fixOpenHeatmap": "Schwache Räume auf der Karte finden",
+    "fixOpenHardening": "Router-Einstellungsassistent",
+    "fixOpenExpertTool": "Experte: Detailwerkzeug öffnen",
+    "fixHandsOffNote": "Torcav greift nie in deinen Router ein; die Änderung machst du. Dein Router-Passwort gelangt nie in die App – die Seite öffnet sich in deinem eigenen Browser.",
+    "fixRecheckCta": "Erledigt – neu messen",
+    "fixRecheckRunning": "Wird neu gemessen…",
+    "fixRecheckRunningBody": "Dieselben Messungen zeigen, ob die Änderung geholfen hat.",
+    "fixRecheckFailed": "Die Messung konnte nicht abgeschlossen werden.",
+    "fixResultFixed": "Behoben",
+    "fixResultFixedBody": "Das Problem taucht in den Messungen nicht mehr auf.",
+    "fixResultImproved": "Etwas besser",
+    "fixResultImprovedBody": "Es ist kleiner, aber nicht weg. Probier auch die übrigen Schritte.",
+    "fixResultUnchanged": "Noch unverändert",
+    "fixResultUnchangedBody": "Die Messwerte sind gleich. Prüfe, ob die Einstellung gespeichert wurde, oder probier den nächsten Schritt.",
+    "fixNextCause": "Als Nächstes prüfen: {cause}",
+    "@fixNextCause": {
+        "placeholders": {
+            "cause": {
+                "type": "String"
+            }
+        }
+    },
+    "fixBefore": "Vorher",
+    "fixAfter": "Jetzt",
+    "fixBackToStatus": "Zurück zum Status",
+    "fixTryAgain": "Neu messen"
 }

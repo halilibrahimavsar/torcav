@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/semantic_colors.dart';
+import '../../domain/entities/diagnosis_evidence.dart';
 import '../../domain/entities/root_cause_category.dart';
 
 /// How a [RootCauseCategory] is named and drawn, in one place.
@@ -51,4 +52,72 @@ extension RootCauseLabels on RootCauseCategory {
     RootCauseCategory.slowDns => semantic.category(0),
     RootCauseCategory.healthy => semantic.good,
   };
+}
+
+/// Plain-language copy the Status screen and the fix guide use for a cause.
+///
+/// Separate from [RootCauseLabels] on purpose: those titles are the Speed
+/// Doctor's technical names ("Bufferbloat"), these are what a person who has
+/// never heard the word reads first.
+extension RootCauseStatusCopy on RootCauseCategory {
+  /// Hero headline: what is wrong, as the user would say it.
+  String statusTitle(AppLocalizations l10n) => switch (this) {
+    RootCauseCategory.weakSignal => l10n.statusTitleWeakSignal,
+    RootCauseCategory.crowdedChannel => l10n.statusTitleCrowdedChannel,
+    RootCauseCategory.bufferbloat => l10n.statusTitleBufferbloat,
+    RootCauseCategory.ispSlow => l10n.statusTitleIspSlow,
+    RootCauseCategory.slowDns => l10n.statusTitleSlowDns,
+    RootCauseCategory.healthy => l10n.statusTitleHealthy,
+  };
+
+  /// One sentence of why, under the headline.
+  String statusCause(AppLocalizations l10n) => switch (this) {
+    RootCauseCategory.weakSignal => l10n.statusCauseWeakSignal,
+    RootCauseCategory.crowdedChannel => l10n.statusCauseCrowdedChannel,
+    RootCauseCategory.bufferbloat => l10n.statusCauseBufferbloat,
+    RootCauseCategory.ispSlow => l10n.statusCauseIspSlow,
+    RootCauseCategory.slowDns => l10n.statusCauseSlowDns,
+    RootCauseCategory.healthy => l10n.statusCauseHealthy,
+  };
+
+  /// The fix guide's title: the action, not the symptom.
+  String guideTitle(AppLocalizations l10n) => switch (this) {
+    RootCauseCategory.weakSignal => l10n.fixGuideTitleWeakSignal,
+    RootCauseCategory.crowdedChannel => l10n.fixGuideTitleCrowdedChannel,
+    RootCauseCategory.bufferbloat => l10n.fixGuideTitleBufferbloat,
+    RootCauseCategory.ispSlow => l10n.fixGuideTitleIspSlow,
+    RootCauseCategory.slowDns => l10n.fixGuideTitleSlowDns,
+    RootCauseCategory.healthy => l10n.statusTitleHealthy,
+  };
+}
+
+/// The measured value behind a finding, localized.
+extension DiagnosisEvidenceText on DiagnosisEvidence {
+  String metricText(AppLocalizations l10n) {
+    final key = metricKey;
+    if (key == null) return metricLabel;
+    final params = metricParams;
+    return switch (key) {
+      'sdMetricRssi' => l10n.sdMetricRssi(params?['rssi'] ?? 0),
+      'sdMetricChannel' => l10n.sdMetricChannel(
+        params?['channel'] ?? 0,
+        params?['score'] ?? '',
+      ),
+      'sdMetricBufferbloat' => l10n.sdMetricBufferbloat(
+        params?['induced'] ?? '',
+        params?['latency'] ?? '',
+        params?['loaded'] ?? '',
+      ),
+      'sdMetricIsp' => l10n.sdMetricIsp(
+        params?['download'] ?? '',
+        params?['phy'] ?? '',
+      ),
+      'sdMetricIspNoPhy' => l10n.sdMetricIspNoPhy(params?['download'] ?? ''),
+      'sdMetricDns' => l10n.sdMetricDns(
+        params?['name'] ?? '',
+        params?['latency'] ?? 0,
+      ),
+      _ => metricLabel,
+    };
+  }
 }

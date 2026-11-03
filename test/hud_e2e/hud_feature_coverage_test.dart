@@ -4,14 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:torcav/core/network/network_context_type.dart';
 import 'package:torcav/core/presentation/widgets/cyber_neomorphic_button.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
+import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
-import 'package:torcav/features/diagnostics/domain/entities/diagnosis_evidence.dart';
-import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
-import 'package:torcav/features/diagnostics/domain/entities/diagnosis_result.dart';
-import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
 import 'package:torcav/features/performance/presentation/widgets/speedometer_arc.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_result.dart';
@@ -43,96 +39,6 @@ class _MockPingStabilizerCubit extends MockCubit<PingStabilizerState>
 void main() {
   setUpAll(() {
     GoogleFonts.config.allowRuntimeFetching = false;
-  });
-
-  group('Tier 1: Feature Coverage - HealthHeroCard', () {
-    testWidgets('renders score, category verdict, and action button', (
-      tester,
-    ) async {
-      final diagnosis = DiagnosisResult(
-        timestamp: DateTime.now(),
-        primaryCause: RootCauseCategory.crowdedChannel,
-        allEvidence: const [
-          DiagnosisEvidence(
-            category: RootCauseCategory.crowdedChannel,
-            severity: 0.8,
-            metricLabel: 'Channel 6 crowded',
-          ),
-          DiagnosisEvidence(
-            category: RootCauseCategory.slowDns,
-            severity: 0.5,
-            metricLabel: 'DNS latency high',
-          ),
-        ],
-        inputs: const DiagnosisInputs(
-          connectedNetwork: null,
-          visibleNetworks: [],
-          speedTest: null,
-          gatewayPingMs: null,
-          dnsBenchmark: null,
-          context: NetworkContextType.home,
-        ),
-      );
-
-      var scoreTapped = false;
-      var fullDiagnosisTapped = false;
-      RootCauseCategory? actionCategory;
-
-      await pumpAppWidget(
-        tester,
-        HealthHeroCard(
-          score: 82,
-          isConnected: true,
-          diagnosis: diagnosis,
-          onTapScore: () => scoreTapped = true,
-          onAction: (cat) => actionCategory = cat,
-          onFullDiagnosis: () => fullDiagnosisTapped = true,
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 50));
-
-      expect(find.text('82'), findsOneWidget);
-      expect(find.text('/100'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-
-      // Score tap
-      await tester.tap(find.text('82'));
-      expect(scoreTapped, isTrue);
-
-      // Action button tap
-      await tester.tap(find.byType(InkWell).first);
-      expect(actionCategory, isNotNull);
-
-      // Secondary issue chip is present
-      expect(find.byType(InkWell), findsWidgets);
-
-      // See full diagnosis tap
-      final fullDiagButton = find.text('See full diagnosis');
-      if (fullDiagButton.evaluate().isNotEmpty) {
-        await tester.tap(fullDiagButton);
-        expect(fullDiagnosisTapped, isTrue);
-      }
-    });
-
-    testWidgets('renders disconnected body when isConnected is false', (
-      tester,
-    ) async {
-      await pumpAppWidget(
-        tester,
-        HealthHeroCard(
-          score: 0,
-          isConnected: false,
-          diagnosis: null,
-          onTapScore: () {},
-          onAction: (_) {},
-          onFullDiagnosis: () {},
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 50));
-
-      expect(find.byIcon(Icons.wifi_off_rounded), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
   });
 
   group('Tier 1: Feature Coverage - LiveMetricsBento', () {
@@ -509,13 +415,12 @@ void main() {
           SingleChildScrollView(
             child: Column(
               children: [
-                HealthHeroCard(
-                  score: 92,
-                  isConnected: true,
-                  diagnosis: null,
-                  onTapScore: () {},
-                  onAction: (_) {},
-                  onFullDiagnosis: () {},
+                StatusHeroCard(
+                  summary: const StatusSummaryBuilder().build(
+                    isConnected: true,
+                  ),
+                  onFix: (_) {},
+                  onSpeedTest: () {},
                 ),
                 const SizedBox(height: 16),
                 const SpeedometerArc(

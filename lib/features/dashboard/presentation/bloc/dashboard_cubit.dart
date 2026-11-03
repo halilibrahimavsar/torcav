@@ -9,6 +9,7 @@ import '../../../../core/errors/failures.dart';
 import '../../../heatmap/domain/services/connected_signal_service.dart';
 import '../../../performance/domain/repositories/speed_test_history_repository.dart';
 import 'package:torcav/core/network/network_context_type.dart';
+import '../../../security/domain/entities/security_assessment.dart';
 import '../../../security/domain/repositories/security_repository.dart';
 import '../../../security/domain/services/network_context_resolver.dart';
 import '../../../security/domain/usecases/security_analyzer.dart';
@@ -107,6 +108,7 @@ class DashboardCubit extends Cubit<DashboardState> {
       final ssidForCtx = _cleanSsid(results[0]) ?? '';
 
       WifiNetwork? connectedNet;
+      SecurityAssessment? connectedAssessment;
       var connectedCtx =
           (state is DashboardSuccess)
               ? (state as DashboardSuccess).connectedContext
@@ -136,6 +138,7 @@ class DashboardCubit extends Cubit<DashboardState> {
               if (networks[i].ssid == ssidForCtx) {
                 connectedNet = networks[i];
                 connectedCtx = contexts[i];
+                connectedAssessment = assessments[i];
                 break;
               }
             }
@@ -240,9 +243,12 @@ class DashboardCubit extends Cubit<DashboardState> {
       );
 
       NetworkHealthScore? healthScore;
-      if (worstAssessment != null) {
+      // Score the network the user is on; the weakest neighbour only stands
+      // in when the connected one was not found in the scan.
+      final scoredAssessment = connectedAssessment ?? worstAssessment;
+      if (scoredAssessment != null) {
         healthScore = _healthScoreUseCase(
-          securityAssessment: worstAssessment,
+          securityAssessment: scoredAssessment,
           diagnosisResult: diagnosis,
         );
       }
@@ -263,6 +269,8 @@ class DashboardCubit extends Cubit<DashboardState> {
           currentChannel: currentCh,
           channelRatings: ratings,
           worstAssessment: worstAssessment,
+          connectedAssessment: connectedAssessment,
+          connectedRssi: signal?.rssi ?? connectedNet?.signalStrength,
           connectedContext: connectedCtx,
           connectedBssid: connectedNet?.bssid ?? liveBssid,
           scoreHistory: scoreHistory,

@@ -6002,4 +6002,295 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get wifiSharePrivacyNote =>
       'Parola Torcav tarafından hiçbir yere kaydedilmez veya gönderilmez. Kodu ya da görüntüsünü alan herkesin ağınıza bağlanabileceğini unutmayın.';
+
+  @override
+  String get statusLevelGood => 'İyi';
+
+  @override
+  String get statusLevelAttention => 'Dikkat';
+
+  @override
+  String get statusLevelProblem => 'Sorun';
+
+  @override
+  String get statusLevelUnknown => 'Bilinmiyor';
+
+  @override
+  String get statusTitleHealthy => 'Her şey yolunda';
+
+  @override
+  String get statusTitleDisconnected => 'Wi-Fi\'a bağlı değilsin';
+
+  @override
+  String get statusBodyDisconnected =>
+      'Bir Wi-Fi ağına bağlandığında durumu burada göreceksin.';
+
+  @override
+  String get statusTitleWeakSignal => 'Wi-Fi sinyalin zayıf';
+
+  @override
+  String get statusTitleCrowdedChannel => 'Modeminin kanalı kalabalık';
+
+  @override
+  String get statusTitleBufferbloat => 'Yoğunken bağlantın takılıyor';
+
+  @override
+  String get statusTitleIspSlow => 'Ödediğin hızı alamıyor olabilirsin';
+
+  @override
+  String get statusTitleSlowDns => 'Sayfalar geç açılıyor';
+
+  @override
+  String get statusCauseHealthy => 'Sinyalin ve bağlantın şu an iyi görünüyor.';
+
+  @override
+  String get statusCauseWeakSignal =>
+      'Telefonun modemden uzak ya da arada çok duvar var.';
+
+  @override
+  String get statusCauseCrowdedChannel =>
+      'Çevrendeki ağlar aynı kanalı paylaşıyor; bu hızını düşürür.';
+
+  @override
+  String get statusCauseBufferbloat =>
+      'Bir şey inerken görüntülü aramalar ve oyunlar gecikiyor.';
+
+  @override
+  String get statusCauseIspSlow =>
+      'Wi-Fi\'ın sağlıklı; yavaşlık operatör tarafında görünüyor.';
+
+  @override
+  String get statusCauseSlowDns =>
+      'İnternet adreslerini bulmak (DNS) uzun sürüyor.';
+
+  @override
+  String statusMeasured(String metric) {
+    return 'Ölçülen: $metric';
+  }
+
+  @override
+  String get statusFixCta => 'Nasıl düzeltirim?';
+
+  @override
+  String get statusFixCtaSub => 'Adım adım rehber';
+
+  @override
+  String get statusSpeedTestCta => 'Hız testi yap';
+
+  @override
+  String get statusSpeedTestCtaSub => 'Yaklaşık 20 saniye';
+
+  @override
+  String statusOtherIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count küçük sorun daha',
+      one: '+1 küçük sorun daha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusHideOtherIssues => 'Küçük sorunları gizle';
+
+  @override
+  String get statusFixShort => 'Düzelt';
+
+  @override
+  String get statusRecheck => 'Tekrar kontrol et';
+
+  @override
+  String get statusConnectedNetwork => 'Bağlı olduğun ağ';
+
+  @override
+  String get statusRevealSsid => 'Ağ adını görmek için izin ver';
+
+  @override
+  String statusHealthScore(int score) {
+    return 'Sağlık skoru $score/100';
+  }
+
+  @override
+  String get statusExpertDetails => 'Uzman ayrıntıları';
+
+  @override
+  String get tileSignal => 'Sinyal';
+
+  @override
+  String get tileSpeed => 'Hız';
+
+  @override
+  String get tileSecurity => 'Güvenlik';
+
+  @override
+  String get signalStrong => 'Güçlü';
+
+  @override
+  String get signalFair => 'Orta';
+
+  @override
+  String get signalWeak => 'Zayıf';
+
+  @override
+  String get signalCaptionStrong => 'İyi çekiyor';
+
+  @override
+  String get signalCaptionFair => 'Ara sıra yavaşlayabilir';
+
+  @override
+  String get signalCaptionWeak => 'Hız düşebilir';
+
+  @override
+  String get speedGood => 'İyi';
+
+  @override
+  String get speedLow => 'Düşük';
+
+  @override
+  String get speedVeryLow => 'Çok düşük';
+
+  @override
+  String get speedNotMeasured => 'Ölçülmedi';
+
+  @override
+  String speedCaptionVsPlan(int pct) {
+    return 'Pakete göre %$pct';
+  }
+
+  @override
+  String get speedCaptionRunTest => 'Test için dokun';
+
+  @override
+  String get securityCaptionNoAlerts => 'Uyarı yok';
+
+  @override
+  String securityCaptionAlerts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count uyarı',
+      one: '1 uyarı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get securityCaptionModerate => 'Güçlendirilebilir';
+
+  @override
+  String get securityCaptionAtRisk => 'Koruma zayıf';
+
+  @override
+  String get securityCaptionUnknown => 'Henüz bakılmadı';
+
+  @override
+  String get connCompareBasis =>
+      'Karşılaştırma sinyal gücüne göre; hız ölçümü değil.';
+
+  @override
+  String get fixGuideLabel => 'Çözüm rehberi';
+
+  @override
+  String get fixGuideTitleWeakSignal => 'Sinyali güçlendir';
+
+  @override
+  String get fixGuideTitleCrowdedChannel => 'Kanalı değiştir';
+
+  @override
+  String get fixGuideTitleBufferbloat => 'Yoğunluktaki gecikmeyi azalt';
+
+  @override
+  String get fixGuideTitleIspSlow => 'Operatörüne bildir';
+
+  @override
+  String get fixGuideTitleSlowDns => 'DNS\'i hızlandır';
+
+  @override
+  String get fixWhatHappened => 'Ne oldu?';
+
+  @override
+  String get fixStepsTitle => 'Adımlar · bitirdiklerine dokun';
+
+  @override
+  String fixStepsProgress(int done, int total) {
+    return '$done / $total adım';
+  }
+
+  @override
+  String get fixOpenRouterPage => 'Modem sayfasını aç';
+
+  @override
+  String fixRecommendedChannel(int channel) {
+    return 'Önerilen kanal: $channel';
+  }
+
+  @override
+  String get fixOpenDnsOptimizer => 'Bu telefonda DNS\'i değiştir';
+
+  @override
+  String get fixOpenPlanReport => 'Operatör raporunu aç';
+
+  @override
+  String get fixOpenHeatmap => 'Zayıf odaları haritada bul';
+
+  @override
+  String get fixOpenHardening => 'Modem ayarları sihirbazı';
+
+  @override
+  String get fixOpenExpertTool => 'Uzman: ayrıntılı aracı aç';
+
+  @override
+  String get fixHandsOffNote =>
+      'Torcav modemine dokunmaz; değişikliği sen yaparsın. Modem şifren uygulamaya girmez, sayfa kendi tarayıcında açılır.';
+
+  @override
+  String get fixRecheckCta => 'Yaptım, tekrar ölç';
+
+  @override
+  String get fixRecheckRunning => 'Tekrar ölçülüyor…';
+
+  @override
+  String get fixRecheckRunningBody =>
+      'Değişikliğin işe yarayıp yaramadığını aynı testlerle kontrol ediyoruz.';
+
+  @override
+  String get fixRecheckFailed => 'Ölçüm tamamlanamadı.';
+
+  @override
+  String get fixResultFixed => 'Düzeldi';
+
+  @override
+  String get fixResultFixedBody => 'Bu sorun artık ölçümlerde görünmüyor.';
+
+  @override
+  String get fixResultImproved => 'Biraz iyileşti';
+
+  @override
+  String get fixResultImprovedBody =>
+      'Sorun azaldı ama tamamen gitmedi. Kalan adımları da dene.';
+
+  @override
+  String get fixResultUnchanged => 'Hâlâ aynı';
+
+  @override
+  String get fixResultUnchangedBody =>
+      'Ölçümler değişmedi. Ayarın kaydedildiğinden emin ol ya da bir sonraki adımı dene.';
+
+  @override
+  String fixNextCause(String cause) {
+    return 'Sıradaki olası neden: $cause';
+  }
+
+  @override
+  String get fixBefore => 'Önce';
+
+  @override
+  String get fixAfter => 'Şimdi';
+
+  @override
+  String get fixBackToStatus => 'Durum ekranına dön';
+
+  @override
+  String get fixTryAgain => 'Tekrar ölç';
 }

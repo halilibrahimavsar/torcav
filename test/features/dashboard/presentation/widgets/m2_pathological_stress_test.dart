@@ -3,16 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:torcav/core/network/network_context_type.dart';
 import 'package:torcav/core/presentation/widgets/hud_telemetry_wave.dart';
 import 'package:torcav/features/app_shell/presentation/bloc/operations_status_cubit.dart';
 import 'package:torcav/features/app_shell/presentation/pages/operations_hub_page.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/security_core.dart';
-import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
-import 'package:torcav/features/diagnostics/domain/entities/diagnosis_result.dart';
-import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
 import 'package:torcav/features/security/domain/entities/security_event.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/channel_rating.dart';
 
@@ -150,92 +144,6 @@ void main() {
         );
         await tester.pump(const Duration(milliseconds: 50));
         expect(tester.takeException(), isNull);
-      });
-    });
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 2. SecurityCore Pathological Inputs & Scalability
-    // ══════════════════════════════════════════════════════════════════════════
-    group('SecurityCore Stress', () {
-      testWidgets('SecurityCore renders at size 0.0 without throwing', (
-        tester,
-      ) async {
-        await pumpAppWidget(
-          tester,
-          const SecurityCore(size: 0.0, label: 'CORE', subLabel: 'ONLINE'),
-        );
-        await tester.pump(const Duration(milliseconds: 50));
-        expect(tester.takeException(), isNull);
-      });
-
-      testWidgets(
-        'SecurityCore renders at fractional size (0.5) and huge size (1000.0)',
-        (tester) async {
-          await pumpAppWidget(
-            tester,
-            const SingleChildScrollView(
-              child: Column(
-                children: [SecurityCore(size: 0.5), SecurityCore(size: 1000.0)],
-              ),
-            ),
-          );
-          await tester.pump(const Duration(milliseconds: 50));
-          expect(tester.takeException(), isNull);
-        },
-      );
-
-      testWidgets(
-        'SecurityCore handles pathological long labels and sublabels gracefully',
-        (tester) async {
-          final longString = 'A' * 500;
-          await pumpAppWidget(
-            tester,
-            SecurityCore(
-              label: longString,
-              subLabel: longString,
-              isLoading: true,
-            ),
-          );
-          await tester.pump(const Duration(milliseconds: 50));
-          expect(tester.takeException(), isNull);
-        },
-      );
-
-      testWidgets(
-        'SecurityCore respects reduced motion / disableAnimations dynamically',
-        (tester) async {
-          await pumpAppWidget(
-            tester,
-            const MediaQuery(
-              data: MediaQueryData(disableAnimations: true),
-              child: SecurityCore(size: 120),
-            ),
-          );
-          await tester.pump(const Duration(milliseconds: 50));
-          expect(tester.takeException(), isNull);
-
-          // Transition to animations enabled
-          await pumpAppWidget(
-            tester,
-            const MediaQuery(
-              data: MediaQueryData(),
-              child: SecurityCore(size: 120),
-            ),
-          );
-          await tester.pump(const Duration(milliseconds: 50));
-          expect(tester.takeException(), isNull);
-        },
-      );
-
-      testWidgets('SecurityCore unmount frees all animation tickers', (
-        tester,
-      ) async {
-        await pumpAppWidget(tester, const SecurityCore(size: 150));
-        await tester.pump(const Duration(milliseconds: 50));
-
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump();
-        expect(tester.binding.transientCallbackCount, 0);
       });
     });
 
@@ -418,122 +326,6 @@ void main() {
             expect(tester.takeException(), isNull);
           }
           await tester.pump(const Duration(milliseconds: 500));
-        },
-      );
-    });
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 4. HealthHeroCard Pathological Verdict & Cause Stress
-    // ══════════════════════════════════════════════════════════════════════════
-    group('HealthHeroCard Stress', () {
-      DiagnosisResult makeDiagnosis(RootCauseCategory primary) {
-        return DiagnosisResult(
-          timestamp: DateTime(2026, 9, 16),
-          primaryCause: primary,
-          allEvidence: const [],
-          inputs: const DiagnosisInputs(
-            connectedNetwork: null,
-            visibleNetworks: [],
-            speedTest: null,
-            gatewayPingMs: null,
-            dnsBenchmark: null,
-            context: NetworkContextType.unknown,
-          ),
-        );
-      }
-
-      testWidgets(
-        'All RootCauseCategory values render successfully with SecurityCore',
-        (tester) async {
-          for (final cause in RootCauseCategory.values) {
-            await pumpAppWidget(
-              tester,
-              SingleChildScrollView(
-                child: HealthHeroCard(
-                  score: 42,
-                  isConnected: true,
-                  diagnosis: makeDiagnosis(cause),
-                  onTapScore: () {},
-                  onAction: (_) {},
-                  onFullDiagnosis: () {},
-                ),
-              ),
-              surfaceSize: const Size(360, 780),
-            );
-            await tester.pump(const Duration(milliseconds: 100));
-            expect(tester.takeException(), isNull);
-            expect(find.byType(SecurityCore), findsOneWidget);
-            expect(find.text('42'), findsOneWidget);
-          }
-        },
-      );
-
-      testWidgets('Zero-size constraint (0x0) on HealthHeroCard', (
-        tester,
-      ) async {
-        await pumpAppWidget(
-          tester,
-          SizedBox(
-            width: 0,
-            height: 0,
-            child: HealthHeroCard(
-              score: 80,
-              isConnected: true,
-              diagnosis: null,
-              onTapScore: () {},
-              onAction: (_) {},
-              onFullDiagnosis: () {},
-            ),
-          ),
-        );
-        await tester.pump(const Duration(milliseconds: 200));
-        expect(tester.takeException(), isNull);
-      });
-
-      testWidgets(
-        'HealthHeroCard on 360x780 with 2.0x text scale does not overflow across all locales',
-        (tester) async {
-          for (final loc in [
-            const Locale('en'),
-            const Locale('de'),
-            const Locale('tr'),
-            const Locale('ku'),
-          ]) {
-            await pumpAppWidget(
-              tester,
-              Builder(
-                builder:
-                    (context) => MediaQuery(
-                      data: MediaQuery.of(
-                        context,
-                      ).copyWith(textScaler: const TextScaler.linear(2.0)),
-                      child: SingleChildScrollView(
-                        child: HealthHeroCard(
-                          score: 95,
-                          isConnected: true,
-                          diagnosis: makeDiagnosis(
-                            RootCauseCategory.crowdedChannel,
-                          ),
-                          onTapScore: () {},
-                          onAction: (_) {},
-                          onFullDiagnosis: () {},
-                        ),
-                      ),
-                    ),
-              ),
-              locale: loc,
-              surfaceSize: const Size(360, 780),
-            );
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 300));
-
-            final err = tester.takeException();
-            expect(
-              err,
-              isNull,
-              reason: 'HealthHeroCard overflowed on ${loc.languageCode}',
-            );
-          }
         },
       );
     });

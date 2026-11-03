@@ -10234,6 +10234,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The password is never saved or sent anywhere by Torcav. Note that anyone with the code or its image can join your network.'**
   String get wifiSharePrivacyNote;
+
+  /// No description provided for @statusLevelGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get statusLevelGood;
+
+  /// No description provided for @statusLevelAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention'**
+  String get statusLevelAttention;
+
+  /// No description provided for @statusLevelProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get statusLevelProblem;
+
+  /// No description provided for @statusLevelUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get statusLevelUnknown;
+
+  /// No description provided for @statusTitleHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'All good'**
+  String get statusTitleHealthy;
+
+  /// No description provided for @statusTitleDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not on Wi-Fi'**
+  String get statusTitleDisconnected;
+
+  /// No description provided for @statusBodyDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to a Wi-Fi network and its status shows up here.'**
+  String get statusBodyDisconnected;
+
+  /// No description provided for @statusTitleWeakSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi signal is weak'**
+  String get statusTitleWeakSignal;
+
+  /// No description provided for @statusTitleCrowdedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your router\'s channel is crowded'**
+  String get statusTitleCrowdedChannel;
+
+  /// No description provided for @statusTitleBufferbloat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection lags when it\'s busy'**
+  String get statusTitleBufferbloat;
+
+  /// No description provided for @statusTitleIspSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not be getting the speed you pay for'**
+  String get statusTitleIspSlow;
+
+  /// No description provided for @statusTitleSlowDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages are slow to start loading'**
+  String get statusTitleSlowDns;
+
+  /// No description provided for @statusCauseHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your signal and connection look fine right now.'**
+  String get statusCauseHealthy;
+
+  /// No description provided for @statusCauseWeakSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is far from the router, or there are too many walls in between.'**
+  String get statusCauseWeakSignal;
+
+  /// No description provided for @statusCauseCrowdedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby networks share your channel, and that slows you down.'**
+  String get statusCauseCrowdedChannel;
+
+  /// No description provided for @statusCauseBufferbloat.
+  ///
+  /// In en, this message translates to:
+  /// **'While something downloads, calls and games lag.'**
+  String get statusCauseBufferbloat;
+
+  /// No description provided for @statusCauseIspSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi is healthy; the slowdown looks to be on your provider\'s side.'**
+  String get statusCauseIspSlow;
+
+  /// No description provided for @statusCauseSlowDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking up web addresses (DNS) takes too long.'**
+  String get statusCauseSlowDns;
+
+  /// No description provided for @statusMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured: {metric}'**
+  String statusMeasured(String metric);
+
+  /// No description provided for @statusFixCta.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I fix it?'**
+  String get statusFixCta;
+
+  /// No description provided for @statusFixCtaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step guide'**
+  String get statusFixCtaSub;
+
+  /// No description provided for @statusSpeedTestCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a speed test'**
+  String get statusSpeedTestCta;
+
+  /// No description provided for @statusSpeedTestCtaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'About 20 seconds'**
+  String get statusSpeedTestCtaSub;
+
+  /// No description provided for @statusOtherIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{+1 more minor issue} other{+{count} more minor issues}}'**
+  String statusOtherIssues(int count);
+
+  /// No description provided for @statusHideOtherIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide minor issues'**
+  String get statusHideOtherIssues;
+
+  /// No description provided for @statusFixShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get statusFixShort;
+
+  /// No description provided for @statusRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get statusRecheck;
+
+  /// No description provided for @statusConnectedNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected network'**
+  String get statusConnectedNetwork;
+
+  /// No description provided for @statusRevealSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow to see the network name'**
+  String get statusRevealSsid;
+
+  /// No description provided for @statusHealthScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Health score {score}/100'**
+  String statusHealthScore(int score);
+
+  /// No description provided for @statusExpertDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert details'**
+  String get statusExpertDetails;
+
+  /// No description provided for @tileSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get tileSignal;
+
+  /// No description provided for @tileSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get tileSpeed;
+
+  /// No description provided for @tileSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get tileSecurity;
+
+  /// No description provided for @signalStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get signalStrong;
+
+  /// No description provided for @signalFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get signalFair;
+
+  /// No description provided for @signalWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get signalWeak;
+
+  /// No description provided for @signalCaptionStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Good reception'**
+  String get signalCaptionStrong;
+
+  /// No description provided for @signalCaptionFair.
+  ///
+  /// In en, this message translates to:
+  /// **'May slow down at times'**
+  String get signalCaptionFair;
+
+  /// No description provided for @signalCaptionWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed may drop'**
+  String get signalCaptionWeak;
+
+  /// No description provided for @speedGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get speedGood;
+
+  /// No description provided for @speedLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get speedLow;
+
+  /// No description provided for @speedVeryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get speedVeryLow;
+
+  /// No description provided for @speedNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not measured'**
+  String get speedNotMeasured;
+
+  /// No description provided for @speedCaptionVsPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of your plan'**
+  String speedCaptionVsPlan(int pct);
+
+  /// No description provided for @speedCaptionRunTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to test'**
+  String get speedCaptionRunTest;
+
+  /// No description provided for @securityCaptionNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts'**
+  String get securityCaptionNoAlerts;
+
+  /// No description provided for @securityCaptionAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 alert} other{{count} alerts}}'**
+  String securityCaptionAlerts(int count);
+
+  /// No description provided for @securityCaptionModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Could be stronger'**
+  String get securityCaptionModerate;
+
+  /// No description provided for @securityCaptionAtRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak protection'**
+  String get securityCaptionAtRisk;
+
+  /// No description provided for @securityCaptionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get securityCaptionUnknown;
+
+  /// No description provided for @connCompareBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared by signal strength, not by a speed test.'**
+  String get connCompareBasis;
+
+  /// No description provided for @fixGuideLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix guide'**
+  String get fixGuideLabel;
+
+  /// No description provided for @fixGuideTitleWeakSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengthen the signal'**
+  String get fixGuideTitleWeakSignal;
+
+  /// No description provided for @fixGuideTitleCrowdedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the channel'**
+  String get fixGuideTitleCrowdedChannel;
+
+  /// No description provided for @fixGuideTitleBufferbloat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut lag under load'**
+  String get fixGuideTitleBufferbloat;
+
+  /// No description provided for @fixGuideTitleIspSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise it with your provider'**
+  String get fixGuideTitleIspSlow;
+
+  /// No description provided for @fixGuideTitleSlowDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed up DNS'**
+  String get fixGuideTitleSlowDns;
+
+  /// No description provided for @fixWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get fixWhatHappened;
+
+  /// No description provided for @fixStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps · tap the ones you\'ve done'**
+  String get fixStepsTitle;
+
+  /// No description provided for @fixStepsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} steps'**
+  String fixStepsProgress(int done, int total);
+
+  /// No description provided for @fixOpenRouterPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the router page'**
+  String get fixOpenRouterPage;
+
+  /// No description provided for @fixRecommendedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended channel: {channel}'**
+  String fixRecommendedChannel(int channel);
+
+  /// No description provided for @fixOpenDnsOptimizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Change DNS on this phone'**
+  String get fixOpenDnsOptimizer;
+
+  /// No description provided for @fixOpenPlanReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the provider report'**
+  String get fixOpenPlanReport;
+
+  /// No description provided for @fixOpenHeatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Find weak rooms on a map'**
+  String get fixOpenHeatmap;
+
+  /// No description provided for @fixOpenHardening.
+  ///
+  /// In en, this message translates to:
+  /// **'Router settings wizard'**
+  String get fixOpenHardening;
+
+  /// No description provided for @fixOpenExpertTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert: open the detailed tool'**
+  String get fixOpenExpertTool;
+
+  /// No description provided for @fixHandsOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Torcav never touches your router; you make the change. Your router password never enters the app — the page opens in your own browser.'**
+  String get fixHandsOffNote;
+
+  /// No description provided for @fixRecheckCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Done — measure again'**
+  String get fixRecheckCta;
+
+  /// No description provided for @fixRecheckRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring again…'**
+  String get fixRecheckRunning;
+
+  /// No description provided for @fixRecheckRunningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Running the same checks to see whether the change helped.'**
+  String get fixRecheckRunningBody;
+
+  /// No description provided for @fixRecheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The measurement couldn\'t finish.'**
+  String get fixRecheckFailed;
+
+  /// No description provided for @fixResultFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get fixResultFixed;
+
+  /// No description provided for @fixResultFixedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This issue no longer shows up in the measurements.'**
+  String get fixResultFixedBody;
+
+  /// No description provided for @fixResultImproved.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit better'**
+  String get fixResultImproved;
+
+  /// No description provided for @fixResultImprovedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s smaller, but not gone. Try the remaining steps too.'**
+  String get fixResultImprovedBody;
+
+  /// No description provided for @fixResultUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'No change yet'**
+  String get fixResultUnchanged;
+
+  /// No description provided for @fixResultUnchangedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The measurements haven\'t changed. Make sure the setting was saved, or try the next step.'**
+  String get fixResultUnchangedBody;
+
+  /// No description provided for @fixNextCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Next thing to look at: {cause}'**
+  String fixNextCause(String cause);
+
+  /// No description provided for @fixBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get fixBefore;
+
+  /// No description provided for @fixAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get fixAfter;
+
+  /// No description provided for @fixBackToStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to status'**
+  String get fixBackToStatus;
+
+  /// No description provided for @fixTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get fixTryAgain;
 }
 
 class _AppLocalizationsDelegate

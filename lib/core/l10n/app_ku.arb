@@ -7424,5 +7424,148 @@
     "wifiShareScanHint": "Kameraya li ser telefona mêvan vekin û ber bi kodê ve bigirin.",
     "wifiShareButton": "Kodê parve bike",
     "wifiShareMessage": "Ji bo girêdana bi \"{ssid}\" re skan bikin",
-    "wifiSharePrivacyNote": "Şîfre ji aliyê Torcav ve li tu derê nayê tomarkirin an şandin. Ji bîr nekin ku her kesê ku kod an wêneya wê hebe dikare bi tora we ve girê bide."
+    "wifiSharePrivacyNote": "Şîfre ji aliyê Torcav ve li tu derê nayê tomarkirin an şandin. Ji bîr nekin ku her kesê ku kod an wêneya wê hebe dikare bi tora we ve girê bide.",
+    "statusLevelGood": "Baş",
+    "statusLevelAttention": "Baldarî",
+    "statusLevelProblem": "Pirsgirêk",
+    "statusLevelUnknown": "Nayê zanîn",
+    "statusTitleHealthy": "Her tişt baş e",
+    "statusTitleDisconnected": "Tu bi Wi-Fi ve ne girêdayî yî",
+    "statusBodyDisconnected": "Dema tu bi torekê Wi-Fi ve girê bidî, rewşa wê li vir xuya dibe.",
+    "statusTitleWeakSignal": "Sînyala Wi-Fi ya te qels e",
+    "statusTitleCrowdedChannel": "Kanala modema te qerebalix e",
+    "statusTitleBufferbloat": "Dema barkirî be girêdana te disekine",
+    "statusTitleIspSlow": "Dibe ku tu leza ku tu didî nastînî",
+    "statusTitleSlowDns": "Rûpel dereng vedibin",
+    "statusCauseHealthy": "Sînyal û girêdana te niha baş xuya dikin.",
+    "statusCauseWeakSignal": "Telefona te ji modemê dûr e an di navberê de gelek dîwar hene.",
+    "statusCauseCrowdedChannel": "Torên derdorê heman kanalê parve dikin; ev leza te kêm dike.",
+    "statusCauseBufferbloat": "Dema tiştek tê daxistin, gazî û lîstik dereng dibin.",
+    "statusCauseIspSlow": "Wi-Fi ya te saxlem e; hêdîbûn li aliyê operatorê xuya dike.",
+    "statusCauseSlowDns": "Dîtina navnîşanên înternetê (DNS) dirêj dikişîne.",
+    "statusMeasured": "Hatiye pîvan: {metric}",
+    "@statusMeasured": {
+        "placeholders": {
+            "metric": {
+                "type": "String"
+            }
+        }
+    },
+    "statusFixCta": "Ez çawa çareser bikim?",
+    "statusFixCtaSub": "Rêber gav bi gav",
+    "statusSpeedTestCta": "Testa lezê bike",
+    "statusSpeedTestCtaSub": "Nêzîkî 20 saniyeyan",
+    "statusOtherIssues": "{count, plural, =1{+1 pirsgirêka biçûk a din} other{+{count} pirsgirêkên biçûk ên din}}",
+    "@statusOtherIssues": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statusHideOtherIssues": "Pirsgirêkên biçûk veşêre",
+    "statusFixShort": "Çareser bike",
+    "statusRecheck": "Dîsa kontrol bike",
+    "statusConnectedNetwork": "Tora girêdayî",
+    "statusRevealSsid": "Destûr bide da ku navê torê bibînî",
+    "statusHealthScore": "Puana tenduristiyê {score}/100",
+    "@statusHealthScore": {
+        "placeholders": {
+            "score": {
+                "type": "int"
+            }
+        }
+    },
+    "statusExpertDetails": "Hûrguliyên pispor",
+    "tileSignal": "Sînyal",
+    "tileSpeed": "Lez",
+    "tileSecurity": "Ewlehî",
+    "signalStrong": "Bihêz",
+    "signalFair": "Navîn",
+    "signalWeak": "Qels",
+    "signalCaptionStrong": "Wergirtina baş",
+    "signalCaptionFair": "Carinan dibe ku hêdî bibe",
+    "signalCaptionWeak": "Dibe ku lez kêm bibe",
+    "speedGood": "Baş",
+    "speedLow": "Kêm",
+    "speedVeryLow": "Pir kêm",
+    "speedNotMeasured": "Nehatiye pîvan",
+    "speedCaptionVsPlan": "Li gorî pakêtê %{pct}",
+    "@speedCaptionVsPlan": {
+        "placeholders": {
+            "pct": {
+                "type": "int"
+            }
+        }
+    },
+    "speedCaptionRunTest": "Ji bo testê bitikîne",
+    "securityCaptionNoAlerts": "Hişyarî tune ne",
+    "securityCaptionAlerts": "{count, plural, =1{1 hişyarî} other{{count} hişyarî}}",
+    "@securityCaptionAlerts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "securityCaptionModerate": "Dikare xurtir be",
+    "securityCaptionAtRisk": "Parastina qels",
+    "securityCaptionUnknown": "Hê nehatiye kontrolkirin",
+    "connCompareBasis": "Berawird li gorî hêza sînyalê ye, ne pîvana lezê.",
+    "fixGuideLabel": "Rêbera çareseriyê",
+    "fixGuideTitleWeakSignal": "Sînyalê xurt bike",
+    "fixGuideTitleCrowdedChannel": "Kanalê biguherîne",
+    "fixGuideTitleBufferbloat": "Derengiya di barê de kêm bike",
+    "fixGuideTitleIspSlow": "Ji operatorê re ragihîne",
+    "fixGuideTitleSlowDns": "DNS bilezîne",
+    "fixWhatHappened": "Çi bû?",
+    "fixStepsTitle": "Gav · yên ku te qedandine bitikîne",
+    "fixStepsProgress": "{done} / {total} gav",
+    "@fixStepsProgress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenRouterPage": "Rûpela modemê veke",
+    "fixRecommendedChannel": "Kanala pêşniyarkirî: {channel}",
+    "@fixRecommendedChannel": {
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenDnsOptimizer": "DNS li vê telefonê biguherîne",
+    "fixOpenPlanReport": "Rapora operatorê veke",
+    "fixOpenHeatmap": "Odeyên qels li nexşeyê bibîne",
+    "fixOpenHardening": "Alîkarê mîhengên modemê",
+    "fixOpenExpertTool": "Pispor: amûra berfireh veke",
+    "fixHandsOffNote": "Torcav destê xwe nade modema te; guhertinê tu dikî. Şîfreya modemê nakeve sepanê, rûpel di geroka te de vedibe.",
+    "fixRecheckCta": "Min kir, dîsa bipîve",
+    "fixRecheckRunning": "Dîsa tê pîvan…",
+    "fixRecheckRunningBody": "Bi heman testan em kontrol dikin ka guhertin kêrhatî bû yan na.",
+    "fixRecheckFailed": "Pîvan nehat qedandin.",
+    "fixResultFixed": "Çareser bû",
+    "fixResultFixedBody": "Ev pirsgirêk êdî di pîvanan de xuya nake.",
+    "fixResultImproved": "Hinekî baştir bû",
+    "fixResultImprovedBody": "Pirsgirêk kêm bû lê bi temamî neçû. Gavên mayî jî biceribîne.",
+    "fixResultUnchanged": "Hê jî wek berê ye",
+    "fixResultUnchangedBody": "Pîvan neguherîn. Piştrast be ku mîheng hate tomarkirin, an gava din biceribîne.",
+    "fixNextCause": "Sedema gengaz a din: {cause}",
+    "@fixNextCause": {
+        "placeholders": {
+            "cause": {
+                "type": "String"
+            }
+        }
+    },
+    "fixBefore": "Berê",
+    "fixAfter": "Niha",
+    "fixBackToStatus": "Vegere rewşê",
+    "fixTryAgain": "Dîsa bipîve"
 }

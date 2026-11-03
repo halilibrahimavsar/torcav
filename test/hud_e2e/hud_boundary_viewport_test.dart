@@ -6,7 +6,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/network/network_context_type.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
+import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_evidence.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
@@ -49,7 +50,7 @@ void main() {
   group('Tier 2: Boundary & Corner Cases - 360x780 Compact Viewport & Locales', () {
     for (final locale in AppLocalizations.supportedLocales) {
       testWidgets(
-        'HealthHeroCard renders on 360x780 in locale ${locale.languageCode} with zero overflow',
+        'StatusHeroCard renders on 360x780 in locale ${locale.languageCode} with zero overflow',
         (tester) async {
           final diagnosis = DiagnosisResult(
             timestamp: DateTime.now(),
@@ -84,13 +85,13 @@ void main() {
           await pumpAppWidget(
             tester,
             SingleChildScrollView(
-              child: HealthHeroCard(
-                score: 54,
-                isConnected: true,
-                diagnosis: diagnosis,
-                onTapScore: () {},
-                onAction: (_) {},
-                onFullDiagnosis: () {},
+              child: StatusHeroCard(
+                summary: const StatusSummaryBuilder().build(
+                  isConnected: true,
+                  diagnosis: diagnosis,
+                ),
+                onFix: (_) {},
+                onSpeedTest: () {},
               ),
             ),
             surfaceSize: compactViewport,

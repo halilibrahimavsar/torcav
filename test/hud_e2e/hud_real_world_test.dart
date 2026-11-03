@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/network/network_context_type.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/health_hero_card.dart';
+import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_evidence.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
@@ -51,8 +52,6 @@ void main() {
       'Scenario 1: Operational Health & Live Telemetry Monitoring Session in Turkish',
       (tester) async {
         final now = DateTime.now();
-        var scoreTapped = false;
-        var fullDiagTapped = false;
         RootCauseCategory? triggeredCategory;
 
         final diagnosis = DiagnosisResult(
@@ -108,13 +107,13 @@ void main() {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                HealthHeroCard(
-                  score: 92,
-                  isConnected: true,
-                  diagnosis: diagnosis,
-                  onTapScore: () => scoreTapped = true,
-                  onAction: (category) => triggeredCategory = category,
-                  onFullDiagnosis: () => fullDiagTapped = true,
+                StatusHeroCard(
+                  summary: const StatusSummaryBuilder().build(
+                    isConnected: true,
+                    diagnosis: diagnosis,
+                  ),
+                  onFix: (category) => triggeredCategory = category,
+                  onSpeedTest: () {},
                 ),
                 const SizedBox(height: 12),
                 LiveMetricsBento(
@@ -148,33 +147,22 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1200));
 
-        // Verify Hero metrics & UI rendering
-        expect(find.text('92'), findsOneWidget);
-        expect(find.text('/100'), findsOneWidget);
-        expect(find.byType(HealthHeroCard), findsOneWidget);
+        // Verify the verdict hero and the metrics render together.
+        expect(find.byType(StatusHeroCard), findsOneWidget);
         expect(find.byType(LiveMetricsBento), findsOneWidget);
         expect(tester.takeException(), isNull);
 
-        // Tap score interaction
-        await tester.tap(find.text('92'));
+        // The hero's single action opens the guide for the primary cause.
+        await tester.tap(
+          find
+              .descendant(
+                of: find.byType(StatusHeroCard),
+                matching: find.byType(InkWell),
+              )
+              .first,
+        );
         await tester.pump(const Duration(milliseconds: 50));
-        expect(scoreTapped, isTrue);
-
-        // Action button tap
-        final actionFinder = find.byType(InkWell);
-        if (actionFinder.evaluate().isNotEmpty) {
-          await tester.tap(actionFinder.first);
-          await tester.pump(const Duration(milliseconds: 50));
-          expect(triggeredCategory, equals(RootCauseCategory.bufferbloat));
-        }
-
-        // Full diagnosis button tap
-        final fullDiagFinder = find.byType(TextButton);
-        if (fullDiagFinder.evaluate().isNotEmpty) {
-          await tester.tap(fullDiagFinder.first);
-          await tester.pump(const Duration(milliseconds: 50));
-          expect(fullDiagTapped, isTrue);
-        }
+        expect(triggeredCategory, equals(RootCauseCategory.bufferbloat));
 
         expect(tester.takeException(), isNull);
       },
@@ -465,13 +453,13 @@ void main() {
               key: sessionKey,
               child: Column(
                 children: [
-                  HealthHeroCard(
-                    score: 86,
-                    isConnected: true,
-                    diagnosis: diagnosis,
-                    onTapScore: () {},
-                    onAction: (_) {},
-                    onFullDiagnosis: () {},
+                  StatusHeroCard(
+                    summary: const StatusSummaryBuilder().build(
+                      isConnected: true,
+                      diagnosis: diagnosis,
+                    ),
+                    onFix: (_) {},
+                    onSpeedTest: () {},
                   ),
                   const SizedBox(height: 12),
                   SpeedometerArc(
@@ -498,7 +486,7 @@ void main() {
             reason:
                 'Session encountered overflow in locale ${loc.languageCode}',
           );
-          expect(find.text('86'), findsOneWidget);
+          expect(find.byType(StatusHeroCard), findsOneWidget);
           expect(find.text('220.0'), findsAtLeastNWidgets(1));
         }
       },

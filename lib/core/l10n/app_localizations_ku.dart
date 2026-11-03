@@ -5997,4 +5997,295 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get wifiSharePrivacyNote =>
       'Şîfre ji aliyê Torcav ve li tu derê nayê tomarkirin an şandin. Ji bîr nekin ku her kesê ku kod an wêneya wê hebe dikare bi tora we ve girê bide.';
+
+  @override
+  String get statusLevelGood => 'Baş';
+
+  @override
+  String get statusLevelAttention => 'Baldarî';
+
+  @override
+  String get statusLevelProblem => 'Pirsgirêk';
+
+  @override
+  String get statusLevelUnknown => 'Nayê zanîn';
+
+  @override
+  String get statusTitleHealthy => 'Her tişt baş e';
+
+  @override
+  String get statusTitleDisconnected => 'Tu bi Wi-Fi ve ne girêdayî yî';
+
+  @override
+  String get statusBodyDisconnected =>
+      'Dema tu bi torekê Wi-Fi ve girê bidî, rewşa wê li vir xuya dibe.';
+
+  @override
+  String get statusTitleWeakSignal => 'Sînyala Wi-Fi ya te qels e';
+
+  @override
+  String get statusTitleCrowdedChannel => 'Kanala modema te qerebalix e';
+
+  @override
+  String get statusTitleBufferbloat => 'Dema barkirî be girêdana te disekine';
+
+  @override
+  String get statusTitleIspSlow => 'Dibe ku tu leza ku tu didî nastînî';
+
+  @override
+  String get statusTitleSlowDns => 'Rûpel dereng vedibin';
+
+  @override
+  String get statusCauseHealthy => 'Sînyal û girêdana te niha baş xuya dikin.';
+
+  @override
+  String get statusCauseWeakSignal =>
+      'Telefona te ji modemê dûr e an di navberê de gelek dîwar hene.';
+
+  @override
+  String get statusCauseCrowdedChannel =>
+      'Torên derdorê heman kanalê parve dikin; ev leza te kêm dike.';
+
+  @override
+  String get statusCauseBufferbloat =>
+      'Dema tiştek tê daxistin, gazî û lîstik dereng dibin.';
+
+  @override
+  String get statusCauseIspSlow =>
+      'Wi-Fi ya te saxlem e; hêdîbûn li aliyê operatorê xuya dike.';
+
+  @override
+  String get statusCauseSlowDns =>
+      'Dîtina navnîşanên înternetê (DNS) dirêj dikişîne.';
+
+  @override
+  String statusMeasured(String metric) {
+    return 'Hatiye pîvan: $metric';
+  }
+
+  @override
+  String get statusFixCta => 'Ez çawa çareser bikim?';
+
+  @override
+  String get statusFixCtaSub => 'Rêber gav bi gav';
+
+  @override
+  String get statusSpeedTestCta => 'Testa lezê bike';
+
+  @override
+  String get statusSpeedTestCtaSub => 'Nêzîkî 20 saniyeyan';
+
+  @override
+  String statusOtherIssues(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '+$count pirsgirêkên biçûk ên din',
+      one: '+1 pirsgirêka biçûk a din',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusHideOtherIssues => 'Pirsgirêkên biçûk veşêre';
+
+  @override
+  String get statusFixShort => 'Çareser bike';
+
+  @override
+  String get statusRecheck => 'Dîsa kontrol bike';
+
+  @override
+  String get statusConnectedNetwork => 'Tora girêdayî';
+
+  @override
+  String get statusRevealSsid => 'Destûr bide da ku navê torê bibînî';
+
+  @override
+  String statusHealthScore(int score) {
+    return 'Puana tenduristiyê $score/100';
+  }
+
+  @override
+  String get statusExpertDetails => 'Hûrguliyên pispor';
+
+  @override
+  String get tileSignal => 'Sînyal';
+
+  @override
+  String get tileSpeed => 'Lez';
+
+  @override
+  String get tileSecurity => 'Ewlehî';
+
+  @override
+  String get signalStrong => 'Bihêz';
+
+  @override
+  String get signalFair => 'Navîn';
+
+  @override
+  String get signalWeak => 'Qels';
+
+  @override
+  String get signalCaptionStrong => 'Wergirtina baş';
+
+  @override
+  String get signalCaptionFair => 'Carinan dibe ku hêdî bibe';
+
+  @override
+  String get signalCaptionWeak => 'Dibe ku lez kêm bibe';
+
+  @override
+  String get speedGood => 'Baş';
+
+  @override
+  String get speedLow => 'Kêm';
+
+  @override
+  String get speedVeryLow => 'Pir kêm';
+
+  @override
+  String get speedNotMeasured => 'Nehatiye pîvan';
+
+  @override
+  String speedCaptionVsPlan(int pct) {
+    return 'Li gorî pakêtê %$pct';
+  }
+
+  @override
+  String get speedCaptionRunTest => 'Ji bo testê bitikîne';
+
+  @override
+  String get securityCaptionNoAlerts => 'Hişyarî tune ne';
+
+  @override
+  String securityCaptionAlerts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hişyarî',
+      one: '1 hişyarî',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get securityCaptionModerate => 'Dikare xurtir be';
+
+  @override
+  String get securityCaptionAtRisk => 'Parastina qels';
+
+  @override
+  String get securityCaptionUnknown => 'Hê nehatiye kontrolkirin';
+
+  @override
+  String get connCompareBasis =>
+      'Berawird li gorî hêza sînyalê ye, ne pîvana lezê.';
+
+  @override
+  String get fixGuideLabel => 'Rêbera çareseriyê';
+
+  @override
+  String get fixGuideTitleWeakSignal => 'Sînyalê xurt bike';
+
+  @override
+  String get fixGuideTitleCrowdedChannel => 'Kanalê biguherîne';
+
+  @override
+  String get fixGuideTitleBufferbloat => 'Derengiya di barê de kêm bike';
+
+  @override
+  String get fixGuideTitleIspSlow => 'Ji operatorê re ragihîne';
+
+  @override
+  String get fixGuideTitleSlowDns => 'DNS bilezîne';
+
+  @override
+  String get fixWhatHappened => 'Çi bû?';
+
+  @override
+  String get fixStepsTitle => 'Gav · yên ku te qedandine bitikîne';
+
+  @override
+  String fixStepsProgress(int done, int total) {
+    return '$done / $total gav';
+  }
+
+  @override
+  String get fixOpenRouterPage => 'Rûpela modemê veke';
+
+  @override
+  String fixRecommendedChannel(int channel) {
+    return 'Kanala pêşniyarkirî: $channel';
+  }
+
+  @override
+  String get fixOpenDnsOptimizer => 'DNS li vê telefonê biguherîne';
+
+  @override
+  String get fixOpenPlanReport => 'Rapora operatorê veke';
+
+  @override
+  String get fixOpenHeatmap => 'Odeyên qels li nexşeyê bibîne';
+
+  @override
+  String get fixOpenHardening => 'Alîkarê mîhengên modemê';
+
+  @override
+  String get fixOpenExpertTool => 'Pispor: amûra berfireh veke';
+
+  @override
+  String get fixHandsOffNote =>
+      'Torcav destê xwe nade modema te; guhertinê tu dikî. Şîfreya modemê nakeve sepanê, rûpel di geroka te de vedibe.';
+
+  @override
+  String get fixRecheckCta => 'Min kir, dîsa bipîve';
+
+  @override
+  String get fixRecheckRunning => 'Dîsa tê pîvan…';
+
+  @override
+  String get fixRecheckRunningBody =>
+      'Bi heman testan em kontrol dikin ka guhertin kêrhatî bû yan na.';
+
+  @override
+  String get fixRecheckFailed => 'Pîvan nehat qedandin.';
+
+  @override
+  String get fixResultFixed => 'Çareser bû';
+
+  @override
+  String get fixResultFixedBody => 'Ev pirsgirêk êdî di pîvanan de xuya nake.';
+
+  @override
+  String get fixResultImproved => 'Hinekî baştir bû';
+
+  @override
+  String get fixResultImprovedBody =>
+      'Pirsgirêk kêm bû lê bi temamî neçû. Gavên mayî jî biceribîne.';
+
+  @override
+  String get fixResultUnchanged => 'Hê jî wek berê ye';
+
+  @override
+  String get fixResultUnchangedBody =>
+      'Pîvan neguherîn. Piştrast be ku mîheng hate tomarkirin, an gava din biceribîne.';
+
+  @override
+  String fixNextCause(String cause) {
+    return 'Sedema gengaz a din: $cause';
+  }
+
+  @override
+  String get fixBefore => 'Berê';
+
+  @override
+  String get fixAfter => 'Niha';
+
+  @override
+  String get fixBackToStatus => 'Vegere rewşê';
+
+  @override
+  String get fixTryAgain => 'Dîsa bipîve';
 }

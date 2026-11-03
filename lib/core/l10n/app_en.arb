@@ -7620,5 +7620,148 @@
     "wifiSharePrivacyNote": "The password is never saved or sent anywhere by Torcav. Note that anyone with the code or its image can join your network.",
     "@wifiSharePrivacyNote": {
         "description": "Privacy note on Wi-Fi share page"
-    }
+    },
+    "statusLevelGood": "Good",
+    "statusLevelAttention": "Attention",
+    "statusLevelProblem": "Problem",
+    "statusLevelUnknown": "Unknown",
+    "statusTitleHealthy": "All good",
+    "statusTitleDisconnected": "You're not on Wi-Fi",
+    "statusBodyDisconnected": "Connect to a Wi-Fi network and its status shows up here.",
+    "statusTitleWeakSignal": "Your Wi-Fi signal is weak",
+    "statusTitleCrowdedChannel": "Your router's channel is crowded",
+    "statusTitleBufferbloat": "Your connection lags when it's busy",
+    "statusTitleIspSlow": "You may not be getting the speed you pay for",
+    "statusTitleSlowDns": "Pages are slow to start loading",
+    "statusCauseHealthy": "Your signal and connection look fine right now.",
+    "statusCauseWeakSignal": "Your phone is far from the router, or there are too many walls in between.",
+    "statusCauseCrowdedChannel": "Nearby networks share your channel, and that slows you down.",
+    "statusCauseBufferbloat": "While something downloads, calls and games lag.",
+    "statusCauseIspSlow": "Your Wi-Fi is healthy; the slowdown looks to be on your provider's side.",
+    "statusCauseSlowDns": "Looking up web addresses (DNS) takes too long.",
+    "statusMeasured": "Measured: {metric}",
+    "@statusMeasured": {
+        "placeholders": {
+            "metric": {
+                "type": "String"
+            }
+        }
+    },
+    "statusFixCta": "How do I fix it?",
+    "statusFixCtaSub": "Step-by-step guide",
+    "statusSpeedTestCta": "Run a speed test",
+    "statusSpeedTestCtaSub": "About 20 seconds",
+    "statusOtherIssues": "{count, plural, =1{+1 more minor issue} other{+{count} more minor issues}}",
+    "@statusOtherIssues": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "statusHideOtherIssues": "Hide minor issues",
+    "statusFixShort": "Fix",
+    "statusRecheck": "Check again",
+    "statusConnectedNetwork": "Connected network",
+    "statusRevealSsid": "Allow to see the network name",
+    "statusHealthScore": "Health score {score}/100",
+    "@statusHealthScore": {
+        "placeholders": {
+            "score": {
+                "type": "int"
+            }
+        }
+    },
+    "statusExpertDetails": "Expert details",
+    "tileSignal": "Signal",
+    "tileSpeed": "Speed",
+    "tileSecurity": "Security",
+    "signalStrong": "Strong",
+    "signalFair": "Fair",
+    "signalWeak": "Weak",
+    "signalCaptionStrong": "Good reception",
+    "signalCaptionFair": "May slow down at times",
+    "signalCaptionWeak": "Speed may drop",
+    "speedGood": "Good",
+    "speedLow": "Low",
+    "speedVeryLow": "Very low",
+    "speedNotMeasured": "Not measured",
+    "speedCaptionVsPlan": "{pct}% of your plan",
+    "@speedCaptionVsPlan": {
+        "placeholders": {
+            "pct": {
+                "type": "int"
+            }
+        }
+    },
+    "speedCaptionRunTest": "Tap to test",
+    "securityCaptionNoAlerts": "No alerts",
+    "securityCaptionAlerts": "{count, plural, =1{1 alert} other{{count} alerts}}",
+    "@securityCaptionAlerts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "securityCaptionModerate": "Could be stronger",
+    "securityCaptionAtRisk": "Weak protection",
+    "securityCaptionUnknown": "Not checked yet",
+    "connCompareBasis": "Compared by signal strength, not by a speed test.",
+    "fixGuideLabel": "Fix guide",
+    "fixGuideTitleWeakSignal": "Strengthen the signal",
+    "fixGuideTitleCrowdedChannel": "Change the channel",
+    "fixGuideTitleBufferbloat": "Cut lag under load",
+    "fixGuideTitleIspSlow": "Raise it with your provider",
+    "fixGuideTitleSlowDns": "Speed up DNS",
+    "fixWhatHappened": "What happened?",
+    "fixStepsTitle": "Steps · tap the ones you've done",
+    "fixStepsProgress": "{done} / {total} steps",
+    "@fixStepsProgress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenRouterPage": "Open the router page",
+    "fixRecommendedChannel": "Recommended channel: {channel}",
+    "@fixRecommendedChannel": {
+        "placeholders": {
+            "channel": {
+                "type": "int"
+            }
+        }
+    },
+    "fixOpenDnsOptimizer": "Change DNS on this phone",
+    "fixOpenPlanReport": "Open the provider report",
+    "fixOpenHeatmap": "Find weak rooms on a map",
+    "fixOpenHardening": "Router settings wizard",
+    "fixOpenExpertTool": "Expert: open the detailed tool",
+    "fixHandsOffNote": "Torcav never touches your router; you make the change. Your router password never enters the app — the page opens in your own browser.",
+    "fixRecheckCta": "Done — measure again",
+    "fixRecheckRunning": "Measuring again…",
+    "fixRecheckRunningBody": "Running the same checks to see whether the change helped.",
+    "fixRecheckFailed": "The measurement couldn't finish.",
+    "fixResultFixed": "Fixed",
+    "fixResultFixedBody": "This issue no longer shows up in the measurements.",
+    "fixResultImproved": "A bit better",
+    "fixResultImprovedBody": "It's smaller, but not gone. Try the remaining steps too.",
+    "fixResultUnchanged": "No change yet",
+    "fixResultUnchangedBody": "The measurements haven't changed. Make sure the setting was saved, or try the next step.",
+    "fixNextCause": "Next thing to look at: {cause}",
+    "@fixNextCause": {
+        "placeholders": {
+            "cause": {
+                "type": "String"
+            }
+        }
+    },
+    "fixBefore": "Before",
+    "fixAfter": "Now",
+    "fixBackToStatus": "Back to status",
+    "fixTryAgain": "Measure again"
 }
