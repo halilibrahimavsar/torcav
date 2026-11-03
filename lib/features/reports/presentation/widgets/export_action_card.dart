@@ -37,13 +37,6 @@ class ExportActionCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               color: color.withValues(alpha: 0.05),
               border: Border.all(color: color.withValues(alpha: 0.15)),
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.05),
-                  blurRadius: 16,
-                  spreadRadius: -4,
-                ),
-              ],
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -64,12 +57,6 @@ class ExportActionCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: color.withValues(alpha: 0.1),
-                      boxShadow: [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.15),
-                          blurRadius: 12,
-                        ),
-                      ],
                     ),
                     child: Icon(icon, color: color, size: 20),
                   ),

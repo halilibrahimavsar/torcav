@@ -153,12 +153,6 @@ class HudOscilloscopeChart extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: activeColor,
-                            boxShadow: [
-                              BoxShadow(
-                                color: activeColor.withValues(alpha: 0.8),
-                                blurRadius: 4,
-                              ),
-                            ],
                           ),
                         ),
                         const SizedBox(width: 5),

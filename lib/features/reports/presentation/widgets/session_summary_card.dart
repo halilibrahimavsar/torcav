@@ -37,12 +37,6 @@ class SessionSummaryCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: primary.withValues(alpha: 0.1),
-                  boxShadow: [
-                    BoxShadow(
-                      color: primary.withValues(alpha: 0.15),
-                      blurRadius: 12,
-                    ),
-                  ],
                 ),
                 child: Icon(
                   Icons.inventory_2_outlined,

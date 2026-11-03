@@ -120,13 +120,6 @@ class _TimelineDot extends StatelessWidget {
         shape: BoxShape.circle,
         color: color.withValues(alpha: 0.1),
         border: Border.all(color: color, width: 2),
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.4),
-            blurRadius: 10,
-            spreadRadius: 2,
-          ),
-        ],
       ),
       child: Center(
         child: Container(

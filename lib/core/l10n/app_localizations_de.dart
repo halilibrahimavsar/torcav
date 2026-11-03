@@ -6345,4 +6345,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAdvancedSubtitle => 'Scan, Tiefenscan und weitere Details';
+
+  @override
+  String get onboardingIntroTitle =>
+      'Wir sagen dir, warum dein Internet langsam ist.';
+
+  @override
+  String get onboardingIntroBody =>
+      'Kein Fachwissen nötig. Torcav prüft, findet die Ursache und zeigt dir, was zu tun ist.';
+
+  @override
+  String get onboardingPromisePlain => 'Sagt in klaren Worten, was los ist';
+
+  @override
+  String get onboardingPromiseSteps =>
+      'Zeigt Schritt für Schritt, wie du es behebst';
+
+  @override
+  String get onboardingPromisePrivate =>
+      'Deine Daten bleiben auf diesem Handy; kein Konto nötig';
+
+  @override
+  String get onboardingLocationWhyTitle =>
+      'Für den Namen deines Netzes braucht es eine Berechtigung';
+
+  @override
+  String get onboardingLocationWhyBody =>
+      'Android zeigt Apps WLAN-Namen nur mit der Standortberechtigung.';
+
+  @override
+  String get onboardingLocationPromise =>
+      'Torcav liest und speichert deinen Standort nicht; die Berechtigung dient nur den Netznamen.';
+
+  @override
+  String get onboardingPlanTitle => 'Wie schnell ist dein Internettarif?';
+
+  @override
+  String get onboardingPlanBody =>
+      'Steht auf deiner Rechnung oder in der App deines Anbieters. Damit sagen wir dir, ob du bekommst, wofür du zahlst.';
+
+  @override
+  String get onboardingPlanField => 'Tarif-Tempo';
+
+  @override
+  String get onboardingPlanSkip => 'Weiß ich nicht – später';
+
+  @override
+  String get onboardingAgreeTitle => 'Ein letzter Schritt';
+
+  @override
+  String get onboardingStart => 'Los geht\'s';
+
+  @override
+  String get onboardingContinue => 'Weiter';
 }

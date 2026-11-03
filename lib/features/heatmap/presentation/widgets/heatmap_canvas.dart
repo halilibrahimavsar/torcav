@@ -255,14 +255,6 @@ class _FitButton extends StatelessWidget {
           border: Border.all(
             color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(
-                context,
-              ).colorScheme.shadow.withValues(alpha: 0.1),
-              blurRadius: 4,
-            ),
-          ],
         ),
         child: Icon(
           Icons.fit_screen_rounded,

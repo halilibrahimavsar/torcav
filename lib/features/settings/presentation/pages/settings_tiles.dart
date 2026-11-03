@@ -16,9 +16,6 @@ class _NeonIconCircle extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: color.withValues(alpha: 0.1),
-        boxShadow: [
-          BoxShadow(color: color.withValues(alpha: 0.12), blurRadius: 10),
-        ],
       ),
       child: Icon(icon, color: color, size: 18),
     );

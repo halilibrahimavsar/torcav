@@ -1,22 +1,25 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/network/network_context_type.dart';
 import '../../../../core/router/routes.dart';
-import '../../../../core/services/notification_service.dart';
 import '../../../../core/settings/app_settings_store.dart';
 import '../../../../core/storage/hive_storage_service.dart';
-import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/semantic_colors.dart';
 
 part 'onboarding_steps.dart';
 
-/// Introductory wizard guiding the user through initial permissions,
-/// notifications, features tour, default network context, and legal agreements.
+/// First-run introduction: what Torcav does, the one permission it needs,
+/// the plan speed it compares against, and the agreements.
+///
+/// Four steps where there were six. Notification permission is asked when
+/// the user turns background protection on — where its reason is obvious —
+/// and the network-type question moved to the per-network details sheet.
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
 
@@ -31,34 +34,34 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   final _controller = PageController();
   int _page = 0;
-
-  static const _totalPages = 6;
+  static const _totalPages = 4;
 
   bool _allAccepted = false;
-  NetworkContextType _chosenContext = NetworkContextType.unknown;
+  double? _planMbps;
 
   void _next() {
     if (_page < _totalPages - 1) {
-      _controller.nextPage(
-        duration: const Duration(milliseconds: 350),
-        curve: Curves.easeOutCubic,
+      unawaited(
+        _controller.nextPage(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOutCubic,
+        ),
       );
-    } else {
-      _finish();
     }
   }
 
   Future<void> _finish() async {
     await getIt<HiveStorageService>().save(OnboardingPage.completionKey, true);
-    try {
-      final store = getIt<AppSettingsStore>();
-      store.update(store.value.copyWith(defaultNetworkContext: _chosenContext));
-    } catch (_) {
-      // Onboarding must never block on settings persistence.
+    final plan = _planMbps;
+    if (plan != null) {
+      try {
+        final store = getIt<AppSettingsStore>();
+        store.update(store.value.copyWith(planDownloadMbps: plan));
+      } catch (_) {
+        // Onboarding must never block on settings persistence.
+      }
     }
-    if (mounted) {
-      context.go(AppRoutes.dashboard);
-    }
+    if (mounted) context.go(AppRoutes.dashboard);
   }
 
   @override
@@ -69,109 +72,60 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final last = _page == _totalPages - 1;
+
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+              child: Row(
+                children: List.generate(_totalPages, (i) {
+                  final active = i == _page;
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: const EdgeInsets.only(right: 6),
+                    width: active ? 24 : 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: active ? scheme.primary : scheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                  );
+                }),
+              ),
+            ),
             Expanded(
               child: PageView(
                 controller: _controller,
                 onPageChanged: (i) => setState(() => _page = i),
                 children: [
-                  const _WelcomePage(),
-                  const _PermissionsPage(),
-                  const _NotificationsPage(),
-                  const _TourPage(),
-                  _NetworkContextPage(
-                    selected: _chosenContext,
-                    onSelected: (c) => setState(() => _chosenContext = c),
-                  ),
-                  _DonePage(
+                  const _IntroStep(),
+                  _LocationStep(onDone: _next),
+                  _PlanStep(onChanged: (mbps) => _planMbps = mbps),
+                  _AgreementsStep(
                     onAllAccepted: (v) => setState(() => _allAccepted = v),
                   ),
                 ],
               ),
             ),
-            // Dot indicators + button
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: List.generate(_totalPages, (i) {
-                      final active = i == _page;
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        margin: const EdgeInsets.only(right: 6),
-                        width: active ? 20 : 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color:
-                              active
-                                  ? Theme.of(context).colorScheme.primary
-                                  : Theme.of(
-                                    context,
-                                  ).colorScheme.primary.withValues(alpha: 0.2),
-                          borderRadius: BorderRadius.circular(3),
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+              child: SizedBox(
+                width: double.infinity,
+                child:
+                    last
+                        ? FilledButton(
+                          onPressed: _allAccepted ? _finish : null,
+                          child: Text(l10n.onboardingStart),
+                        )
+                        : FilledButton(
+                          onPressed: _next,
+                          child: Text(l10n.onboardingContinue),
                         ),
-                      );
-                    }),
-                  ),
-                  if (_page == _totalPages - 1)
-                    FilledButton(
-                      onPressed: _allAccepted ? _finish : null,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        foregroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 24,
-                          vertical: 14,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        context.l10n.onboardingStartScanning,
-                        style: GoogleFonts.outfit(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    )
-                  else
-                    FilledButton(
-                      onPressed: _next,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        foregroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 12,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            context.l10n.onboardingNext,
-                            style: GoogleFonts.outfit(
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          const Icon(Icons.arrow_forward_rounded, size: 16),
-                        ],
-                      ),
-                    ),
-                ],
               ),
             ),
           ],

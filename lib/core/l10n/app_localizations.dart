@@ -111,13 +111,13 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypeRouterGateway
   ///
   /// In en, this message translates to:
-  /// **'Router/Gateway'**
+  /// **'Router/gateway'**
   String get deviceTypeRouterGateway;
 
   /// Device or OS label for deviceTypeAccessPoint
   ///
   /// In en, this message translates to:
-  /// **'Access Point'**
+  /// **'Access point'**
   String get deviceTypeAccessPoint;
 
   /// Device or OS label for deviceTypeDesktop
@@ -135,7 +135,7 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypeMobileDevice
   ///
   /// In en, this message translates to:
-  /// **'Mobile Device'**
+  /// **'Mobile device'**
   String get deviceTypeMobileDevice;
 
   /// Device or OS label for deviceTypeTablet
@@ -153,13 +153,13 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypeNASStorage
   ///
   /// In en, this message translates to:
-  /// **'NAS/Storage'**
+  /// **'NAS/storage'**
   String get deviceTypeNASStorage;
 
   /// Device or OS label for deviceTypeGameConsole
   ///
   /// In en, this message translates to:
-  /// **'Game Console'**
+  /// **'Game console'**
   String get deviceTypeGameConsole;
 
   /// Device or OS label for deviceTypeIPCamera
@@ -171,7 +171,7 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypeSmartSpeaker
   ///
   /// In en, this message translates to:
-  /// **'Smart Speaker'**
+  /// **'Smart speaker'**
   String get deviceTypeSmartSpeaker;
 
   /// Device or OS label for deviceTypeServer
@@ -195,19 +195,19 @@ abstract class AppLocalizations {
   /// Passive scan label.
   ///
   /// In en, this message translates to:
-  /// **'Quick Scan'**
+  /// **'Quick scan'**
   String get quickScan;
 
   /// Active scan label.
   ///
   /// In en, this message translates to:
-  /// **'Deep Scan'**
+  /// **'Deep scan'**
   String get deepScan;
 
   /// Title for scan mode info.
   ///
   /// In en, this message translates to:
-  /// **'Scan Modes'**
+  /// **'Scan modes'**
   String get scanModesTitle;
 
   /// Description of scan modes.
@@ -225,7 +225,7 @@ abstract class AppLocalizations {
   /// Empty state for wifi scan.
   ///
   /// In en, this message translates to:
-  /// **'No Signals Detected'**
+  /// **'No signals detected'**
   String get noSignalsDetected;
 
   /// Comparison button label.
@@ -297,7 +297,7 @@ abstract class AppLocalizations {
   /// Snapshot section title.
   ///
   /// In en, this message translates to:
-  /// **'Latest Network Snapshot'**
+  /// **'Latest network snapshot'**
   String get latestSnapshotTitle;
 
   /// Label for noSnapshotAvailable
@@ -441,7 +441,7 @@ abstract class AppLocalizations {
   /// Channel Interference Title
   ///
   /// In en, this message translates to:
-  /// **'Channel Interference'**
+  /// **'Channel interference'**
   String get channelInterferenceTitle;
 
   /// Networks Label
@@ -549,13 +549,13 @@ abstract class AppLocalizations {
   /// Label for vendorAndroidRestricted
   ///
   /// In en, this message translates to:
-  /// **'Android Device (Restricted)'**
+  /// **'Android device (restricted)'**
   String get vendorAndroidRestricted;
 
   /// Label for vendorAndroidLimited
   ///
   /// In en, this message translates to:
-  /// **'Unknown (Android Limited)'**
+  /// **'Unknown (Android limited)'**
   String get vendorAndroidLimited;
 
   /// Frequency Label
@@ -573,7 +573,7 @@ abstract class AppLocalizations {
   /// Save Report Dialog
   ///
   /// In en, this message translates to:
-  /// **'Save Report'**
+  /// **'Save report'**
   String get saveReportDialog;
 
   /// Saved Toast
@@ -591,7 +591,7 @@ abstract class AppLocalizations {
   /// Save Pdf Report Dialog
   ///
   /// In en, this message translates to:
-  /// **'Save PDF Report'**
+  /// **'Save PDF report'**
   String get savePdfReportDialog;
 
   /// Scanning
@@ -603,7 +603,7 @@ abstract class AppLocalizations {
   /// Shield Active
   ///
   /// In en, this message translates to:
-  /// **'Shield Active'**
+  /// **'Shield active'**
   String get shieldActive;
 
   /// Status text when threats are detected
@@ -639,7 +639,7 @@ abstract class AppLocalizations {
   /// Target Subnet
   ///
   /// In en, this message translates to:
-  /// **'Target IP / Subnet'**
+  /// **'Target IP / subnet'**
   String get targetSubnet;
 
   /// Scan All Caps
@@ -651,7 +651,7 @@ abstract class AppLocalizations {
   /// Refresh Scan Tooltip
   ///
   /// In en, this message translates to:
-  /// **'Refresh Scan'**
+  /// **'Refresh scan'**
   String get refreshScanTooltip;
 
   /// Band24 Ghz
@@ -723,7 +723,7 @@ abstract class AppLocalizations {
   /// No Topology Data
   ///
   /// In en, this message translates to:
-  /// **'No Topology Data'**
+  /// **'No topology data'**
   String get noTopologyData;
 
   /// Run Scan First
@@ -789,7 +789,7 @@ abstract class AppLocalizations {
   /// Gateway title
   ///
   /// In en, this message translates to:
-  /// **'The Gateway'**
+  /// **'The gateway'**
   String get gatewayTitle;
 
   /// Gateway description
@@ -801,7 +801,7 @@ abstract class AppLocalizations {
   /// Device layers title
   ///
   /// In en, this message translates to:
-  /// **'Device Layers'**
+  /// **'Device layers'**
   String get deviceLayersTitle;
 
   /// Device layers description
@@ -855,91 +855,91 @@ abstract class AppLocalizations {
   /// Label for the background selection setting.
   ///
   /// In en, this message translates to:
-  /// **'Background Style'**
+  /// **'Background style'**
   String get settingsBackgroundStyle;
 
   /// Label for the new shader-based background.
   ///
   /// In en, this message translates to:
-  /// **'Neomorphic (High Performance)'**
+  /// **'Neomorphic (high performance)'**
   String get backgroundNeomorphic;
 
   /// Label for the original particle grid background.
   ///
   /// In en, this message translates to:
-  /// **'Classic Grid'**
+  /// **'Classic grid'**
   String get backgroundClassic;
 
   /// Label for the aurora mesh shader background.
   ///
   /// In en, this message translates to:
-  /// **'Aurora Mesh (Experimental)'**
+  /// **'Aurora mesh (experimental)'**
   String get backgroundAuroraMesh;
 
   /// Label for the holographic sphere background.
   ///
   /// In en, this message translates to:
-  /// **'Holographic Sphere (3D)'**
+  /// **'Holographic sphere (3D)'**
   String get backgroundHoloSphere;
 
   /// Label for the neural pulse background.
   ///
   /// In en, this message translates to:
-  /// **'Neural Pulse (Animated)'**
+  /// **'Neural pulse (animated)'**
   String get backgroundNeuralPulse;
 
   /// Label for the Aegis Shield background (default).
   ///
   /// In en, this message translates to:
-  /// **'Aegis Shield'**
+  /// **'Aegis shield'**
   String get backgroundAegisShield;
 
   /// Label for the Signal Topography background.
   ///
   /// In en, this message translates to:
-  /// **'Signal Topography'**
+  /// **'Signal topography'**
   String get backgroundSignalTopography;
 
   /// Label for the Quantum Mesh background.
   ///
   /// In en, this message translates to:
-  /// **'Quantum Mesh'**
+  /// **'Quantum mesh'**
   String get backgroundQuantumMesh;
 
   /// Settings Scan Behavior
   ///
   /// In en, this message translates to:
-  /// **'Scan Behavior'**
+  /// **'Scan behavior'**
   String get settingsScanBehavior;
 
   /// Settings Default Scan Passes
   ///
   /// In en, this message translates to:
-  /// **'Default Scan Passes'**
+  /// **'Default scan passes'**
   String get settingsDefaultScanPasses;
 
   /// Settings Monitoring Interval
   ///
   /// In en, this message translates to:
-  /// **'Monitoring Interval'**
+  /// **'Monitoring interval'**
   String get settingsMonitoringInterval;
 
   /// Settings Backend Preference
   ///
   /// In en, this message translates to:
-  /// **'Backend Preference'**
+  /// **'Backend preference'**
   String get settingsBackendPreference;
 
   /// Settings Include Hidden
   ///
   /// In en, this message translates to:
-  /// **'Include Hidden SSIDs'**
+  /// **'Include hidden SSIDs'**
   String get settingsIncludeHidden;
 
   /// Settings Strict Safety
   ///
   /// In en, this message translates to:
-  /// **'Strict Safety Mode'**
+  /// **'Strict safety mode'**
   String get settingsStrictSafety;
 
   /// Settings Strict Safety Desc
@@ -951,7 +951,7 @@ abstract class AppLocalizations {
   /// Label for the AI device classification toggle.
   ///
   /// In en, this message translates to:
-  /// **'AI Device Classification'**
+  /// **'AI device classification'**
   String get settingsAiClassification;
 
   /// Description for the AI device classification toggle.
@@ -993,7 +993,7 @@ abstract class AppLocalizations {
   /// Reports Subtitle
   ///
   /// In en, this message translates to:
-  /// **'Network Scan & Security Intelligence'**
+  /// **'Network scan & security intelligence'**
   String get reportsSubtitle;
 
   /// Export Options Title
@@ -1047,7 +1047,7 @@ abstract class AppLocalizations {
   /// Known Networks
   ///
   /// In en, this message translates to:
-  /// **'Known Networks'**
+  /// **'Known networks'**
   String get knownNetworks;
 
   /// No Identified Networks
@@ -1059,7 +1059,7 @@ abstract class AppLocalizations {
   /// Security Timeline
   ///
   /// In en, this message translates to:
-  /// **'Security Timeline'**
+  /// **'Security timeline'**
   String get securityTimeline;
 
   /// No Security Events
@@ -1095,7 +1095,7 @@ abstract class AppLocalizations {
   /// Device or OS label for osNetworkDevice
   ///
   /// In en, this message translates to:
-  /// **'Network Device (TTL≈255)'**
+  /// **'Network device (TTL≈255)'**
   String get osNetworkDevice;
 
   /// Device or OS label for osWindows
@@ -1461,19 +1461,19 @@ abstract class AppLocalizations {
   /// Hidden Network
   ///
   /// In en, this message translates to:
-  /// **'Hidden Network'**
+  /// **'Hidden network'**
   String get hiddenNetwork;
 
   /// Signal Graph
   ///
   /// In en, this message translates to:
-  /// **'Signal Graph'**
+  /// **'Signal graph'**
   String get signalGraph;
 
   /// Risk Factors
   ///
   /// In en, this message translates to:
-  /// **'Risk Factors'**
+  /// **'Risk factors'**
   String get riskFactors;
 
   /// Vulnerabilities
@@ -1521,7 +1521,7 @@ abstract class AppLocalizations {
   /// Security Score Title
   ///
   /// In en, this message translates to:
-  /// **'Security Score'**
+  /// **'Security score'**
   String get securityScoreTitle;
 
   /// Security Score Desc
@@ -1533,7 +1533,7 @@ abstract class AppLocalizations {
   /// Label for network security section
   ///
   /// In en, this message translates to:
-  /// **'Network Security'**
+  /// **'Network security'**
   String get networkSecurity;
 
   /// Label for common ports scanning mode
@@ -1725,7 +1725,7 @@ abstract class AppLocalizations {
   /// Risk Avg Label
   ///
   /// In en, this message translates to:
-  /// **'Risk Avg'**
+  /// **'Risk avg'**
   String get riskAvgLabel;
 
   /// Services Label
@@ -1773,7 +1773,7 @@ abstract class AppLocalizations {
   /// Has Vulnerabilities Label
   ///
   /// In en, this message translates to:
-  /// **'Has Vulnerabilities'**
+  /// **'Has vulnerabilities'**
   String get hasVulnerabilitiesLabel;
 
   /// Security Status Secure
@@ -1995,13 +1995,13 @@ abstract class AppLocalizations {
   /// Avg Score
   ///
   /// In en, this message translates to:
-  /// **'Avg Score'**
+  /// **'Avg score'**
   String get avgScore;
 
   /// Channel Bonding Title
   ///
   /// In en, this message translates to:
-  /// **'Channel Bonding'**
+  /// **'Channel bonding'**
   String get channelBondingTitle;
 
   /// Channel Bonding Desc
@@ -2025,7 +2025,7 @@ abstract class AppLocalizations {
   /// Quality Very Good
   ///
   /// In en, this message translates to:
-  /// **'Very Good'**
+  /// **'Very good'**
   String get qualityVeryGood;
 
   /// Quality Good
@@ -2073,7 +2073,7 @@ abstract class AppLocalizations {
   /// Scan Report Title
   ///
   /// In en, this message translates to:
-  /// **'Torcav Wi-Fi Scan Report'**
+  /// **'Torcav Wi-Fi scan report'**
   String get scanReportTitle;
 
   /// Report Time
@@ -2133,13 +2133,13 @@ abstract class AppLocalizations {
   /// System Status
   ///
   /// In en, this message translates to:
-  /// **'System Status'**
+  /// **'System status'**
   String get systemStatus;
 
   /// Interface Theme
   ///
   /// In en, this message translates to:
-  /// **'Interface Theme'**
+  /// **'Interface theme'**
   String get interfaceTheme;
 
   /// Phase Ping
@@ -2181,7 +2181,7 @@ abstract class AppLocalizations {
   /// Active Session Label
   ///
   /// In en, this message translates to:
-  /// **'Active Session'**
+  /// **'Active session'**
   String get activeSessionLabel;
 
   /// Network Status Label
@@ -2205,7 +2205,7 @@ abstract class AppLocalizations {
   /// Last Snapshot
   ///
   /// In en, this message translates to:
-  /// **'Last Snapshot'**
+  /// **'Last snapshot'**
   String get lastSnapshot;
 
   /// Explanation of channel interference
@@ -2265,7 +2265,7 @@ abstract class AppLocalizations {
   /// Section header for channel ratings chart in history.
   ///
   /// In en, this message translates to:
-  /// **'Channel Ratings'**
+  /// **'Channel ratings'**
   String get historyChannelRatings;
 
   /// Title for the DNS security test card
@@ -2553,7 +2553,7 @@ abstract class AppLocalizations {
   /// Dns info hijacking title
   ///
   /// In en, this message translates to:
-  /// **'DNS Hijacking'**
+  /// **'DNS hijacking'**
   String get dnsInfoHijackingTitle;
 
   /// Dns info hijacking desc
@@ -2565,7 +2565,7 @@ abstract class AppLocalizations {
   /// Dns info leak title
   ///
   /// In en, this message translates to:
-  /// **'DNS Leak'**
+  /// **'DNS leak'**
   String get dnsInfoLeakTitle;
 
   /// Dns info leak desc
@@ -2601,7 +2601,7 @@ abstract class AppLocalizations {
   /// Dns info latency title
   ///
   /// In en, this message translates to:
-  /// **'DNS Latency (RTT)'**
+  /// **'DNS latency (RTT)'**
   String get dnsInfoLatencyTitle;
 
   /// Dns info latency desc
@@ -2613,7 +2613,7 @@ abstract class AppLocalizations {
   /// Dns info resolver drift title
   ///
   /// In en, this message translates to:
-  /// **'DNS Resolver Drift'**
+  /// **'DNS resolver drift'**
   String get dnsInfoResolverDriftTitle;
 
   /// Dns info resolver drift desc
@@ -2625,7 +2625,7 @@ abstract class AppLocalizations {
   /// Net info ssid title
   ///
   /// In en, this message translates to:
-  /// **'SSID (Service Set Identifier)'**
+  /// **'SSID (service set identifier)'**
   String get netInfoSsidTitle;
 
   /// Net info ssid desc
@@ -2637,7 +2637,7 @@ abstract class AppLocalizations {
   /// Net info bssid title
   ///
   /// In en, this message translates to:
-  /// **'BSSID (Basic Service Set ID)'**
+  /// **'BSSID (basic service set ID)'**
   String get netInfoBssidTitle;
 
   /// Net info bssid desc
@@ -2649,7 +2649,7 @@ abstract class AppLocalizations {
   /// Net info gateway title
   ///
   /// In en, this message translates to:
-  /// **'Default Gateway'**
+  /// **'Default gateway'**
   String get netInfoGatewayTitle;
 
   /// Net info gateway desc
@@ -2673,7 +2673,7 @@ abstract class AppLocalizations {
   /// Title for network security info
   ///
   /// In en, this message translates to:
-  /// **'Network Security Module'**
+  /// **'Network security module'**
   String get netSecInfoTitle;
 
   /// Description for network security info
@@ -2733,13 +2733,13 @@ abstract class AppLocalizations {
   /// Header above the per-band spectrum bar chart
   ///
   /// In en, this message translates to:
-  /// **'Channel Spectrum'**
+  /// **'Channel spectrum'**
   String get bandSpectrumTitle;
 
   /// Title of the Channel Spectrum info sheet
   ///
   /// In en, this message translates to:
-  /// **'Channel Spectrum'**
+  /// **'Channel spectrum'**
   String get bandSpectrumInfoTitle;
 
   /// Body of the Channel Spectrum info sheet
@@ -2763,7 +2763,7 @@ abstract class AppLocalizations {
   /// Title of the consistent best channel info sheet
   ///
   /// In en, this message translates to:
-  /// **'Consistent Best Channel'**
+  /// **'Consistent best channel'**
   String get consistentChannelInfoTitle;
 
   /// Body of the consistent best channel info sheet
@@ -2967,13 +2967,13 @@ abstract class AppLocalizations {
   /// Header for the spectrum analyzer overlap chart
   ///
   /// In en, this message translates to:
-  /// **'Network Overlap'**
+  /// **'Network overlap'**
   String get spectrumOverlapTitle;
 
   /// Info sheet title
   ///
   /// In en, this message translates to:
-  /// **'Network Overlap'**
+  /// **'Network overlap'**
   String get spectrumOverlapInfoTitle;
 
   /// Info body
@@ -3081,7 +3081,7 @@ abstract class AppLocalizations {
   /// AFC info sheet
   ///
   /// In en, this message translates to:
-  /// **'6 GHz Power Classes (AFC)'**
+  /// **'6 GHz power classes (AFC)'**
   String get afcInfoTitle;
 
   /// Label for afcInfoBody
@@ -3267,7 +3267,7 @@ abstract class AppLocalizations {
   /// Drawer entry label for Ping Stabilizer
   ///
   /// In en, this message translates to:
-  /// **'Ping Stabilizer'**
+  /// **'Ping stabilizer'**
   String get pingStabilizerDrawerLabel;
 
   /// Button label to finish onboarding.
@@ -3483,7 +3483,7 @@ abstract class AppLocalizations {
   /// Privacy link text.
   ///
   /// In en, this message translates to:
-  /// **'Privacy Policy'**
+  /// **'Privacy policy'**
   String get onboardingPrivacyLink;
 
   /// Acceptance suffix.
@@ -3897,7 +3897,7 @@ abstract class AppLocalizations {
   /// Label for autoScanLabel
   ///
   /// In en, this message translates to:
-  /// **'Auto-Scan'**
+  /// **'Auto-scan'**
   String get autoScanLabel;
 
   /// Label for autoScanDesc
@@ -3909,7 +3909,7 @@ abstract class AppLocalizations {
   /// Label for deepScanLabel
   ///
   /// In en, this message translates to:
-  /// **'Deep Scan'**
+  /// **'Deep scan'**
   String get deepScanLabel;
 
   /// Label for deepScanDesc
@@ -3933,7 +3933,7 @@ abstract class AppLocalizations {
   /// Label for backgroundMonitoringLabel
   ///
   /// In en, this message translates to:
-  /// **'Background Monitoring'**
+  /// **'Background monitoring'**
   String get backgroundMonitoringLabel;
 
   /// Label for backgroundMonitoringDesc
@@ -3945,7 +3945,7 @@ abstract class AppLocalizations {
   /// Label for portScanTimeoutLabel
   ///
   /// In en, this message translates to:
-  /// **'Port Scan Timeout'**
+  /// **'Port scan timeout'**
   String get portScanTimeoutLabel;
 
   /// Label for privacyAndDataLabel
@@ -3963,25 +3963,25 @@ abstract class AppLocalizations {
   /// Label for scanHistoryRetentionLabel
   ///
   /// In en, this message translates to:
-  /// **'Scan History'**
+  /// **'Scan history'**
   String get scanHistoryRetentionLabel;
 
   /// Label for speedTestsRetentionLabel
   ///
   /// In en, this message translates to:
-  /// **'Speed Tests'**
+  /// **'Speed tests'**
   String get speedTestsRetentionLabel;
 
   /// Label for securityEventsRetentionLabel
   ///
   /// In en, this message translates to:
-  /// **'Security Events'**
+  /// **'Security events'**
   String get securityEventsRetentionLabel;
 
   /// Label for replayOnboardingLabel
   ///
   /// In en, this message translates to:
-  /// **'Replay Onboarding'**
+  /// **'Replay onboarding'**
   String get replayOnboardingLabel;
 
   /// Label for replayOnboardingDesc
@@ -3993,7 +3993,7 @@ abstract class AppLocalizations {
   /// Label for wipeAllDataLabel
   ///
   /// In en, this message translates to:
-  /// **'Wipe All Local Data'**
+  /// **'Wipe all local data'**
   String get wipeAllDataLabel;
 
   /// Label for wipeAllDataDesc
@@ -4011,7 +4011,7 @@ abstract class AppLocalizations {
   /// Label for legalDisclaimerTitle
   ///
   /// In en, this message translates to:
-  /// **'Legal Disclaimer'**
+  /// **'Legal disclaimer'**
   String get legalDisclaimerTitle;
 
   /// Label for legalDisclaimerBody
@@ -4155,7 +4155,7 @@ abstract class AppLocalizations {
   /// Label for privacyPolicyTitle
   ///
   /// In en, this message translates to:
-  /// **'Privacy Policy'**
+  /// **'Privacy policy'**
   String get privacyPolicyTitle;
 
   /// Label for encryptionAndConfigTitle
@@ -4173,7 +4173,7 @@ abstract class AppLocalizations {
   /// Label for dnsTestFailedTitle
   ///
   /// In en, this message translates to:
-  /// **'DNS Test Failed'**
+  /// **'DNS test failed'**
   String get dnsTestFailedTitle;
 
   /// Label for dnsTestFailedDesc
@@ -4185,7 +4185,7 @@ abstract class AppLocalizations {
   /// Label for dnsLeakDetectedTitle
   ///
   /// In en, this message translates to:
-  /// **'DNS Leak Detected'**
+  /// **'DNS leak detected'**
   String get dnsLeakDetectedTitle;
 
   /// Label for dnsLeakDetectedDesc
@@ -4197,7 +4197,7 @@ abstract class AppLocalizations {
   /// Label for dnsHijackingDetectedTitle
   ///
   /// In en, this message translates to:
-  /// **'DNS Hijacking Detected'**
+  /// **'DNS hijacking detected'**
   String get dnsHijackingDetectedTitle;
 
   /// Label for dnsHijackingDetectedDesc
@@ -4209,7 +4209,7 @@ abstract class AppLocalizations {
   /// Label for dnsConfigWarningTitle
   ///
   /// In en, this message translates to:
-  /// **'DNS Configuration Warning'**
+  /// **'DNS configuration warning'**
   String get dnsConfigWarningTitle;
 
   /// Label for dnsConfigWarningDesc
@@ -4299,7 +4299,7 @@ abstract class AppLocalizations {
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentTitle
   ///
   /// In en, this message translates to:
-  /// **'Activate Ping Stabilizer'**
+  /// **'Activate ping stabilizer'**
   String get pingStabilizerConsentTitle;
 
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentDesc
@@ -4335,7 +4335,7 @@ abstract class AppLocalizations {
   /// Label for appTitleLong
   ///
   /// In en, this message translates to:
-  /// **'Torcav Wi-Fi Analyzer'**
+  /// **'Torcav Wi-Fi analyzer'**
   String get appTitleLong;
 
   /// Label for tosTitle
@@ -4407,7 +4407,7 @@ abstract class AppLocalizations {
   /// Label for tosLastUpdated
   ///
   /// In en, this message translates to:
-  /// **'Last Updated: April 2026'**
+  /// **'Last updated: April 2026'**
   String get tosLastUpdated;
 
   /// Label for legalNoticeTitle
@@ -4455,7 +4455,7 @@ abstract class AppLocalizations {
   /// Label for privacyIndividualDev
   ///
   /// In en, this message translates to:
-  /// **'Individual Developer'**
+  /// **'Individual developer'**
   String get privacyIndividualDev;
 
   /// Label for privacyDevBody
@@ -4473,7 +4473,7 @@ abstract class AppLocalizations {
   /// Label for privacyWifiAnalysisTitle
   ///
   /// In en, this message translates to:
-  /// **'Wi-Fi & Network Analysis'**
+  /// **'Wi-Fi & network analysis'**
   String get privacyWifiAnalysisTitle;
 
   /// Label for privacyWifiAnalysisBody
@@ -4485,7 +4485,7 @@ abstract class AppLocalizations {
   /// Label for privacyLanInventoryTitle
   ///
   /// In en, this message translates to:
-  /// **'LAN Device Inventory'**
+  /// **'LAN device inventory'**
   String get privacyLanInventoryTitle;
 
   /// Label for privacyLanInventoryBody
@@ -4509,7 +4509,7 @@ abstract class AppLocalizations {
   /// Label for privacySensorsTitle
   ///
   /// In en, this message translates to:
-  /// **'Sensors & Heatmap'**
+  /// **'Sensors & heatmap'**
   String get privacySensorsTitle;
 
   /// Label for privacySensorsBody
@@ -4521,7 +4521,7 @@ abstract class AppLocalizations {
   /// Label for privacyAiTitle
   ///
   /// In en, this message translates to:
-  /// **'AI / Local Classification'**
+  /// **'AI / local classification'**
   String get privacyAiTitle;
 
   /// Label for privacyAiBody
@@ -4539,7 +4539,7 @@ abstract class AppLocalizations {
   /// Label for privacyCloudflareTitle
   ///
   /// In en, this message translates to:
-  /// **'Cloudflare Speed Test'**
+  /// **'Cloudflare speed test'**
   String get privacyCloudflareTitle;
 
   /// Label for privacyCloudflareBody
@@ -4551,7 +4551,7 @@ abstract class AppLocalizations {
   /// Label for privacyDnsProbesTitle
   ///
   /// In en, this message translates to:
-  /// **'Public DNS Probes'**
+  /// **'Public DNS probes'**
   String get privacyDnsProbesTitle;
 
   /// Label for privacyDnsProbesBody
@@ -4563,7 +4563,7 @@ abstract class AppLocalizations {
   /// Label for privacyCaptivePortalTitle
   ///
   /// In en, this message translates to:
-  /// **'Captive Portal Probe'**
+  /// **'Captive portal probe'**
   String get privacyCaptivePortalTitle;
 
   /// Label for privacyCaptivePortalBody
@@ -4575,7 +4575,7 @@ abstract class AppLocalizations {
   /// Privacy policy card title for the HIBP breach check endpoint
   ///
   /// In en, this message translates to:
-  /// **'Password Breach Check (Have I Been Pwned)'**
+  /// **'Password breach check (Have I Been Pwned)'**
   String get privacyBreachCheckTitle;
 
   /// Privacy policy card body for the HIBP breach check endpoint
@@ -4587,7 +4587,7 @@ abstract class AppLocalizations {
   /// Label for privacyNoTrackersTitle
   ///
   /// In en, this message translates to:
-  /// **'No Analytics, No Trackers, No Ads'**
+  /// **'No analytics, no trackers, no ads'**
   String get privacyNoTrackersTitle;
 
   /// Label for privacyNoTrackersBody
@@ -4605,7 +4605,7 @@ abstract class AppLocalizations {
   /// Label for privacyConfigRetentionTitle
   ///
   /// In en, this message translates to:
-  /// **'Configurable Retention'**
+  /// **'Configurable retention'**
   String get privacyConfigRetentionTitle;
 
   /// Label for privacyConfigRetentionBody
@@ -4617,7 +4617,7 @@ abstract class AppLocalizations {
   /// Label for privacyWipeLocalDataTitle
   ///
   /// In en, this message translates to:
-  /// **'Wipe All Local Data'**
+  /// **'Wipe all local data'**
   String get privacyWipeLocalDataTitle;
 
   /// Label for privacyWipeLocalDataBody
@@ -4647,7 +4647,7 @@ abstract class AppLocalizations {
   /// Label for privacyChildrenTitle
   ///
   /// In en, this message translates to:
-  /// **'Children\'s Privacy'**
+  /// **'Children\'s privacy'**
   String get privacyChildrenTitle;
 
   /// Label for privacyChildrenBody
@@ -4659,7 +4659,7 @@ abstract class AppLocalizations {
   /// Label for privacyAuthorisedUseTitle
   ///
   /// In en, this message translates to:
-  /// **'Authorised Use Only'**
+  /// **'Authorised use only'**
   String get privacyAuthorisedUseTitle;
 
   /// Label for privacyAuthorisedUseBody
@@ -4677,7 +4677,7 @@ abstract class AppLocalizations {
   /// Label for privacyEffectiveDate
   ///
   /// In en, this message translates to:
-  /// **'Effective 2026-05-08 • Version 1.0'**
+  /// **'Effective 2026-05-08 • version 1.0'**
   String get privacyEffectiveDate;
 
   /// Label for hardeningTitle
@@ -5091,7 +5091,7 @@ abstract class AppLocalizations {
   /// Label for macRandomizedLabel
   ///
   /// In en, this message translates to:
-  /// **'MAC Randomized'**
+  /// **'MAC randomized'**
   String get macRandomizedLabel;
 
   /// Label for notificationsBlockedTitle
@@ -5145,7 +5145,7 @@ abstract class AppLocalizations {
   /// Label for heatmapSettingsTitle
   ///
   /// In en, this message translates to:
-  /// **'Heatmap Settings'**
+  /// **'Heatmap settings'**
   String get heatmapSettingsTitle;
 
   /// Label for dnsLabel
@@ -5181,7 +5181,7 @@ abstract class AppLocalizations {
   /// Label for randomizedMacDetectedLabel
   ///
   /// In en, this message translates to:
-  /// **'Randomized MAC Detected'**
+  /// **'Randomized MAC detected'**
   String get randomizedMacDetectedLabel;
 
   /// Label for howPingStabilizerWorksTitle
@@ -5871,7 +5871,7 @@ abstract class AppLocalizations {
   /// Label for rule_scan_deep_scan_active_title
   ///
   /// In en, this message translates to:
-  /// **'Active Probing Active'**
+  /// **'Active probing active'**
   String get rule_scan_deep_scan_active_title;
 
   /// Label for rule_scan_deep_scan_active_desc
@@ -5889,7 +5889,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_open_network_title
   ///
   /// In en, this message translates to:
-  /// **'Open Network'**
+  /// **'Open network'**
   String get rule_wifi_open_network_title;
 
   /// Label for rule_wifi_open_network_desc
@@ -5907,7 +5907,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_wep_title
   ///
   /// In en, this message translates to:
-  /// **'WEP Encryption'**
+  /// **'WEP encryption'**
   String get rule_wifi_wep_title;
 
   /// Label for rule_wifi_wep_desc
@@ -5961,7 +5961,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_very_weak_signal_title
   ///
   /// In en, this message translates to:
-  /// **'Very Weak Signal'**
+  /// **'Very weak signal'**
   String get rule_wifi_very_weak_signal_title;
 
   /// Label for rule_wifi_very_weak_signal_desc
@@ -5979,7 +5979,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_wps_enabled_title
   ///
   /// In en, this message translates to:
-  /// **'WPS Enabled'**
+  /// **'WPS enabled'**
   String get rule_wifi_wps_enabled_title;
 
   /// Label for rule_wifi_wps_enabled_desc
@@ -5997,7 +5997,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_pmf_not_enforced_title
   ///
   /// In en, this message translates to:
-  /// **'Management Frames Unprotected'**
+  /// **'Management frames unprotected'**
   String get rule_wifi_pmf_not_enforced_title;
 
   /// Label for rule_wifi_pmf_not_enforced_desc
@@ -6033,7 +6033,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_suspicious_ssid_title
   ///
   /// In en, this message translates to:
-  /// **'Suspicious Network Name'**
+  /// **'Suspicious network name'**
   String get rule_wifi_suspicious_ssid_title;
 
   /// Label for rule_wifi_suspicious_ssid_desc
@@ -6051,7 +6051,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_high_channel_congestion_title
   ///
   /// In en, this message translates to:
-  /// **'High Channel Congestion'**
+  /// **'High channel congestion'**
   String get rule_wifi_high_channel_congestion_title;
 
   /// Label for rule_wifi_high_channel_congestion_desc
@@ -6069,7 +6069,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_only_24ghz_title
   ///
   /// In en, this message translates to:
-  /// **'2.4 GHz Only'**
+  /// **'2.4 GHz only'**
   String get rule_wifi_only_24ghz_title;
 
   /// Label for rule_wifi_only_24ghz_desc
@@ -6087,7 +6087,7 @@ abstract class AppLocalizations {
   /// Label for rule_trusted_baseline_drift_title
   ///
   /// In en, this message translates to:
-  /// **'Trusted Baseline Drift'**
+  /// **'Trusted baseline drift'**
   String get rule_trusted_baseline_drift_title;
 
   /// Label for rule_trusted_baseline_drift_desc
@@ -6105,7 +6105,7 @@ abstract class AppLocalizations {
   /// Label for rule_hardware_vulnerability_title
   ///
   /// In en, this message translates to:
-  /// **'Vulnerable Hardware'**
+  /// **'Vulnerable hardware'**
   String get rule_hardware_vulnerability_title;
 
   /// Label for rule_hardware_vulnerability_desc
@@ -6411,13 +6411,13 @@ abstract class AppLocalizations {
   /// Label for discardSurveyTooltip
   ///
   /// In en, this message translates to:
-  /// **'Discard Survey'**
+  /// **'Discard survey'**
   String get discardSurveyTooltip;
 
   /// Label for finishReviewTooltip
   ///
   /// In en, this message translates to:
-  /// **'Finish & Review'**
+  /// **'Finish & review'**
   String get finishReviewTooltip;
 
   /// Label for noDataAtLocation
@@ -6471,7 +6471,7 @@ abstract class AppLocalizations {
   /// Label for realignCompassTooltip
   ///
   /// In en, this message translates to:
-  /// **'Realign Compass'**
+  /// **'Realign compass'**
   String get realignCompassTooltip;
 
   /// Label for exportCsvLabel
@@ -6483,7 +6483,7 @@ abstract class AppLocalizations {
   /// Label for setDeviceType
   ///
   /// In en, this message translates to:
-  /// **'Set Device Type'**
+  /// **'Set device type'**
   String get setDeviceType;
 
   /// Label for resetToAiLabel
@@ -7065,7 +7065,7 @@ abstract class AppLocalizations {
   /// Label for heatmapShareSubject
   ///
   /// In en, this message translates to:
-  /// **'My Torcav AR Wi-Fi Scan'**
+  /// **'My Torcav AR Wi-Fi scan'**
   String get heatmapShareSubject;
 
   /// Label for heatmapShareText
@@ -7095,7 +7095,7 @@ abstract class AppLocalizations {
   /// Label for heatmapNoSurveyYetTitle
   ///
   /// In en, this message translates to:
-  /// **'Start A Survey'**
+  /// **'Start a survey'**
   String get heatmapNoSurveyYetTitle;
 
   /// Label for heatmapNoSurveyYetBody
@@ -7107,7 +7107,7 @@ abstract class AppLocalizations {
   /// Label for heatmapWalkToBeginTitle
   ///
   /// In en, this message translates to:
-  /// **'Start Walking'**
+  /// **'Start walking'**
   String get heatmapWalkToBeginTitle;
 
   /// Label for heatmapWalkToBeginBody
@@ -7215,7 +7215,7 @@ abstract class AppLocalizations {
   /// Title of dialog when user tries to exit an active survey
   ///
   /// In en, this message translates to:
-  /// **'End Survey?'**
+  /// **'End survey?'**
   String get endSurveyDialogTitle;
 
   /// Body of end survey dialog when recording
@@ -7485,7 +7485,7 @@ abstract class AppLocalizations {
   /// Interpretation card title for zero packet loss
   ///
   /// In en, this message translates to:
-  /// **'Packet Loss: 0% — Perfect'**
+  /// **'Packet loss: 0% — perfect'**
   String get packetLossPerfectTitle;
 
   /// Interpretation card title for minimal packet loss
@@ -7695,7 +7695,7 @@ abstract class AppLocalizations {
   /// Label for system default language option in settings
   ///
   /// In en, this message translates to:
-  /// **'System Default'**
+  /// **'System default'**
   String get systemDefault;
 
   /// Display value for port scan timeout slider
@@ -7815,7 +7815,7 @@ abstract class AppLocalizations {
   /// Connection type label for solid blue line
   ///
   /// In en, this message translates to:
-  /// **'Solid Line (Blue)'**
+  /// **'Solid line (blue)'**
   String get connTypeSolidLineLabel;
 
   /// Connection type description for solid blue line
@@ -7827,7 +7827,7 @@ abstract class AppLocalizations {
   /// Connection type label for glowing gradient
   ///
   /// In en, this message translates to:
-  /// **'Glowing Gradient (Cyan)'**
+  /// **'Glowing gradient (cyan)'**
   String get connTypeGradientLabel;
 
   /// Connection type description for glowing gradient
@@ -7839,7 +7839,7 @@ abstract class AppLocalizations {
   /// Connection type label for pulsing data point
   ///
   /// In en, this message translates to:
-  /// **'Pulsing Data Point'**
+  /// **'Pulsing data point'**
   String get connTypePulsingLabel;
 
   /// Connection type description for pulsing data point
@@ -7989,13 +7989,13 @@ abstract class AppLocalizations {
   /// Guidance pill stage label for coverage sweep
   ///
   /// In en, this message translates to:
-  /// **'Mapping Signal'**
+  /// **'Mapping signal'**
   String get guidanceStageMappingSignal;
 
   /// Guidance pill stage label for weak zone review
   ///
   /// In en, this message translates to:
-  /// **'Scanning Weak Zones'**
+  /// **'Scanning weak zones'**
   String get guidanceStageScanningWeakZones;
 
   /// Guidance pill stage label for wrap up
@@ -8049,7 +8049,7 @@ abstract class AppLocalizations {
   /// Subject/name used when sharing a scan report
   ///
   /// In en, this message translates to:
-  /// **'Torcav Scan Report'**
+  /// **'Torcav scan report'**
   String get reportsShareSubject;
 
   /// Message shown when selected export category has no data
@@ -8487,19 +8487,19 @@ abstract class AppLocalizations {
   /// Label for notificationChannelSecurityCritical
   ///
   /// In en, this message translates to:
-  /// **'Critical Alerts'**
+  /// **'Critical alerts'**
   String get notificationChannelSecurityCritical;
 
   /// Label for notificationChannelSecurityHigh
   ///
   /// In en, this message translates to:
-  /// **'High Priority'**
+  /// **'High priority'**
   String get notificationChannelSecurityHigh;
 
   /// Label for notificationChannelSecurityMedium
   ///
   /// In en, this message translates to:
-  /// **'Medium Priority'**
+  /// **'Medium priority'**
   String get notificationChannelSecurityMedium;
 
   /// Label for notificationChannelSecurityWarning
@@ -8511,7 +8511,7 @@ abstract class AppLocalizations {
   /// Label for notificationChannelSecurityLow
   ///
   /// In en, this message translates to:
-  /// **'Low Priority'**
+  /// **'Low priority'**
   String get notificationChannelSecurityLow;
 
   /// Label for notificationChannelSecurityInfo
@@ -8690,7 +8690,7 @@ abstract class AppLocalizations {
   /// Title for Pre-Call Health Check card
   ///
   /// In en, this message translates to:
-  /// **'Pre-Call Health Check'**
+  /// **'Pre-call health check'**
   String get callHealthTitle;
 
   /// Subtitle describing Pre-Call Health Check
@@ -8702,79 +8702,79 @@ abstract class AppLocalizations {
   /// Button label to run pre-call health assessment
   ///
   /// In en, this message translates to:
-  /// **'Test Call Health'**
+  /// **'Test call health'**
   String get callHealthRunTest;
 
   /// Status text while testing call health
   ///
   /// In en, this message translates to:
-  /// **'Probing STUN & Media Path...'**
+  /// **'Probing STUN & media path...'**
   String get callHealthTesting;
 
   /// Label for MOS score metric
   ///
   /// In en, this message translates to:
-  /// **'MOS Quality Score'**
+  /// **'MOS quality score'**
   String get callHealthScoreLabel;
 
   /// Rating label for excellent MOS
   ///
   /// In en, this message translates to:
-  /// **'Excellent HD Quality'**
+  /// **'Excellent HD quality'**
   String get callHealthRatingExcellent;
 
   /// Rating label for good MOS
   ///
   /// In en, this message translates to:
-  /// **'Good Call Quality'**
+  /// **'Good call quality'**
   String get callHealthRatingGood;
 
   /// Rating label for fair MOS
   ///
   /// In en, this message translates to:
-  /// **'Fair Quality (Occasional Blur)'**
+  /// **'Fair quality (occasional blur)'**
   String get callHealthRatingFair;
 
   /// Rating label for poor MOS
   ///
   /// In en, this message translates to:
-  /// **'Poor Quality (Stutter / Jitter)'**
+  /// **'Poor quality (stutter / jitter)'**
   String get callHealthRatingPoor;
 
   /// Rating label for bad MOS
   ///
   /// In en, this message translates to:
-  /// **'Unusable (Frequent Dropouts)'**
+  /// **'Unusable (frequent dropouts)'**
   String get callHealthRatingBad;
 
   /// Label for NAT traversal metric
   ///
   /// In en, this message translates to:
-  /// **'NAT Traversal'**
+  /// **'NAT traversal'**
   String get callHealthNatType;
 
   /// Label for open internet NAT
   ///
   /// In en, this message translates to:
-  /// **'Open Internet (No NAT)'**
+  /// **'Open internet (no NAT)'**
   String get callHealthNatOpen;
 
   /// Label for cone NAT
   ///
   /// In en, this message translates to:
-  /// **'Cone NAT (P2P Friendly)'**
+  /// **'Cone NAT (P2P friendly)'**
   String get callHealthNatCone;
 
   /// Label for symmetric NAT
   ///
   /// In en, this message translates to:
-  /// **'Symmetric NAT (Relay Required)'**
+  /// **'Symmetric NAT (relay required)'**
   String get callHealthNatSymmetric;
 
   /// Label for blocked UDP NAT
   ///
   /// In en, this message translates to:
-  /// **'UDP Blocked (Firewall Drop)'**
+  /// **'UDP blocked (firewall drop)'**
   String get callHealthNatBlocked;
 
   /// Label for batteryOptimizationTitle
@@ -8846,7 +8846,7 @@ abstract class AppLocalizations {
   /// Label for lanDiscoveryTitle
   ///
   /// In en, this message translates to:
-  /// **'LAN Devices Discovered'**
+  /// **'LAN devices discovered'**
   String get lanDiscoveryTitle;
 
   /// Label for lanDiscoveryRecommendation
@@ -8858,7 +8858,7 @@ abstract class AppLocalizations {
   /// Label for gatewayPortsExposedTitle
   ///
   /// In en, this message translates to:
-  /// **'Gateway Ports Exposed'**
+  /// **'Gateway ports exposed'**
   String get gatewayPortsExposedTitle;
 
   /// Label for gatewayPortsExposedRecommendation
@@ -8870,7 +8870,7 @@ abstract class AppLocalizations {
   /// Label for openServiceDetectedTitle
   ///
   /// In en, this message translates to:
-  /// **'Open Service Detected'**
+  /// **'Open service detected'**
   String get openServiceDetectedTitle;
 
   /// Label for openServiceDetectedRecommendation
@@ -8894,7 +8894,7 @@ abstract class AppLocalizations {
   /// Label for rule_arp_spoofing_title
   ///
   /// In en, this message translates to:
-  /// **'ARP Spoofing Detected'**
+  /// **'ARP spoofing detected'**
   String get rule_arp_spoofing_title;
 
   /// Label for rule_arp_spoofing_desc
@@ -8912,7 +8912,7 @@ abstract class AppLocalizations {
   /// Label for rule_dns_hijacking_title
   ///
   /// In en, this message translates to:
-  /// **'DNS Hijacking Detected'**
+  /// **'DNS hijacking detected'**
   String get rule_dns_hijacking_title;
 
   /// Label for rule_dns_hijacking_desc
@@ -8930,7 +8930,7 @@ abstract class AppLocalizations {
   /// Title for the dns.check_unavailable rule
   ///
   /// In en, this message translates to:
-  /// **'DNS Check Could Not Run'**
+  /// **'DNS check could not run'**
   String get rule_dns_check_unavailable_title;
 
   /// Description for the dns.check_unavailable rule
@@ -9044,7 +9044,7 @@ abstract class AppLocalizations {
   /// No description provided for @hardenRouterTaskTitle.
   ///
   /// In en, this message translates to:
-  /// **'Harden Router'**
+  /// **'Harden router'**
   String get hardenRouterTaskTitle;
 
   /// No description provided for @hardenRouterTaskDesc.
@@ -9080,7 +9080,7 @@ abstract class AppLocalizations {
   /// No description provided for @changeDefaultPasswordsTaskTitle.
   ///
   /// In en, this message translates to:
-  /// **'Change Default Passwords'**
+  /// **'Change default passwords'**
   String get changeDefaultPasswordsTaskTitle;
 
   /// No description provided for @changeDefaultPasswordsTaskDesc.
@@ -9092,7 +9092,7 @@ abstract class AppLocalizations {
   /// No description provided for @runSpeedTestTaskTitle.
   ///
   /// In en, this message translates to:
-  /// **'Run Speed Test'**
+  /// **'Run speed test'**
   String get runSpeedTestTaskTitle;
 
   /// No description provided for @runSpeedTestTaskDesc.
@@ -9104,7 +9104,7 @@ abstract class AppLocalizations {
   /// No description provided for @optimizeChannelTaskTitle.
   ///
   /// In en, this message translates to:
-  /// **'Optimize WiFi Channel'**
+  /// **'Optimize WiFi channel'**
   String get optimizeChannelTaskTitle;
 
   /// No description provided for @optimizeChannelTaskDesc.
@@ -9140,7 +9140,7 @@ abstract class AppLocalizations {
   /// No description provided for @speedModeQuickTest.
   ///
   /// In en, this message translates to:
-  /// **'Quick Test'**
+  /// **'Quick test'**
   String get speedModeQuickTest;
 
   /// No description provided for @speedModeDiagnose.
@@ -9242,7 +9242,7 @@ abstract class AppLocalizations {
   /// No description provided for @breachMonitorTitle.
   ///
   /// In en, this message translates to:
-  /// **'Breach Monitor'**
+  /// **'Breach monitor'**
   String get breachMonitorTitle;
 
   /// No description provided for @breachMonitorSubtitle.
@@ -9260,7 +9260,7 @@ abstract class AppLocalizations {
   /// No description provided for @breachCheckButton.
   ///
   /// In en, this message translates to:
-  /// **'Check Password'**
+  /// **'Check password'**
   String get breachCheckButton;
 
   /// No description provided for @breachCheckingButton.
@@ -9272,7 +9272,7 @@ abstract class AppLocalizations {
   /// No description provided for @breachResultSafeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Not Found'**
+  /// **'Not found'**
   String get breachResultSafeTitle;
 
   /// No description provided for @breachResultCompromisedTitle.
@@ -10004,7 +10004,7 @@ abstract class AppLocalizations {
   /// Export category label for stored diagnosis runs.
   ///
   /// In en, this message translates to:
-  /// **'Diagnosis History'**
+  /// **'Diagnosis history'**
   String get categoryDiagnosisHistory;
 
   /// Local data category name
@@ -10804,6 +10804,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scanning, deep scan and other details'**
   String get settingsAdvancedSubtitle;
+
+  /// No description provided for @onboardingIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll tell you why your internet is slow.'**
+  String get onboardingIntroTitle;
+
+  /// No description provided for @onboardingIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No technical knowledge needed. Torcav checks, finds the cause and shows you what to do.'**
+  String get onboardingIntroBody;
+
+  /// No description provided for @onboardingPromisePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Says what\'s wrong in plain words'**
+  String get onboardingPromisePlain;
+
+  /// No description provided for @onboardingPromiseSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows step by step how to fix it'**
+  String get onboardingPromiseSteps;
+
+  /// No description provided for @onboardingPromisePrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on this phone; no account needed'**
+  String get onboardingPromisePrivate;
+
+  /// No description provided for @onboardingLocationWhyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing your network\'s name needs one permission'**
+  String get onboardingLocationWhyTitle;
+
+  /// No description provided for @onboardingLocationWhyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Android shows Wi-Fi network names to apps only with the location permission.'**
+  String get onboardingLocationWhyBody;
+
+  /// No description provided for @onboardingLocationPromise.
+  ///
+  /// In en, this message translates to:
+  /// **'Torcav doesn\'t read or store your location; the permission is only for seeing network names.'**
+  String get onboardingLocationPromise;
+
+  /// No description provided for @onboardingPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How fast is your internet plan?'**
+  String get onboardingPlanTitle;
+
+  /// No description provided for @onboardingPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s on your bill or in your provider\'s app. We use it to tell you whether you get what you pay for.'**
+  String get onboardingPlanBody;
+
+  /// No description provided for @onboardingPlanField.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan speed'**
+  String get onboardingPlanField;
+
+  /// No description provided for @onboardingPlanSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know — I\'ll add it later'**
+  String get onboardingPlanSkip;
+
+  /// No description provided for @onboardingAgreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One last step'**
+  String get onboardingAgreeTitle;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
 }
 
 class _AppLocalizationsDelegate

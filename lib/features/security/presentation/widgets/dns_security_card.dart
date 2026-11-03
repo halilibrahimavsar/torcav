@@ -530,14 +530,6 @@ class _BenchmarkItem extends StatelessWidget {
                       colors: [color.withValues(alpha: 0.5), color],
                     ),
                     borderRadius: BorderRadius.circular(2),
-                    boxShadow: [
-                      if (isFastest)
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.3),
-                          blurRadius: 4,
-                          spreadRadius: 1,
-                        ),
-                    ],
                   ),
                 ),
               ),

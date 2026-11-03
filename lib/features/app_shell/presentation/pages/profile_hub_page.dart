@@ -99,15 +99,6 @@ class _ProfileHubPageState extends State<ProfileHubPage> {
                             ).colorScheme.primary.withValues(alpha: 0.5),
                             width: 2,
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.primary.withValues(alpha: 0.2),
-                              blurRadius: 20,
-                              spreadRadius: 2,
-                            ),
-                          ],
                         ),
                         child: Icon(
                           Icons.account_circle_outlined,
@@ -264,14 +255,6 @@ class _ProfileHubPageState extends State<ProfileHubPage> {
           decoration: BoxDecoration(
             color: Theme.of(context).colorScheme.primary,
             borderRadius: BorderRadius.circular(2),
-            boxShadow: [
-              BoxShadow(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.5),
-                blurRadius: 4,
-              ),
-            ],
           ),
         ),
         const SizedBox(width: 12),

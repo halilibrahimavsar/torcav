@@ -142,7 +142,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('Harden Router'), findsOneWidget);
+    expect(find.text('Harden router'), findsOneWidget);
     expect(find.text('harden_router'), findsNothing);
   });
 }

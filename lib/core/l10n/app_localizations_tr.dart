@@ -12,10 +12,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appName => 'Torcav';
 
   @override
-  String get deviceTypeRouterGateway => 'Yönlendirici / Ağ Geçidi';
+  String get deviceTypeRouterGateway => 'Yönlendirici / ağ geçidi';
 
   @override
-  String get deviceTypeAccessPoint => 'Erişim Noktası';
+  String get deviceTypeAccessPoint => 'Erişim noktası';
 
   @override
   String get deviceTypeDesktop => 'Masaüstü';
@@ -24,7 +24,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deviceTypeLaptop => 'Dizüstü';
 
   @override
-  String get deviceTypeMobileDevice => 'Mobil Cihaz';
+  String get deviceTypeMobileDevice => 'Mobil cihaz';
 
   @override
   String get deviceTypeTablet => 'Tablet';
@@ -33,16 +33,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deviceTypeSmartTV => 'Akıllı TV';
 
   @override
-  String get deviceTypeNASStorage => 'NAS / Depolama';
+  String get deviceTypeNASStorage => 'NAS / depolama';
 
   @override
-  String get deviceTypeGameConsole => 'Oyun Konsolu';
+  String get deviceTypeGameConsole => 'Oyun konsolu';
 
   @override
   String get deviceTypeIPCamera => 'IP Kamera';
 
   @override
-  String get deviceTypeSmartSpeaker => 'Akıllı Hoparlör';
+  String get deviceTypeSmartSpeaker => 'Akıllı hoparlör';
 
   @override
   String get deviceTypeServer => 'Sunucu';
@@ -54,23 +54,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notificationOpenAction => 'Bildirimi aç';
 
   @override
-  String get quickScan => 'Hızlı Tarama';
+  String get quickScan => 'Hızlı tarama';
 
   @override
-  String get deepScan => 'Derin Tarama';
+  String get deepScan => 'Derin tarama';
 
   @override
-  String get scanModesTitle => 'Tarama Modları';
+  String get scanModesTitle => 'Tarama modları';
 
   @override
   String get scanModesInfo =>
       'Hızlı tarama yayınları dinler. Derin tarama aktif olarak ağları sorgular.';
 
   @override
-  String get readyToScan => 'Taramaya Hazır';
+  String get readyToScan => 'Taramaya hazır';
 
   @override
-  String get noSignalsDetected => 'Sinyal Tespit Edilmedi';
+  String get noSignalsDetected => 'Sinyal tespit edilmedi';
 
   @override
   String get compareWithPreviousScan => 'Önceki tarama ile karşılaştır';
@@ -110,7 +110,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gatewayLabel => 'Ağ geçidi';
 
   @override
-  String get latestSnapshotTitle => 'Son Ağ Görünümü';
+  String get latestSnapshotTitle => 'Son ağ görünümü';
 
   @override
   String get noSnapshotAvailable => 'Görünüm verisi yok...';
@@ -197,7 +197,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get channelInterferenceTitle => 'Kanal Girişimi';
+  String get channelInterferenceTitle => 'Kanal girişimi';
 
   @override
   String get networksLabel => 'Ağlar';
@@ -259,10 +259,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deviceTypePrinterIoT => 'Yazıcı/IoT';
 
   @override
-  String get vendorAndroidRestricted => 'Android Cihazı (Kısıtlı)';
+  String get vendorAndroidRestricted => 'Android cihazı (kısıtlı)';
 
   @override
-  String get vendorAndroidLimited => 'Bilinmiyor (Android Kısıtlı)';
+  String get vendorAndroidLimited => 'Bilinmiyor (Android kısıtlı)';
 
   @override
   String frequencyLabel(int freq) {
@@ -273,7 +273,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get reportsTitle => 'Raporlar';
 
   @override
-  String get saveReportDialog => 'Raporu Kaydet';
+  String get saveReportDialog => 'Raporu kaydet';
 
   @override
   String savedToast(String path) {
@@ -284,13 +284,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get errorLabel => 'Hata';
 
   @override
-  String get savePdfReportDialog => 'PDF Raporu Kaydet';
+  String get savePdfReportDialog => 'PDF raporu kaydet';
 
   @override
   String get scanning => 'Taranıyor...';
 
   @override
-  String get shieldActive => 'Kalkan Aktif';
+  String get shieldActive => 'Kalkan aktif';
 
   @override
   String get threatsDetected => 'Tehdit tespit edildi';
@@ -312,13 +312,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get targetSubnet => 'Hedef IP / Alt Ağ';
+  String get targetSubnet => 'Hedef IP / alt ağ';
 
   @override
   String get scanAllCaps => 'Tara';
 
   @override
-  String get refreshScanTooltip => 'Taramayı Yenile';
+  String get refreshScanTooltip => 'Taramayı yenile';
 
   @override
   String get band24Ghz => '2.4 GHz';
@@ -354,7 +354,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get overdriveSpeed => 'Maksimum';
 
   @override
-  String get noTopologyData => 'Topoloji Verisi Yok';
+  String get noTopologyData => 'Topoloji verisi yok';
 
   @override
   String get runScanFirst =>
@@ -396,14 +396,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ağınızın merkez beyni. Tüm dış trafik bu düğümden geçer.';
 
   @override
-  String get deviceLayersTitle => 'Cihaz Katmanları';
+  String get deviceLayersTitle => 'Cihaz katmanları';
 
   @override
   String get deviceLayersDesc =>
       'Cihazlar rollerine göre gruplanır: Çekirdek (Router/AP), Mobil ve IoT/Çevre birimleri.';
 
   @override
-  String get pathwaysTitle => 'Bağlantı Yolları';
+  String get pathwaysTitle => 'Bağlantı yolları';
 
   @override
   String get pathwaysDesc =>
@@ -425,55 +425,55 @@ class AppLocalizationsTr extends AppLocalizations {
   String get theme => 'Tema';
 
   @override
-  String get settingsBackgroundStyle => 'Arka Plan Stili';
+  String get settingsBackgroundStyle => 'Arka plan stili';
 
   @override
-  String get backgroundNeomorphic => 'Neomorfik (Yüksek Performans)';
+  String get backgroundNeomorphic => 'Neomorfik (yüksek performans)';
 
   @override
-  String get backgroundClassic => 'Klasik Izgara';
+  String get backgroundClassic => 'Klasik ızgara';
 
   @override
-  String get backgroundAuroraMesh => 'Aurora Mesh (Deneysel)';
+  String get backgroundAuroraMesh => 'Aurora mesh (deneysel)';
 
   @override
-  String get backgroundHoloSphere => 'Holografik Küre (3D)';
+  String get backgroundHoloSphere => 'Holografik küre (3D)';
 
   @override
-  String get backgroundNeuralPulse => 'Nöral Nabız (Animasyonlu)';
+  String get backgroundNeuralPulse => 'Nöral nabız (animasyonlu)';
 
   @override
-  String get backgroundAegisShield => 'Aegis Kalkanı';
+  String get backgroundAegisShield => 'Aegis kalkanı';
 
   @override
-  String get backgroundSignalTopography => 'Sinyal Topografyası';
+  String get backgroundSignalTopography => 'Sinyal topografyası';
 
   @override
   String get backgroundQuantumMesh => 'Kuantum Ağ';
 
   @override
-  String get settingsScanBehavior => 'Tarama Davranışı';
+  String get settingsScanBehavior => 'Tarama davranışı';
 
   @override
-  String get settingsDefaultScanPasses => 'Varsayılan Tarama Geçişi';
+  String get settingsDefaultScanPasses => 'Varsayılan tarama geçişi';
 
   @override
-  String get settingsMonitoringInterval => 'İzleme Aralığı';
+  String get settingsMonitoringInterval => 'İzleme aralığı';
 
   @override
-  String get settingsBackendPreference => 'Backend Tercihi';
+  String get settingsBackendPreference => 'Backend tercihi';
 
   @override
-  String get settingsIncludeHidden => 'Gizli Ağları Dahil Et';
+  String get settingsIncludeHidden => 'Gizli ağları dahil et';
 
   @override
-  String get settingsStrictSafety => 'Sıkı Güvenlik Modu';
+  String get settingsStrictSafety => 'Sıkı güvenlik modu';
 
   @override
   String get settingsStrictSafetyDesc => 'Tehlikeli işlemleri kısıtla';
 
   @override
-  String get settingsAiClassification => 'AI Cihaz Sınıflandırma';
+  String get settingsAiClassification => 'AI cihaz sınıflandırma';
 
   @override
   String get settingsAiClassificationDesc =>
@@ -501,16 +501,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exportOptionsTitle => 'Dışa aktarma seçenekleri';
 
   @override
-  String get exportJson => 'JSON Olarak Dışa Aktar';
+  String get exportJson => 'JSON olarak dışa aktar';
 
   @override
-  String get exportHtml => 'HTML Olarak Dışa Aktar';
+  String get exportHtml => 'HTML olarak dışa aktar';
 
   @override
-  String get exportPdf => 'PDF Olarak Dışa Aktar';
+  String get exportPdf => 'PDF olarak dışa aktar';
 
   @override
-  String get printPdf => 'PDF Yazdır';
+  String get printPdf => 'PDF yazdır';
 
   @override
   String get navWifi => 'Wi-Fi';
@@ -522,13 +522,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get defenseTitle => 'Savunma';
 
   @override
-  String get knownNetworks => 'Bilinen Ağlar';
+  String get knownNetworks => 'Bilinen ağlar';
 
   @override
   String get noIdentifiedNetworks => 'Laboratuvar arşivinde tanımlanmış ağ yok';
 
   @override
-  String get securityTimeline => 'Güvenlik Zaman Çizelgesi';
+  String get securityTimeline => 'Güvenlik zaman çizelgesi';
 
   @override
   String get noSecurityEvents => 'Kayıtlı güvenlik olayı yok';
@@ -548,7 +548,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get osNetworkDevice => 'Ağ Cihazı (TTL≈255)';
+  String get osNetworkDevice => 'Ağ cihazı (TTL≈255)';
 
   @override
   String get osWindows => 'Windows (TTL≈128)';
@@ -557,7 +557,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get osLinuxMacOS => 'Linux / macOS (TTL≈64)';
 
   @override
-  String get osUnknown => 'Bilinmeyen İşletim Sistemi';
+  String get osUnknown => 'Bilinmeyen işletim sistemi';
 
   @override
   String get osDetectedLabel => 'İşletim sistemi';
@@ -774,10 +774,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hiddenNetwork => 'Gizli Ağ';
 
   @override
-  String get signalGraph => 'Sinyal Grafiği';
+  String get signalGraph => 'Sinyal grafiği';
 
   @override
-  String get riskFactors => 'Risk Faktörleri';
+  String get riskFactors => 'Risk faktörleri';
 
   @override
   String get vulnerabilities => 'Zafiyetler';
@@ -803,7 +803,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noVulnerabilities => 'Hiçbir zafiyet tespit edilmedi.';
 
   @override
-  String get securityScoreTitle => 'Güvenlik Puanı';
+  String get securityScoreTitle => 'Güvenlik puanı';
 
   @override
   String get securityScoreDesc =>
@@ -813,10 +813,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get networkSecurity => 'Ağ Güvenliği';
 
   @override
-  String get portScanCommonPorts => 'Ortak Portlar';
+  String get portScanCommonPorts => 'Ortak portlar';
 
   @override
-  String get portScanCustomRange => 'Özel Aralık';
+  String get portScanCustomRange => 'Özel aralık';
 
   @override
   String get portScanAllPorts => 'Bütün portlar';
@@ -826,10 +826,10 @@ class AppLocalizationsTr extends AppLocalizations {
       '65.535 portun tamamını taramak uzun zaman alacaktır.';
 
   @override
-  String get portScanStartPort => 'Başlangıç Portu';
+  String get portScanStartPort => 'Başlangıç portu';
 
   @override
-  String get portScanEndPort => 'Bitiş Portu';
+  String get portScanEndPort => 'Bitiş portu';
 
   @override
   String get portScanTooManyPorts =>
@@ -926,7 +926,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanRateLabel => 'Hız';
 
   @override
-  String get riskAvgLabel => 'Risk Ort.';
+  String get riskAvgLabel => 'Risk ort.';
 
   @override
   String get servicesLabel => 'Servisler';
@@ -953,16 +953,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'IP, ana bilgisayar adı veya satıcıya göre ara...';
 
   @override
-  String get hasVulnerabilitiesLabel => 'Zafiyetleri Olanlar';
+  String get hasVulnerabilitiesLabel => 'Zafiyetleri olanlar';
 
   @override
   String get securityStatusSecure => 'Güvenli';
 
   @override
-  String get securityStatusModerate => 'Orta Derece';
+  String get securityStatusModerate => 'Orta derece';
 
   @override
-  String get securityStatusAtRisk => 'Risk Altında';
+  String get securityStatusAtRisk => 'Risk altında';
 
   @override
   String get securityStatusCritical => 'Kritik';
@@ -1024,7 +1024,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get heatmapTooltip => 'Isı Haritası';
+  String get heatmapTooltip => 'Isı haritası';
 
   @override
   String get signalCaps => 'Sinyal';
@@ -1081,10 +1081,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get consistentlyBestChannel => 'Sürekli en iyi kanal';
 
   @override
-  String get avgScore => 'Ort. Skor';
+  String get avgScore => 'Ort. skor';
 
   @override
-  String get channelBondingTitle => 'Kanal Birleştirme';
+  String get channelBondingTitle => 'Kanal birleştirme';
 
   @override
   String get channelBondingDesc =>
@@ -1097,7 +1097,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get qualityExcellent => 'Mükemmel';
 
   @override
-  String get qualityVeryGood => 'Çok İyi';
+  String get qualityVeryGood => 'Çok iyi';
 
   @override
   String get qualityGood => 'İyi';
@@ -1126,7 +1126,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get scanReportTitle => 'Torcav Wi-Fi Tarama Raporu';
+  String get scanReportTitle => 'Torcav Wi-Fi tarama raporu';
 
   @override
   String get reportTime => 'Zaman';
@@ -1156,10 +1156,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get navLan => 'LAN';
 
   @override
-  String get systemStatus => 'Sistem Durumu';
+  String get systemStatus => 'Sistem durumu';
 
   @override
-  String get interfaceTheme => 'Arayüz Teması';
+  String get interfaceTheme => 'Arayüz teması';
 
   @override
   String get phasePing => 'Aşama: ping';
@@ -1180,7 +1180,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileTitle => 'Profil merkezi';
 
   @override
-  String get activeSessionLabel => 'Aktif Oturum';
+  String get activeSessionLabel => 'Aktif oturum';
 
   @override
   String get networkStatusLabel => 'Ağ durumu';
@@ -1192,7 +1192,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lastScanTitle => 'Son tarama';
 
   @override
-  String get lastSnapshot => 'Son Anlık Görüntü';
+  String get lastSnapshot => 'Son anlık görüntü';
 
   @override
   String get channelInterferenceDescription =>
@@ -1237,7 +1237,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get historyNoDataForFilter => 'Seçili filtre için veri yok.';
 
   @override
-  String get historyChannelRatings => 'Kanal Puanları';
+  String get historyChannelRatings => 'Kanal puanları';
 
   @override
   String get dnsSecurityTest => 'DNS güvenlik testi';
@@ -1397,14 +1397,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu ağ şifreli DNS\'i engelliyor — sorguların düz metin olarak iletiliyor.';
 
   @override
-  String get dnsInfoHijackingTitle => 'DNS Ele Geçirme (Hijacking)';
+  String get dnsInfoHijackingTitle => 'DNS ele geçirme (hijacking)';
 
   @override
   String get dnsInfoHijackingDesc =>
       'Ağ sağlayıcınızın veya kötü niyetli bir aktörün DNS sorgularınızı sahte sunuculara yönlendirmesidir. Bu, etkinliğinizi izlemelerine veya belirli web sitelerini engellemelerine olanak tanır.';
 
   @override
-  String get dnsInfoLeakTitle => 'DNS Sızıntısı';
+  String get dnsInfoLeakTitle => 'DNS sızıntısı';
 
   @override
   String get dnsInfoLeakDesc =>
@@ -1425,35 +1425,35 @@ class AppLocalizationsTr extends AppLocalizations {
       'DNS Güvenlik Uzantıları, sorgularınıza kriptografik imzalar ekler. Bu, bir sunucunun size meşru siteler için sahte IP adresleri gönderdiği \'spoofing\' saldırılarını önler.';
 
   @override
-  String get dnsInfoLatencyTitle => 'DNS Gecikmesi (RTT)';
+  String get dnsInfoLatencyTitle => 'DNS gecikmesi (RTT)';
 
   @override
   String get dnsInfoLatencyDesc =>
       'Gecikme (RTT), bir sorgunun sunucuya gidip gelmesi için geçen süreyi ölçer. Daha düşük gecikme, daha hızlı web gezintisi ve daha iyi performans demektir.';
 
   @override
-  String get dnsInfoResolverDriftTitle => 'DNS Çözücü Kayması';
+  String get dnsInfoResolverDriftTitle => 'DNS çözücü kayması';
 
   @override
   String get dnsInfoResolverDriftDesc =>
       'DNS isteklerinizin yapılandırılanlardan farklı sağlayıcılar tarafından işlendiği tespit edildiğinde ortaya çıkar; bu durum şeffaf proxy kullanımı veya yönlendirme değişikliklerinden kaynaklanabilir.';
 
   @override
-  String get netInfoSsidTitle => 'SSID (Ağ Adı)';
+  String get netInfoSsidTitle => 'SSID (ağ adı)';
 
   @override
   String get netInfoSsidDesc =>
       'Wi-Fi ağınızın genel adıdır. Yaygın olsa da, saldırganlar tarafından sizi sahte bir erişim noktasına bağlamak için taklit edilebilir.';
 
   @override
-  String get netInfoBssidTitle => 'BSSID (Donanım Adresi)';
+  String get netInfoBssidTitle => 'BSSID (donanım adresi)';
 
   @override
   String get netInfoBssidDesc =>
       'Kablosuz yönlendiricinin benzersiz donanım adresidir (MAC). Meşru donanıma bağlı olduğunuzu ve bir yazılım kopyasına bağlı olmadığınızı doğrulamak için kullanışlıdır.';
 
   @override
-  String get netInfoGatewayTitle => 'Varsayılan Ağ Geçidi';
+  String get netInfoGatewayTitle => 'Varsayılan ağ geçidi';
 
   @override
   String get netInfoGatewayDesc =>
@@ -1467,7 +1467,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'DNS bütünlüğünü ve performansını doğrulamak için bir tarama başlatın.';
 
   @override
-  String get netSecInfoTitle => 'Ağ Güvenliği Modülü';
+  String get netSecInfoTitle => 'Ağ güvenliği modülü';
 
   @override
   String get netSecInfoDesc =>
@@ -1477,7 +1477,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get spectrumOptimizationOpsSubtitle => 'Kanal puanlama · parazit';
 
   @override
-  String get aboutSpectrumTitle => 'Spektrum Optimizasyonu Nedir?';
+  String get aboutSpectrumTitle => 'Spektrum optimizasyonu nedir?';
 
   @override
   String get aboutSpectrumWhatHeader => 'Nedir?';
@@ -1501,24 +1501,24 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu ekran çevredeki tüm Wi-Fi ağlarını tarar; her kanalı rakip ağ sayısına, sinyal güçlerine ve komşu kanallarla örtüşmeye göre 0-10 arasında puanlar. Yeşil işaretli (≥8) bir kanal seçin: şu an en az kalabalık olan budur. Geçmiş sekmesi, o kanalın zaman içinde temiz kalıp kalmadığını gösterir.';
 
   @override
-  String get bandSpectrumTitle => 'Kanal Spektrumu';
+  String get bandSpectrumTitle => 'Kanal spektrumu';
 
   @override
-  String get bandSpectrumInfoTitle => 'Kanal Spektrumu';
+  String get bandSpectrumInfoTitle => 'Kanal spektrumu';
 
   @override
   String get bandSpectrumInfoBody =>
       'Her bar bir kanaldır. Yüksek ve yeşil barlar sessiz; kısa kırmızı barlar kalabalık demektir. Bara dokunarak puanı (0-10) görebilirsiniz. Aynı kanalı paylaşan her ağ puandan 2 düşer (Aynı Kanal Paraziti); 2.4 GHz\'de komşu kanallardaki ağlar daha az puan düşürür (Komşu Kanal Paraziti). Yakın ve güçlü ağlar, uzak ve zayıf ağlardan daha fazla cezalandırılır.';
 
   @override
-  String get recommendationInfoTitle => 'Öneri Nasıl Yapılır?';
+  String get recommendationInfoTitle => 'Öneri nasıl yapılır?';
 
   @override
   String get recommendationInfoBody =>
       'Her kanal 10 puandan başlar. Aynı kanalı paylaşan her ağ 2 puan (×sinyal gücü) düşürür. Komşu 2.4 GHz ağları mesafeye göre 0.2-1.5 puan düşürür. DFS kanalları (radar paylaşımlı) 0.5 puan kaybeder. En yüksek puanı alan kanal kazanır. Eşitlik durumunda küçük numaralı kanal tercih edilir.';
 
   @override
-  String get consistentChannelInfoTitle => 'Tutarlı En İyi Kanal';
+  String get consistentChannelInfoTitle => 'Tutarlı en iyi kanal';
 
   @override
   String get consistentChannelInfoBody =>
@@ -1532,7 +1532,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'DFS — meteoroloji/askeri radarla paylaşılır; yönlendiriciniz bu kanaldan kısa süreliğine ayrılabilir';
 
   @override
-  String get dfsInfoTitle => 'DFS Nedir?';
+  String get dfsInfoTitle => 'DFS nedir?';
 
   @override
   String get dfsInfoBody =>
@@ -1701,7 +1701,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yeterli geçmiş yok. Bu ekranı günün farklı saatlerinde aç ki desen oluşsun.';
 
   @override
-  String get afcInfoTitle => '6 GHz Güç Sınıfları (AFC)';
+  String get afcInfoTitle => '6 GHz güç sınıfları (AFC)';
 
   @override
   String get afcInfoBody =>
@@ -1763,7 +1763,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu kanalın puanı son oturumlarda 1.5 puandan fazla dalgalandı';
 
   @override
-  String get historyHeatmapInfoTitle => 'Isı Haritası Nedir?';
+  String get historyHeatmapInfoTitle => 'Isı haritası nedir?';
 
   @override
   String get historyHeatmapInfoBody =>
@@ -1809,7 +1809,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pingStabilizerToggleHint => 'Stabilize etmek için dokun';
 
   @override
-  String get pingStabilizerDrawerLabel => 'Ping Stabilizatör';
+  String get pingStabilizerDrawerLabel => 'Ping stabilizatör';
 
   @override
   String get onboardingStartScanning => 'Taramaya başla';
@@ -1925,13 +1925,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingAcceptPrefix => 'Okudum ve kabul ediyorum: ';
 
   @override
-  String get onboardingTosLink => 'Kullanım Koşulları';
+  String get onboardingTosLink => 'Kullanım koşulları';
 
   @override
   String get onboardingAcceptAnd => ' ve ';
 
   @override
-  String get onboardingPrivacyLink => 'Gizlilik Politikası';
+  String get onboardingPrivacyLink => 'Gizlilik politikası';
 
   @override
   String get onboardingAcceptSuffix => '.';
@@ -2169,7 +2169,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gizli SSID\'leri aktif olarak sorgular. Varsayılan olarak kapalıdır — yalnızca sahibi olduğunuz ağlarda etkinleştirin.';
 
   @override
-  String get autoScanLabel => 'Otomatik Tarama';
+  String get autoScanLabel => 'Otomatik tarama';
 
   @override
   String autoScanDesc(int seconds) {
@@ -2177,7 +2177,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get deepScanLabel => 'Derin Tarama';
+  String get deepScanLabel => 'Derin tarama';
 
   @override
   String get deepScanDesc =>
@@ -2185,21 +2185,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get restrictDeepScanPublicLabel =>
-      'Halka Açık Wi-Fi\'da Derin Taramayı Kısıtla';
+      'Halka açık Wi-Fi\'da derin taramayı kısıtla';
 
   @override
   String get restrictDeepScanPublicDesc =>
       'Halka açık veya misafir ağlara bağlıyken aktif sorgulamayı durdurur. Önerilir — sahibi olmadığınız ağlarda yapılan aktif taramalar temel yasal risk oluşturur.';
 
   @override
-  String get backgroundMonitoringLabel => 'Arka Plan İzleme';
+  String get backgroundMonitoringLabel => 'Arka plan izleme';
 
   @override
   String get backgroundMonitoringDesc =>
       'Uygulama kapalıyken her 30 dakikada bir sessiz bir Wi-Fi kontrolü yapar. Yeni bir cihaz belirdiğinde, bağlı ağ değiştiğinde veya şifreleme değiştiğinde bildirim alırsınız. Pil etkisi minimumdur.';
 
   @override
-  String get portScanTimeoutLabel => 'Port Tarama Zaman Aşımı';
+  String get portScanTimeoutLabel => 'Port tarama zaman aşımı';
 
   @override
   String get privacyAndDataLabel => 'Gizlilik ve veri';
@@ -2208,22 +2208,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dataRetentionLabel => 'Veri saklama';
 
   @override
-  String get scanHistoryRetentionLabel => 'Tarama Geçmişi';
+  String get scanHistoryRetentionLabel => 'Tarama geçmişi';
 
   @override
-  String get speedTestsRetentionLabel => 'Hız Testleri';
+  String get speedTestsRetentionLabel => 'Hız testleri';
 
   @override
-  String get securityEventsRetentionLabel => 'Güvenlik Olayları';
+  String get securityEventsRetentionLabel => 'Güvenlik olayları';
 
   @override
-  String get replayOnboardingLabel => 'Tanıtımı Tekrar Oynat';
+  String get replayOnboardingLabel => 'Tanıtımı tekrar oynat';
 
   @override
   String get replayOnboardingDesc => 'Hoş geldin turunu tekrar görüntüleyin.';
 
   @override
-  String get wipeAllDataLabel => 'Tüm Yerel Verileri Temizle';
+  String get wipeAllDataLabel => 'Tüm yerel verileri temizle';
 
   @override
   String get wipeAllDataDesc =>
@@ -2233,7 +2233,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aboutLabel => 'Hakkında';
 
   @override
-  String get legalDisclaimerTitle => 'Yasal Uyarı';
+  String get legalDisclaimerTitle => 'Yasal uyarı';
 
   @override
   String get legalDisclaimerBody =>
@@ -2314,7 +2314,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openSettingsLabel => 'Ayarları aç';
 
   @override
-  String get privacyPolicyTitle => 'Gizlilik Politikası';
+  String get privacyPolicyTitle => 'Gizlilik politikası';
 
   @override
   String get encryptionAndConfigTitle => 'Şifreleme ve yapılandırma';
@@ -2323,28 +2323,28 @@ class AppLocalizationsTr extends AppLocalizations {
   String get environmentScanTitle => 'Ortam taraması';
 
   @override
-  String get dnsTestFailedTitle => 'DNS Testi Başarısız';
+  String get dnsTestFailedTitle => 'DNS testi başarısız';
 
   @override
   String get dnsTestFailedDesc =>
       'DNS test sunucularına ulaşılamadı. Bağlantınızı kontrol edin.';
 
   @override
-  String get dnsLeakDetectedTitle => 'DNS Sızıntısı Tespit Edildi';
+  String get dnsLeakDetectedTitle => 'DNS sızıntısı tespit edildi';
 
   @override
   String get dnsLeakDetectedDesc =>
       'DNS sorgularınız beklenen çözücünün dışına sızıyor, bu durum internet aktivitenizi servis sağlayıcınıza veya üçüncü taraflara ifşa edebilir.';
 
   @override
-  String get dnsHijackingDetectedTitle => 'DNS Ele Geçirme Tespit Edildi';
+  String get dnsHijackingDetectedTitle => 'DNS ele geçirme tespit edildi';
 
   @override
   String get dnsHijackingDetectedDesc =>
       'DNS yanıtları beklenmedik bir sunucuya yönlendiriliyor. Bu durum aradaki adam (man-in-the-middle) saldırısına veya servis sağlayıcı müdahalesine işaret edebilir.';
 
   @override
-  String get dnsConfigWarningTitle => 'DNS Yapılandırma Uyarısı';
+  String get dnsConfigWarningTitle => 'DNS yapılandırma uyarısı';
 
   @override
   String get dnsConfigWarningDesc =>
@@ -2405,7 +2405,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bir depolama sorununu gidermek için bazı verileriniz sıfırlandı. Güvendiğiniz ağları yeniden ayarlamanız gerekebilir.';
 
   @override
-  String get pingStabilizerConsentTitle => 'Ping Stabilizer\'ı Etkinleştir';
+  String get pingStabilizerConsentTitle => 'Ping stabilizer\'ı etkinleştir';
 
   @override
   String get pingStabilizerConsentDesc =>
@@ -2427,7 +2427,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pingStabilizerConsentAction => 'Stabilizer\'ı başlat';
 
   @override
-  String get appTitleLong => 'Torcav Wi-Fi Analizörü';
+  String get appTitleLong => 'Torcav Wi-Fi analizörü';
 
   @override
   String get tosTitle => 'Kullanım koşulları';
@@ -2495,7 +2495,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyResponsibleTitle => 'Kim sorumlu';
 
   @override
-  String get privacyIndividualDev => 'Bireysel Geliştirici';
+  String get privacyIndividualDev => 'Bireysel geliştirici';
 
   @override
   String privacyDevBody(String email) {
@@ -2513,14 +2513,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yakındaki SSID/BSSID/RSSI meta verileri ve güvenlik bayrakları (WPA2/WPA3/WPS/PMF) işletim sistemi tarama API\'sinden okunur. Bu veriler yerel bir SQLite veritabanında şifrelenmiş olarak saklanır. Asla sunucuya yüklenmez.';
 
   @override
-  String get privacyLanInventoryTitle => 'LAN Cihaz Envanteri';
+  String get privacyLanInventoryTitle => 'LAN cihaz envanteri';
 
   @override
   String get privacyLanInventoryBody =>
       'Bir LAN taraması çalıştırdığınızda uygulama, aynı ağdaki cihazlar için IP/MAC/ana bilgisayar adı/üretici/açık portları toplar. Bu, üçüncü taraf cihazları içerebilir — dışa aktarmalar için anonimleştirme varsayılan olarak açıktır.';
 
   @override
-  String get privacyLocationTitle => 'Konum İzni (Yalnızca Wi-Fi)';
+  String get privacyLocationTitle => 'Konum izni (yalnızca Wi-Fi)';
 
   @override
   String get privacyLocationBody =>
@@ -2534,7 +2534,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Isı haritası anketleri sırasında sinyal gücünü göreli yolunuza (başlangıç = tarama başlangıcı) eşlemek için etkinlik tanıma + IMU/barometer kullanılır. GPS kullanılmaz.';
 
   @override
-  String get privacyAiTitle => 'AI / Yerel Sınıflandırma';
+  String get privacyAiTitle => 'AI / yerel sınıflandırma';
 
   @override
   String get privacyAiBody =>
@@ -2544,21 +2544,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyExternalEndpointsTitle => 'Dış uç noktalar';
 
   @override
-  String get privacyCloudflareTitle => 'Cloudflare Hız Testi';
+  String get privacyCloudflareTitle => 'Cloudflare hız testi';
 
   @override
   String get privacyCloudflareBody =>
       'Speed Doctor ve hız testi sayfası speed.cloudflare.com\'a karşı 10 saniye indirme + 10 saniye yükleme yapar; harcanan veri hattınızın hızıyla orantılıdır (100 Mbps\'de yaklaşık 250 MB, gigabit bir hatta bunun birkaç katı). Cloudflare IP\'nizi görür — hiçbir Torcav kimliği veya telemetrisi eklenmez.';
 
   @override
-  String get privacyDnsProbesTitle => 'Genel DNS Sorguları';
+  String get privacyDnsProbesTitle => 'Genel DNS sorguları';
 
   @override
   String get privacyDnsProbesBody =>
       'DNS karşılaştırması ve sızıntı tespiti için 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS ve AdGuard sorgulanır. Standart DNS sorgularını görürler (kullanıcı kimliği yok).';
 
   @override
-  String get privacyCaptivePortalTitle => 'Captive Portal Sorgusu';
+  String get privacyCaptivePortalTitle => 'Captive portal sorgusu';
 
   @override
   String get privacyCaptivePortalBody =>
@@ -2566,14 +2566,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyBreachCheckTitle =>
-      'Parola Sızıntı Kontrolü (Have I Been Pwned)';
+      'Parola sızıntı kontrolü (Have I Been Pwned)';
 
   @override
   String get privacyBreachCheckBody =>
       'Sızıntı kontrolü api.pwnedpasswords.com\'u k-anonimlik ile sorgular: parola bu cihazda SHA-1 özetine çevrilir ve özetin yalnızca ilk 5 karakteri gönderilir. Parolanın tamamı veya tam özeti telefondan asla çıkmaz; hiçbir şey kaydedilmez.';
 
   @override
-  String get privacyNoTrackersTitle => 'Analiz Yok, İzleyici Yok, Reklam Yok';
+  String get privacyNoTrackersTitle => 'Analiz yok, izleyici yok, reklam yok';
 
   @override
   String get privacyNoTrackersBody =>
@@ -2583,14 +2583,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get privacyRetentionTitle => 'Saklama ve silme';
 
   @override
-  String get privacyConfigRetentionTitle => 'Yapılandırılabilir Saklama';
+  String get privacyConfigRetentionTitle => 'Yapılandırılabilir saklama';
 
   @override
   String get privacyConfigRetentionBody =>
       'Ayarlar → Gizlilik, tarama geçmişi, hız testleri (teşhis kayıtları dahil) ve güvenlik olayları için saklama pencereleri (7-365 gün) ayarlamanıza olanak tanır. Varsayılan değer 30 gündür. Eski kayıtlar otomatik olarak budanır.';
 
   @override
-  String get privacyWipeLocalDataTitle => 'Tüm Yerel Verileri Temizle';
+  String get privacyWipeLocalDataTitle => 'Tüm yerel verileri temizle';
 
   @override
   String get privacyWipeLocalDataBody =>
@@ -2608,14 +2608,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get privacyChildrenTitle => 'Çocukların Gizliliği';
+  String get privacyChildrenTitle => 'Çocukların gizliliği';
 
   @override
   String get privacyChildrenBody =>
       'Torcav 13 yaşın altındaki kullanıcılara yönelik değildir ve kullanıcının taranan ağın sorumluluğunu alacak kadar büyük olduğunu varsayar.';
 
   @override
-  String get privacyAuthorisedUseTitle => 'Yalnızca Yetkili Kullanım';
+  String get privacyAuthorisedUseTitle => 'Yalnızca yetkili kullanım';
 
   @override
   String get privacyAuthorisedUseBody =>
@@ -2626,7 +2626,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyEffectiveDate =>
-      'Yürürlük Tarihi: 08.05.2026 • Versiyon 1.0';
+      'Yürürlük tarihi: 08.05.2026 • versiyon 1.0';
 
   @override
   String get hardeningTitle => 'Yönlendirici güçlendirme';
@@ -2871,7 +2871,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Router sıkılaştırma ilerlemesi';
 
   @override
-  String get macRandomizedLabel => 'MAC Rastgeleleştirilmiş';
+  String get macRandomizedLabel => 'MAC rastgeleleştirilmiş';
 
   @override
   String get notificationsBlockedTitle => 'Bildirimler engelli';
@@ -2903,7 +2903,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get heatmapSettingsTitle => 'Isı Haritası Ayarları';
+  String get heatmapSettingsTitle => 'Isı haritası ayarları';
 
   @override
   String get dnsLabel => 'DNS';
@@ -2921,10 +2921,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hiddenNetworkLabel => '[Gizli]';
 
   @override
-  String get randomizedMacDetectedLabel => 'Rastgele MAC Tespit Edildi';
+  String get randomizedMacDetectedLabel => 'Rastgele MAC tespit edildi';
 
   @override
-  String get howPingStabilizerWorksTitle => 'Ping Sabitleyici Nasıl Çalışır';
+  String get howPingStabilizerWorksTitle => 'Ping sabitleyici nasıl çalışır';
 
   @override
   String get stabilizerExplainerSubtitle =>
@@ -3040,7 +3040,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get revokeTrustTooltip => 'Güveni geri al';
 
   @override
-  String get apsLabel => 'Erişim Noktaları';
+  String get apsLabel => 'Erişim noktaları';
 
   @override
   String get openLabel => 'Açık';
@@ -3052,10 +3052,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wepLabel => 'WEP';
 
   @override
-  String get publicWifiLabel => 'Halka Açık Wi-Fi';
+  String get publicWifiLabel => 'Halka açık Wi-Fi';
 
   @override
-  String get guestNetworkLabel => 'Misafir Ağı';
+  String get guestNetworkLabel => 'Misafir ağı';
 
   @override
   String get publicWifiDesc =>
@@ -3339,7 +3339,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get severity_info => 'Bilgi';
 
   @override
-  String get rule_scan_deep_scan_active_title => 'Derin Tarama Etkin';
+  String get rule_scan_deep_scan_active_title => 'Derin tarama etkin';
 
   @override
   String get rule_scan_deep_scan_active_desc =>
@@ -3350,7 +3350,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yalnızca sahibi olduğunuz veya tarama izniniz olan ağlarda kullanın.';
 
   @override
-  String get rule_wifi_open_network_title => 'Açık Ağ Tespit Edildi';
+  String get rule_wifi_open_network_title => 'Açık ağ tespit edildi';
 
   @override
   String get rule_wifi_open_network_desc =>
@@ -3361,7 +3361,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hassas aktivitelerden kaçının. Güvenilir bir VPN veya farklı bir ağ tercih edin.';
 
   @override
-  String get rule_wifi_wep_title => 'WEP Şifreleme Tespit Edildi';
+  String get rule_wifi_wep_title => 'WEP şifreleme tespit edildi';
 
   @override
   String get rule_wifi_wep_desc =>
@@ -3372,7 +3372,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Erişim noktasını derhal WPA2 veya WPA3 olarak yeniden yapılandırın.';
 
   @override
-  String get rule_wifi_legacy_wpa_title => 'Eski WPA Şifreleme';
+  String get rule_wifi_legacy_wpa_title => 'Eski WPA şifreleme';
 
   @override
   String get rule_wifi_legacy_wpa_desc =>
@@ -3394,7 +3394,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gizli SSID tek başına bir koruma değildir. Güçlü şifrelemeye odaklanın.';
 
   @override
-  String get rule_wifi_very_weak_signal_title => 'Çok Zayıf Sinyal';
+  String get rule_wifi_very_weak_signal_title => 'Çok zayıf sinyal';
 
   @override
   String get rule_wifi_very_weak_signal_desc =>
@@ -3405,7 +3405,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Erişim noktasına yaklaşın veya BSSID tutarlılığını doğrulayın.';
 
   @override
-  String get rule_wifi_wps_enabled_title => 'WPS Etkin';
+  String get rule_wifi_wps_enabled_title => 'WPS etkin';
 
   @override
   String get rule_wifi_wps_enabled_desc =>
@@ -3416,7 +3416,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yönlendirici yönetim panelinden WPS\'i devre dışı bırakın. Yalnızca WPA2/WPA3 parolası kullanın.';
 
   @override
-  String get rule_wifi_pmf_not_enforced_title => 'PMF Zorunlu Değil';
+  String get rule_wifi_pmf_not_enforced_title => 'PMF zorunlu değil';
 
   @override
   String get rule_wifi_pmf_not_enforced_desc =>
@@ -3427,7 +3427,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yönlendirici ayarlarından PMF\'yi etkinleştirin (genellikle \'802.11w\' veya \'Yönetim Çerçevesi Koruması\' olarak adlandırılır).';
 
   @override
-  String get rule_wifi_suspicious_sibling_ap_title => 'Şüpheli Kardeş AP';
+  String get rule_wifi_suspicious_sibling_ap_title => 'Şüpheli kardeş AP';
 
   @override
   String get rule_wifi_suspicious_sibling_ap_desc =>
@@ -3450,7 +3450,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rule_wifi_high_channel_congestion_title =>
-      'Yüksek Kanal Yoğunluğu';
+      'Yüksek kanal yoğunluğu';
 
   @override
   String get rule_wifi_high_channel_congestion_desc =>
@@ -3472,7 +3472,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Daha iyi performans için yönlendiricinizde 5 GHz bandını etkinleştirin.';
 
   @override
-  String get rule_trusted_baseline_drift_title => 'Güvenilir Temel Hat Sapması';
+  String get rule_trusted_baseline_drift_title => 'Güvenilir temel hat sapması';
 
   @override
   String get rule_trusted_baseline_drift_desc =>
@@ -3483,7 +3483,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yönlendirici yapılandırmasını yeniden doğrulayın ve değişikliğin kasıtlı olduğundan eminseniz yeniden güvenin.';
 
   @override
-  String get rule_hardware_vulnerability_title => 'Donanım Zafiyeti';
+  String get rule_hardware_vulnerability_title => 'Donanım zafiyeti';
 
   @override
   String get rule_hardware_vulnerability_desc =>
@@ -3687,13 +3687,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get heatmapPermissionsTitle => 'Isı haritası izinleri';
 
   @override
-  String get realignCompassTooltip => 'Pusulayı Yeniden Hizala';
+  String get realignCompassTooltip => 'Pusulayı yeniden hizala';
 
   @override
-  String get exportCsvLabel => 'CSV Dışa Aktar';
+  String get exportCsvLabel => 'CSV dışa aktar';
 
   @override
-  String get setDeviceType => 'Cihaz Türünü Ayarla';
+  String get setDeviceType => 'Cihaz türünü ayarla';
 
   @override
   String get resetToAiLabel => 'AI etiketine dön';
@@ -3769,7 +3769,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get categoryBufferbloat => 'Bufferbloat';
 
   @override
-  String get categoryIsp => 'ISS Bant Genişliği';
+  String get categoryIsp => 'ISS bant genişliği';
 
   @override
   String get categoryDns => 'DNS';
@@ -4017,7 +4017,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get heatmapSave => 'Kaydet';
 
   @override
-  String get heatmapShareSubject => 'Torcav AR Wi-Fi Taramam';
+  String get heatmapShareSubject => 'Torcav AR Wi-Fi taramam';
 
   @override
   String get heatmapShareText =>
@@ -4033,14 +4033,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get heatmapNotAvailable => 'Hazır değil';
 
   @override
-  String get heatmapNoSurveyYetTitle => 'Bir Keşif Başlatın';
+  String get heatmapNoSurveyYetTitle => 'Bir keşif başlatın';
 
   @override
   String get heatmapNoSurveyYetBody =>
       'Önce bir yürüyüş turu başlatın. Sonuç görünümü, kontur ve ısı haritasını birlikte gösterecek.';
 
   @override
-  String get heatmapWalkToBeginTitle => 'Yürümeye Başlayın';
+  String get heatmapWalkToBeginTitle => 'Yürümeye başlayın';
 
   @override
   String get heatmapWalkToBeginBody =>
@@ -4102,7 +4102,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get howToFixSection => 'Nasıl düzeltilir';
 
   @override
-  String get endSurveyDialogTitle => 'Anketi Bitir?';
+  String get endSurveyDialogTitle => 'Anketi bitir?';
 
   @override
   String get endSurveyDialogBody =>
@@ -4128,7 +4128,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu oturum için kaydedilen tüm veriler kalıcı olarak silinecek.';
 
   @override
-  String get autoSamplingDistance => 'Otomatik Örnekleme Mesafesi';
+  String get autoSamplingDistance => 'Otomatik örnekleme mesafesi';
 
   @override
   String get appearanceLabel => 'Görünüm';
@@ -4290,7 +4290,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çok yavaş yükleme. Canlı video ve bulut eşitleme güçlük çekecek.';
 
   @override
-  String get packetLossPerfectTitle => 'Paket Kaybı: %0 — Mükemmel';
+  String get packetLossPerfectTitle => 'Paket kaybı: %0 — mükemmel';
 
   @override
   String packetLossMinimalTitle(String pct) {
@@ -4426,7 +4426,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get allDataWiped => 'Tüm yerel veriler silindi.';
 
   @override
-  String get systemDefault => 'Sistem Varsayılanı';
+  String get systemDefault => 'Sistem varsayılanı';
 
   @override
   String portScanTimeoutMs(int ms) {
@@ -4488,20 +4488,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get connectionTypesHeader => 'Bağlantı türleri';
 
   @override
-  String get connTypeSolidLineLabel => 'Düz Çizgi (Mavi)';
+  String get connTypeSolidLineLabel => 'Düz çizgi (mavi)';
 
   @override
   String get connTypeSolidLineDesc =>
       'Yüksek hızlı kablolu Ethernet bağlantısı';
 
   @override
-  String get connTypeGradientLabel => 'Parlayan Gradyan (Camgöbeği)';
+  String get connTypeGradientLabel => 'Parlayan gradyan (camgöbeği)';
 
   @override
   String get connTypeGradientDesc => 'Kablosuz Wi-Fi bağlantısı';
 
   @override
-  String get connTypePulsingLabel => 'Nabız Atan Veri Noktası';
+  String get connTypePulsingLabel => 'Nabız atan veri noktası';
 
   @override
   String get connTypePulsingDesc => 'Bağlantıda aktif trafik tespit edildi';
@@ -4589,13 +4589,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guidanceStageInitializing => 'Başlatılıyor';
 
   @override
-  String get guidanceStageMappingSignal => 'Sinyal Haritalanıyor';
+  String get guidanceStageMappingSignal => 'Sinyal haritalanıyor';
 
   @override
-  String get guidanceStageScanningWeakZones => 'Zayıf Bölgeler Taranıyor';
+  String get guidanceStageScanningWeakZones => 'Zayıf bölgeler taranıyor';
 
   @override
-  String get guidanceStageReadyToFinish => 'Bitirmeye Hazır';
+  String get guidanceStageReadyToFinish => 'Bitirmeye hazır';
 
   @override
   String get guidanceStageReviewing => 'İnceleniyor';
@@ -4624,7 +4624,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dışa aktarmadan önce son 3 sekizliyi maskeler (XX:XX:XX)';
 
   @override
-  String get reportsShareSubject => 'Torcav Tarama Raporu';
+  String get reportsShareSubject => 'Torcav tarama raporu';
 
   @override
   String exportNoDataYet(String label) {
@@ -4895,7 +4895,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get networkContextHomeLabel => 'Ev';
 
   @override
-  String get networkContextPublicLabel => 'Halka Açık';
+  String get networkContextPublicLabel => 'Halka açık';
 
   @override
   String get networkContextGuestLabel => 'Misafir';
@@ -4916,19 +4916,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tapToTestLabel => 'test et';
 
   @override
-  String get notificationChannelSecurityCritical => 'Kritik Uyarılar';
+  String get notificationChannelSecurityCritical => 'Kritik uyarılar';
 
   @override
-  String get notificationChannelSecurityHigh => 'Yüksek Öncelikli';
+  String get notificationChannelSecurityHigh => 'Yüksek öncelikli';
 
   @override
-  String get notificationChannelSecurityMedium => 'Orta Öncelikli';
+  String get notificationChannelSecurityMedium => 'Orta öncelikli';
 
   @override
   String get notificationChannelSecurityWarning => 'Uyarılar';
 
   @override
-  String get notificationChannelSecurityLow => 'Düşük Öncelikli';
+  String get notificationChannelSecurityLow => 'Düşük öncelikli';
 
   @override
   String get notificationChannelSecurityInfo => 'Bilgilendirme';
@@ -5038,50 +5038,50 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stabilizerActionStop => 'Durdur';
 
   @override
-  String get callHealthTitle => 'Görüşme Hazırlık & Kalite Testi';
+  String get callHealthTitle => 'Görüşme hazırlık & kalite testi';
 
   @override
   String get callHealthSubtitle =>
       'VoIP ve görüntülü görüşmeler için ITU-T G.107 MOS skoru, gecikme, jitter ve NAT tipini değerlendirir.';
 
   @override
-  String get callHealthRunTest => 'Görüşme Kalitesini Test Et';
+  String get callHealthRunTest => 'Görüşme kalitesini test et';
 
   @override
-  String get callHealthTesting => 'STUN & Medya Yolu Test Ediliyor...';
+  String get callHealthTesting => 'STUN & medya yolu test ediliyor...';
 
   @override
-  String get callHealthScoreLabel => 'MOS Kalite Skoru';
+  String get callHealthScoreLabel => 'MOS kalite skoru';
 
   @override
-  String get callHealthRatingExcellent => 'Mükemmel HD Kalite';
+  String get callHealthRatingExcellent => 'Mükemmel HD kalite';
 
   @override
-  String get callHealthRatingGood => 'İyi Görüşme Kalitesi';
+  String get callHealthRatingGood => 'İyi görüşme kalitesi';
 
   @override
-  String get callHealthRatingFair => 'Orta Kalite (Ara Sıra Dalgalanma)';
+  String get callHealthRatingFair => 'Orta kalite (ara sıra dalgalanma)';
 
   @override
-  String get callHealthRatingPoor => 'Zayıf Kalite (Robotik Ses / Donma)';
+  String get callHealthRatingPoor => 'Zayıf kalite (robotik ses / donma)';
 
   @override
-  String get callHealthRatingBad => 'Kötü (Kopmalar / Yetersiz)';
+  String get callHealthRatingBad => 'Kötü (kopmalar / yetersiz)';
 
   @override
-  String get callHealthNatType => 'NAT Türü';
+  String get callHealthNatType => 'NAT türü';
 
   @override
-  String get callHealthNatOpen => 'Açık İnternet (Doğrudan)';
+  String get callHealthNatOpen => 'Açık internet (doğrudan)';
 
   @override
-  String get callHealthNatCone => 'Koni NAT (P2P Uyumlu)';
+  String get callHealthNatCone => 'Koni NAT (P2P uyumlu)';
 
   @override
-  String get callHealthNatSymmetric => 'Simetrik NAT (Röle / TURN Gerekebilir)';
+  String get callHealthNatSymmetric => 'Simetrik NAT (röle / TURN gerekebilir)';
 
   @override
-  String get callHealthNatBlocked => 'UDP Engelli (Güvenlik Duvarı)';
+  String get callHealthNatBlocked => 'UDP engelli (güvenlik duvarı)';
 
   @override
   String get batteryOptimizationTitle => 'Arka planda çalışmaya izin ver';
@@ -5123,21 +5123,21 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get lanDiscoveryTitle => 'LAN Cihazları Tespit Edildi';
+  String get lanDiscoveryTitle => 'LAN cihazları tespit edildi';
 
   @override
   String get lanDiscoveryRecommendation =>
       'Yerel ağınızdaki tüm cihazları tanıdığınızdan emin olun.';
 
   @override
-  String get gatewayPortsExposedTitle => 'Ağ Geçidi Portları Açık';
+  String get gatewayPortsExposedTitle => 'Ağ geçidi portları açık';
 
   @override
   String get gatewayPortsExposedRecommendation =>
       'Ağ geçidi yönlendiricisindeki gereksiz servisleri devre dışı bırakın ve güçlü şifreler kullandığınızdan emin olun.';
 
   @override
-  String get openServiceDetectedTitle => 'Açık Servis Tespit Edildi';
+  String get openServiceDetectedTitle => 'Açık servis tespit edildi';
 
   @override
   String get openServiceDetectedRecommendation =>
@@ -5153,7 +5153,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu cihazın size ait olduğunu doğrulayın. Kötü niyetli cihazlar genellikle LAN içinde gizlenir.';
 
   @override
-  String get rule_arp_spoofing_title => 'ARP Spoofing Tespit Edildi';
+  String get rule_arp_spoofing_title => 'ARP spoofing tespit edildi';
 
   @override
   String get rule_arp_spoofing_desc =>
@@ -5164,7 +5164,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Derhal farklı bir ağa geçin veya bir VPN kullanın.';
 
   @override
-  String get rule_dns_hijacking_title => 'DNS Ele Geçirme Tespit Edildi';
+  String get rule_dns_hijacking_title => 'DNS ele geçirme tespit edildi';
 
   @override
   String get rule_dns_hijacking_desc =>
@@ -5175,7 +5175,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Derhal bir VPNe geçin. DNS sorgularınıza müdahale ediliyor.';
 
   @override
-  String get rule_dns_check_unavailable_title => 'DNS Kontrolü Çalıştırılamadı';
+  String get rule_dns_check_unavailable_title => 'DNS kontrolü çalıştırılamadı';
 
   @override
   String get rule_dns_check_unavailable_desc =>
@@ -5252,42 +5252,42 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ptsLabel => 'Puan';
 
   @override
-  String get hardenRouterTaskTitle => 'Yönlendiriciyi Güçlendir';
+  String get hardenRouterTaskTitle => 'Yönlendiriciyi güçlendir';
 
   @override
   String get hardenRouterTaskDesc =>
       'Yönlendiricinizi yaygın güvenlik açıklarına karşı güvenceye alın.';
 
   @override
-  String get enableWpa3TaskTitle => 'WPA3\'ü Etkinleştir';
+  String get enableWpa3TaskTitle => 'WPA3\'ü etkinleştir';
 
   @override
   String get enableWpa3TaskDesc =>
       'Daha güçlü şifreleme için WPA3\'e yükseltin.';
 
   @override
-  String get disableWpsTaskTitle => 'WPS\'i Devre Dışı Bırak';
+  String get disableWpsTaskTitle => 'WPS\'i devre dışı bırak';
 
   @override
   String get disableWpsTaskDesc =>
       'Kaba kuvvet PIN saldırılarını önlemek için WPS\'i devre dışı bırakın.';
 
   @override
-  String get changeDefaultPasswordsTaskTitle => 'Varsayılan Şifreleri Değiştir';
+  String get changeDefaultPasswordsTaskTitle => 'Varsayılan şifreleri değiştir';
 
   @override
   String get changeDefaultPasswordsTaskDesc =>
       'Varsayılan yönetici kimlik bilgilerini değiştirin.';
 
   @override
-  String get runSpeedTestTaskTitle => 'Hız Testi Çalıştır';
+  String get runSpeedTestTaskTitle => 'Hız testi çalıştır';
 
   @override
   String get runSpeedTestTaskDesc =>
       'Ödediğiniz hızı alıp almadığınızı kontrol edin.';
 
   @override
-  String get optimizeChannelTaskTitle => 'WiFi Kanalını Optimize Et';
+  String get optimizeChannelTaskTitle => 'WiFi kanalını optimize et';
 
   @override
   String get optimizeChannelTaskDesc =>
@@ -5307,7 +5307,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ödediğin vs aldığın · Wi-Fi/Mobil karşılaştırma';
 
   @override
-  String get speedModeQuickTest => 'Hızlı Test';
+  String get speedModeQuickTest => 'Hızlı test';
 
   @override
   String get speedModeDiagnose => 'Teşhis';
@@ -5362,7 +5362,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get opsReportsSubtitle => 'Ağ sağlık raporunu dışa aktarın';
 
   @override
-  String get breachMonitorTitle => 'Sızıntı Monitörü';
+  String get breachMonitorTitle => 'Sızıntı monitörü';
 
   @override
   String get breachMonitorSubtitle => 'Bir parola sızmış mı kontrol et';
@@ -5371,7 +5371,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get breachInputLabel => 'Kontrol edilecek parola';
 
   @override
-  String get breachCheckButton => 'Parolayı Kontrol Et';
+  String get breachCheckButton => 'Parolayı kontrol et';
 
   @override
   String get breachCheckingButton => 'Kontrol ediliyor...';
@@ -5380,7 +5380,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get breachResultSafeTitle => 'Bulunamadı';
 
   @override
-  String get breachResultCompromisedTitle => 'Ele Geçirilmiş';
+  String get breachResultCompromisedTitle => 'Ele geçirilmiş';
 
   @override
   String get breachResultSafe =>
@@ -5877,7 +5877,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dataCatDiagnoses => 'Teşhis geçmişi';
 
   @override
-  String get categoryDiagnosisHistory => 'Teşhis Geçmişi';
+  String get categoryDiagnosisHistory => 'Teşhis geçmişi';
 
   @override
   String get dataCatSecurityEvents => 'Güvenlik olayları';
@@ -6332,4 +6332,55 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsAdvancedSubtitle =>
       'Tarama, derin tarama ve diğer ayrıntılar';
+
+  @override
+  String get onboardingIntroTitle => 'İnternetin neden yavaş, sana söyleyelim.';
+
+  @override
+  String get onboardingIntroBody =>
+      'Teknik bilgi gerekmez. Torcav bakar, sebebi bulur, ne yapacağını gösterir.';
+
+  @override
+  String get onboardingPromisePlain => 'Sorunu sade dille söyler';
+
+  @override
+  String get onboardingPromiseSteps => 'Nasıl düzelteceğini adım adım gösterir';
+
+  @override
+  String get onboardingPromisePrivate =>
+      'Verilerin bu telefonda kalır; hesap gerekmez';
+
+  @override
+  String get onboardingLocationWhyTitle =>
+      'Ağının adını görmek için bir izin gerekiyor';
+
+  @override
+  String get onboardingLocationWhyBody =>
+      'Android, Wi-Fi ağlarının adını uygulamalara yalnızca konum izniyle gösterir.';
+
+  @override
+  String get onboardingLocationPromise =>
+      'Torcav konumunu okumaz ve kaydetmez; izin yalnızca ağ adlarını görmek için.';
+
+  @override
+  String get onboardingPlanTitle => 'İnternet paketin kaç Mbps?';
+
+  @override
+  String get onboardingPlanBody =>
+      'Faturanda ya da operatörünün uygulamasında yazar. Ödediğin hızı alıp almadığını buna göre söyleriz.';
+
+  @override
+  String get onboardingPlanField => 'Paket hızı';
+
+  @override
+  String get onboardingPlanSkip => 'Bilmiyorum, sonra eklerim';
+
+  @override
+  String get onboardingAgreeTitle => 'Son bir adım';
+
+  @override
+  String get onboardingStart => 'Başla';
+
+  @override
+  String get onboardingContinue => 'Devam';
 }

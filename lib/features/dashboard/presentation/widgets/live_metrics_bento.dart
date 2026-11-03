@@ -232,12 +232,6 @@ class _MetricTile extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: accent,
-                            boxShadow: [
-                              BoxShadow(
-                                color: accent.withValues(alpha: 0.6),
-                                blurRadius: 4,
-                              ),
-                            ],
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -651,12 +645,6 @@ class _ThreatSeverity extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: e.color,
-                      boxShadow: [
-                        BoxShadow(
-                          color: e.color.withValues(alpha: 0.7),
-                          blurRadius: 4,
-                        ),
-                      ],
                     ),
                   ),
                   const SizedBox(width: 6),

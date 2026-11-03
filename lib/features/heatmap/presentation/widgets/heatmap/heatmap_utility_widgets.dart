@@ -40,16 +40,6 @@ class StatBrick extends StatelessWidget {
                   : (color ?? onSurface).withValues(alpha: 0.1),
           width: isLight ? 1 : 0.5,
         ),
-        boxShadow:
-            isLight
-                ? [
-                  BoxShadow(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.04),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-                : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,15 +208,6 @@ class CanvasEmptyState extends StatelessWidget {
             ),
             width: isLight ? 1.5 : 1,
           ),
-          boxShadow: [
-            BoxShadow(
-              color: theme.colorScheme.primary.withValues(
-                alpha: isLight ? 0.12 : 0.08,
-              ),
-              blurRadius: isLight ? 24 : 32,
-              spreadRadius: isLight ? 0 : 4,
-            ),
-          ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,

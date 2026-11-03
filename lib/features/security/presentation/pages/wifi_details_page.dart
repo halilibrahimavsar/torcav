@@ -217,13 +217,6 @@ class WifiDetailsPage extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: color.withValues(alpha: 0.3), width: 10),
-          boxShadow: [
-            BoxShadow(
-              color: color.withValues(alpha: 0.2),
-              blurRadius: 20,
-              spreadRadius: 5,
-            ),
-          ],
         ),
         child: Center(
           child: Column(

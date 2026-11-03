@@ -295,7 +295,10 @@ class _SpectrumPainter extends CustomPainter {
 
     final x =
         padLeft + ((me.frequency - range.low) / (range.high - range.low)) * w;
-    const color = AppColors.neonCyan;
+    final color = AppColors.adaptive(
+      AppColors.neonCyan,
+      isDark ? Brightness.dark : Brightness.light,
+    );
 
     // Dashed vertical line.
     final dashPaint =

@@ -339,7 +339,10 @@ class _CurrentChannelBanner extends StatelessWidget {
     final color =
         isSibling
             ? accentColor
-            : (isOptimal ? AppColors.neonGreen : AppColors.neonCyan);
+            : AppColors.adaptive(
+              isOptimal ? AppColors.neonGreen : AppColors.neonCyan,
+              Theme.of(context).brightness,
+            );
 
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -446,30 +449,18 @@ class _PulsingNowBadgeState extends State<_PulsingNowBadge>
       child: AnimatedBuilder(
         animation: _ctrl,
         builder: (context, _) {
-          // 0..1 ease-in-out via Curves.easeInOut.
-          final t = Curves.easeInOut.transform(_ctrl.value);
-          final glow = 4.0 + 10.0 * t;
-          final glowAlpha = 0.25 + 0.45 * t;
+          final primary = Theme.of(context).colorScheme.primary;
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: AppColors.neonCyan.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(4),
-              border: Border.all(
-                color: AppColors.neonCyan.withValues(alpha: 0.6),
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.neonCyan.withValues(alpha: glowAlpha),
-                  blurRadius: glow,
-                ),
-              ],
+              color: primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
               widget.label,
               style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
-                color: AppColors.neonCyan,
+                color: primary,
               ),
             ),
           );

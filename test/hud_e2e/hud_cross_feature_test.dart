@@ -246,7 +246,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1000));
       expect(find.text('94'), findsOneWidget);
-      expect(find.text('Shield Active'), findsOneWidget);
+      expect(find.text('Shield active'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

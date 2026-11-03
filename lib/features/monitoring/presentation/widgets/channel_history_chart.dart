@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
@@ -136,15 +137,16 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
     return HSLColor.fromAHSL(1.0, hue, 0.78, lightness).toColor();
   }
 
+  // Mid tones that read (3:1) on both themes' chart surfaces.
   static const _kFixedPalette = [
-    Color(0xFF00E5FF),
-    Color(0xFF76FF03),
-    Color(0xFFEEFF41),
-    Color(0xFFFF6D00),
-    Color(0xFF00BFA5),
-    Color(0xFFAA00FF),
-    Color(0xFFFF4081),
-    Color(0xFF40C4FF),
+    Color(0xFF3B82F6),
+    Color(0xFF22A06B),
+    Color(0xFFC27C0E),
+    Color(0xFFE5484D),
+    Color(0xFF0E9F9A),
+    Color(0xFF8B5CF6),
+    Color(0xFFD6409F),
+    Color(0xFF0284C7),
   ];
 
   // ── Build ───────────────────────────────────────────────────────────
@@ -564,7 +566,10 @@ class _SummaryStatsRow extends StatelessWidget {
               label: l10n.historyBestChannel,
               value: bestChannel != null ? 'CH $bestChannel' : '—',
               icon: Icons.star_rounded,
-              color: AppColors.neonGreen,
+              color: AppColors.adaptive(
+                AppColors.neonGreen,
+                Theme.of(context).brightness,
+              ),
               subValue: bestRating?.toStringAsFixed(1),
             ),
           ),
@@ -574,7 +579,10 @@ class _SummaryStatsRow extends StatelessWidget {
               label: l10n.historyAvgRating,
               value: avgRating.toStringAsFixed(1),
               icon: Icons.analytics_outlined,
-              color: AppColors.neonCyan,
+              color: AppColors.adaptive(
+                AppColors.neonCyan,
+                Theme.of(context).brightness,
+              ),
             ),
           ),
           const SizedBox(width: 8),
@@ -583,7 +591,10 @@ class _SummaryStatsRow extends StatelessWidget {
               label: l10n.historySessions,
               value: '$sessionCount',
               icon: Icons.timeline_rounded,
-              color: AppColors.neonPurple,
+              color: AppColors.adaptive(
+                AppColors.neonPurple,
+                Theme.of(context).brightness,
+              ),
             ),
           ),
         ],
@@ -678,10 +689,10 @@ class _InteractiveLegend extends StatelessWidget {
             ),
             if (isUnstable) ...[
               const SizedBox(width: 4),
-              const Icon(
+              Icon(
                 Icons.warning_amber_rounded,
                 size: 12,
-                color: AppColors.neonOrange,
+                color: context.semantic.warning,
               ),
             ],
           ],
@@ -1343,7 +1354,10 @@ class _HeatmapPainter extends CustomPainter {
             fontWeight: FontWeight.bold,
             color:
                 isConnected
-                    ? const Color(0xFF00F5FF)
+                    ? AppColors.adaptive(
+                      AppColors.neonCyan,
+                      isDark ? Brightness.dark : Brightness.light,
+                    )
                     : textColor.withValues(alpha: isActive ? 0.7 : 0.2),
           ),
         );
@@ -1397,7 +1411,10 @@ class _HeatmapPainter extends CustomPainter {
         canvas.drawRRect(
           RRect.fromRectAndRadius(rowRect, const Radius.circular(4)),
           Paint()
-            ..color = const Color(0xFF00F5FF).withValues(alpha: 0.7)
+            ..color = AppColors.adaptive(
+              AppColors.neonCyan,
+              isDark ? Brightness.dark : Brightness.light,
+            ).withValues(alpha: 0.7)
             ..strokeWidth = 1.4
             ..style = PaintingStyle.stroke,
         );

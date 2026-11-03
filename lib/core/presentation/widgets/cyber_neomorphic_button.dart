@@ -118,8 +118,7 @@ class _CyberNeomorphicButtonState extends State<CyberNeomorphicButton>
           final double b =
               widget.useBreathing ? _breathingAnimation.value : 0.0;
 
-          // Realistic physics: breathing is subtle, pressing is significant
-          final double breatheOffset = b * 1.5;
+          // Breathing is subtle, pressing is significant.
           final double scale = (1.0 + (b * 0.003)) - (p * 0.04);
 
           return Transform.scale(
@@ -137,25 +136,6 @@ class _CyberNeomorphicButtonState extends State<CyberNeomorphicButton>
                           ? [AppColors.darkSurfaceLight, AppColors.darkSurface]
                           : [AppColors.softWhite, AppColors.lightSurface],
                 ),
-                boxShadow: [
-                  // Outer Shadows (fade out as button is pressed)
-                  BoxShadow(
-                    color: shadowColor.withValues(
-                      alpha: baseShadowAlpha * (1.0 - p),
-                    ),
-                    offset: Offset(6 + breatheOffset, 6 + breatheOffset),
-                    blurRadius: 12 + breatheOffset,
-                    spreadRadius: 1,
-                  ),
-                  BoxShadow(
-                    color: highlightColor.withValues(
-                      alpha: baseHighlightAlpha * (1.0 - p),
-                    ),
-                    offset: Offset(-6 - breatheOffset, -6 - breatheOffset),
-                    blurRadius: 12 + breatheOffset,
-                    spreadRadius: 1,
-                  ),
-                ],
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(widget.borderRadius),

@@ -183,17 +183,6 @@ class _SettingsAppearanceSection extends StatelessWidget {
                   ? Theme.of(context).colorScheme.primary
                   : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
-          boxShadow:
-              isSelected
-                  ? [
-                    BoxShadow(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.3),
-                      blurRadius: 8,
-                    ),
-                  ]
-                  : [],
         ),
         child: Icon(
           icon,

@@ -84,17 +84,6 @@ class WifiNetworkCard extends StatelessWidget {
                                   isActive
                                       ? signalColor
                                       : signalColor.withValues(alpha: 0.1),
-                              boxShadow:
-                                  isActive
-                                      ? [
-                                        BoxShadow(
-                                          color: signalColor.withValues(
-                                            alpha: 0.5,
-                                          ),
-                                          blurRadius: 4,
-                                        ),
-                                      ]
-                                      : null,
                             ),
                           );
                         }),

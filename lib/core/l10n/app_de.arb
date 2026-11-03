@@ -7578,5 +7578,20 @@
     "settingsPlanSpeedDesc": "Damit sagen wir dir, ob du bekommst, wofür du zahlst.",
     "settingsPlanSpeedNotSet": "Nicht festgelegt",
     "settingsAdvanced": "Erweitert",
-    "settingsAdvancedSubtitle": "Scan, Tiefenscan und weitere Details"
+    "settingsAdvancedSubtitle": "Scan, Tiefenscan und weitere Details",
+    "onboardingIntroTitle": "Wir sagen dir, warum dein Internet langsam ist.",
+    "onboardingIntroBody": "Kein Fachwissen nötig. Torcav prüft, findet die Ursache und zeigt dir, was zu tun ist.",
+    "onboardingPromisePlain": "Sagt in klaren Worten, was los ist",
+    "onboardingPromiseSteps": "Zeigt Schritt für Schritt, wie du es behebst",
+    "onboardingPromisePrivate": "Deine Daten bleiben auf diesem Handy; kein Konto nötig",
+    "onboardingLocationWhyTitle": "Für den Namen deines Netzes braucht es eine Berechtigung",
+    "onboardingLocationWhyBody": "Android zeigt Apps WLAN-Namen nur mit der Standortberechtigung.",
+    "onboardingLocationPromise": "Torcav liest und speichert deinen Standort nicht; die Berechtigung dient nur den Netznamen.",
+    "onboardingPlanTitle": "Wie schnell ist dein Internettarif?",
+    "onboardingPlanBody": "Steht auf deiner Rechnung oder in der App deines Anbieters. Damit sagen wir dir, ob du bekommst, wofür du zahlst.",
+    "onboardingPlanField": "Tarif-Tempo",
+    "onboardingPlanSkip": "Weiß ich nicht – später",
+    "onboardingAgreeTitle": "Ein letzter Schritt",
+    "onboardingStart": "Los geht's",
+    "onboardingContinue": "Weiter"
 }

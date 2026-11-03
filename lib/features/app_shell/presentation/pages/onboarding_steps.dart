@@ -1,49 +1,93 @@
 part of 'onboarding_page.dart';
 
-// ── Shared Slide Template ───────────────────────────────────────────
+// ── Shared step layout ──────────────────────────────────────────────
 
-class _OnboardingSlide extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String body;
-  final Color color;
-
-  const _OnboardingSlide({
+/// Icon tile, headline, body, then whatever the step adds below.
+class _StepScaffold extends StatelessWidget {
+  const _StepScaffold({
     required this.icon,
     required this.title,
     required this.body,
-    required this.color,
+    this.children = const [],
   });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          NeonGlowBox(
-            glowColor: color,
-            child: Icon(icon, size: 72, color: color),
+    final scheme = Theme.of(context).colorScheme;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 32, 24, 16),
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Container(
+            width: 80,
+            height: 80,
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Icon(icon, size: 40, color: scheme.primary),
           ),
-          const SizedBox(height: 40),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.onSurface,
+        ),
+        const SizedBox(height: 28),
+        Text(title, style: context.type.hero.copyWith(color: scheme.onSurface)),
+        const SizedBox(height: 10),
+        Text(
+          body,
+          style: context.type.body.copyWith(
+            fontSize: 17,
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 24),
+        ...children,
+      ],
+    );
+  }
+}
+
+class _Promise extends StatelessWidget {
+  const _Promise(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: context.semantic.fillOf(SemanticTone.good),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              Icons.check_rounded,
+              size: 18,
+              color: context.semantic.good,
             ),
           ),
-          const SizedBox(height: 16),
-          Text(
-            body,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 16,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-              height: 1.5,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 5),
+              child: Text(
+                text,
+                style: context.type.body.copyWith(
+                  fontSize: 16,
+                  color: scheme.onSurface,
+                ),
+              ),
             ),
           ),
         ],
@@ -52,56 +96,62 @@ class _OnboardingSlide extends StatelessWidget {
   }
 }
 
-// ── Step 1: Welcome ──────────────────────────────────────────────────
+// ── Step 1: what it does ────────────────────────────────────────────
 
-class _WelcomePage extends StatelessWidget {
-  const _WelcomePage();
+class _IntroStep extends StatelessWidget {
+  const _IntroStep();
 
   @override
   Widget build(BuildContext context) {
-    return _OnboardingSlide(
-      icon: Icons.wifi_find_rounded,
-      title: context.l10n.onboardingWelcomeTitle,
-      body: context.l10n.onboardingWelcomeBody,
-      color: Theme.of(context).colorScheme.primary,
+    final l10n = context.l10n;
+    return _StepScaffold(
+      icon: Icons.wifi_rounded,
+      title: l10n.onboardingIntroTitle,
+      body: l10n.onboardingIntroBody,
+      children: [
+        _Promise(l10n.onboardingPromisePlain),
+        _Promise(l10n.onboardingPromiseSteps),
+        _Promise(l10n.onboardingPromisePrivate),
+      ],
     );
   }
 }
 
-// ── Step 2: Permissions ──────────────────────────────────────────────
+// ── Step 2: the one permission ──────────────────────────────────────
 
-class _PermissionsPage extends StatefulWidget {
-  const _PermissionsPage();
+class _LocationStep extends StatefulWidget {
+  const _LocationStep({required this.onDone});
+
+  /// Moves on once the user answered, whichever way.
+  final VoidCallback onDone;
 
   @override
-  State<_PermissionsPage> createState() => _PermissionsPageState();
+  State<_LocationStep> createState() => _LocationStepState();
 }
 
-class _PermissionsPageState extends State<_PermissionsPage> {
+class _LocationStepState extends State<_LocationStep> {
   bool _granted = false;
   bool _busy = false;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_checkPermission());
+    unawaited(_check());
   }
 
-  Future<void> _checkPermission() async {
+  Future<void> _check() async {
     final status = await Permission.location.status;
-    if (mounted) {
-      setState(() => _granted = status.isGranted);
-    }
+    if (mounted) setState(() => _granted = status.isGranted);
   }
 
-  Future<void> _enable() async {
+  Future<void> _request() async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final res = await Permission.location.request();
-      if (mounted) {
-        setState(() => _granted = res.isGranted);
-      }
+      final result = await Permission.location.request();
+      if (!mounted) return;
+      setState(() => _granted = result.isGranted);
+      if (result.isGranted) widget.onDone();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -109,439 +159,157 @@ class _PermissionsPageState extends State<_PermissionsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final tertiary = Theme.of(context).colorScheme.tertiary;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    final onSurfaceVariant = Theme.of(context).colorScheme.onSurfaceVariant;
-
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          NeonGlowBox(
-            glowColor: tertiary,
-            child: Icon(
-              _granted ? Icons.check_circle_rounded : Icons.location_on_rounded,
-              size: 72,
-              color: tertiary,
-            ),
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return _StepScaffold(
+      icon: _granted ? Icons.check_rounded : Icons.location_on_outlined,
+      title: l10n.onboardingLocationWhyTitle,
+      body: l10n.onboardingLocationWhyBody,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: scheme.outlineVariant),
           ),
-          const SizedBox(height: 40),
-          Text(
-            context.l10n.onboardingLocationTitle,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: onSurface,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            context.l10n.onboardingLocationBody,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 15,
-              color: onSurfaceVariant,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 32),
-          FilledButton.icon(
-            onPressed: (_busy || _granted) ? null : _enable,
-            icon: Icon(
-              _granted ? Icons.check_rounded : Icons.location_searching_rounded,
-              size: 18,
-            ),
-            label: Text(
-              _granted
-                  ? context.l10n.onboardingLocationGranted
-                  : context.l10n.onboardingLocationEnable,
-              style: GoogleFonts.outfit(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            style: FilledButton.styleFrom(
-              backgroundColor: tertiary,
-              foregroundColor: Theme.of(context).colorScheme.onTertiary,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ── Step 3: Notifications ────────────────────────────────────────────
-
-class _NotificationsPage extends StatefulWidget {
-  const _NotificationsPage();
-
-  @override
-  State<_NotificationsPage> createState() => _NotificationsPageState();
-}
-
-class _NotificationsPageState extends State<_NotificationsPage> {
-  bool _busy = false;
-
-  Future<void> _enable() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    try {
-      await getIt<NotificationService>().requestAndroidNotificationPermission();
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final secondary = Theme.of(context).colorScheme.secondary;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    final onSurfaceVariant = Theme.of(context).colorScheme.onSurfaceVariant;
-
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          NeonGlowBox(
-            glowColor: secondary,
-            child: Icon(
-              Icons.notifications_active_rounded,
-              size: 72,
-              color: secondary,
-            ),
-          ),
-          const SizedBox(height: 40),
-          Text(
-            context.l10n.onboardingNotificationsTitle,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: onSurface,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            context.l10n.onboardingNotificationsBody,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 15,
-              color: onSurfaceVariant,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 32),
-          FilledButton.icon(
-            onPressed: _busy ? null : _enable,
-            icon: const Icon(Icons.notifications_rounded, size: 18),
-            label: Text(
-              context.l10n.onboardingNotificationsEnable,
-              style: GoogleFonts.outfit(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            style: FilledButton.styleFrom(
-              backgroundColor: secondary,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            context.l10n.onboardingNotificationsSkip,
-            style: GoogleFonts.outfit(
-              fontSize: 12,
-              color: onSurfaceVariant.withValues(alpha: 0.7),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ── Step 4: Tour ─────────────────────────────────────────────────────
-
-class _TourPage extends StatelessWidget {
-  const _TourPage();
-
-  @override
-  Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.onboardingTourTitle,
-            style: GoogleFonts.outfit(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: onSurface,
-            ),
-          ),
-          const SizedBox(height: 24),
-          _TourItem(
-            icon: Icons.grid_view_rounded,
-            label: context.l10n.onboardingTourDashboardLabel,
-            desc: context.l10n.onboardingTourDashboardDesc,
-            color: primary,
-          ),
-          _TourItem(
-            icon: Icons.radar_rounded,
-            label: context.l10n.onboardingTourDiscoveryLabel,
-            desc: context.l10n.onboardingTourDiscoveryDesc,
-            color: Theme.of(context).colorScheme.secondary,
-          ),
-          _TourItem(
-            icon: Icons.hub_rounded,
-            label: context.l10n.onboardingTourOperationsLabel,
-            desc: context.l10n.onboardingTourOperationsDesc,
-            color: Theme.of(context).colorScheme.tertiary,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TourItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String desc;
-  final Color color;
-
-  const _TourItem({
-    required this.icon,
-    required this.label,
-    required this.desc,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: color.withValues(alpha: 0.3)),
-            ),
-            child: Icon(icon, color: color, size: 24),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: GoogleFonts.outfit(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.shield_outlined, color: context.semantic.good),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.onboardingLocationPromise,
+                  style: context.type.body.copyWith(color: scheme.onSurface),
                 ),
-                Text(
-                  desc,
-                  style: GoogleFonts.outfit(
-                    fontSize: 13,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ── Step 5: Network Context ──────────────────────────────────────────
-
-class _NetworkContextPage extends StatelessWidget {
-  const _NetworkContextPage({required this.selected, required this.onSelected});
-
-  final NetworkContextType selected;
-  final ValueChanged<NetworkContextType> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(28, 28, 28, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.onboardingContextTitle,
-            style: GoogleFonts.outfit(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            context.l10n.onboardingContextBody,
-            style: GoogleFonts.outfit(
-              fontSize: 14,
-              color: theme.colorScheme.onSurfaceVariant,
-              height: 1.4,
-            ),
-          ),
-          const SizedBox(height: 22),
-          _ContextChoice(
-            type: NetworkContextType.home,
-            icon: Icons.home_rounded,
-            title: context.l10n.onboardingContextHomeTitle,
-            body: context.l10n.onboardingContextHomeBody,
-            isSelected: selected == NetworkContextType.home,
-            onTap: () => onSelected(NetworkContextType.home),
-          ),
-          const SizedBox(height: 12),
-          _ContextChoice(
-            type: NetworkContextType.public,
-            icon: Icons.coffee_rounded,
-            title: context.l10n.onboardingContextPublicTitle,
-            body: context.l10n.onboardingContextPublicBody,
-            isSelected: selected == NetworkContextType.public,
-            onTap: () => onSelected(NetworkContextType.public),
-          ),
-          const SizedBox(height: 12),
-          _ContextChoice(
-            type: NetworkContextType.guest,
-            icon: Icons.group_rounded,
-            title: context.l10n.onboardingContextGuestTitle,
-            body: context.l10n.onboardingContextGuestBody,
-            isSelected: selected == NetworkContextType.guest,
-            onTap: () => onSelected(NetworkContextType.guest),
-          ),
-          const SizedBox(height: 12),
-          _ContextChoice(
-            type: NetworkContextType.unknown,
-            icon: Icons.help_outline_rounded,
-            title: context.l10n.onboardingContextUnknownTitle,
-            body: context.l10n.onboardingContextUnknownBody,
-            isSelected: selected == NetworkContextType.unknown,
-            onTap: () => onSelected(NetworkContextType.unknown),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ContextChoice extends StatelessWidget {
-  const _ContextChoice({
-    required this.type,
-    required this.icon,
-    required this.title,
-    required this.body,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final NetworkContextType type;
-  final IconData icon;
-  final String title;
-  final String body;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final accent = theme.colorScheme.primary;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          color:
-              isSelected
-                  ? accent.withValues(alpha: 0.12)
-                  : theme.colorScheme.surface.withValues(alpha: 0.4),
-          border: Border.all(
-            color:
-                isSelected
-                    ? accent.withValues(alpha: 0.7)
-                    : theme.colorScheme.outlineVariant.withValues(alpha: 0.4),
-            width: isSelected ? 1.5 : 1,
+              ),
+            ],
           ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              icon,
-              color: isSelected ? accent : theme.colorScheme.onSurfaceVariant,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: GoogleFonts.outfit(
-                      fontWeight: FontWeight.w700,
-                      color: theme.colorScheme.onSurface,
-                      fontSize: 15,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    body,
-                    style: GoogleFonts.outfit(
-                      color: theme.colorScheme.onSurfaceVariant,
-                      fontSize: 13,
-                      height: 1.35,
-                    ),
-                  ),
-                ],
+        const SizedBox(height: 20),
+        if (_granted)
+          Row(
+            children: [
+              Icon(Icons.check_circle_rounded, color: context.semantic.good),
+              const SizedBox(width: 8),
+              Text(
+                l10n.onboardingLocationGranted,
+                style: context.type.section.copyWith(
+                  color: context.semantic.good,
+                ),
               ),
-            ),
-            if (isSelected) Icon(Icons.check_circle_rounded, color: accent),
+            ],
+          )
+        else ...[
+          OutlinedButton(
+            onPressed: _busy ? null : _request,
+            child: Text(l10n.onboardingLocationEnable),
+          ),
+          TextButton(onPressed: widget.onDone, child: Text(l10n.notNowLabel)),
+        ],
+      ],
+    );
+  }
+}
+
+// ── Step 3: plan speed (optional) ───────────────────────────────────
+
+class _PlanStep extends StatefulWidget {
+  const _PlanStep({required this.onChanged});
+
+  /// The parsed speed, or null while empty/invalid ("I don't know").
+  final ValueChanged<double?> onChanged;
+
+  @override
+  State<_PlanStep> createState() => _PlanStepState();
+}
+
+class _PlanStepState extends State<_PlanStep> {
+  static const _presets = [25, 50, 100, 200, 1000];
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _report() {
+    final value = double.tryParse(_controller.text.replaceAll(',', '.'));
+    widget.onChanged(
+      (value == null || value <= 0 || value > 10000) ? null : value,
+    );
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return _StepScaffold(
+      icon: Icons.speed_rounded,
+      title: l10n.onboardingPlanTitle,
+      body: l10n.onboardingPlanBody,
+      children: [
+        TextField(
+          controller: _controller,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          style: context.type.title.copyWith(fontSize: 20),
+          decoration: InputDecoration(
+            labelText: l10n.onboardingPlanField,
+            suffixText: 'Mbps',
+          ),
+          onChanged: (_) => _report(),
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final mbps in _presets)
+              ChoiceChip(
+                label: Text('$mbps'),
+                selected: _controller.text == '$mbps',
+                onSelected: (_) {
+                  _controller.text = '$mbps';
+                  _report();
+                },
+              ),
           ],
         ),
-      ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            onPressed: () {
+              _controller.clear();
+              _report();
+              FocusScope.of(context).unfocus();
+            },
+            child: Text(
+              l10n.onboardingPlanSkip,
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
 
-// ── Step 6: Done / Agreements ────────────────────────────────────────
+// ── Step 4: agreements ──────────────────────────────────────────────
 
-class _DonePage extends StatefulWidget {
+class _AgreementsStep extends StatefulWidget {
+  const _AgreementsStep({required this.onAllAccepted});
+
   final ValueChanged<bool> onAllAccepted;
-  const _DonePage({required this.onAllAccepted});
 
   @override
-  State<_DonePage> createState() => _DonePageState();
+  State<_AgreementsStep> createState() => _AgreementsStepState();
 }
 
-class _DonePageState extends State<_DonePage> {
+class _AgreementsStepState extends State<_AgreementsStep> {
   bool _tos = false;
   bool _authorized = false;
   bool _age = false;
@@ -557,165 +325,108 @@ class _DonePageState extends State<_DonePage> {
 
   @override
   Widget build(BuildContext context) {
-    final tertiary = Theme.of(context).colorScheme.tertiary;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    final onSurfaceVariant = Theme.of(context).colorScheme.onSurfaceVariant;
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final linkStyle = TextStyle(
+      color: scheme.primary,
+      decoration: TextDecoration.underline,
+      fontWeight: FontWeight.w600,
+    );
 
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          NeonGlowBox(
-            glowColor: tertiary,
-            child: Icon(Icons.check_circle_rounded, size: 72, color: tertiary),
-          ),
-          const SizedBox(height: 32),
-          Text(
-            context.l10n.onboardingDoneTitle,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: onSurface,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            context.l10n.onboardingDoneBody,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 14,
-              color: onSurfaceVariant,
-              height: 1.5,
-            ),
-          ),
-          const SizedBox(height: 24),
-          _AgreementCheckbox(
-            value: _tos,
-            onChanged: (v) => _update(v, _authorized, _age),
-            content: Text.rich(
-              TextSpan(
-                style: GoogleFonts.outfit(
-                  fontSize: 13,
-                  color: Theme.of(context).colorScheme.onSurface,
-                  height: 1.4,
+    return _StepScaffold(
+      icon: Icons.verified_user_outlined,
+      title: l10n.onboardingAgreeTitle,
+      body: l10n.onboardingDoneBody,
+      children: [
+        _AgreementCheckbox(
+          value: _tos,
+          onChanged: (v) => _update(v, _authorized, _age),
+          content: Text.rich(
+            TextSpan(
+              style: context.type.body.copyWith(color: scheme.onSurface),
+              children: [
+                TextSpan(text: l10n.onboardingAcceptPrefix),
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.baseline,
+                  baseline: TextBaseline.alphabetic,
+                  child: GestureDetector(
+                    onTap: () => context.push(AppRoutes.termsOfService),
+                    child: Text(l10n.onboardingTosLink, style: linkStyle),
+                  ),
                 ),
-                children: [
-                  TextSpan(text: context.l10n.onboardingAcceptPrefix),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.baseline,
-                    baseline: TextBaseline.alphabetic,
-                    child: GestureDetector(
-                      onTap: () => context.push(AppRoutes.termsOfService),
-                      child: Text(
-                        context.l10n.onboardingTosLink,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary,
-                          decoration: TextDecoration.underline,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                TextSpan(text: l10n.onboardingAcceptAnd),
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.baseline,
+                  baseline: TextBaseline.alphabetic,
+                  child: GestureDetector(
+                    onTap: () => context.push(AppRoutes.privacyPolicy),
+                    child: Text(l10n.onboardingPrivacyLink, style: linkStyle),
                   ),
-                  TextSpan(text: context.l10n.onboardingAcceptAnd),
-                  WidgetSpan(
-                    alignment: PlaceholderAlignment.baseline,
-                    baseline: TextBaseline.alphabetic,
-                    child: GestureDetector(
-                      onTap: () => context.push(AppRoutes.privacyPolicy),
-                      child: Text(
-                        context.l10n.onboardingPrivacyLink,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.primary,
-                          decoration: TextDecoration.underline,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        _AgreementCheckbox(
+          value: _authorized,
+          onChanged: (v) => _update(_tos, v, _age),
+          content: Text(
+            l10n.onboardingConfirmPermission,
+            style: context.type.body.copyWith(color: scheme.onSurface),
+          ),
+        ),
+        _AgreementCheckbox(
+          value: _age,
+          onChanged: (v) => _update(_tos, _authorized, v),
+          content: Text(
+            l10n.onboardingConfirmAge,
+            style: context.type.body.copyWith(color: scheme.onSurface),
+          ),
+        ),
+        if (!_tos || !_authorized || !_age)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              l10n.onboardingAcceptAllHint,
+              style: context.type.caption.copyWith(
+                color: scheme.onSurfaceVariant,
               ),
             ),
           ),
-          const SizedBox(height: 8),
-          _AgreementCheckbox(
-            value: _authorized,
-            onChanged: (v) => _update(_tos, v, _age),
-            content: Text(
-              context.l10n.onboardingConfirmPermission,
-              style: GoogleFonts.outfit(
-                fontSize: 13,
-                color: Theme.of(context).colorScheme.onSurface,
-                height: 1.4,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          _AgreementCheckbox(
-            value: _age,
-            onChanged: (v) => _update(_tos, _authorized, v),
-            content: Text(
-              context.l10n.onboardingConfirmAge,
-              style: GoogleFonts.outfit(
-                fontSize: 13,
-                color: Theme.of(context).colorScheme.onSurface,
-                height: 1.4,
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          if (!_tos || !_authorized || !_age)
-            Text(
-              context.l10n.onboardingAcceptAllHint,
-              style: GoogleFonts.outfit(
-                fontSize: 12,
-                color: Theme.of(
-                  context,
-                ).colorScheme.error.withValues(alpha: 0.8),
-              ),
-            ),
-        ],
-      ),
+      ],
     );
   }
 }
 
 class _AgreementCheckbox extends StatelessWidget {
-  final bool value;
-  final ValueChanged<bool> onChanged;
-  final Widget content;
-
   const _AgreementCheckbox({
     required this.value,
     required this.onChanged,
     required this.content,
   });
 
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final Widget content;
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () => onChanged(!value),
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: 24,
-              height: 24,
-              child: Checkbox(
-                value: value,
-                onChanged: (v) => onChanged(v ?? false),
-                activeColor: Theme.of(context).colorScheme.tertiary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4),
-                ),
+            Checkbox(value: value, onChanged: (v) => onChanged(v ?? false)),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: content,
               ),
             ),
-            const SizedBox(width: 8),
-            Expanded(child: content),
           ],
         ),
       ),

@@ -307,14 +307,6 @@ class _NetworkIcon extends StatelessWidget {
           color: activeColor.withValues(alpha: 0.3),
           width: 1.5,
         ),
-        boxShadow: [
-          if (isTrusted)
-            BoxShadow(
-              color: activeColor.withValues(alpha: 0.2),
-              blurRadius: 10,
-              spreadRadius: 2,
-            ),
-        ],
       ),
       child: Icon(
         isTrusted ? Icons.verified_user_rounded : Icons.wifi_find_rounded,

@@ -221,15 +221,6 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                       : colorScheme.onSurface.withValues(alpha: 0.1),
               width: isSelected ? 1.5 : 1,
             ),
-            boxShadow:
-                isSelected
-                    ? [
-                      BoxShadow(
-                        color: activeColor.withValues(alpha: 0.3),
-                        blurRadius: 8,
-                      ),
-                    ]
-                    : null,
           ),
           child: Text(
             label,
@@ -312,15 +303,6 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
               color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: color.withValues(alpha: 0.3)),
-              boxShadow:
-                  active
-                      ? [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.2),
-                          blurRadius: 8,
-                        ),
-                      ]
-                      : null,
             ),
             child: Icon(icon, color: color, size: 20),
           ),
@@ -425,13 +407,6 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
         color: colorScheme.surface.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(color: colorScheme.primary.withValues(alpha: 0.3)),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.primary.withValues(alpha: 0.1),
-            blurRadius: 10,
-            spreadRadius: 2,
-          ),
-        ],
       ),
       child: TextField(
         controller: _searchController,
@@ -632,17 +607,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
         Container(
           width: 8,
           height: 8,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: color.withValues(alpha: 0.5),
-                blurRadius: 4,
-                spreadRadius: 1,
-              ),
-            ],
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
         Text(

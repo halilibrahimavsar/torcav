@@ -4,11 +4,11 @@
     "@appName": {
         "description": "The name of the application."
     },
-    "deviceTypeRouterGateway": "Yönlendirici / Ağ Geçidi",
+    "deviceTypeRouterGateway": "Yönlendirici / ağ geçidi",
     "@deviceTypeRouterGateway": {
         "description": "Device or OS label for deviceTypeRouterGateway"
     },
-    "deviceTypeAccessPoint": "Erişim Noktası",
+    "deviceTypeAccessPoint": "Erişim noktası",
     "@deviceTypeAccessPoint": {
         "description": "Device or OS label for deviceTypeAccessPoint"
     },
@@ -20,7 +20,7 @@
     "@deviceTypeLaptop": {
         "description": "Device or OS label for deviceTypeLaptop"
     },
-    "deviceTypeMobileDevice": "Mobil Cihaz",
+    "deviceTypeMobileDevice": "Mobil cihaz",
     "@deviceTypeMobileDevice": {
         "description": "Device or OS label for deviceTypeMobileDevice"
     },
@@ -32,11 +32,11 @@
     "@deviceTypeSmartTV": {
         "description": "Device or OS label for deviceTypeSmartTV"
     },
-    "deviceTypeNASStorage": "NAS / Depolama",
+    "deviceTypeNASStorage": "NAS / depolama",
     "@deviceTypeNASStorage": {
         "description": "Device or OS label for deviceTypeNASStorage"
     },
-    "deviceTypeGameConsole": "Oyun Konsolu",
+    "deviceTypeGameConsole": "Oyun konsolu",
     "@deviceTypeGameConsole": {
         "description": "Device or OS label for deviceTypeGameConsole"
     },
@@ -44,7 +44,7 @@
     "@deviceTypeIPCamera": {
         "description": "Device or OS label for deviceTypeIPCamera"
     },
-    "deviceTypeSmartSpeaker": "Akıllı Hoparlör",
+    "deviceTypeSmartSpeaker": "Akıllı hoparlör",
     "@deviceTypeSmartSpeaker": {
         "description": "Device or OS label for deviceTypeSmartSpeaker"
     },
@@ -60,15 +60,15 @@
     "@notificationOpenAction": {
         "description": "Default action name for Linux notifications."
     },
-    "quickScan": "Hızlı Tarama",
+    "quickScan": "Hızlı tarama",
     "@quickScan": {
         "description": "Passive scan label."
     },
-    "deepScan": "Derin Tarama",
+    "deepScan": "Derin tarama",
     "@deepScan": {
         "description": "Active scan label."
     },
-    "scanModesTitle": "Tarama Modları",
+    "scanModesTitle": "Tarama modları",
     "@scanModesTitle": {
         "description": "Title for scan mode info."
     },
@@ -76,11 +76,11 @@
     "@scanModesInfo": {
         "description": "Description of scan modes."
     },
-    "readyToScan": "Taramaya Hazır",
+    "readyToScan": "Taramaya hazır",
     "@readyToScan": {
         "description": "Status when idle."
     },
-    "noSignalsDetected": "Sinyal Tespit Edilmedi",
+    "noSignalsDetected": "Sinyal tespit edilmedi",
     "@noSignalsDetected": {
         "description": "Empty state for wifi scan."
     },
@@ -141,7 +141,7 @@
     "@gatewayLabel": {
         "description": "Gateway label."
     },
-    "latestSnapshotTitle": "Son Ağ Görünümü",
+    "latestSnapshotTitle": "Son ağ görünümü",
     "@latestSnapshotTitle": {
         "description": "Snapshot section title."
     },
@@ -270,7 +270,7 @@
             }
         }
     },
-    "channelInterferenceTitle": "Kanal Girişimi",
+    "channelInterferenceTitle": "Kanal girişimi",
     "@channelInterferenceTitle": {
         "description": "Channel Interference Title"
     },
@@ -365,11 +365,11 @@
     "@deviceTypePrinterIoT": {
         "description": "Device or OS label for deviceTypePrinterIoT"
     },
-    "vendorAndroidRestricted": "Android Cihazı (Kısıtlı)",
+    "vendorAndroidRestricted": "Android cihazı (kısıtlı)",
     "@vendorAndroidRestricted": {
         "description": "Label for vendorAndroidRestricted"
     },
-    "vendorAndroidLimited": "Bilinmiyor (Android Kısıtlı)",
+    "vendorAndroidLimited": "Bilinmiyor (Android kısıtlı)",
     "@vendorAndroidLimited": {
         "description": "Label for vendorAndroidLimited"
     },
@@ -386,7 +386,7 @@
     "@reportsTitle": {
         "description": "Reports Title"
     },
-    "saveReportDialog": "Raporu Kaydet",
+    "saveReportDialog": "Raporu kaydet",
     "@saveReportDialog": {
         "description": "Save Report Dialog"
     },
@@ -403,7 +403,7 @@
     "@errorLabel": {
         "description": "Error Label"
     },
-    "savePdfReportDialog": "PDF Raporu Kaydet",
+    "savePdfReportDialog": "PDF raporu kaydet",
     "@savePdfReportDialog": {
         "description": "Save Pdf Report Dialog"
     },
@@ -411,7 +411,7 @@
     "@scanning": {
         "description": "Scanning"
     },
-    "shieldActive": "Kalkan Aktif",
+    "shieldActive": "Kalkan aktif",
     "@shieldActive": {
         "description": "Shield Active"
     },
@@ -445,7 +445,7 @@
             }
         }
     },
-    "targetSubnet": "Hedef IP / Alt Ağ",
+    "targetSubnet": "Hedef IP / alt ağ",
     "@targetSubnet": {
         "description": "Target Subnet"
     },
@@ -453,7 +453,7 @@
     "@scanAllCaps": {
         "description": "Scan All Caps"
     },
-    "refreshScanTooltip": "Taramayı Yenile",
+    "refreshScanTooltip": "Taramayı yenile",
     "@refreshScanTooltip": {
         "description": "Refresh Scan Tooltip"
     },
@@ -501,7 +501,7 @@
     "@overdriveSpeed": {
         "description": "Overdrive Speed"
     },
-    "noTopologyData": "Topoloji Verisi Yok",
+    "noTopologyData": "Topoloji verisi yok",
     "@noTopologyData": {
         "description": "No Topology Data"
     },
@@ -553,7 +553,7 @@
     "@gatewayDesc": {
         "description": "Gateway description"
     },
-    "deviceLayersTitle": "Cihaz Katmanları",
+    "deviceLayersTitle": "Cihaz katmanları",
     "@deviceLayersTitle": {
         "description": "Device layers title"
     },
@@ -561,7 +561,7 @@
     "@deviceLayersDesc": {
         "description": "Device layers description"
     },
-    "pathwaysTitle": "Bağlantı Yolları",
+    "pathwaysTitle": "Bağlantı yolları",
     "@pathwaysTitle": {
         "description": "Pathways title"
     },
@@ -589,35 +589,35 @@
     "@theme": {
         "description": "Theme"
     },
-    "settingsBackgroundStyle": "Arka Plan Stili",
+    "settingsBackgroundStyle": "Arka plan stili",
     "@settingsBackgroundStyle": {
         "description": "Label for the background selection setting."
     },
-    "backgroundNeomorphic": "Neomorfik (Yüksek Performans)",
+    "backgroundNeomorphic": "Neomorfik (yüksek performans)",
     "@backgroundNeomorphic": {
         "description": "Label for the new shader-based background."
     },
-    "backgroundClassic": "Klasik Izgara",
+    "backgroundClassic": "Klasik ızgara",
     "@backgroundClassic": {
         "description": "Label for the original particle grid background."
     },
-    "backgroundAuroraMesh": "Aurora Mesh (Deneysel)",
+    "backgroundAuroraMesh": "Aurora mesh (deneysel)",
     "@backgroundAuroraMesh": {
         "description": "Label for the aurora mesh shader background."
     },
-    "backgroundHoloSphere": "Holografik Küre (3D)",
+    "backgroundHoloSphere": "Holografik küre (3D)",
     "@backgroundHoloSphere": {
         "description": "Label for the holographic sphere background."
     },
-    "backgroundNeuralPulse": "Nöral Nabız (Animasyonlu)",
+    "backgroundNeuralPulse": "Nöral nabız (animasyonlu)",
     "@backgroundNeuralPulse": {
         "description": "Label for the neural pulse background."
     },
-    "backgroundAegisShield": "Aegis Kalkanı",
+    "backgroundAegisShield": "Aegis kalkanı",
     "@backgroundAegisShield": {
         "description": "Label for the Aegis Shield background (default)."
     },
-    "backgroundSignalTopography": "Sinyal Topografyası",
+    "backgroundSignalTopography": "Sinyal topografyası",
     "@backgroundSignalTopography": {
         "description": "Label for the Signal Topography background."
     },
@@ -625,27 +625,27 @@
     "@backgroundQuantumMesh": {
         "description": "Label for the Quantum Mesh background."
     },
-    "settingsScanBehavior": "Tarama Davranışı",
+    "settingsScanBehavior": "Tarama davranışı",
     "@settingsScanBehavior": {
         "description": "Settings Scan Behavior"
     },
-    "settingsDefaultScanPasses": "Varsayılan Tarama Geçişi",
+    "settingsDefaultScanPasses": "Varsayılan tarama geçişi",
     "@settingsDefaultScanPasses": {
         "description": "Settings Default Scan Passes"
     },
-    "settingsMonitoringInterval": "İzleme Aralığı",
+    "settingsMonitoringInterval": "İzleme aralığı",
     "@settingsMonitoringInterval": {
         "description": "Settings Monitoring Interval"
     },
-    "settingsBackendPreference": "Backend Tercihi",
+    "settingsBackendPreference": "Backend tercihi",
     "@settingsBackendPreference": {
         "description": "Settings Backend Preference"
     },
-    "settingsIncludeHidden": "Gizli Ağları Dahil Et",
+    "settingsIncludeHidden": "Gizli ağları dahil et",
     "@settingsIncludeHidden": {
         "description": "Settings Include Hidden"
     },
-    "settingsStrictSafety": "Sıkı Güvenlik Modu",
+    "settingsStrictSafety": "Sıkı güvenlik modu",
     "@settingsStrictSafety": {
         "description": "Settings Strict Safety"
     },
@@ -653,7 +653,7 @@
     "@settingsStrictSafetyDesc": {
         "description": "Settings Strict Safety Desc"
     },
-    "settingsAiClassification": "AI Cihaz Sınıflandırma",
+    "settingsAiClassification": "AI cihaz sınıflandırma",
     "@settingsAiClassification": {
         "description": "Label for the AI device classification toggle."
     },
@@ -689,19 +689,19 @@
     "@exportOptionsTitle": {
         "description": "Export Options Title"
     },
-    "exportJson": "JSON Olarak Dışa Aktar",
+    "exportJson": "JSON olarak dışa aktar",
     "@exportJson": {
         "description": "Export Json"
     },
-    "exportHtml": "HTML Olarak Dışa Aktar",
+    "exportHtml": "HTML olarak dışa aktar",
     "@exportHtml": {
         "description": "Export Html"
     },
-    "exportPdf": "PDF Olarak Dışa Aktar",
+    "exportPdf": "PDF olarak dışa aktar",
     "@exportPdf": {
         "description": "Export Pdf"
     },
-    "printPdf": "PDF Yazdır",
+    "printPdf": "PDF yazdır",
     "@printPdf": {
         "description": "Print Pdf"
     },
@@ -717,7 +717,7 @@
     "@defenseTitle": {
         "description": "Defense Title"
     },
-    "knownNetworks": "Bilinen Ağlar",
+    "knownNetworks": "Bilinen ağlar",
     "@knownNetworks": {
         "description": "Known Networks"
     },
@@ -725,7 +725,7 @@
     "@noIdentifiedNetworks": {
         "description": "No Identified Networks"
     },
-    "securityTimeline": "Güvenlik Zaman Çizelgesi",
+    "securityTimeline": "Güvenlik zaman çizelgesi",
     "@securityTimeline": {
         "description": "Security Timeline"
     },
@@ -754,7 +754,7 @@
             }
         }
     },
-    "osNetworkDevice": "Ağ Cihazı (TTL≈255)",
+    "osNetworkDevice": "Ağ cihazı (TTL≈255)",
     "@osNetworkDevice": {
         "description": "Device or OS label for osNetworkDevice"
     },
@@ -766,7 +766,7 @@
     "@osLinuxMacOS": {
         "description": "Device or OS label for osLinuxMacOS"
     },
-    "osUnknown": "Bilinmeyen İşletim Sistemi",
+    "osUnknown": "Bilinmeyen işletim sistemi",
     "@osUnknown": {
         "description": "Device or OS label for osUnknown"
     },
@@ -1032,11 +1032,11 @@
     "@hiddenNetwork": {
         "description": "Hidden Network"
     },
-    "signalGraph": "Sinyal Grafiği",
+    "signalGraph": "Sinyal grafiği",
     "@signalGraph": {
         "description": "Signal Graph"
     },
-    "riskFactors": "Risk Faktörleri",
+    "riskFactors": "Risk faktörleri",
     "@riskFactors": {
         "description": "Risk Factors"
     },
@@ -1073,7 +1073,7 @@
     "@noVulnerabilities": {
         "description": "No Vulnerabilities"
     },
-    "securityScoreTitle": "Güvenlik Puanı",
+    "securityScoreTitle": "Güvenlik puanı",
     "@securityScoreTitle": {
         "description": "Security Score Title"
     },
@@ -1085,11 +1085,11 @@
     "@networkSecurity": {
         "description": "Label for network security section"
     },
-    "portScanCommonPorts": "Ortak Portlar",
+    "portScanCommonPorts": "Ortak portlar",
     "@portScanCommonPorts": {
         "description": "Label for common ports scanning mode"
     },
-    "portScanCustomRange": "Özel Aralık",
+    "portScanCustomRange": "Özel aralık",
     "@portScanCustomRange": {
         "description": "Label for custom port range scanning mode"
     },
@@ -1101,11 +1101,11 @@
     "@portScanFullScanWarning": {
         "description": "Warning message for full port scan"
     },
-    "portScanStartPort": "Başlangıç Portu",
+    "portScanStartPort": "Başlangıç portu",
     "@portScanStartPort": {
         "description": "Label for start port input"
     },
-    "portScanEndPort": "Bitiş Portu",
+    "portScanEndPort": "Bitiş portu",
     "@portScanEndPort": {
         "description": "Label for end port input"
     },
@@ -1219,7 +1219,7 @@
     "@scanRateLabel": {
         "description": "Live scan discovery rate label"
     },
-    "riskAvgLabel": "Risk Ort.",
+    "riskAvgLabel": "Risk ort.",
     "@riskAvgLabel": {
         "description": "Risk Avg Label"
     },
@@ -1256,7 +1256,7 @@
     "@searchLanPlaceholder": {
         "description": "Search Lan Placeholder"
     },
-    "hasVulnerabilitiesLabel": "Zafiyetleri Olanlar",
+    "hasVulnerabilitiesLabel": "Zafiyetleri olanlar",
     "@hasVulnerabilitiesLabel": {
         "description": "Has Vulnerabilities Label"
     },
@@ -1264,11 +1264,11 @@
     "@securityStatusSecure": {
         "description": "Security Status Secure"
     },
-    "securityStatusModerate": "Orta Derece",
+    "securityStatusModerate": "Orta derece",
     "@securityStatusModerate": {
         "description": "Security Status Moderate"
     },
-    "securityStatusAtRisk": "Risk Altında",
+    "securityStatusAtRisk": "Risk altında",
     "@securityStatusAtRisk": {
         "description": "Security Status At Risk"
     },
@@ -1345,7 +1345,7 @@
             }
         }
     },
-    "heatmapTooltip": "Isı Haritası",
+    "heatmapTooltip": "Isı haritası",
     "@heatmapTooltip": {
         "description": "Heatmap Tooltip"
     },
@@ -1427,11 +1427,11 @@
     "@consistentlyBestChannel": {
         "description": "Consistently Best Channel"
     },
-    "avgScore": "Ort. Skor",
+    "avgScore": "Ort. skor",
     "@avgScore": {
         "description": "Avg Score"
     },
-    "channelBondingTitle": "Kanal Birleştirme",
+    "channelBondingTitle": "Kanal birleştirme",
     "@channelBondingTitle": {
         "description": "Channel Bonding Title"
     },
@@ -1447,7 +1447,7 @@
     "@qualityExcellent": {
         "description": "Quality Excellent"
     },
-    "qualityVeryGood": "Çok İyi",
+    "qualityVeryGood": "Çok iyi",
     "@qualityVeryGood": {
         "description": "Quality Very Good"
     },
@@ -1492,7 +1492,7 @@
             }
         }
     },
-    "scanReportTitle": "Torcav Wi-Fi Tarama Raporu",
+    "scanReportTitle": "Torcav Wi-Fi tarama raporu",
     "@scanReportTitle": {
         "description": "Scan Report Title"
     },
@@ -1532,11 +1532,11 @@
     "@navLan": {
         "description": "Nav Lan"
     },
-    "systemStatus": "Sistem Durumu",
+    "systemStatus": "Sistem durumu",
     "@systemStatus": {
         "description": "System Status"
     },
-    "interfaceTheme": "Arayüz Teması",
+    "interfaceTheme": "Arayüz teması",
     "@interfaceTheme": {
         "description": "Interface Theme"
     },
@@ -1564,7 +1564,7 @@
     "@profileTitle": {
         "description": "Profile Title"
     },
-    "activeSessionLabel": "Aktif Oturum",
+    "activeSessionLabel": "Aktif oturum",
     "@activeSessionLabel": {
         "description": "Active Session Label"
     },
@@ -1580,7 +1580,7 @@
     "@lastScanTitle": {
         "description": "Last Scan Title"
     },
-    "lastSnapshot": "Son Anlık Görüntü",
+    "lastSnapshot": "Son anlık görüntü",
     "@lastSnapshot": {
         "description": "Last Snapshot"
     },
@@ -1625,7 +1625,7 @@
     "@historyNoDataForFilter": {
         "description": "Shown when history filters result in no data."
     },
-    "historyChannelRatings": "Kanal Puanları",
+    "historyChannelRatings": "Kanal puanları",
     "@historyChannelRatings": {
         "description": "Section header for channel ratings chart in history."
     },
@@ -1837,7 +1837,7 @@
     "@dnsEncryptedBlocked": {
         "description": "Warning shown when both DoH and DoT are unreachable"
     },
-    "dnsInfoHijackingTitle": "DNS Ele Geçirme (Hijacking)",
+    "dnsInfoHijackingTitle": "DNS ele geçirme (hijacking)",
     "@dnsInfoHijackingTitle": {
         "description": "Dns info hijacking title"
     },
@@ -1845,7 +1845,7 @@
     "@dnsInfoHijackingDesc": {
         "description": "Dns info hijacking desc"
     },
-    "dnsInfoLeakTitle": "DNS Sızıntısı",
+    "dnsInfoLeakTitle": "DNS sızıntısı",
     "@dnsInfoLeakTitle": {
         "description": "Dns info leak title"
     },
@@ -1869,7 +1869,7 @@
     "@dnsInfoDnssecDesc": {
         "description": "Dns info dnssec desc"
     },
-    "dnsInfoLatencyTitle": "DNS Gecikmesi (RTT)",
+    "dnsInfoLatencyTitle": "DNS gecikmesi (RTT)",
     "@dnsInfoLatencyTitle": {
         "description": "Dns info latency title"
     },
@@ -1877,7 +1877,7 @@
     "@dnsInfoLatencyDesc": {
         "description": "Dns info latency desc"
     },
-    "dnsInfoResolverDriftTitle": "DNS Çözücü Kayması",
+    "dnsInfoResolverDriftTitle": "DNS çözücü kayması",
     "@dnsInfoResolverDriftTitle": {
         "description": "Dns info resolver drift title"
     },
@@ -1885,7 +1885,7 @@
     "@dnsInfoResolverDriftDesc": {
         "description": "Dns info resolver drift desc"
     },
-    "netInfoSsidTitle": "SSID (Ağ Adı)",
+    "netInfoSsidTitle": "SSID (ağ adı)",
     "@netInfoSsidTitle": {
         "description": "Net info ssid title"
     },
@@ -1893,7 +1893,7 @@
     "@netInfoSsidDesc": {
         "description": "Net info ssid desc"
     },
-    "netInfoBssidTitle": "BSSID (Donanım Adresi)",
+    "netInfoBssidTitle": "BSSID (donanım adresi)",
     "@netInfoBssidTitle": {
         "description": "Net info bssid title"
     },
@@ -1901,7 +1901,7 @@
     "@netInfoBssidDesc": {
         "description": "Net info bssid desc"
     },
-    "netInfoGatewayTitle": "Varsayılan Ağ Geçidi",
+    "netInfoGatewayTitle": "Varsayılan ağ geçidi",
     "@netInfoGatewayTitle": {
         "description": "Net info gateway title"
     },
@@ -1917,7 +1917,7 @@
     "@dnsIdleDescription": {
         "description": "Dns idle description"
     },
-    "netSecInfoTitle": "Ağ Güvenliği Modülü",
+    "netSecInfoTitle": "Ağ güvenliği modülü",
     "@netSecInfoTitle": {
         "description": "Title for network security info"
     },
@@ -1929,7 +1929,7 @@
     "@spectrumOptimizationOpsSubtitle": {
         "description": "Operations Hub subtitle for the Spectrum Optimization card"
     },
-    "aboutSpectrumTitle": "Spektrum Optimizasyonu Nedir?",
+    "aboutSpectrumTitle": "Spektrum optimizasyonu nedir?",
     "@aboutSpectrumTitle": {
         "description": "Title of the about-spectrum expandable info panel"
     },
@@ -1957,11 +1957,11 @@
     "@aboutSpectrumHowBody": {
         "description": "Body for 'How' subsection"
     },
-    "bandSpectrumTitle": "Kanal Spektrumu",
+    "bandSpectrumTitle": "Kanal spektrumu",
     "@bandSpectrumTitle": {
         "description": "Header above the per-band spectrum bar chart"
     },
-    "bandSpectrumInfoTitle": "Kanal Spektrumu",
+    "bandSpectrumInfoTitle": "Kanal spektrumu",
     "@bandSpectrumInfoTitle": {
         "description": "Title of the Channel Spectrum info sheet"
     },
@@ -1969,7 +1969,7 @@
     "@bandSpectrumInfoBody": {
         "description": "Body of the Channel Spectrum info sheet"
     },
-    "recommendationInfoTitle": "Öneri Nasıl Yapılır?",
+    "recommendationInfoTitle": "Öneri nasıl yapılır?",
     "@recommendationInfoTitle": {
         "description": "Title of the recommendation info sheet"
     },
@@ -1977,7 +1977,7 @@
     "@recommendationInfoBody": {
         "description": "Body of the recommendation info sheet"
     },
-    "consistentChannelInfoTitle": "Tutarlı En İyi Kanal",
+    "consistentChannelInfoTitle": "Tutarlı en iyi kanal",
     "@consistentChannelInfoTitle": {
         "description": "Title of the consistent best channel info sheet"
     },
@@ -1993,7 +1993,7 @@
     "@dfsBadgeTooltip": {
         "description": "Tooltip explaining DFS badge"
     },
-    "dfsInfoTitle": "DFS Nedir?",
+    "dfsInfoTitle": "DFS nedir?",
     "@dfsInfoTitle": {
         "description": "Title of the DFS info sheet"
     },
@@ -2212,7 +2212,7 @@
     "@hourlyHeatmapInsufficient": {
         "description": "Insufficient hour-of-day data"
     },
-    "afcInfoTitle": "6 GHz Güç Sınıfları (AFC)",
+    "afcInfoTitle": "6 GHz güç sınıfları (AFC)",
     "@afcInfoTitle": {
         "description": "AFC info sheet"
     },
@@ -2296,7 +2296,7 @@
     "@unstableChannelTooltip": {
         "description": "Tooltip for unstable channel badge"
     },
-    "historyHeatmapInfoTitle": "Isı Haritası Nedir?",
+    "historyHeatmapInfoTitle": "Isı haritası nedir?",
     "@historyHeatmapInfoTitle": {
         "description": "Title of the heatmap info sheet"
     },
@@ -2360,7 +2360,7 @@
     "@pingStabilizerToggleHint": {
         "description": "Hint shown on the inactive Ping Stabilizer toggle card"
     },
-    "pingStabilizerDrawerLabel": "Ping Stabilizatör",
+    "pingStabilizerDrawerLabel": "Ping stabilizatör",
     "@pingStabilizerDrawerLabel": {
         "description": "Drawer entry label for Ping Stabilizer"
     },
@@ -2496,7 +2496,7 @@
     "@onboardingAcceptPrefix": {
         "description": "Acceptance prefix."
     },
-    "onboardingTosLink": "Kullanım Koşulları",
+    "onboardingTosLink": "Kullanım koşulları",
     "@onboardingTosLink": {
         "description": "TOS link text."
     },
@@ -2504,7 +2504,7 @@
     "@onboardingAcceptAnd": {
         "description": "Acceptance separator."
     },
-    "onboardingPrivacyLink": "Gizlilik Politikası",
+    "onboardingPrivacyLink": "Gizlilik politikası",
     "@onboardingPrivacyLink": {
         "description": "Privacy link text."
     },
@@ -2795,7 +2795,7 @@
     "@settingsIncludeHiddenDesc": {
         "description": "Label for settingsIncludeHiddenDesc"
     },
-    "autoScanLabel": "Otomatik Tarama",
+    "autoScanLabel": "Otomatik tarama",
     "@autoScanLabel": {
         "description": "Label for autoScanLabel"
     },
@@ -2808,7 +2808,7 @@
         },
         "description": "Label for autoScanDesc"
     },
-    "deepScanLabel": "Derin Tarama",
+    "deepScanLabel": "Derin tarama",
     "@deepScanLabel": {
         "description": "Label for deepScanLabel"
     },
@@ -2816,7 +2816,7 @@
     "@deepScanDesc": {
         "description": "Label for deepScanDesc"
     },
-    "restrictDeepScanPublicLabel": "Halka Açık Wi-Fi'da Derin Taramayı Kısıtla",
+    "restrictDeepScanPublicLabel": "Halka açık Wi-Fi'da derin taramayı kısıtla",
     "@restrictDeepScanPublicLabel": {
         "description": "Label for restrictDeepScanPublicLabel"
     },
@@ -2824,7 +2824,7 @@
     "@restrictDeepScanPublicDesc": {
         "description": "Label for restrictDeepScanPublicDesc"
     },
-    "backgroundMonitoringLabel": "Arka Plan İzleme",
+    "backgroundMonitoringLabel": "Arka plan izleme",
     "@backgroundMonitoringLabel": {
         "description": "Label for backgroundMonitoringLabel"
     },
@@ -2832,7 +2832,7 @@
     "@backgroundMonitoringDesc": {
         "description": "Label for backgroundMonitoringDesc"
     },
-    "portScanTimeoutLabel": "Port Tarama Zaman Aşımı",
+    "portScanTimeoutLabel": "Port tarama zaman aşımı",
     "@portScanTimeoutLabel": {
         "description": "Label for portScanTimeoutLabel"
     },
@@ -2844,19 +2844,19 @@
     "@dataRetentionLabel": {
         "description": "Label for dataRetentionLabel"
     },
-    "scanHistoryRetentionLabel": "Tarama Geçmişi",
+    "scanHistoryRetentionLabel": "Tarama geçmişi",
     "@scanHistoryRetentionLabel": {
         "description": "Label for scanHistoryRetentionLabel"
     },
-    "speedTestsRetentionLabel": "Hız Testleri",
+    "speedTestsRetentionLabel": "Hız testleri",
     "@speedTestsRetentionLabel": {
         "description": "Label for speedTestsRetentionLabel"
     },
-    "securityEventsRetentionLabel": "Güvenlik Olayları",
+    "securityEventsRetentionLabel": "Güvenlik olayları",
     "@securityEventsRetentionLabel": {
         "description": "Label for securityEventsRetentionLabel"
     },
-    "replayOnboardingLabel": "Tanıtımı Tekrar Oynat",
+    "replayOnboardingLabel": "Tanıtımı tekrar oynat",
     "@replayOnboardingLabel": {
         "description": "Label for replayOnboardingLabel"
     },
@@ -2864,7 +2864,7 @@
     "@replayOnboardingDesc": {
         "description": "Label for replayOnboardingDesc"
     },
-    "wipeAllDataLabel": "Tüm Yerel Verileri Temizle",
+    "wipeAllDataLabel": "Tüm yerel verileri temizle",
     "@wipeAllDataLabel": {
         "description": "Label for wipeAllDataLabel"
     },
@@ -2876,7 +2876,7 @@
     "@aboutLabel": {
         "description": "Label for aboutLabel"
     },
-    "legalDisclaimerTitle": "Yasal Uyarı",
+    "legalDisclaimerTitle": "Yasal uyarı",
     "@legalDisclaimerTitle": {
         "description": "Label for legalDisclaimerTitle"
     },
@@ -2972,7 +2972,7 @@
     "@openSettingsLabel": {
         "description": "Label for openSettingsLabel"
     },
-    "privacyPolicyTitle": "Gizlilik Politikası",
+    "privacyPolicyTitle": "Gizlilik politikası",
     "@privacyPolicyTitle": {
         "description": "Label for privacyPolicyTitle"
     },
@@ -2984,7 +2984,7 @@
     "@environmentScanTitle": {
         "description": "Label for environmentScanTitle"
     },
-    "dnsTestFailedTitle": "DNS Testi Başarısız",
+    "dnsTestFailedTitle": "DNS testi başarısız",
     "@dnsTestFailedTitle": {
         "description": "Label for dnsTestFailedTitle"
     },
@@ -2992,7 +2992,7 @@
     "@dnsTestFailedDesc": {
         "description": "Label for dnsTestFailedDesc"
     },
-    "dnsLeakDetectedTitle": "DNS Sızıntısı Tespit Edildi",
+    "dnsLeakDetectedTitle": "DNS sızıntısı tespit edildi",
     "@dnsLeakDetectedTitle": {
         "description": "Label for dnsLeakDetectedTitle"
     },
@@ -3000,7 +3000,7 @@
     "@dnsLeakDetectedDesc": {
         "description": "Label for dnsLeakDetectedDesc"
     },
-    "dnsHijackingDetectedTitle": "DNS Ele Geçirme Tespit Edildi",
+    "dnsHijackingDetectedTitle": "DNS ele geçirme tespit edildi",
     "@dnsHijackingDetectedTitle": {
         "description": "Label for dnsHijackingDetectedTitle"
     },
@@ -3008,7 +3008,7 @@
     "@dnsHijackingDetectedDesc": {
         "description": "Label for dnsHijackingDetectedDesc"
     },
-    "dnsConfigWarningTitle": "DNS Yapılandırma Uyarısı",
+    "dnsConfigWarningTitle": "DNS yapılandırma uyarısı",
     "@dnsConfigWarningTitle": {
         "description": "Label for dnsConfigWarningTitle"
     },
@@ -3088,7 +3088,7 @@
     "@dbHealedNotice": {
         "description": "SnackBar shown after auto-heal: SQLCipher key mismatch caused local data reset."
     },
-    "pingStabilizerConsentTitle": "Ping Stabilizer'ı Etkinleştir",
+    "pingStabilizerConsentTitle": "Ping stabilizer'ı etkinleştir",
     "@pingStabilizerConsentTitle": {
         "description": "Ping stabilizer prominent disclosure: pingStabilizerConsentTitle"
     },
@@ -3112,7 +3112,7 @@
     "@pingStabilizerConsentAction": {
         "description": "Ping stabilizer prominent disclosure: pingStabilizerConsentAction"
     },
-    "appTitleLong": "Torcav Wi-Fi Analizörü",
+    "appTitleLong": "Torcav Wi-Fi analizörü",
     "@appTitleLong": {
         "description": "Label for appTitleLong"
     },
@@ -3192,7 +3192,7 @@
     "@privacyResponsibleTitle": {
         "description": "Label for privacyResponsibleTitle"
     },
-    "privacyIndividualDev": "Bireysel Geliştirici",
+    "privacyIndividualDev": "Bireysel geliştirici",
     "@privacyIndividualDev": {
         "description": "Label for privacyIndividualDev"
     },
@@ -3217,7 +3217,7 @@
     "@privacyWifiAnalysisBody": {
         "description": "Label for privacyWifiAnalysisBody"
     },
-    "privacyLanInventoryTitle": "LAN Cihaz Envanteri",
+    "privacyLanInventoryTitle": "LAN cihaz envanteri",
     "@privacyLanInventoryTitle": {
         "description": "Label for privacyLanInventoryTitle"
     },
@@ -3225,7 +3225,7 @@
     "@privacyLanInventoryBody": {
         "description": "Label for privacyLanInventoryBody"
     },
-    "privacyLocationTitle": "Konum İzni (Yalnızca Wi-Fi)",
+    "privacyLocationTitle": "Konum izni (yalnızca Wi-Fi)",
     "@privacyLocationTitle": {
         "description": "Label for privacyLocationTitle"
     },
@@ -3241,7 +3241,7 @@
     "@privacySensorsBody": {
         "description": "Label for privacySensorsBody"
     },
-    "privacyAiTitle": "AI / Yerel Sınıflandırma",
+    "privacyAiTitle": "AI / yerel sınıflandırma",
     "@privacyAiTitle": {
         "description": "Label for privacyAiTitle"
     },
@@ -3253,7 +3253,7 @@
     "@privacyExternalEndpointsTitle": {
         "description": "Label for privacyExternalEndpointsTitle"
     },
-    "privacyCloudflareTitle": "Cloudflare Hız Testi",
+    "privacyCloudflareTitle": "Cloudflare hız testi",
     "@privacyCloudflareTitle": {
         "description": "Label for privacyCloudflareTitle"
     },
@@ -3261,7 +3261,7 @@
     "@privacyCloudflareBody": {
         "description": "Label for privacyCloudflareBody"
     },
-    "privacyDnsProbesTitle": "Genel DNS Sorguları",
+    "privacyDnsProbesTitle": "Genel DNS sorguları",
     "@privacyDnsProbesTitle": {
         "description": "Label for privacyDnsProbesTitle"
     },
@@ -3269,7 +3269,7 @@
     "@privacyDnsProbesBody": {
         "description": "Label for privacyDnsProbesBody"
     },
-    "privacyCaptivePortalTitle": "Captive Portal Sorgusu",
+    "privacyCaptivePortalTitle": "Captive portal sorgusu",
     "@privacyCaptivePortalTitle": {
         "description": "Label for privacyCaptivePortalTitle"
     },
@@ -3277,7 +3277,7 @@
     "@privacyCaptivePortalBody": {
         "description": "Label for privacyCaptivePortalBody"
     },
-    "privacyBreachCheckTitle": "Parola Sızıntı Kontrolü (Have I Been Pwned)",
+    "privacyBreachCheckTitle": "Parola sızıntı kontrolü (Have I Been Pwned)",
     "@privacyBreachCheckTitle": {
         "description": "Privacy policy card title for the HIBP breach check endpoint"
     },
@@ -3285,7 +3285,7 @@
     "@privacyBreachCheckBody": {
         "description": "Privacy policy card body for the HIBP breach check endpoint"
     },
-    "privacyNoTrackersTitle": "Analiz Yok, İzleyici Yok, Reklam Yok",
+    "privacyNoTrackersTitle": "Analiz yok, izleyici yok, reklam yok",
     "@privacyNoTrackersTitle": {
         "description": "Label for privacyNoTrackersTitle"
     },
@@ -3297,7 +3297,7 @@
     "@privacyRetentionTitle": {
         "description": "Label for privacyRetentionTitle"
     },
-    "privacyConfigRetentionTitle": "Yapılandırılabilir Saklama",
+    "privacyConfigRetentionTitle": "Yapılandırılabilir saklama",
     "@privacyConfigRetentionTitle": {
         "description": "Label for privacyConfigRetentionTitle"
     },
@@ -3305,7 +3305,7 @@
     "@privacyConfigRetentionBody": {
         "description": "Label for privacyConfigRetentionBody"
     },
-    "privacyWipeLocalDataTitle": "Tüm Yerel Verileri Temizle",
+    "privacyWipeLocalDataTitle": "Tüm yerel verileri temizle",
     "@privacyWipeLocalDataTitle": {
         "description": "Label for privacyWipeLocalDataTitle"
     },
@@ -3330,7 +3330,7 @@
         },
         "description": "Label for privacyRightsBody"
     },
-    "privacyChildrenTitle": "Çocukların Gizliliği",
+    "privacyChildrenTitle": "Çocukların gizliliği",
     "@privacyChildrenTitle": {
         "description": "Label for privacyChildrenTitle"
     },
@@ -3338,7 +3338,7 @@
     "@privacyChildrenBody": {
         "description": "Label for privacyChildrenBody"
     },
-    "privacyAuthorisedUseTitle": "Yalnızca Yetkili Kullanım",
+    "privacyAuthorisedUseTitle": "Yalnızca yetkili kullanım",
     "@privacyAuthorisedUseTitle": {
         "description": "Label for privacyAuthorisedUseTitle"
     },
@@ -3350,7 +3350,7 @@
     "@privacyContactLabel": {
         "description": "Label for privacyContactLabel"
     },
-    "privacyEffectiveDate": "Yürürlük Tarihi: 08.05.2026 • Versiyon 1.0",
+    "privacyEffectiveDate": "Yürürlük tarihi: 08.05.2026 • versiyon 1.0",
     "@privacyEffectiveDate": {
         "description": "Label for privacyEffectiveDate"
     },
@@ -3641,7 +3641,7 @@
     "@categoryRouterHardeningProgress": {
         "description": "Label for categoryRouterHardeningProgress"
     },
-    "macRandomizedLabel": "MAC Rastgeleleştirilmiş",
+    "macRandomizedLabel": "MAC rastgeleleştirilmiş",
     "@macRandomizedLabel": {
         "description": "Label for macRandomizedLabel"
     },
@@ -3687,7 +3687,7 @@
         },
         "description": "Label for jitterThresholdLabel"
     },
-    "heatmapSettingsTitle": "Isı Haritası Ayarları",
+    "heatmapSettingsTitle": "Isı haritası ayarları",
     "@heatmapSettingsTitle": {
         "description": "Label for heatmapSettingsTitle"
     },
@@ -3711,11 +3711,11 @@
     "@hiddenNetworkLabel": {
         "description": "Label for hiddenNetworkLabel"
     },
-    "randomizedMacDetectedLabel": "Rastgele MAC Tespit Edildi",
+    "randomizedMacDetectedLabel": "Rastgele MAC tespit edildi",
     "@randomizedMacDetectedLabel": {
         "description": "Label for randomizedMacDetectedLabel"
     },
-    "howPingStabilizerWorksTitle": "Ping Sabitleyici Nasıl Çalışır",
+    "howPingStabilizerWorksTitle": "Ping sabitleyici nasıl çalışır",
     "@howPingStabilizerWorksTitle": {
         "description": "Label for howPingStabilizerWorksTitle"
     },
@@ -3858,7 +3858,7 @@
     "@revokeTrustTooltip": {
         "description": "Label for revokeTrustTooltip"
     },
-    "apsLabel": "Erişim Noktaları",
+    "apsLabel": "Erişim noktaları",
     "@apsLabel": {
         "description": "Label for apsLabel"
     },
@@ -3874,11 +3874,11 @@
     "@wepLabel": {
         "description": "Label for wepLabel"
     },
-    "publicWifiLabel": "Halka Açık Wi-Fi",
+    "publicWifiLabel": "Halka açık Wi-Fi",
     "@publicWifiLabel": {
         "description": "Label for publicWifiLabel"
     },
-    "guestNetworkLabel": "Misafir Ağı",
+    "guestNetworkLabel": "Misafir ağı",
     "@guestNetworkLabel": {
         "description": "Label for guestNetworkLabel"
     },
@@ -4191,7 +4191,7 @@
     "@severity_info": {
         "description": "Label for severity_info"
     },
-    "rule_scan_deep_scan_active_title": "Derin Tarama Etkin",
+    "rule_scan_deep_scan_active_title": "Derin tarama etkin",
     "@rule_scan_deep_scan_active_title": {
         "description": "Label for rule_scan_deep_scan_active_title"
     },
@@ -4203,7 +4203,7 @@
     "@rule_scan_deep_scan_active_rec": {
         "description": "Label for rule_scan_deep_scan_active_rec"
     },
-    "rule_wifi_open_network_title": "Açık Ağ Tespit Edildi",
+    "rule_wifi_open_network_title": "Açık ağ tespit edildi",
     "@rule_wifi_open_network_title": {
         "description": "Label for rule_wifi_open_network_title"
     },
@@ -4215,7 +4215,7 @@
     "@rule_wifi_open_network_rec": {
         "description": "Label for rule_wifi_open_network_rec"
     },
-    "rule_wifi_wep_title": "WEP Şifreleme Tespit Edildi",
+    "rule_wifi_wep_title": "WEP şifreleme tespit edildi",
     "@rule_wifi_wep_title": {
         "description": "Label for rule_wifi_wep_title"
     },
@@ -4227,7 +4227,7 @@
     "@rule_wifi_wep_rec": {
         "description": "Label for rule_wifi_wep_rec"
     },
-    "rule_wifi_legacy_wpa_title": "Eski WPA Şifreleme",
+    "rule_wifi_legacy_wpa_title": "Eski WPA şifreleme",
     "@rule_wifi_legacy_wpa_title": {
         "description": "Label for rule_wifi_legacy_wpa_title"
     },
@@ -4251,7 +4251,7 @@
     "@rule_wifi_hidden_ssid_rec": {
         "description": "Label for rule_wifi_hidden_ssid_rec"
     },
-    "rule_wifi_very_weak_signal_title": "Çok Zayıf Sinyal",
+    "rule_wifi_very_weak_signal_title": "Çok zayıf sinyal",
     "@rule_wifi_very_weak_signal_title": {
         "description": "Label for rule_wifi_very_weak_signal_title"
     },
@@ -4263,7 +4263,7 @@
     "@rule_wifi_very_weak_signal_rec": {
         "description": "Label for rule_wifi_very_weak_signal_rec"
     },
-    "rule_wifi_wps_enabled_title": "WPS Etkin",
+    "rule_wifi_wps_enabled_title": "WPS etkin",
     "@rule_wifi_wps_enabled_title": {
         "description": "Label for rule_wifi_wps_enabled_title"
     },
@@ -4275,7 +4275,7 @@
     "@rule_wifi_wps_enabled_rec": {
         "description": "Label for rule_wifi_wps_enabled_rec"
     },
-    "rule_wifi_pmf_not_enforced_title": "PMF Zorunlu Değil",
+    "rule_wifi_pmf_not_enforced_title": "PMF zorunlu değil",
     "@rule_wifi_pmf_not_enforced_title": {
         "description": "Label for rule_wifi_pmf_not_enforced_title"
     },
@@ -4287,7 +4287,7 @@
     "@rule_wifi_pmf_not_enforced_rec": {
         "description": "Label for rule_wifi_pmf_not_enforced_rec"
     },
-    "rule_wifi_suspicious_sibling_ap_title": "Şüpheli Kardeş AP",
+    "rule_wifi_suspicious_sibling_ap_title": "Şüpheli kardeş AP",
     "@rule_wifi_suspicious_sibling_ap_title": {
         "description": "Label for rule_wifi_suspicious_sibling_ap_title"
     },
@@ -4311,7 +4311,7 @@
     "@rule_wifi_suspicious_ssid_rec": {
         "description": "Label for rule_wifi_suspicious_ssid_rec"
     },
-    "rule_wifi_high_channel_congestion_title": "Yüksek Kanal Yoğunluğu",
+    "rule_wifi_high_channel_congestion_title": "Yüksek kanal yoğunluğu",
     "@rule_wifi_high_channel_congestion_title": {
         "description": "Label for rule_wifi_high_channel_congestion_title"
     },
@@ -4335,7 +4335,7 @@
     "@rule_wifi_only_24ghz_rec": {
         "description": "Label for rule_wifi_only_24ghz_rec"
     },
-    "rule_trusted_baseline_drift_title": "Güvenilir Temel Hat Sapması",
+    "rule_trusted_baseline_drift_title": "Güvenilir temel hat sapması",
     "@rule_trusted_baseline_drift_title": {
         "description": "Label for rule_trusted_baseline_drift_title"
     },
@@ -4347,7 +4347,7 @@
     "@rule_trusted_baseline_drift_rec": {
         "description": "Label for rule_trusted_baseline_drift_rec"
     },
-    "rule_hardware_vulnerability_title": "Donanım Zafiyeti",
+    "rule_hardware_vulnerability_title": "Donanım zafiyeti",
     "@rule_hardware_vulnerability_title": {
         "description": "Label for rule_hardware_vulnerability_title"
     },
@@ -4626,15 +4626,15 @@
     "@heatmapPermissionsTitle": {
         "description": "Label for heatmapPermissionsTitle"
     },
-    "realignCompassTooltip": "Pusulayı Yeniden Hizala",
+    "realignCompassTooltip": "Pusulayı yeniden hizala",
     "@realignCompassTooltip": {
         "description": "Label for realignCompassTooltip"
     },
-    "exportCsvLabel": "CSV Dışa Aktar",
+    "exportCsvLabel": "CSV dışa aktar",
     "@exportCsvLabel": {
         "description": "Label for exportCsvLabel"
     },
-    "setDeviceType": "Cihaz Türünü Ayarla",
+    "setDeviceType": "Cihaz türünü ayarla",
     "@setDeviceType": {
         "description": "Label for setDeviceType"
     },
@@ -4731,7 +4731,7 @@
     "@categoryBufferbloat": {
         "description": "Label for categoryBufferbloat"
     },
-    "categoryIsp": "ISS Bant Genişliği",
+    "categoryIsp": "ISS bant genişliği",
     "@categoryIsp": {
         "description": "Label for categoryIsp"
     },
@@ -5084,7 +5084,7 @@
     "@heatmapSave": {
         "description": "Label for heatmapSave"
     },
-    "heatmapShareSubject": "Torcav AR Wi-Fi Taramam",
+    "heatmapShareSubject": "Torcav AR Wi-Fi taramam",
     "@heatmapShareSubject": {
         "description": "Label for heatmapShareSubject"
     },
@@ -5104,7 +5104,7 @@
     "@heatmapNotAvailable": {
         "description": "Label for heatmapNotAvailable"
     },
-    "heatmapNoSurveyYetTitle": "Bir Keşif Başlatın",
+    "heatmapNoSurveyYetTitle": "Bir keşif başlatın",
     "@heatmapNoSurveyYetTitle": {
         "description": "Label for heatmapNoSurveyYetTitle"
     },
@@ -5112,7 +5112,7 @@
     "@heatmapNoSurveyYetBody": {
         "description": "Label for heatmapNoSurveyYetBody"
     },
-    "heatmapWalkToBeginTitle": "Yürümeye Başlayın",
+    "heatmapWalkToBeginTitle": "Yürümeye başlayın",
     "@heatmapWalkToBeginTitle": {
         "description": "Label for heatmapWalkToBeginTitle"
     },
@@ -5205,7 +5205,7 @@
     "@howToFixSection": {
         "description": "Section title for fix instructions in evidence card"
     },
-    "endSurveyDialogTitle": "Anketi Bitir?",
+    "endSurveyDialogTitle": "Anketi bitir?",
     "@endSurveyDialogTitle": {
         "description": "Title of dialog when user tries to exit an active survey"
     },
@@ -5237,7 +5237,7 @@
     "@discardSurveyDialogBody": {
         "description": "Body text of discard survey confirmation dialog"
     },
-    "autoSamplingDistance": "Otomatik Örnekleme Mesafesi",
+    "autoSamplingDistance": "Otomatik örnekleme mesafesi",
     "@autoSamplingDistance": {
         "description": "Label for the auto-sampling distance slider in heatmap settings"
     },
@@ -5475,7 +5475,7 @@
     "@uploadSlowBody": {
         "description": "Interpretation body for slow upload"
     },
-    "packetLossPerfectTitle": "Paket Kaybı: %0 — Mükemmel",
+    "packetLossPerfectTitle": "Paket kaybı: %0 — mükemmel",
     "@packetLossPerfectTitle": {
         "description": "Interpretation card title for zero packet loss"
     },
@@ -5650,7 +5650,7 @@
     "@allDataWiped": {
         "description": "Snackbar message shown after all data is wiped"
     },
-    "systemDefault": "Sistem Varsayılanı",
+    "systemDefault": "Sistem varsayılanı",
     "@systemDefault": {
         "description": "Label for system default language option in settings"
     },
@@ -5735,7 +5735,7 @@
     "@connectionTypesHeader": {
         "description": "Section header for connection types in topology info sheet"
     },
-    "connTypeSolidLineLabel": "Düz Çizgi (Mavi)",
+    "connTypeSolidLineLabel": "Düz çizgi (mavi)",
     "@connTypeSolidLineLabel": {
         "description": "Connection type label for solid blue line"
     },
@@ -5743,7 +5743,7 @@
     "@connTypeSolidLineDesc": {
         "description": "Connection type description for solid blue line"
     },
-    "connTypeGradientLabel": "Parlayan Gradyan (Camgöbeği)",
+    "connTypeGradientLabel": "Parlayan gradyan (camgöbeği)",
     "@connTypeGradientLabel": {
         "description": "Connection type label for glowing gradient"
     },
@@ -5751,7 +5751,7 @@
     "@connTypeGradientDesc": {
         "description": "Connection type description for glowing gradient"
     },
-    "connTypePulsingLabel": "Nabız Atan Veri Noktası",
+    "connTypePulsingLabel": "Nabız atan veri noktası",
     "@connTypePulsingLabel": {
         "description": "Connection type label for pulsing data point"
     },
@@ -5869,15 +5869,15 @@
     "@guidanceStageInitializing": {
         "description": "Guidance pill stage label for initializing"
     },
-    "guidanceStageMappingSignal": "Sinyal Haritalanıyor",
+    "guidanceStageMappingSignal": "Sinyal haritalanıyor",
     "@guidanceStageMappingSignal": {
         "description": "Guidance pill stage label for coverage sweep"
     },
-    "guidanceStageScanningWeakZones": "Zayıf Bölgeler Taranıyor",
+    "guidanceStageScanningWeakZones": "Zayıf bölgeler taranıyor",
     "@guidanceStageScanningWeakZones": {
         "description": "Guidance pill stage label for weak zone review"
     },
-    "guidanceStageReadyToFinish": "Bitirmeye Hazır",
+    "guidanceStageReadyToFinish": "Bitirmeye hazır",
     "@guidanceStageReadyToFinish": {
         "description": "Guidance pill stage label for wrap up"
     },
@@ -5909,7 +5909,7 @@
     "@reportsMacMaskDesc": {
         "description": "Description for MAC address masking toggle in reports page"
     },
-    "reportsShareSubject": "Torcav Tarama Raporu",
+    "reportsShareSubject": "Torcav tarama raporu",
     "@reportsShareSubject": {
         "description": "Subject/name used when sharing a scan report"
     },
@@ -6308,7 +6308,7 @@
     "@networkContextHomeLabel": {
         "description": "Label for networkContextHomeLabel"
     },
-    "networkContextPublicLabel": "Halka Açık",
+    "networkContextPublicLabel": "Halka açık",
     "@networkContextPublicLabel": {
         "description": "Label for networkContextPublicLabel"
     },
@@ -6336,15 +6336,15 @@
     "@tapToTestLabel": {
         "description": "Label for tapToTestLabel"
     },
-    "notificationChannelSecurityCritical": "Kritik Uyarılar",
+    "notificationChannelSecurityCritical": "Kritik uyarılar",
     "@notificationChannelSecurityCritical": {
         "description": "Label for notificationChannelSecurityCritical"
     },
-    "notificationChannelSecurityHigh": "Yüksek Öncelikli",
+    "notificationChannelSecurityHigh": "Yüksek öncelikli",
     "@notificationChannelSecurityHigh": {
         "description": "Label for notificationChannelSecurityHigh"
     },
-    "notificationChannelSecurityMedium": "Orta Öncelikli",
+    "notificationChannelSecurityMedium": "Orta öncelikli",
     "@notificationChannelSecurityMedium": {
         "description": "Label for notificationChannelSecurityMedium"
     },
@@ -6352,7 +6352,7 @@
     "@notificationChannelSecurityWarning": {
         "description": "Label for notificationChannelSecurityWarning"
     },
-    "notificationChannelSecurityLow": "Düşük Öncelikli",
+    "notificationChannelSecurityLow": "Düşük öncelikli",
     "@notificationChannelSecurityLow": {
         "description": "Label for notificationChannelSecurityLow"
     },
@@ -6521,7 +6521,7 @@
     "@stabilizerActionStop": {
         "description": "Label for stabilizerActionStop"
     },
-    "callHealthTitle": "Görüşme Hazırlık & Kalite Testi",
+    "callHealthTitle": "Görüşme hazırlık & kalite testi",
     "@callHealthTitle": {
         "description": "Title for Pre-Call Health Check card"
     },
@@ -6529,55 +6529,55 @@
     "@callHealthSubtitle": {
         "description": "Subtitle describing Pre-Call Health Check"
     },
-    "callHealthRunTest": "Görüşme Kalitesini Test Et",
+    "callHealthRunTest": "Görüşme kalitesini test et",
     "@callHealthRunTest": {
         "description": "Button label to run pre-call health assessment"
     },
-    "callHealthTesting": "STUN & Medya Yolu Test Ediliyor...",
+    "callHealthTesting": "STUN & medya yolu test ediliyor...",
     "@callHealthTesting": {
         "description": "Status text while testing call health"
     },
-    "callHealthScoreLabel": "MOS Kalite Skoru",
+    "callHealthScoreLabel": "MOS kalite skoru",
     "@callHealthScoreLabel": {
         "description": "Label for MOS score metric"
     },
-    "callHealthRatingExcellent": "Mükemmel HD Kalite",
+    "callHealthRatingExcellent": "Mükemmel HD kalite",
     "@callHealthRatingExcellent": {
         "description": "Rating label for excellent MOS"
     },
-    "callHealthRatingGood": "İyi Görüşme Kalitesi",
+    "callHealthRatingGood": "İyi görüşme kalitesi",
     "@callHealthRatingGood": {
         "description": "Rating label for good MOS"
     },
-    "callHealthRatingFair": "Orta Kalite (Ara Sıra Dalgalanma)",
+    "callHealthRatingFair": "Orta kalite (ara sıra dalgalanma)",
     "@callHealthRatingFair": {
         "description": "Rating label for fair MOS"
     },
-    "callHealthRatingPoor": "Zayıf Kalite (Robotik Ses / Donma)",
+    "callHealthRatingPoor": "Zayıf kalite (robotik ses / donma)",
     "@callHealthRatingPoor": {
         "description": "Rating label for poor MOS"
     },
-    "callHealthRatingBad": "Kötü (Kopmalar / Yetersiz)",
+    "callHealthRatingBad": "Kötü (kopmalar / yetersiz)",
     "@callHealthRatingBad": {
         "description": "Rating label for bad MOS"
     },
-    "callHealthNatType": "NAT Türü",
+    "callHealthNatType": "NAT türü",
     "@callHealthNatType": {
         "description": "Label for NAT traversal metric"
     },
-    "callHealthNatOpen": "Açık İnternet (Doğrudan)",
+    "callHealthNatOpen": "Açık internet (doğrudan)",
     "@callHealthNatOpen": {
         "description": "Label for open internet NAT"
     },
-    "callHealthNatCone": "Koni NAT (P2P Uyumlu)",
+    "callHealthNatCone": "Koni NAT (P2P uyumlu)",
     "@callHealthNatCone": {
         "description": "Label for cone NAT"
     },
-    "callHealthNatSymmetric": "Simetrik NAT (Röle / TURN Gerekebilir)",
+    "callHealthNatSymmetric": "Simetrik NAT (röle / TURN gerekebilir)",
     "@callHealthNatSymmetric": {
         "description": "Label for symmetric NAT"
     },
-    "callHealthNatBlocked": "UDP Engelli (Güvenlik Duvarı)",
+    "callHealthNatBlocked": "UDP engelli (güvenlik duvarı)",
     "@callHealthNatBlocked": {
         "description": "Label for blocked UDP NAT"
     },
@@ -6633,7 +6633,7 @@
         },
         "description": "Label for monitorEnvironmentChangedBody"
     },
-    "lanDiscoveryTitle": "LAN Cihazları Tespit Edildi",
+    "lanDiscoveryTitle": "LAN cihazları tespit edildi",
     "@lanDiscoveryTitle": {
         "description": "Label for lanDiscoveryTitle"
     },
@@ -6641,7 +6641,7 @@
     "@lanDiscoveryRecommendation": {
         "description": "Label for lanDiscoveryRecommendation"
     },
-    "gatewayPortsExposedTitle": "Ağ Geçidi Portları Açık",
+    "gatewayPortsExposedTitle": "Ağ geçidi portları açık",
     "@gatewayPortsExposedTitle": {
         "description": "Label for gatewayPortsExposedTitle"
     },
@@ -6649,7 +6649,7 @@
     "@gatewayPortsExposedRecommendation": {
         "description": "Label for gatewayPortsExposedRecommendation"
     },
-    "openServiceDetectedTitle": "Açık Servis Tespit Edildi",
+    "openServiceDetectedTitle": "Açık servis tespit edildi",
     "@openServiceDetectedTitle": {
         "description": "Label for openServiceDetectedTitle"
     },
@@ -6670,7 +6670,7 @@
     "@lanDeviceDiscoveredRecommendation": {
         "description": "Label for lanDeviceDiscoveredRecommendation"
     },
-    "rule_arp_spoofing_title": "ARP Spoofing Tespit Edildi",
+    "rule_arp_spoofing_title": "ARP spoofing tespit edildi",
     "@rule_arp_spoofing_title": {
         "description": "Label for rule_arp_spoofing_title"
     },
@@ -6682,7 +6682,7 @@
     "@rule_arp_spoofing_rec": {
         "description": "Label for rule_arp_spoofing_rec"
     },
-    "rule_dns_hijacking_title": "DNS Ele Geçirme Tespit Edildi",
+    "rule_dns_hijacking_title": "DNS ele geçirme tespit edildi",
     "@rule_dns_hijacking_title": {
         "description": "Label for rule_dns_hijacking_title"
     },
@@ -6694,7 +6694,7 @@
     "@rule_dns_hijacking_rec": {
         "description": "Label for rule_dns_hijacking_rec"
     },
-    "rule_dns_check_unavailable_title": "DNS Kontrolü Çalıştırılamadı",
+    "rule_dns_check_unavailable_title": "DNS kontrolü çalıştırılamadı",
     "@rule_dns_check_unavailable_title": {
         "description": "Title for the dns.check_unavailable rule"
     },
@@ -6830,23 +6830,23 @@
     },
     "recommendedActionsTitle": "Önerilen eylemler",
     "ptsLabel": "Puan",
-    "hardenRouterTaskTitle": "Yönlendiriciyi Güçlendir",
+    "hardenRouterTaskTitle": "Yönlendiriciyi güçlendir",
     "hardenRouterTaskDesc": "Yönlendiricinizi yaygın güvenlik açıklarına karşı güvenceye alın.",
-    "enableWpa3TaskTitle": "WPA3'ü Etkinleştir",
+    "enableWpa3TaskTitle": "WPA3'ü etkinleştir",
     "enableWpa3TaskDesc": "Daha güçlü şifreleme için WPA3'e yükseltin.",
-    "disableWpsTaskTitle": "WPS'i Devre Dışı Bırak",
+    "disableWpsTaskTitle": "WPS'i devre dışı bırak",
     "disableWpsTaskDesc": "Kaba kuvvet PIN saldırılarını önlemek için WPS'i devre dışı bırakın.",
-    "changeDefaultPasswordsTaskTitle": "Varsayılan Şifreleri Değiştir",
+    "changeDefaultPasswordsTaskTitle": "Varsayılan şifreleri değiştir",
     "changeDefaultPasswordsTaskDesc": "Varsayılan yönetici kimlik bilgilerini değiştirin.",
-    "runSpeedTestTaskTitle": "Hız Testi Çalıştır",
+    "runSpeedTestTaskTitle": "Hız testi çalıştır",
     "runSpeedTestTaskDesc": "Ödediğiniz hızı alıp almadığınızı kontrol edin.",
-    "optimizeChannelTaskTitle": "WiFi Kanalını Optimize Et",
+    "optimizeChannelTaskTitle": "WiFi kanalını optimize et",
     "optimizeChannelTaskDesc": "Daha az sıkışık bir WiFi kanalına geçiş yapın.",
     "lanViewListLabel": "Liste",
     "lanViewMapLabel": "Harita",
     "speedHubTitle": "Hız",
     "speedHubCompareSection": "Ödediğin vs aldığın · Wi-Fi/Mobil karşılaştırma",
-    "speedModeQuickTest": "Hızlı Test",
+    "speedModeQuickTest": "Hızlı test",
     "speedModeDiagnose": "Teşhis",
     "opsGroupSecurity": "Ağım güvenli mi?",
     "opsGroupSpeed": "Hızım yeterli mi?",
@@ -6897,13 +6897,13 @@
     "opsSecuritySubtitle": "Tehditler, şifreleme ve derin denetim",
     "opsHeatmapSubtitle": "Kapsamı haritalayın, ölü bölgeleri bulun",
     "opsReportsSubtitle": "Ağ sağlık raporunu dışa aktarın",
-    "breachMonitorTitle": "Sızıntı Monitörü",
+    "breachMonitorTitle": "Sızıntı monitörü",
     "breachMonitorSubtitle": "Bir parola sızmış mı kontrol et",
     "breachInputLabel": "Kontrol edilecek parola",
-    "breachCheckButton": "Parolayı Kontrol Et",
+    "breachCheckButton": "Parolayı kontrol et",
     "breachCheckingButton": "Kontrol ediliyor...",
     "breachResultSafeTitle": "Bulunamadı",
-    "breachResultCompromisedTitle": "Ele Geçirilmiş",
+    "breachResultCompromisedTitle": "Ele geçirilmiş",
     "breachResultSafe": "Bu parola bilinen hiçbir veri sızıntısında bulunamadı. Bu, güçlü olduğunu garanti etmez — uzun ve benzersiz parolalar seçin.",
     "breachResultCompromised": "Bu parola, bilinen {count} sızıntı kaydında görünüyor. Her yerde kullanmayı bırakın ve hemen değiştirin.",
     "breachAdvice": "Benzersiz bir parolayla değiştirin ve etkilenen hesaplarda iki adımlı doğrulamayı etkinleştirin.",
@@ -7353,7 +7353,7 @@
     "@dataCatDiagnoses": {
         "description": "Data category name for stored diagnosis runs, interpolated into sentences."
     },
-    "categoryDiagnosisHistory": "Teşhis Geçmişi",
+    "categoryDiagnosisHistory": "Teşhis geçmişi",
     "@categoryDiagnosisHistory": {
         "description": "Export category label for stored diagnosis runs."
     },
@@ -7578,5 +7578,20 @@
     "settingsPlanSpeedDesc": "Ödediğin hızı alıp almadığını buna göre söyleriz.",
     "settingsPlanSpeedNotSet": "Eklenmedi",
     "settingsAdvanced": "Gelişmiş",
-    "settingsAdvancedSubtitle": "Tarama, derin tarama ve diğer ayrıntılar"
+    "settingsAdvancedSubtitle": "Tarama, derin tarama ve diğer ayrıntılar",
+    "onboardingIntroTitle": "İnternetin neden yavaş, sana söyleyelim.",
+    "onboardingIntroBody": "Teknik bilgi gerekmez. Torcav bakar, sebebi bulur, ne yapacağını gösterir.",
+    "onboardingPromisePlain": "Sorunu sade dille söyler",
+    "onboardingPromiseSteps": "Nasıl düzelteceğini adım adım gösterir",
+    "onboardingPromisePrivate": "Verilerin bu telefonda kalır; hesap gerekmez",
+    "onboardingLocationWhyTitle": "Ağının adını görmek için bir izin gerekiyor",
+    "onboardingLocationWhyBody": "Android, Wi-Fi ağlarının adını uygulamalara yalnızca konum izniyle gösterir.",
+    "onboardingLocationPromise": "Torcav konumunu okumaz ve kaydetmez; izin yalnızca ağ adlarını görmek için.",
+    "onboardingPlanTitle": "İnternet paketin kaç Mbps?",
+    "onboardingPlanBody": "Faturanda ya da operatörünün uygulamasında yazar. Ödediğin hızı alıp almadığını buna göre söyleriz.",
+    "onboardingPlanField": "Paket hızı",
+    "onboardingPlanSkip": "Bilmiyorum, sonra eklerim",
+    "onboardingAgreeTitle": "Son bir adım",
+    "onboardingStart": "Başla",
+    "onboardingContinue": "Devam"
 }

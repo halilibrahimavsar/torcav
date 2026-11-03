@@ -59,12 +59,6 @@ class _ConnectionBar extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: accentColor,
-                boxShadow: [
-                  BoxShadow(
-                    color: accentColor.withValues(alpha: 0.6),
-                    blurRadius: 6,
-                  ),
-                ],
               ),
             ),
             const SizedBox(width: 8),

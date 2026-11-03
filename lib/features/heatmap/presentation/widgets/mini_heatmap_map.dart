@@ -77,22 +77,6 @@ class _MiniHeatmapMapState extends State<MiniHeatmapMap>
                 ),
                 width: 1.5 + (pulseVal * 0.5),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: liveColor.withValues(
-                    alpha: isLight ? 0.08 * pulseVal : 0.15 * pulseVal,
-                  ),
-                  blurRadius: 10 + (pulseVal * 8),
-                  spreadRadius: pulseVal * 2,
-                ),
-                BoxShadow(
-                  color: theme.colorScheme.scrim.withValues(
-                    alpha: isLight ? 0.08 : 0.45,
-                  ),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
             ),
             clipBehavior: Clip.antiAlias,
             child: Stack(
@@ -168,13 +152,6 @@ class _MiniHeatmapMapState extends State<MiniHeatmapMap>
                             decoration: BoxDecoration(
                               color: liveColor,
                               shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: liveColor.withValues(alpha: 0.6),
-                                  blurRadius: 4,
-                                  spreadRadius: 1,
-                                ),
-                              ],
                             ),
                           ),
                         ),

@@ -96,6 +96,21 @@ class AppColors {
 
   static const Color darkBackground = deepBlack;
 
+  /// [darkTone] (one of the `neon*` hues) on a dark theme, its `ink*` twin
+  /// on a light one — for widgets and painters that name a hue directly
+  /// rather than reading it from the scheme.
+  static Color adaptive(Color darkTone, Brightness brightness) {
+    if (brightness == Brightness.dark) return darkTone;
+    if (darkTone == neonCyan) return inkCyan;
+    if (darkTone == neonGreen) return inkGreen;
+    if (darkTone == neonRed) return inkRed;
+    if (darkTone == neonOrange) return inkOrange;
+    if (darkTone == neonYellow) return inkYellow;
+    if (darkTone == neonPurple || darkTone == neonMagenta) return inkPurple;
+    if (darkTone == neonBlue) return inkBlue;
+    return darkTone;
+  }
+
   /// Returns a theme-aware color for coverage health.
   static Color getCoverageColor(
     bool hasSamples,

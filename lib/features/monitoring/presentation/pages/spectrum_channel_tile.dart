@@ -54,7 +54,7 @@ class _ChannelTileState extends State<_ChannelTile> {
         border: Border.all(
           color:
               widget.isConnected
-                  ? AppColors.neonCyan.withValues(alpha: 0.7)
+                  ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.7)
                   : color.withValues(alpha: disallowed ? 0.18 : 0.35),
           width: widget.isConnected ? 1.5 : 1,
         ),
@@ -329,11 +329,14 @@ class _NetworkRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              _miniBadge('$width MHz', AppColors.neonCyan),
+              _miniBadge('$width MHz', Theme.of(context).colorScheme.primary),
               const SizedBox(width: 4),
               _miniBadge(
                 _securityLabel(context, network.security),
-                AppColors.neonPurple,
+                AppColors.adaptive(
+                  AppColors.neonPurple,
+                  Theme.of(context).brightness,
+                ),
               ),
               const SizedBox(width: 6),
               Text(
