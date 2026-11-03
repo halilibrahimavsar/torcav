@@ -97,9 +97,14 @@ cd android && ./gradlew :app:testDebugUnitTest   # native JVM testleri
   (bloc / page / widget). Yeni özellikler bu düzeni izler.
 - State: `flutter_bloc`; DI: `get_it` + `injectable` (build_runner üretir).
 - Depolama tamamen yerel: SQLite (SQLCipher), Hive, `flutter_secure_storage`.
-- Navigasyon: 3 sekme (Dashboard / Keşif / Operasyonlar) —
-  `lib/features/app_shell/`. Operations hub soruya göre gruplar: Güvenlik,
-  Hız & Bağlantı, Kapsama, Raporlar.
+- Navigasyon: 3 sekme (Durum / Cihazlar / Araçlar) —
+  `lib/features/app_shell/`. Durum = tek hüküm + tek aksiyon
+  (`StatusSummaryBuilder`), aksiyon `FixGuidePage` çözüm rehberine gider.
+  Araçlar soruya göre gruplar (Hız, Kapsama, Güvenlik, Kanıt); uzman
+  araçları yalnız `isProMode` (Uzman görünümü) açıkken listelenir.
+- Görsel dil "sakin asistan": tek aile Outfit, cümle düzeni, neon/glow/HUD
+  yok. Renkler `ColorScheme` + `SemanticColors`'tan okunur; kontrast testi
+  (`semantic_colors_contrast_test`) yeni tonu da denetler.
 - Native katman (`android/app/src/main/kotlin/dev/halilibrahim/torcav/`):
   `PingStabilizerVpnService` + `StabilizerAlertEngine` (uyarı kuralları native
   çalışır), `MonitoringWorker` (WorkManager arka plan tarama),

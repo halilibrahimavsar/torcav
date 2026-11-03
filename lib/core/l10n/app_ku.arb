@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "Dashboard",
+    "navDashboard": "Rewş",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "Vedîtin",
+    "navDiscovery": "Cîhaz",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "Operasyon",
+    "navOperations": "Amûr",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -2420,27 +2420,27 @@
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
-    "onboardingTourDashboardLabel": "Dashboard",
+    "onboardingTourDashboardLabel": "Rewş",
     "@onboardingTourDashboardLabel": {
         "description": "Dashboard label in tour."
     },
-    "onboardingTourDashboardDesc": "Nêrîneke zindî ya tenduristiya torê we",
+    "onboardingTourDashboardDesc": "Girêdana te baş e an na — û çi bikî",
     "@onboardingTourDashboardDesc": {
         "description": "Dashboard description in tour."
     },
-    "onboardingTourDiscoveryLabel": "Vedîtin",
+    "onboardingTourDiscoveryLabel": "Cîhaz",
     "@onboardingTourDiscoveryLabel": {
         "description": "Discovery label in tour."
     },
-    "onboardingTourDiscoveryDesc": "Torên Wi-Fi û cîhazên LAN bitarînin",
+    "onboardingTourDiscoveryDesc": "Kî bi tora te ve girêdayî ye; Wi-Fi bi mêvanan re parve bike",
     "@onboardingTourDiscoveryDesc": {
         "description": "Discovery description in tour."
     },
-    "onboardingTourOperationsLabel": "Operasyon",
+    "onboardingTourOperationsLabel": "Amûr",
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Ewlehî, lez, berfirehî, rapor û sazkarî",
+    "onboardingTourOperationsDesc": "Testa lezê, berfirehî, ewlehî û amûrên pispor",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
@@ -7567,5 +7567,16 @@
     "fixBefore": "Berê",
     "fixAfter": "Niha",
     "fixBackToStatus": "Vegere rewşê",
-    "fixTryAgain": "Dîsa bipîve"
+    "fixTryAgain": "Dîsa bipîve",
+    "expertViewTitle": "Dîtina pispor",
+    "expertViewSubtitle": "Nirxên xav (dBm, kanal, IP) û amûrên pispor nîşan dide.",
+    "toolsExpertGroup": "Amûrên pispor",
+    "toolsExpertHint": "Dîtina pispor veke da ku amûrên zêdetir û nirxên xav bibînî.",
+    "toolsNearbyNetworks": "Torên Wi-Fi yên derdorê",
+    "toolsNearbyNetworksSubtitle": "Sînyala zindî, kanal û cureyê ewlehiyê",
+    "settingsPlanSpeed": "Leza pakêta min",
+    "settingsPlanSpeedDesc": "Em bi vê dibêjin ka tu tiştê ku tu didî distînî an na.",
+    "settingsPlanSpeedNotSet": "Nehatiye danîn",
+    "settingsAdvanced": "Pêşketî",
+    "settingsAdvancedSubtitle": "Skan, skana kûr û hûrguliyên din"
 }

@@ -140,6 +140,11 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,
+      path: AppRoutes.nearbyNetworks,
+      builder: (context, state) => const NearbyNetworksPage(),
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
       path: AppRoutes.pingStabilizer,
       builder: (context, state) => const PingStabilizerPage(),
     ),

@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "Dashboard",
+    "navDashboard": "Status",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "Discovery",
+    "navDiscovery": "Devices",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "Operations",
+    "navOperations": "Tools",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -2420,27 +2420,27 @@
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
-    "onboardingTourDashboardLabel": "Dashboard",
+    "onboardingTourDashboardLabel": "Status",
     "@onboardingTourDashboardLabel": {
         "description": "Dashboard label in tour."
     },
-    "onboardingTourDashboardDesc": "Live overview of your network health",
+    "onboardingTourDashboardDesc": "Is your connection OK — and what to do if not",
     "@onboardingTourDashboardDesc": {
         "description": "Dashboard description in tour."
     },
-    "onboardingTourDiscoveryLabel": "Discovery",
+    "onboardingTourDiscoveryLabel": "Devices",
     "@onboardingTourDiscoveryLabel": {
         "description": "Discovery label in tour."
     },
-    "onboardingTourDiscoveryDesc": "Scan Wi-Fi networks and LAN devices",
+    "onboardingTourDiscoveryDesc": "Who's on your network; share Wi-Fi with guests",
     "@onboardingTourDiscoveryDesc": {
         "description": "Discovery description in tour."
     },
-    "onboardingTourOperationsLabel": "Operations",
+    "onboardingTourOperationsLabel": "Tools",
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Security, speed, coverage, reports and settings",
+    "onboardingTourOperationsDesc": "Speed test, coverage, security and expert tools",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
@@ -7763,5 +7763,16 @@
     "fixBefore": "Before",
     "fixAfter": "Now",
     "fixBackToStatus": "Back to status",
-    "fixTryAgain": "Measure again"
+    "fixTryAgain": "Measure again",
+    "expertViewTitle": "Expert view",
+    "expertViewSubtitle": "Shows raw values (dBm, channel, IP) and the expert tools.",
+    "toolsExpertGroup": "Expert tools",
+    "toolsExpertHint": "Turn on the expert view to see more tools and raw values.",
+    "toolsNearbyNetworks": "Nearby Wi-Fi networks",
+    "toolsNearbyNetworksSubtitle": "Live signal, channel and security type",
+    "settingsPlanSpeed": "My plan speed",
+    "settingsPlanSpeedDesc": "We use it to tell you whether you get what you pay for.",
+    "settingsPlanSpeedNotSet": "Not set",
+    "settingsAdvanced": "Advanced",
+    "settingsAdvancedSubtitle": "Scanning, deep scan and other details"
 }

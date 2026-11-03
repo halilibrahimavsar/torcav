@@ -12,6 +12,8 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../bloc/operations_status_cubit.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
+import 'package:torcav/core/settings/app_settings.dart';
+import 'package:torcav/core/settings/app_settings_store.dart';
 
 /// Operations hub — every command center grouped by the question it answers,
 /// so the user can find a feature by its purpose rather than scan a flat grid.
@@ -40,138 +42,176 @@ class _OperationsHubView extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
 
+    final store = getIt<AppSettingsStore>();
+
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: BlocBuilder<OperationsStatusCubit, OperationsStatus>(
-        builder: (context, status) {
-          var delay = 100;
-          int nextDelay() => delay += 40;
-
-          return RefreshIndicator(
-            color: scheme.primary,
-            backgroundColor: scheme.surfaceContainerHigh,
-            onRefresh: () => context.read<OperationsStatusCubit>().load(),
-            child: ListView(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                16,
-                20,
-                TabScrollInset.of(context),
-              ),
-              children: [
-                _GroupHeader(
-                  label: l10n.opsGroupSecurity,
-                  color: scheme.secondary,
-                ),
-                _OperationRow(
-                  title: l10n.securityLabel,
-                  subtitle:
-                      _alertStatus(l10n, status) ?? l10n.opsSecuritySubtitle,
-                  highlighted: (status.unreadAlerts ?? 0) > 0,
-                  icon: Icons.security_rounded,
-                  color: context.semantic.category(2),
-                  onTap: () => context.push(AppRoutes.security),
-                  delay: nextDelay(),
-                ),
-
-                _GroupHeader(label: l10n.opsGroupSpeed, color: scheme.primary),
-                _OperationRow(
-                  title: l10n.speedHubTitle,
-                  subtitle: _speedStatus(l10n, status) ?? l10n.opsSpeedSubtitle,
-                  icon: Icons.speed_rounded,
-                  color: scheme.primary,
-                  onTap: () => context.push(AppRoutes.speedHub),
-                  delay: nextDelay(),
-                ),
-                _OperationRow(
-                  title: l10n.pingStabilizerTitle,
-                  subtitle: l10n.pingStabilizerSubtitle,
-                  icon: Icons.shield_rounded,
-                  color: scheme.secondary,
-                  onTap: () => context.push(AppRoutes.pingStabilizer),
-                  delay: nextDelay(),
-                ),
-
-                _GroupHeader(
-                  label: l10n.opsGroupCoverage,
-                  color: scheme.tertiary,
-                ),
-                _OperationRow(
-                  title: l10n.spectrumOptimizationCaps,
-                  subtitle: l10n.spectrumOptimizationOpsSubtitle,
-                  icon: Icons.auto_graph_rounded,
-                  color: scheme.secondary,
-                  onTap: () => context.push(AppRoutes.spectrum),
-                  delay: nextDelay(),
-                ),
-                _OperationRow(
-                  title: l10n.heatmapTooltip,
-                  subtitle: l10n.opsHeatmapSubtitle,
-                  icon: Icons.map_rounded,
-                  color: context.semantic.category(0),
-                  onTap: () => context.push(AppRoutes.heatmap),
-                  delay: nextDelay(),
-                ),
-
-                _GroupHeader(
-                  label: l10n.opsGroupGuests,
-                  color: scheme.secondary,
-                ),
-                _OperationRow(
-                  title: l10n.wifiShareTitle,
-                  subtitle: l10n.opsWifiShareSubtitle,
-                  icon: Icons.qr_code_2_rounded,
-                  color: scheme.secondary,
-                  onTap: () => context.push(AppRoutes.wifiShare),
-                  delay: nextDelay(),
-                ),
-
-                _GroupHeader(
-                  label: l10n.opsGroupReports,
-                  color: scheme.outline,
-                ),
-                _OperationRow(
-                  title: l10n.reportsTitle,
-                  subtitle: l10n.opsReportsSubtitle,
-                  icon: Icons.analytics_outlined,
-                  color: scheme.outline,
-                  onTap: () => context.push(AppRoutes.reports),
-                  delay: nextDelay(),
-                ),
-
-                // Folded in from the side drawer: the app used to be reachable
-                // through four navigation surfaces, three of which led to the
-                // same handful of places.
-                _GroupHeader(
-                  label: l10n.opsGroupApp,
-                  color: scheme.onSurfaceVariant,
-                ),
-                _OperationRow(
-                  title: l10n.profileTitle,
-                  subtitle: l10n.opsProfileSubtitle,
-                  icon: Icons.badge_outlined,
-                  color: scheme.secondary,
-                  onTap: () => context.push(AppRoutes.profile),
-                  delay: nextDelay(),
-                ),
-                _OperationRow(
-                  title: l10n.settingsTitle,
-                  subtitle: l10n.opsSettingsSubtitle,
-                  icon: Icons.settings_outlined,
-                  color: scheme.onSurfaceVariant,
-                  onTap: () => context.push(AppRoutes.settings),
-                  delay: nextDelay(),
-                ),
-              ],
-            ),
+      appBar: AppBar(
+        centerTitle: false,
+        titleSpacing: 20,
+        title: Text(l10n.navOperations),
+      ),
+      body: StreamBuilder<AppSettings>(
+        stream: store.changes,
+        initialData: store.value,
+        builder: (context, settingsSnapshot) {
+          final settings = settingsSnapshot.data ?? const AppSettings();
+          return BlocBuilder<OperationsStatusCubit, OperationsStatus>(
+            builder:
+                (context, status) =>
+                    _buildList(context, l10n, scheme, status, store, settings),
           );
         },
       ),
     );
   }
 
-  /// Null while the count is still unknown — "no open alerts" is a claim, not
-  /// a loading state.
+  Widget _buildList(
+    BuildContext context,
+    AppLocalizations l10n,
+    ColorScheme scheme,
+    OperationsStatus status,
+    AppSettingsStore store,
+    AppSettings settings,
+  ) {
+    var delay = 60;
+    int nextDelay() => delay += 30;
+    final expert = settings.isProMode;
+
+    return RefreshIndicator(
+      color: scheme.primary,
+      backgroundColor: scheme.surface,
+      onRefresh: () => context.read<OperationsStatusCubit>().load(),
+      child: ListView(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, TabScrollInset.of(context)),
+        children: [
+          _GroupHeader(label: l10n.opsGroupSpeed, color: scheme.primary),
+          _OperationRow(
+            title: l10n.speedHubTitle,
+            subtitle: _speedStatus(l10n, status) ?? l10n.opsSpeedSubtitle,
+            icon: Icons.speed_rounded,
+            color: scheme.primary,
+            onTap: () => context.push(AppRoutes.speedHub),
+            delay: nextDelay(),
+          ),
+
+          _GroupHeader(label: l10n.opsGroupCoverage, color: scheme.primary),
+          _OperationRow(
+            title: l10n.heatmapTooltip,
+            subtitle: l10n.opsHeatmapSubtitle,
+            icon: Icons.map_outlined,
+            color: scheme.primary,
+            onTap: () => context.push(AppRoutes.heatmap),
+            delay: nextDelay(),
+          ),
+
+          _GroupHeader(label: l10n.opsGroupSecurity, color: scheme.primary),
+          _OperationRow(
+            title: l10n.securityLabel,
+            subtitle: _alertStatus(l10n, status) ?? l10n.opsSecuritySubtitle,
+            highlighted: (status.unreadAlerts ?? 0) > 0,
+            icon: Icons.shield_outlined,
+            color:
+                (status.unreadAlerts ?? 0) > 0
+                    ? context.semantic.warning
+                    : scheme.primary,
+            onTap: () => context.push(AppRoutes.security),
+            delay: nextDelay(),
+          ),
+
+          _GroupHeader(label: l10n.opsGroupReports, color: scheme.primary),
+          _OperationRow(
+            title: l10n.reportsTitle,
+            subtitle: l10n.opsReportsSubtitle,
+            icon: Icons.description_outlined,
+            color: scheme.primary,
+            onTap: () => context.push(AppRoutes.reports),
+            delay: nextDelay(),
+          ),
+
+          // Expert depth: one switch, right where the tools are. Off, it
+          // says what turning it on adds instead of hiding that it exists.
+          Padding(
+            padding: const EdgeInsets.only(top: 18, bottom: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.toolsExpertGroup,
+                    style: context.type.section.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                Text(
+                  l10n.expertViewTitle,
+                  style: context.type.label.copyWith(color: scheme.onSurface),
+                ),
+                const SizedBox(width: 8),
+                Switch(
+                  value: expert,
+                  onChanged:
+                      (value) =>
+                          store.update(settings.copyWith(isProMode: value)),
+                ),
+              ],
+            ),
+          ),
+          if (!expert)
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: scheme.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: scheme.outlineVariant),
+              ),
+              child: Text(
+                l10n.toolsExpertHint,
+                style: context.type.bodySmall.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+              ),
+            )
+          else ...[
+            const SizedBox(height: 6),
+            _OperationRow(
+              title: l10n.spectrumOptimizationCaps,
+              subtitle: l10n.spectrumOptimizationOpsSubtitle,
+              icon: Icons.auto_graph_rounded,
+              color: scheme.onSurfaceVariant,
+              onTap: () => context.push(AppRoutes.spectrum),
+              delay: nextDelay(),
+            ),
+            _OperationRow(
+              title: l10n.toolsNearbyNetworks,
+              subtitle: l10n.toolsNearbyNetworksSubtitle,
+              icon: Icons.wifi_find_rounded,
+              color: scheme.onSurfaceVariant,
+              onTap: () => context.push(AppRoutes.nearbyNetworks),
+              delay: nextDelay(),
+            ),
+            _OperationRow(
+              title: l10n.pingStabilizerTitle,
+              subtitle: l10n.pingStabilizerSubtitle,
+              icon: Icons.dns_outlined,
+              color: scheme.onSurfaceVariant,
+              onTap: () => context.push(AppRoutes.pingStabilizer),
+              delay: nextDelay(),
+            ),
+            _OperationRow(
+              title: l10n.profileTitle,
+              subtitle: l10n.opsProfileSubtitle,
+              icon: Icons.badge_outlined,
+              color: scheme.onSurfaceVariant,
+              onTap: () => context.push(AppRoutes.profile),
+              delay: nextDelay(),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   String? _alertStatus(AppLocalizations l10n, OperationsStatus status) {
     final unread = status.unreadAlerts;
     if (unread == null) return null;
@@ -200,11 +240,7 @@ class _GroupHeader extends StatelessWidget {
       padding: const EdgeInsets.only(top: 18, bottom: 10),
       child: StaggeredEntry(
         delay: const Duration(milliseconds: 50),
-        child: NeonSectionHeader(
-          label: label,
-          icon: Icons.hub_rounded,
-          color: color,
-        ),
+        child: NeonSectionHeader(label: label, color: color),
       ),
     );
   }

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:torcav/core/di/injection.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
+import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/app_shell/presentation/bloc/operations_status_cubit.dart';
 import 'package:torcav/features/app_shell/presentation/pages/operations_hub_page.dart';
@@ -51,7 +53,7 @@ void main() {
       l10n.opsGroupSpeed,
       l10n.opsGroupCoverage,
       l10n.opsGroupReports,
-      l10n.opsGroupApp,
+      l10n.toolsExpertGroup,
     ]) {
       expect(find.text(header), findsOneWidget);
     }
@@ -69,7 +71,7 @@ void main() {
       l10n.opsGroupSpeed,
       l10n.opsGroupCoverage,
       l10n.opsGroupReports,
-      l10n.opsGroupApp,
+      l10n.toolsExpertGroup,
     };
     final rowTitles = {
       l10n.securityLabel,
@@ -79,27 +81,52 @@ void main() {
       l10n.heatmapTooltip,
       l10n.reportsTitle,
       l10n.profileTitle,
-      l10n.settingsTitle,
+      l10n.toolsNearbyNetworks,
     };
 
     expect(headers.intersection(rowTitles), isEmpty);
   });
 
-  testWidgets('renders one row per feature', (tester) async {
-    await pump(tester);
+  testWidgets('a newcomer sees four question groups, one row each', (
+    tester,
+  ) async {
+    final l10n = await pump(tester);
 
-    expect(find.byIcon(Icons.security_rounded), findsOneWidget);
     expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.shield_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.auto_graph_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.map_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.analytics_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.qr_code_2_rounded), findsOneWidget);
-    // Profile and Settings moved here when the side drawer was removed.
-    expect(find.byIcon(Icons.badge_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.map_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.shield_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.description_outlined), findsOneWidget);
     // Every row is a destination, so every row shows it leads somewhere.
-    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(9));
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(4));
+    // Expert tools are announced, not listed.
+    expect(find.text(l10n.toolsExpertHint), findsOneWidget);
+    expect(find.text(l10n.spectrumOptimizationCaps), findsNothing);
+  });
+
+  testWidgets('the expert switch lists the expert tools in place', (
+    tester,
+  ) async {
+    final store = getIt<AppSettingsStore>();
+    addTearDown(() => store.update(store.value.copyWith(isProMode: false)));
+    final l10n = await pump(tester);
+
+    await tester.tap(find.byType(Switch));
+    // One frame for the settings stream to rebuild the list, then let the
+    // new rows' entry animations finish.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 800));
+
+    expect(store.value.isProMode, isTrue);
+    expect(find.text(l10n.toolsExpertHint), findsNothing);
+    for (final title in [
+      l10n.spectrumOptimizationCaps,
+      l10n.toolsNearbyNetworks,
+      l10n.pingStabilizerTitle,
+      l10n.profileTitle,
+    ]) {
+      expect(find.text(title), findsOneWidget);
+    }
+    expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(8));
   });
 
   testWidgets('falls back to the static subtitle while status is unknown', (
@@ -205,8 +232,9 @@ void main() {
 
       await pump(tester);
 
-      // 8 rows each have an ambient 6px beacon, plus the highlighted security row has an 8px beacon = 9 PulsingDots
-      expect(find.byType(PulsingDot), findsAtLeastNWidgets(9));
+      // 4 rows each have an ambient 6px beacon, plus the highlighted
+      // security row has an 8px beacon = 5 PulsingDots.
+      expect(find.byType(PulsingDot), findsAtLeastNWidgets(5));
     },
   );
 
@@ -215,7 +243,7 @@ void main() {
   ) async {
     final l10n = await pump(tester);
 
-    final titleFinder = find.text(l10n.spectrumOptimizationCaps);
+    final titleFinder = find.text(l10n.speedHubTitle);
     expect(titleFinder, findsOneWidget);
     final titleWidget = tester.widget<Text>(titleFinder);
     expect(titleWidget.maxLines, 1);

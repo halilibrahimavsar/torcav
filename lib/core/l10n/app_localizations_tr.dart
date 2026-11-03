@@ -1144,13 +1144,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get channelHeader => 'CH';
 
   @override
-  String get navDashboard => 'Kontrol paneli';
+  String get navDashboard => 'Durum';
 
   @override
-  String get navDiscovery => 'Keşif';
+  String get navDiscovery => 'Cihazlar';
 
   @override
-  String get navOperations => 'Operasyonlar';
+  String get navOperations => 'Araçlar';
 
   @override
   String get navLan => 'LAN';
@@ -1858,24 +1858,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingTourTitle => 'Üç sekme';
 
   @override
-  String get onboardingTourDashboardLabel => 'Kontrol Paneli';
+  String get onboardingTourDashboardLabel => 'Durum';
 
   @override
-  String get onboardingTourDashboardDesc => 'Ağ durumunuzun canlı özeti';
+  String get onboardingTourDashboardDesc =>
+      'Bağlantın iyi mi, değilse ne yapmalısın';
 
   @override
-  String get onboardingTourDiscoveryLabel => 'Keşif';
+  String get onboardingTourDiscoveryLabel => 'Cihazlar';
 
   @override
   String get onboardingTourDiscoveryDesc =>
-      'Wi-Fi ağlarını ve LAN cihazlarını tara';
+      'Ağına kim bağlı; misafirine Wi-Fi ver';
 
   @override
-  String get onboardingTourOperationsLabel => 'Operasyonlar';
+  String get onboardingTourOperationsLabel => 'Araçlar';
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Güvenlik, hız, kapsama, raporlar ve ayarlar';
+      'Hız testi, kapsama, güvenlik ve uzman araçları';
 
   @override
   String get onboardingContextTitle => 'Torcav\'ı nerede kullanacaksınız?';
@@ -6293,4 +6294,42 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fixTryAgain => 'Tekrar ölç';
+
+  @override
+  String get expertViewTitle => 'Uzman görünümü';
+
+  @override
+  String get expertViewSubtitle =>
+      'Ham değerleri (dBm, kanal, IP) ve uzman araçlarını gösterir.';
+
+  @override
+  String get toolsExpertGroup => 'Uzman araçları';
+
+  @override
+  String get toolsExpertHint =>
+      'Uzman görünümünü açınca daha fazla araç ve ham değerler görünür.';
+
+  @override
+  String get toolsNearbyNetworks => 'Çevredeki Wi-Fi ağları';
+
+  @override
+  String get toolsNearbyNetworksSubtitle =>
+      'Canlı sinyal, kanal ve güvenlik tipi';
+
+  @override
+  String get settingsPlanSpeed => 'Taahhüt hızım';
+
+  @override
+  String get settingsPlanSpeedDesc =>
+      'Ödediğin hızı alıp almadığını buna göre söyleriz.';
+
+  @override
+  String get settingsPlanSpeedNotSet => 'Eklenmedi';
+
+  @override
+  String get settingsAdvanced => 'Gelişmiş';
+
+  @override
+  String get settingsAdvancedSubtitle =>
+      'Tarama, derin tarama ve diğer ayrıntılar';
 }

@@ -8,20 +8,18 @@ import 'package:torcav/core/router/launch_routes.dart';
 import 'package:torcav/core/router/routes.dart';
 import 'package:torcav/core/storage/app_database.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/theme/neon_widgets.dart';
 import '../../../dashboard/presentation/pages/dashboard_page.dart';
 import '../../../network_scan/presentation/pages/lan_discovery_page.dart';
 import '../../../wifi_scan/presentation/pages/wifi_scan_page.dart';
 import 'operations_hub_page.dart';
 import 'tab_scroll_inset.dart';
 
-/// Root shell: simplified 3-tab navigation with neon bottom bar.
+/// Root shell: three tabs, each answering one question.
 ///
-/// Tabs:  Dashboard │ Discovery │ Operations
-/// Secondary features (Security, Reports, Settings) are consolidated
-/// into the Operations hub.
+/// Tabs:  Status │ Devices │ Tools
+/// Settings sit behind the gear on the Status tab; everything else is a
+/// row in Tools.
 class AppShellPage extends StatefulWidget {
   final StatefulNavigationShell? navigationShell;
 
@@ -130,18 +128,18 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
         onTap: _onTabSelected,
         items: [
           _NeonBarItem(
-            icon: Icons.grid_view_outlined,
-            selectedIcon: Icons.grid_view_rounded,
+            icon: Icons.monitor_heart_outlined,
+            selectedIcon: Icons.monitor_heart_rounded,
             label: l10n.navDashboard,
           ),
           _NeonBarItem(
-            icon: Icons.radar_outlined,
-            selectedIcon: Icons.radar_rounded,
+            icon: Icons.devices_outlined,
+            selectedIcon: Icons.devices_rounded,
             label: l10n.navDiscovery,
           ),
           _NeonBarItem(
-            icon: Icons.hub_outlined,
-            selectedIcon: Icons.hub_rounded,
+            icon: Icons.grid_view_outlined,
+            selectedIcon: Icons.grid_view_rounded,
             label: l10n.navOperations,
           ),
         ],
@@ -185,47 +183,19 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   }
 }
 
-// ── Discovery Tab (Wi-Fi + LAN combined) ──────────────────────────────
+// ── Devices Tab ──────────────────────────────────────────────────────
 
-class DiscoveryTabPage extends StatefulWidget {
+/// "Who is on my network?" — the LAN device list, with guest Wi-Fi sharing
+/// one tap away in the app bar.
+///
+/// Nearby Wi-Fi networks used to share this tab; they answer an expert's
+/// question, not a newcomer's, and now live under Tools → expert tools.
+class DiscoveryTabPage extends StatelessWidget {
   const DiscoveryTabPage({super.key, this.showLan = false});
 
-  /// Opens (or switches to) the LAN "who's connected" tab — used by the
-  /// launcher shortcut.
+  /// Kept for the launcher shortcut's route (`?view=lan`); the tab now only
+  /// has the LAN view, so there is nothing to switch to.
   final bool showLan;
-
-  @override
-  State<DiscoveryTabPage> createState() => _DiscoveryTabPageState();
-}
-
-class _DiscoveryTabPageState extends State<DiscoveryTabPage>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(
-      length: 2,
-      vsync: this,
-      initialIndex: widget.showLan ? 1 : 0,
-    );
-  }
-
-  @override
-  void didUpdateWidget(DiscoveryTabPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    // The shell keeps this page alive, so a later shortcut arrives as an
-    // update rather than a fresh page. Only the transition counts: any
-    // other rebuild must not yank the user off the tab they chose.
-    if (widget.showLan && !oldWidget.showLan) _tabController.animateTo(1);
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -234,92 +204,33 @@ class _DiscoveryTabPageState extends State<DiscoveryTabPage>
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: NeonText(
-          l10n.navDiscovery,
-          style: GoogleFonts.outfit(
-            color: Theme.of(context).colorScheme.primary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+        centerTitle: false,
+        titleSpacing: 20,
+        title: Text(l10n.navDiscovery),
+        actions: [
+          IconButton(
+            tooltip: l10n.wifiShareTitle,
+            icon: const Icon(Icons.qr_code_2_rounded),
+            onPressed: () => context.push(AppRoutes.wifiShare),
           ),
-          glowRadius: 8,
-        ),
-        actions: const [],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(48),
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            height: 40,
-            decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.surfaceContainer.withValues(alpha: 0.9),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.1),
-              ),
-            ),
-            child: TabBar(
-              controller: _tabController,
-              indicatorSize: TabBarIndicatorSize.tab,
-              indicatorPadding: const EdgeInsets.all(4),
-              indicator: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.2),
-                    Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.05),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: 0.4),
-                ),
-              ),
-              dividerColor: Colors.transparent,
-              labelColor: Theme.of(context).colorScheme.primary,
-              unselectedLabelColor:
-                  Theme.of(context).colorScheme.onSurfaceVariant,
-              labelStyle: context.type.label.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-              unselectedLabelStyle: context.type.label,
-              tabs: [
-                Tab(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.wifi_rounded, size: 16),
-                      const SizedBox(width: 6),
-                      Text(l10n.navWifi),
-                    ],
-                  ),
-                ),
-                Tab(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.device_hub_rounded, size: 16),
-                      const SizedBox(width: 6),
-                      Text(l10n.navLan),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+          const SizedBox(width: 8),
+        ],
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: const [WifiScanPage(), LanDiscoveryPage()],
-      ),
+      body: const LanDiscoveryPage(),
+    );
+  }
+}
+
+/// Nearby Wi-Fi networks as a page of its own (Tools → expert tools).
+class NearbyNetworksPage extends StatelessWidget {
+  const NearbyNetworksPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.toolsNearbyNetworks)),
+      body: const WifiScanPage(),
     );
   }
 }

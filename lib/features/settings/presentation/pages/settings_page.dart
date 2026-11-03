@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -23,8 +24,10 @@ import '../../../app_shell/presentation/pages/onboarding_page.dart';
 import '../../../monitoring/domain/services/background_monitor.dart';
 import '../../../performance/domain/services/scheduled_speed_probe.dart';
 import '../../../wifi_scan/domain/entities/scan_request.dart';
+import '../../../performance/presentation/widgets/plan_speed_sheet.dart';
 
 part 'settings_tiles.dart';
+part 'settings_essentials_section.dart';
 part 'settings_appearance_section.dart';
 part 'settings_scan_behavior_section.dart';
 part 'settings_privacy_section.dart';
@@ -52,25 +55,34 @@ class _SettingsPageState extends State<SettingsPage> {
     final l10n = context.l10n;
 
     return Scaffold(
-      appBar: AppBar(
-        title: NeonText(
-          l10n.settingsTitle,
-          style: GoogleFonts.outfit(
-            color: Theme.of(context).colorScheme.primary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-          glowRadius: 8,
-        ),
-      ),
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          _SettingsEssentialsSection(settings: settings, onUpdate: _update),
+          const SizedBox(height: 24),
           _SettingsAppearanceSection(settings: settings, onUpdate: _update),
           const SizedBox(height: 24),
-          _SettingsScanBehaviorSection(settings: settings, onUpdate: _update),
-          const SizedBox(height: 24),
           _SettingsPrivacySection(settings: settings, onUpdate: _update),
+          const SizedBox(height: 16),
+          // Scan parameters, deep scan, port timeouts: real settings, but
+          // ones a newcomer should never have to read past.
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+              childrenPadding: const EdgeInsets.only(top: 8),
+              leading: const Icon(Icons.tune_rounded),
+              title: Text(l10n.settingsAdvanced),
+              subtitle: Text(l10n.settingsAdvancedSubtitle),
+              children: [
+                _SettingsScanBehaviorSection(
+                  settings: settings,
+                  onUpdate: _update,
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 24),
           const _SettingsAboutSection(),
         ],

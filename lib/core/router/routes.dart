@@ -24,6 +24,7 @@ class AppRoutes {
   static const String heatmap = '/heatmap';
   static const String reports = '/reports';
   static const String wifiShare = '/wifi-share';
+  static const String nearbyNetworks = '/nearby-networks';
   static const String settings = '/settings';
   static const String profile = '/profile';
   static const String privacyPolicy = '/settings/privacy';

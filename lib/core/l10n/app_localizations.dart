@@ -2109,19 +2109,19 @@ abstract class AppLocalizations {
   /// Nav Dashboard
   ///
   /// In en, this message translates to:
-  /// **'Dashboard'**
+  /// **'Status'**
   String get navDashboard;
 
   /// Nav Discovery
   ///
   /// In en, this message translates to:
-  /// **'Discovery'**
+  /// **'Devices'**
   String get navDiscovery;
 
   /// Nav Operations
   ///
   /// In en, this message translates to:
-  /// **'Operations'**
+  /// **'Tools'**
   String get navOperations;
 
   /// Nav Lan
@@ -3357,37 +3357,37 @@ abstract class AppLocalizations {
   /// Dashboard label in tour.
   ///
   /// In en, this message translates to:
-  /// **'Dashboard'**
+  /// **'Status'**
   String get onboardingTourDashboardLabel;
 
   /// Dashboard description in tour.
   ///
   /// In en, this message translates to:
-  /// **'Live overview of your network health'**
+  /// **'Is your connection OK — and what to do if not'**
   String get onboardingTourDashboardDesc;
 
   /// Discovery label in tour.
   ///
   /// In en, this message translates to:
-  /// **'Discovery'**
+  /// **'Devices'**
   String get onboardingTourDiscoveryLabel;
 
   /// Discovery description in tour.
   ///
   /// In en, this message translates to:
-  /// **'Scan Wi-Fi networks and LAN devices'**
+  /// **'Who\'s on your network; share Wi-Fi with guests'**
   String get onboardingTourDiscoveryDesc;
 
   /// Operations label in tour.
   ///
   /// In en, this message translates to:
-  /// **'Operations'**
+  /// **'Tools'**
   String get onboardingTourOperationsLabel;
 
   /// Operations description in tour.
   ///
   /// In en, this message translates to:
-  /// **'Security, speed, coverage, reports and settings'**
+  /// **'Speed test, coverage, security and expert tools'**
   String get onboardingTourOperationsDesc;
 
   /// Network context question.
@@ -10738,6 +10738,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Measure again'**
   String get fixTryAgain;
+
+  /// No description provided for @expertViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert view'**
+  String get expertViewTitle;
+
+  /// No description provided for @expertViewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows raw values (dBm, channel, IP) and the expert tools.'**
+  String get expertViewSubtitle;
+
+  /// No description provided for @toolsExpertGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert tools'**
+  String get toolsExpertGroup;
+
+  /// No description provided for @toolsExpertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the expert view to see more tools and raw values.'**
+  String get toolsExpertHint;
+
+  /// No description provided for @toolsNearbyNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby Wi-Fi networks'**
+  String get toolsNearbyNetworks;
+
+  /// No description provided for @toolsNearbyNetworksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live signal, channel and security type'**
+  String get toolsNearbyNetworksSubtitle;
+
+  /// No description provided for @settingsPlanSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'My plan speed'**
+  String get settingsPlanSpeed;
+
+  /// No description provided for @settingsPlanSpeedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We use it to tell you whether you get what you pay for.'**
+  String get settingsPlanSpeedDesc;
+
+  /// No description provided for @settingsPlanSpeedNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get settingsPlanSpeedNotSet;
+
+  /// No description provided for @settingsAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get settingsAdvanced;
+
+  /// No description provided for @settingsAdvancedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning, deep scan and other details'**
+  String get settingsAdvancedSubtitle;
 }
 
 class _AppLocalizationsDelegate

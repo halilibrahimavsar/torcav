@@ -78,36 +78,38 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ).colorScheme.onSurface.withValues(alpha: 0.1),
                   height: 24,
                 ),
-                // Backend
-                DropdownButtonFormField<WifiBackendPreference>(
-                  initialValue: settings.defaultBackendPreference,
-                  dropdownColor:
-                      Theme.of(context).colorScheme.surfaceContainerHigh,
-                  decoration: InputDecoration(
-                    labelText: l10n.settingsBackendPreference,
-                  ),
-                  items:
-                      WifiBackendPreference.values
-                          .map(
-                            (backend) => DropdownMenuItem(
-                              value: backend,
-                              child: Text(
-                                backend.name.toUpperCase(),
-                                style: GoogleFonts.outfit(
-                                  color:
-                                      Theme.of(context).colorScheme.onSurface,
+                // Backend: a desktop choice (nmcli / iw). Android has one way
+                // to scan, so offering the choice there is noise.
+                if (!Platform.isAndroid)
+                  DropdownButtonFormField<WifiBackendPreference>(
+                    initialValue: settings.defaultBackendPreference,
+                    dropdownColor:
+                        Theme.of(context).colorScheme.surfaceContainerHigh,
+                    decoration: InputDecoration(
+                      labelText: l10n.settingsBackendPreference,
+                    ),
+                    items:
+                        WifiBackendPreference.values
+                            .map(
+                              (backend) => DropdownMenuItem(
+                                value: backend,
+                                child: Text(
+                                  backend.name.toUpperCase(),
+                                  style: GoogleFonts.outfit(
+                                    color:
+                                        Theme.of(context).colorScheme.onSurface,
+                                  ),
                                 ),
                               ),
-                            ),
-                          )
-                          .toList(),
-                  onChanged: (value) {
-                    if (value == null) return;
-                    onUpdate(
-                      settings.copyWith(defaultBackendPreference: value),
-                    );
-                  },
-                ),
+                            )
+                            .toList(),
+                    onChanged: (value) {
+                      if (value == null) return;
+                      onUpdate(
+                        settings.copyWith(defaultBackendPreference: value),
+                      );
+                    },
+                  ),
                 const SizedBox(height: 8),
                 // Hidden SSIDs
                 SwitchListTile(
@@ -251,76 +253,6 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                     onUpdate(
                       settings.copyWith(restrictDeepScanOnPublic: value),
                     );
-                  },
-                ),
-                // Background monitoring (opt-in)
-                SwitchListTile(
-                  value: settings.backgroundMonitoringEnabled,
-                  activeThumbColor: Theme.of(context).colorScheme.primary,
-                  title: Text(
-                    l10n.backgroundMonitoringLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.backgroundMonitoringDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) async {
-                    onUpdate(
-                      settings.copyWith(backgroundMonitoringEnabled: value),
-                    );
-                    final monitor = getIt<BackgroundMonitor>();
-                    if (!value) {
-                      await monitor.stop();
-                      return;
-                    }
-                    final notifWarning = l10n.backgroundMonitoringNotifWarning;
-                    final granted =
-                        await getIt<NotificationService>()
-                            .requestAndroidNotificationPermission();
-                    if (!granted) AppNotifier.warning(notifWarning);
-                    if (context.mounted) {
-                      await BatteryOptimization.ensureExemption(context);
-                    }
-                    await monitor.start();
-                  },
-                ),
-                // Scheduled background speed probe (opt-in)
-                SwitchListTile(
-                  value: settings.scheduledSpeedTestEnabled,
-                  activeThumbColor: Theme.of(context).colorScheme.primary,
-                  title: Text(
-                    l10n.scheduledSpeedTestLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.scheduledSpeedTestDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) async {
-                    onUpdate(
-                      settings.copyWith(scheduledSpeedTestEnabled: value),
-                    );
-                    final probe = getIt<ScheduledSpeedProbe>();
-                    if (value) {
-                      await probe.start();
-                    } else {
-                      await probe.stop();
-                    }
                   },
                 ),
                 Divider(

@@ -1147,13 +1147,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get channelHeader => 'CH';
 
   @override
-  String get navDashboard => 'Dashboard';
+  String get navDashboard => 'Status';
 
   @override
-  String get navDiscovery => 'Discovery';
+  String get navDiscovery => 'Devices';
 
   @override
-  String get navOperations => 'Operations';
+  String get navOperations => 'Tools';
 
   @override
   String get navLan => 'LAN';
@@ -1863,25 +1863,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTourTitle => 'Three tabs';
 
   @override
-  String get onboardingTourDashboardLabel => 'Dashboard';
+  String get onboardingTourDashboardLabel => 'Status';
 
   @override
   String get onboardingTourDashboardDesc =>
-      'Live overview of your network health';
+      'Is your connection OK — and what to do if not';
 
   @override
-  String get onboardingTourDiscoveryLabel => 'Discovery';
+  String get onboardingTourDiscoveryLabel => 'Devices';
 
   @override
   String get onboardingTourDiscoveryDesc =>
-      'Scan Wi-Fi networks and LAN devices';
+      'Who\'s on your network; share Wi-Fi with guests';
 
   @override
-  String get onboardingTourOperationsLabel => 'Operations';
+  String get onboardingTourOperationsLabel => 'Tools';
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Security, speed, coverage, reports and settings';
+      'Speed test, coverage, security and expert tools';
 
   @override
   String get onboardingContextTitle => 'Where will you use Torcav?';
@@ -6285,4 +6285,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fixTryAgain => 'Measure again';
+
+  @override
+  String get expertViewTitle => 'Expert view';
+
+  @override
+  String get expertViewSubtitle =>
+      'Shows raw values (dBm, channel, IP) and the expert tools.';
+
+  @override
+  String get toolsExpertGroup => 'Expert tools';
+
+  @override
+  String get toolsExpertHint =>
+      'Turn on the expert view to see more tools and raw values.';
+
+  @override
+  String get toolsNearbyNetworks => 'Nearby Wi-Fi networks';
+
+  @override
+  String get toolsNearbyNetworksSubtitle =>
+      'Live signal, channel and security type';
+
+  @override
+  String get settingsPlanSpeed => 'My plan speed';
+
+  @override
+  String get settingsPlanSpeedDesc =>
+      'We use it to tell you whether you get what you pay for.';
+
+  @override
+  String get settingsPlanSpeedNotSet => 'Not set';
+
+  @override
+  String get settingsAdvanced => 'Advanced';
+
+  @override
+  String get settingsAdvancedSubtitle =>
+      'Scanning, deep scan and other details';
 }

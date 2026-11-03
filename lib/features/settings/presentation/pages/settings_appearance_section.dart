@@ -131,52 +131,6 @@ class _SettingsAppearanceSection extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
-
-        // ── Pro Mode Toggle (Two-Persona UX) ──
-        StaggeredEntry(
-          delay: const Duration(milliseconds: 280),
-          child: NeonCard(
-            glowColor: scheme.primary,
-            glowIntensity: settings.isProMode ? 0.12 : 0.04,
-            padding: const EdgeInsets.all(14),
-            child: SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              secondary: _NeonIconCircle(
-                icon: Icons.insights_rounded,
-                color: scheme.primary,
-              ),
-              title: Row(
-                children: [
-                  Text(
-                    'PRO MODE',
-                    style: GoogleFonts.outfit(
-                      color: scheme.onSurface,
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  NeonChip(
-                    label: settings.isProMode ? 'ACTIVE' : 'OFF',
-                    color: settings.isProMode ? scheme.primary : scheme.outline,
-                  ),
-                ],
-              ),
-              subtitle: Text(
-                'Show raw dBm RSSI, CIDR subnets, DFS channels, and deep telemetry',
-                style: GoogleFonts.outfit(
-                  color: scheme.onSurfaceVariant,
-                  fontSize: 12,
-                ),
-              ),
-              value: settings.isProMode,
-              onChanged: (val) {
-                onUpdate(settings.copyWith(isProMode: val));
-              },
-            ),
-          ),
-        ),
       ],
     );
   }

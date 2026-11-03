@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "Kontrol paneli",
+    "navDashboard": "Durum",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "Keşif",
+    "navDiscovery": "Cihazlar",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "Operasyonlar",
+    "navOperations": "Araçlar",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -2420,27 +2420,27 @@
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
-    "onboardingTourDashboardLabel": "Kontrol Paneli",
+    "onboardingTourDashboardLabel": "Durum",
     "@onboardingTourDashboardLabel": {
         "description": "Dashboard label in tour."
     },
-    "onboardingTourDashboardDesc": "Ağ durumunuzun canlı özeti",
+    "onboardingTourDashboardDesc": "Bağlantın iyi mi, değilse ne yapmalısın",
     "@onboardingTourDashboardDesc": {
         "description": "Dashboard description in tour."
     },
-    "onboardingTourDiscoveryLabel": "Keşif",
+    "onboardingTourDiscoveryLabel": "Cihazlar",
     "@onboardingTourDiscoveryLabel": {
         "description": "Discovery label in tour."
     },
-    "onboardingTourDiscoveryDesc": "Wi-Fi ağlarını ve LAN cihazlarını tara",
+    "onboardingTourDiscoveryDesc": "Ağına kim bağlı; misafirine Wi-Fi ver",
     "@onboardingTourDiscoveryDesc": {
         "description": "Discovery description in tour."
     },
-    "onboardingTourOperationsLabel": "Operasyonlar",
+    "onboardingTourOperationsLabel": "Araçlar",
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Güvenlik, hız, kapsama, raporlar ve ayarlar",
+    "onboardingTourOperationsDesc": "Hız testi, kapsama, güvenlik ve uzman araçları",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
@@ -7567,5 +7567,16 @@
     "fixBefore": "Önce",
     "fixAfter": "Şimdi",
     "fixBackToStatus": "Durum ekranına dön",
-    "fixTryAgain": "Tekrar ölç"
+    "fixTryAgain": "Tekrar ölç",
+    "expertViewTitle": "Uzman görünümü",
+    "expertViewSubtitle": "Ham değerleri (dBm, kanal, IP) ve uzman araçlarını gösterir.",
+    "toolsExpertGroup": "Uzman araçları",
+    "toolsExpertHint": "Uzman görünümünü açınca daha fazla araç ve ham değerler görünür.",
+    "toolsNearbyNetworks": "Çevredeki Wi-Fi ağları",
+    "toolsNearbyNetworksSubtitle": "Canlı sinyal, kanal ve güvenlik tipi",
+    "settingsPlanSpeed": "Taahhüt hızım",
+    "settingsPlanSpeedDesc": "Ödediğin hızı alıp almadığını buna göre söyleriz.",
+    "settingsPlanSpeedNotSet": "Eklenmedi",
+    "settingsAdvanced": "Gelişmiş",
+    "settingsAdvancedSubtitle": "Tarama, derin tarama ve diğer ayrıntılar"
 }

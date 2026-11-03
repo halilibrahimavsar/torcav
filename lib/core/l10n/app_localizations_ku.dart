@@ -1141,13 +1141,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get channelHeader => 'CH';
 
   @override
-  String get navDashboard => 'Dashboard';
+  String get navDashboard => 'Rewş';
 
   @override
-  String get navDiscovery => 'Vedîtin';
+  String get navDiscovery => 'Cîhaz';
 
   @override
-  String get navOperations => 'Operasyon';
+  String get navOperations => 'Amûr';
 
   @override
   String get navLan => 'LAN';
@@ -1858,25 +1858,25 @@ class AppLocalizationsKu extends AppLocalizations {
   String get onboardingTourTitle => 'Sê tab';
 
   @override
-  String get onboardingTourDashboardLabel => 'Dashboard';
+  String get onboardingTourDashboardLabel => 'Rewş';
 
   @override
   String get onboardingTourDashboardDesc =>
-      'Nêrîneke zindî ya tenduristiya torê we';
+      'Girêdana te baş e an na — û çi bikî';
 
   @override
-  String get onboardingTourDiscoveryLabel => 'Vedîtin';
+  String get onboardingTourDiscoveryLabel => 'Cîhaz';
 
   @override
   String get onboardingTourDiscoveryDesc =>
-      'Torên Wi-Fi û cîhazên LAN bitarînin';
+      'Kî bi tora te ve girêdayî ye; Wi-Fi bi mêvanan re parve bike';
 
   @override
-  String get onboardingTourOperationsLabel => 'Operasyon';
+  String get onboardingTourOperationsLabel => 'Amûr';
 
   @override
   String get onboardingTourOperationsDesc =>
-      'Ewlehî, lez, berfirehî, rapor û sazkarî';
+      'Testa lezê, berfirehî, ewlehî û amûrên pispor';
 
   @override
   String get onboardingContextTitle => 'Hûn ê li ku derê Torcavê bikar tînin?';
@@ -6288,4 +6288,41 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get fixTryAgain => 'Dîsa bipîve';
+
+  @override
+  String get expertViewTitle => 'Dîtina pispor';
+
+  @override
+  String get expertViewSubtitle =>
+      'Nirxên xav (dBm, kanal, IP) û amûrên pispor nîşan dide.';
+
+  @override
+  String get toolsExpertGroup => 'Amûrên pispor';
+
+  @override
+  String get toolsExpertHint =>
+      'Dîtina pispor veke da ku amûrên zêdetir û nirxên xav bibînî.';
+
+  @override
+  String get toolsNearbyNetworks => 'Torên Wi-Fi yên derdorê';
+
+  @override
+  String get toolsNearbyNetworksSubtitle =>
+      'Sînyala zindî, kanal û cureyê ewlehiyê';
+
+  @override
+  String get settingsPlanSpeed => 'Leza pakêta min';
+
+  @override
+  String get settingsPlanSpeedDesc =>
+      'Em bi vê dibêjin ka tu tiştê ku tu didî distînî an na.';
+
+  @override
+  String get settingsPlanSpeedNotSet => 'Nehatiye danîn';
+
+  @override
+  String get settingsAdvanced => 'Pêşketî';
+
+  @override
+  String get settingsAdvancedSubtitle => 'Skan, skana kûr û hûrguliyên din';
 }

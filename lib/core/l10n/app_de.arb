@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "Dashboard",
+    "navDashboard": "Status",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "Entdeckung",
+    "navDiscovery": "Geräte",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "Operationen",
+    "navOperations": "Werkzeuge",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -2420,27 +2420,27 @@
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
-    "onboardingTourDashboardLabel": "Dashboard",
+    "onboardingTourDashboardLabel": "Status",
     "@onboardingTourDashboardLabel": {
         "description": "Dashboard label in tour."
     },
-    "onboardingTourDashboardDesc": "Live-Überblick über Ihre Netzwerkgesundheit",
+    "onboardingTourDashboardDesc": "Ist deine Verbindung in Ordnung – und was tun, wenn nicht",
     "@onboardingTourDashboardDesc": {
         "description": "Dashboard description in tour."
     },
-    "onboardingTourDiscoveryLabel": "Entdeckung",
+    "onboardingTourDiscoveryLabel": "Geräte",
     "@onboardingTourDiscoveryLabel": {
         "description": "Discovery label in tour."
     },
-    "onboardingTourDiscoveryDesc": "Wi-Fi-Netzwerke und LAN-Geräte scannen",
+    "onboardingTourDiscoveryDesc": "Wer ist in deinem Netz; WLAN mit Gästen teilen",
     "@onboardingTourDiscoveryDesc": {
         "description": "Discovery description in tour."
     },
-    "onboardingTourOperationsLabel": "Operationen",
+    "onboardingTourOperationsLabel": "Werkzeuge",
     "@onboardingTourOperationsLabel": {
         "description": "Operations label in tour."
     },
-    "onboardingTourOperationsDesc": "Sicherheit, Tempo, Abdeckung, Berichte und Einstellungen",
+    "onboardingTourOperationsDesc": "Tempotest, Abdeckung, Sicherheit und Expertenwerkzeuge",
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
@@ -7567,5 +7567,16 @@
     "fixBefore": "Vorher",
     "fixAfter": "Jetzt",
     "fixBackToStatus": "Zurück zum Status",
-    "fixTryAgain": "Neu messen"
+    "fixTryAgain": "Neu messen",
+    "expertViewTitle": "Expertenansicht",
+    "expertViewSubtitle": "Zeigt Rohwerte (dBm, Kanal, IP) und die Expertenwerkzeuge.",
+    "toolsExpertGroup": "Expertenwerkzeuge",
+    "toolsExpertHint": "Schalte die Expertenansicht ein, um mehr Werkzeuge und Rohwerte zu sehen.",
+    "toolsNearbyNetworks": "WLANs in der Nähe",
+    "toolsNearbyNetworksSubtitle": "Live-Signal, Kanal und Sicherheitstyp",
+    "settingsPlanSpeed": "Mein Tarif-Tempo",
+    "settingsPlanSpeedDesc": "Damit sagen wir dir, ob du bekommst, wofür du zahlst.",
+    "settingsPlanSpeedNotSet": "Nicht festgelegt",
+    "settingsAdvanced": "Erweitert",
+    "settingsAdvancedSubtitle": "Scan, Tiefenscan und weitere Details"
 }
