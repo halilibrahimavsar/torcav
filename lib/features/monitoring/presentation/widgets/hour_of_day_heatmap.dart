@@ -97,7 +97,7 @@ class HourOfDayHeatmap extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: GoogleFonts.rajdhani(
+        style: GoogleFonts.outfit(
           fontSize: 12,
           color: onSurface.withValues(alpha: 0.6),
           height: 1.4,

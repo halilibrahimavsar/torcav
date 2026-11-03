@@ -1,6 +1,6 @@
 {
     "@@locale": "tr",
-    "appName": "TORCAV",
+    "appName": "Torcav",
     "@appName": {
         "description": "The name of the application."
     },
@@ -84,7 +84,7 @@
     "@noSignalsDetected": {
         "description": "Empty state for wifi scan."
     },
-    "compareWithPreviousScan": "ÖNCEKİ TARAMA İLE KARŞILAŞTIR",
+    "compareWithPreviousScan": "Önceki tarama ile karşılaştır",
     "@compareWithPreviousScan": {
         "description": "Comparison button label."
     },
@@ -113,23 +113,23 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "CANLI VERİ",
+    "livePulse": "Canlı veri",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
-    "liveLabel": "CANLI",
+    "liveLabel": "Canlı",
     "@liveLabel": {
         "description": "Live indicator label"
     },
-    "networkLogs": "AĞ GÜNLÜKLERİ",
+    "networkLogs": "Ağ günlükleri",
     "@networkLogs": {
         "description": "Dashboard logs label."
     },
-    "connectedStatusCaps": "BAĞLI",
+    "connectedStatusCaps": "Bağlı",
     "@connectedStatusCaps": {
         "description": "Status connected."
     },
-    "disconnectedStatusCaps": "BAĞLANTI YOK",
+    "disconnectedStatusCaps": "Bağlantı yok",
     "@disconnectedStatusCaps": {
         "description": "Status disconnected."
     },
@@ -137,7 +137,7 @@
     "@ipLabel": {
         "description": "IP label."
     },
-    "gatewayLabel": "AĞ GEÇİDİ",
+    "gatewayLabel": "Ağ geçidi",
     "@gatewayLabel": {
         "description": "Gateway label."
     },
@@ -149,7 +149,7 @@
     "@noSnapshotAvailable": {
         "description": "Label for noSnapshotAvailable"
     },
-    "scanComparisonTitle": "TARAMA KARŞILAŞTIRMA",
+    "scanComparisonTitle": "Tarama karşılaştırma",
     "@scanComparisonTitle": {
         "description": "Comparison page title."
     },
@@ -201,11 +201,11 @@
             }
         }
     },
-    "securityLabel": "GÜVENLİK",
+    "securityLabel": "Güvenlik",
     "@securityLabel": {
         "description": "Security Label"
     },
-    "initiatingSpectrumScan": "SPEKTRUM TARAMASI BAŞLATILIYOR...",
+    "initiatingSpectrumScan": "Spektrum taraması başlatılıyor...",
     "@initiatingSpectrumScan": {
         "description": "Initiating Spectrum Scan"
     },
@@ -234,7 +234,7 @@
             }
         }
     },
-    "bandAll": "TÜM BANTLAR",
+    "bandAll": "Tüm bantlar",
     "@bandAll": {
         "description": "Band All"
     },
@@ -254,7 +254,7 @@
     "@sortSecurity": {
         "description": "Sort Security"
     },
-    "sortByTitle": "SIRALA",
+    "sortByTitle": "Sırala",
     "@sortByTitle": {
         "description": "Sort By Title"
     },
@@ -274,7 +274,7 @@
     "@channelInterferenceTitle": {
         "description": "Channel Interference Title"
     },
-    "networksLabel": "AĞLAR",
+    "networksLabel": "Ağlar",
     "@networksLabel": {
         "description": "Networks Label"
     },
@@ -287,19 +287,19 @@
             }
         }
     },
-    "avgSignalLabel": "ORT. SİNYAL",
+    "avgSignalLabel": "Ort. sinyal",
     "@avgSignalLabel": {
         "description": "Avg Signal Label"
     },
-    "notAvailable": "YOK",
+    "notAvailable": "Yok",
     "@notAvailable": {
         "description": "Not Available"
     },
-    "dbmCaps": "DBM",
+    "dbmCaps": "dBm",
     "@dbmCaps": {
         "description": "Dbm Caps"
     },
-    "interfaceLabel": "ARAYÜZ",
+    "interfaceLabel": "Arayüz",
     "@interfaceLabel": {
         "description": "Interface Label"
     },
@@ -382,7 +382,7 @@
             }
         }
     },
-    "reportsTitle": "RAPORLAR",
+    "reportsTitle": "Raporlar",
     "@reportsTitle": {
         "description": "Reports Title"
     },
@@ -415,15 +415,15 @@
     "@shieldActive": {
         "description": "Shield Active"
     },
-    "threatsDetected": "TEHDİT TESPİT EDİLDİ",
+    "threatsDetected": "Tehdit tespit edildi",
     "@threatsDetected": {
         "description": "Status text when threats are detected"
     },
-    "intelligenceReportTitle": "İSTİHBARAT RAPORU",
+    "intelligenceReportTitle": "İstihbarat raporu",
     "@intelligenceReportTitle": {
         "description": "Intelligence Report Title"
     },
-    "discoveredEndpointsTitle": "TESPİT EDİLEN UÇ NOKTALAR",
+    "discoveredEndpointsTitle": "Tespit edilen uç noktalar",
     "@discoveredEndpointsTitle": {
         "description": "Discovered Endpoints Title"
     },
@@ -449,7 +449,7 @@
     "@targetSubnet": {
         "description": "Target Subnet"
     },
-    "scanAllCaps": "TARA",
+    "scanAllCaps": "Tara",
     "@scanAllCaps": {
         "description": "Scan All Caps"
     },
@@ -485,19 +485,19 @@
     "@analyzing": {
         "description": "Analyzing"
     },
-    "trafficLabel": "TRAFİK",
+    "trafficLabel": "Trafik",
     "@trafficLabel": {
         "description": "Traffic Label"
     },
-    "normalSpeed": "NORMAL",
+    "normalSpeed": "Normal",
     "@normalSpeed": {
         "description": "Normal Speed"
     },
-    "fastSpeed": "HIZLI",
+    "fastSpeed": "Hızlı",
     "@fastSpeed": {
         "description": "Fast Speed"
     },
-    "overdriveSpeed": "MAKSİMUM",
+    "overdriveSpeed": "Maksimum",
     "@overdriveSpeed": {
         "description": "Overdrive Speed"
     },
@@ -509,35 +509,35 @@
     "@runScanFirst": {
         "description": "Run Scan First"
     },
-    "retry": "TEKRAR DENE",
+    "retry": "Tekrar dene",
     "@retry": {
         "description": "Retry"
     },
-    "thisDevice": "BU CİHAZ",
+    "thisDevice": "Bu cihaz",
     "@thisDevice": {
         "description": "This Device"
     },
-    "gatewayDevice": "AĞ GEÇİDİ",
+    "gatewayDevice": "Ağ geçidi",
     "@gatewayDevice": {
         "description": "Gateway Device"
     },
-    "mobileDevice": "MOBİL",
+    "mobileDevice": "Mobil",
     "@mobileDevice": {
         "description": "Mobile Device"
     },
-    "deviceLabel": "CİHAZ",
+    "deviceLabel": "Cihaz",
     "@deviceLabel": {
         "description": "Device Label"
     },
-    "iotDevice": "NESNELERİN İNTERNETİ",
+    "iotDevice": "Nesnelerin interneti",
     "@iotDevice": {
         "description": "Iot Device"
     },
-    "analyzingNode": "DÜĞÜM ANALİZİ",
+    "analyzingNode": "Düğüm analizi",
     "@analyzingNode": {
         "description": "Analyzing Node"
     },
-    "topologyGuideTitle": "TOPOLOJİ REHBERİ",
+    "topologyGuideTitle": "Topoloji rehberi",
     "@topologyGuideTitle": {
         "description": "Title for the topology information sheet"
     },
@@ -569,11 +569,11 @@
     "@pathwaysDesc": {
         "description": "Pathways description"
     },
-    "pingAction": "GECİKMEYİ TEST ET",
+    "pingAction": "Gecikmeyi test et",
     "@pingAction": {
         "description": "Action to ping a device"
     },
-    "settingsTitle": "AYARLAR",
+    "settingsTitle": "Ayarlar",
     "@settingsTitle": {
         "description": "Label for settingsTitle"
     },
@@ -685,7 +685,7 @@
     "@reportsSubtitle": {
         "description": "Reports Subtitle"
     },
-    "exportOptionsTitle": "DIŞA AKTARMA SEÇENEKLERİ",
+    "exportOptionsTitle": "Dışa aktarma seçenekleri",
     "@exportOptionsTitle": {
         "description": "Export Options Title"
     },
@@ -705,15 +705,15 @@
     "@printPdf": {
         "description": "Print Pdf"
     },
-    "navWifi": "WIFI",
+    "navWifi": "Wi-Fi",
     "@navWifi": {
         "description": "Nav Wifi"
     },
-    "backendLabel": "ARKA UÇ",
+    "backendLabel": "Arka uç",
     "@backendLabel": {
         "description": "Backend Label"
     },
-    "defenseTitle": "SAVUNMA",
+    "defenseTitle": "Savunma",
     "@defenseTitle": {
         "description": "Defense Title"
     },
@@ -733,15 +733,15 @@
     "@noSecurityEvents": {
         "description": "No Security Events"
     },
-    "dnsSecurityTitle": "DNS GÜVENLİĞİ",
+    "dnsSecurityTitle": "DNS güvenliği",
     "@dnsSecurityTitle": {
         "description": "Title for DNS Security card"
     },
-    "dnsPerformanceBenchmark": "PERFORMANS TESTİ",
+    "dnsPerformanceBenchmark": "Performans testi",
     "@dnsPerformanceBenchmark": {
         "description": "Section title for DNS benchmark"
     },
-    "dnsRecommended": "ÖNERİLEN",
+    "dnsRecommended": "Önerilen",
     "@dnsRecommended": {
         "description": "Badge for recommended provider"
     },
@@ -770,51 +770,51 @@
     "@osUnknown": {
         "description": "Device or OS label for osUnknown"
     },
-    "osDetectedLabel": "İŞLETİM SİSTEMİ",
+    "osDetectedLabel": "İşletim sistemi",
     "@osDetectedLabel": {
         "description": "OS Detection Label"
     },
-    "hostnameLookupAction": "HOSTNAME SORGULA",
+    "hostnameLookupAction": "Hostname sorgula",
     "@hostnameLookupAction": {
         "description": "Action to lookup hostname of a device"
     },
-    "osDetectAction": "İŞLETİM SİSTEMİ TESPİT ET",
+    "osDetectAction": "İşletim sistemi tespit et",
     "@osDetectAction": {
         "description": "Label for osDetectAction"
     },
-    "portScanAction": "PORT TARAMASI",
+    "portScanAction": "Port taraması",
     "@portScanAction": {
         "description": "Action to scan ports on a device"
     },
-    "latencyLabel": "GECİKME",
+    "latencyLabel": "Gecikme",
     "@latencyLabel": {
         "description": "Label for latencyLabel"
     },
-    "hostnameLabel": "HOSTNAME",
+    "hostnameLabel": "Hostname",
     "@hostnameLabel": {
         "description": "Label for hostname result"
     },
-    "filterAll": "HEPSİ",
+    "filterAll": "Hepsi",
     "@filterAll": {
         "description": "Label for filterAll"
     },
-    "filterCore": "ÇEKİRDEK",
+    "filterCore": "Çekirdek",
     "@filterCore": {
         "description": "Label for filterCore"
     },
-    "filterMobile": "MOBİL",
+    "filterMobile": "Mobil",
     "@filterMobile": {
         "description": "Label for filterMobile"
     },
-    "filterIot": "IOT",
+    "filterIot": "IoT",
     "@filterIot": {
         "description": "Label for filterIot"
     },
-    "filterOther": "DİĞER",
+    "filterOther": "Diğer",
     "@filterOther": {
         "description": "Label for filterOther"
     },
-    "authLocalSystem": "YEREL_SİSTEM",
+    "authLocalSystem": "Yerel sistem",
     "@authLocalSystem": {
         "description": "Auth Local System"
     },
@@ -845,27 +845,27 @@
             }
         }
     },
-    "dnsStatusPending": "BEKLENİYOR",
+    "dnsStatusPending": "Bekleniyor",
     "@dnsStatusPending": {
         "description": "Label for pending DNS status."
     },
-    "dnsStatusNotAssessed": "DEĞERLENDİRİLMEDİ",
+    "dnsStatusNotAssessed": "Değerlendirilmedi",
     "@dnsStatusNotAssessed": {
         "description": "Label for not assessed DNS status."
     },
-    "dnsStatusInconsistent": "TUTARSIZ",
+    "dnsStatusInconsistent": "Tutarsız",
     "@dnsStatusInconsistent": {
         "description": "Label for inconsistent DNS status."
     },
-    "dnsStatusEnabled": "ETKİN",
+    "dnsStatusEnabled": "Etkin",
     "@dnsStatusEnabled": {
         "description": "Label for enabled status."
     },
-    "dnsStatusDisabled": "DEVRE DIŞI",
+    "dnsStatusDisabled": "Devre dışı",
     "@dnsStatusDisabled": {
         "description": "Label for disabled status."
     },
-    "notAvailableCaps": "YOK",
+    "notAvailableCaps": "Yok",
     "@notAvailableCaps": {
         "description": "N/A in capital letters."
     },
@@ -1016,15 +1016,15 @@
     "@evilTwinActionHardwareVendor": {
         "description": "Label for evilTwinActionHardwareVendor"
     },
-    "ipAddrLabel": "IP_ADRESI",
+    "ipAddrLabel": "IP adresi",
     "@ipAddrLabel": {
         "description": "Ip Addr Label"
     },
-    "macValLabel": "MAC_DEĞERİ",
+    "macValLabel": "MAC değeri",
     "@macValLabel": {
         "description": "Mac Val Label"
     },
-    "mnfrLabel": "SATICI",
+    "mnfrLabel": "Satıcı",
     "@mnfrLabel": {
         "description": "Mnfr Label"
     },
@@ -1093,7 +1093,7 @@
     "@portScanCustomRange": {
         "description": "Label for custom port range scanning mode"
     },
-    "portScanAllPorts": "BÜTÜN PORTLAR",
+    "portScanAllPorts": "Bütün portlar",
     "@portScanAllPorts": {
         "description": "Label for all ports scanning mode"
     },
@@ -1139,7 +1139,7 @@
     "@portScanNoPortsProbed": {
         "description": "Message shown when no ports have been scanned yet"
     },
-    "capabilitiesLabel": "ÖZELLİKLER",
+    "capabilitiesLabel": "Özellikler",
     "@capabilitiesLabel": {
         "description": "Capabilities Label"
     },
@@ -1183,7 +1183,7 @@
     "@tagUnknownDesc": {
         "description": "Tag Unknown Desc"
     },
-    "scanProfileLabel": "TARAMA PROFİLİ",
+    "scanProfileLabel": "Tarama profili",
     "@scanProfileLabel": {
         "description": "Scan Profile Label"
     },
@@ -1199,7 +1199,7 @@
     "@infoScanProfileAggressiveDesc": {
         "description": "Info Scan Profile Aggressive Desc"
     },
-    "activeNodeRecon": "AKTİF DÜĞÜM KEŞFİ",
+    "activeNodeRecon": "Aktif düğüm keşfi",
     "@activeNodeRecon": {
         "description": "Active Node Recon"
     },
@@ -1227,7 +1227,7 @@
     "@servicesLabel": {
         "description": "Services Label"
     },
-    "openPortsLabel": "AÇIK PORTLAR",
+    "openPortsLabel": "Açık portlar",
     "@openPortsLabel": {
         "description": "Open Ports Label"
     },
@@ -1235,7 +1235,7 @@
     "@subnetLabel": {
         "description": "Subnet Label"
     },
-    "cidrTargetLabel": "CIDR HEDEFİ",
+    "cidrTargetLabel": "CIDR hedefi",
     "@cidrTargetLabel": {
         "description": "Cidr Target Label"
     },
@@ -1248,7 +1248,7 @@
             }
         }
     },
-    "riskLabel": "RİSK",
+    "riskLabel": "Risk",
     "@riskLabel": {
         "description": "Risk Label"
     },
@@ -1349,15 +1349,15 @@
     "@heatmapTooltip": {
         "description": "Heatmap Tooltip"
     },
-    "signalCaps": "SİNYAL",
+    "signalCaps": "Sinyal",
     "@signalCaps": {
         "description": "Signal Caps"
     },
-    "channelCaps": "KANAL",
+    "channelCaps": "Kanal",
     "@channelCaps": {
         "description": "Channel Caps"
     },
-    "frequencyCaps": "FREKANS",
+    "frequencyCaps": "Frekans",
     "@frequencyCaps": {
         "description": "Frequency Caps"
     },
@@ -1379,7 +1379,7 @@
             }
         }
     },
-    "recommendedChannel": "ÖNERİLEN KANAL",
+    "recommendedChannel": "Önerilen kanal",
     "@recommendedChannel": {
         "description": "Recommended Channel"
     },
@@ -1419,11 +1419,11 @@
     "@riskFactorChannelCongested": {
         "description": "Risk factor for channel congestion"
     },
-    "historyCaps": "GEÇMİŞ",
+    "historyCaps": "Geçmiş",
     "@historyCaps": {
         "description": "History Caps"
     },
-    "consistentlyBestChannel": "SÜREKLİ EN İYİ KANAL",
+    "consistentlyBestChannel": "Sürekli en iyi kanal",
     "@consistentlyBestChannel": {
         "description": "Consistently Best Channel"
     },
@@ -1439,7 +1439,7 @@
     "@channelBondingDesc": {
         "description": "Channel Bonding Desc"
     },
-    "spectrumOptimizationCaps": "SPEKTRUM OPTİMİZASYONU",
+    "spectrumOptimizationCaps": "Spektrum optimizasyonu",
     "@spectrumOptimizationCaps": {
         "description": "Spectrum Optimization Caps"
     },
@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "KONTROL PANELİ",
+    "navDashboard": "Kontrol paneli",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "KEŞİF",
+    "navDiscovery": "Keşif",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "OPERASYONLAR",
+    "navOperations": "Operasyonlar",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -1540,19 +1540,19 @@
     "@interfaceTheme": {
         "description": "Interface Theme"
     },
-    "phasePing": "AŞAMA: PING",
+    "phasePing": "Aşama: ping",
     "@phasePing": {
         "description": "Phase Ping"
     },
-    "phaseDownload": "AŞAMA: İNDİRME",
+    "phaseDownload": "Aşama: indirme",
     "@phaseDownload": {
         "description": "Phase Download"
     },
-    "phaseUpload": "AŞAMA: YÜKLEME",
+    "phaseUpload": "Aşama: yükleme",
     "@phaseUpload": {
         "description": "Phase Upload"
     },
-    "phaseDone": "AŞAMA: TAMAMLANDI",
+    "phaseDone": "Aşama: tamamlandı",
     "@phaseDone": {
         "description": "Phase Done"
     },
@@ -1560,7 +1560,7 @@
     "@loading": {
         "description": "Loading"
     },
-    "profileTitle": "PROFİL MERKEZİ",
+    "profileTitle": "Profil merkezi",
     "@profileTitle": {
         "description": "Profile Title"
     },
@@ -1568,7 +1568,7 @@
     "@activeSessionLabel": {
         "description": "Active Session Label"
     },
-    "networkStatusLabel": "AĞ DURUMU",
+    "networkStatusLabel": "Ağ durumu",
     "@networkStatusLabel": {
         "description": "Network Status Label"
     },
@@ -1576,7 +1576,7 @@
     "@ssid": {
         "description": "Ssid"
     },
-    "lastScanTitle": "SON TARAMA",
+    "lastScanTitle": "Son tarama",
     "@lastScanTitle": {
         "description": "Last Scan Title"
     },
@@ -1597,19 +1597,19 @@
             }
         }
     },
-    "historyAllBands": "TÜMÜ",
+    "historyAllBands": "Tümü",
     "@historyAllBands": {
         "description": "Label for showing all Wi-Fi bands in history filter."
     },
-    "historyBestChannel": "EN İYİ KANAL",
+    "historyBestChannel": "En iyi kanal",
     "@historyBestChannel": {
         "description": "Label for the best channel stat tile in history view."
     },
-    "historyAvgRating": "ORT. PUAN",
+    "historyAvgRating": "Ort. puan",
     "@historyAvgRating": {
         "description": "Label for the average rating stat tile in history view."
     },
-    "historySessions": "OTURUMLAR",
+    "historySessions": "Oturumlar",
     "@historySessions": {
         "description": "Label for the sessions count stat tile in history view."
     },
@@ -1629,23 +1629,23 @@
     "@historyChannelRatings": {
         "description": "Section header for channel ratings chart in history."
     },
-    "dnsSecurityTest": "DNS GÜVENLİK TESTİ",
+    "dnsSecurityTest": "DNS güvenlik testi",
     "@dnsSecurityTest": {
         "description": "Title for the DNS security test card"
     },
-    "dnsSecure": "GÜVENLİ",
+    "dnsSecure": "Güvenli",
     "@dnsSecure": {
         "description": "Status label for secure DNS"
     },
-    "dnsWarning": "UYARI",
+    "dnsWarning": "Uyarı",
     "@dnsWarning": {
         "description": "Status label for DNS with warning"
     },
-    "dnsLeakDetected": "SIZI TESPİT EDİLDİ",
+    "dnsLeakDetected": "Sızıntı tespit edildi",
     "@dnsLeakDetected": {
         "description": "Status label for DNS leak detected"
     },
-    "dnsHijacked": "ELE GEÇİRİLDİ",
+    "dnsHijacked": "Ele geçirildi",
     "@dnsHijacked": {
         "description": "Status label for hijacked DNS"
     },
@@ -1663,39 +1663,39 @@
             }
         }
     },
-    "dnsTestNow": "HEMEN TEST ET",
+    "dnsTestNow": "Hemen test et",
     "@dnsTestNow": {
         "description": "Button label for running DNS test"
     },
-    "dnsTesting": "TEST EDİLİYOR...",
+    "dnsTesting": "Test ediliyor...",
     "@dnsTesting": {
         "description": "Button label when DNS test is running"
     },
-    "dnsCurrentDns": "MEVCUT DNS",
+    "dnsCurrentDns": "Mevcut DNS",
     "@dnsCurrentDns": {
         "description": "Label for current DNS server"
     },
-    "dnsIspProvider": "İSS SAĞLAYICI",
+    "dnsIspProvider": "İSS sağlayıcı",
     "@dnsIspProvider": {
         "description": "Label for ISP provider in DNS test"
     },
-    "phaseIdle": "HAZIR",
+    "phaseIdle": "Hazır",
     "@phaseIdle": {
         "description": "Idle phase label"
     },
-    "performanceTitle": "HIZ TESTİ",
+    "performanceTitle": "Hız testi",
     "@performanceTitle": {
         "description": "Performance page title"
     },
-    "jitterLabel": "JITTER",
+    "jitterLabel": "Jitter",
     "@jitterLabel": {
         "description": "Jitter stat label"
     },
-    "whatThisMeans": "BU NE ANLAMA GELİYOR",
+    "whatThisMeans": "Bu ne anlama geliyor",
     "@whatThisMeans": {
         "description": "Interpretation section header"
     },
-    "channelRecommendation": "KANAL ÖNERİSİ",
+    "channelRecommendation": "Kanal önerisi",
     "@channelRecommendation": {
         "description": "Channel recommendation card header"
     },
@@ -1712,7 +1712,7 @@
     "@channelCongestionHint": {
         "description": "Channel congestion hint"
     },
-    "evilTwinAlertTitle": "SAHTE AĞNOKTASI TESPİT EDİLDİ",
+    "evilTwinAlertTitle": "Sahte erişim noktası tespit edildi",
     "@evilTwinAlertTitle": {
         "description": "Evil twin alert title"
     },
@@ -1720,7 +1720,7 @@
     "@evilTwinAlertBody": {
         "description": "Evil twin alert body"
     },
-    "wpsWarningTitle": "WPS AÇIK",
+    "wpsWarningTitle": "WPS açık",
     "@wpsWarningTitle": {
         "description": "WPS warning title"
     },
@@ -1728,7 +1728,7 @@
     "@wpsWarningBody": {
         "description": "WPS warning body"
     },
-    "heatmapTutorialTitle": "ISISI HARİTASINI NASIL KULLANIRIM",
+    "heatmapTutorialTitle": "Isı haritasını nasıl kullanırım?",
     "@heatmapTutorialTitle": {
         "description": "Label for heatmapTutorialTitle"
     },
@@ -1748,11 +1748,11 @@
     "@heatmapTutorialStep4": {
         "description": "Label for heatmapTutorialStep4"
     },
-    "gotIt": "ANLADIM",
+    "gotIt": "Anladım",
     "@gotIt": {
         "description": "Dismiss tutorial button"
     },
-    "speedTestHistory": "TEST GEÇMİŞİ",
+    "speedTestHistory": "Test geçmişi",
     "@speedTestHistory": {
         "description": "Speed test history section header"
     },
@@ -1760,7 +1760,7 @@
     "@noSpeedTestHistory": {
         "description": "Empty speed test history"
     },
-    "vulnLabTitle": "GÜVENLİK LABORATUVARI",
+    "vulnLabTitle": "Güvenlik laboratuvarı",
     "@vulnLabTitle": {
         "description": "Vulnerability Lab screen title"
     },
@@ -1768,11 +1768,11 @@
     "@vulnLabSubtitle": {
         "description": "Vulnerability Lab subtitle"
     },
-    "vulnLabRunAll": "TÜM TESTLERİ ÇALIŞTIR",
+    "vulnLabRunAll": "Tüm testleri çalıştır",
     "@vulnLabRunAll": {
         "description": "Button to run all vulnerability tests"
     },
-    "vulnLabRunning": "TARANIYOR...",
+    "vulnLabRunning": "Taranıyor...",
     "@vulnLabRunning": {
         "description": "Shown while vulnerability tests are running"
     },
@@ -1793,23 +1793,23 @@
             }
         }
     },
-    "trustNetwork": "AĞA GÜVEN",
+    "trustNetwork": "Ağa güven",
     "@trustNetwork": {
         "description": "Button to trust a network baseline"
     },
-    "untrustNetwork": "GÜVENİ KALDIR",
+    "untrustNetwork": "Güveni kaldır",
     "@untrustNetwork": {
         "description": "Button to remove a network from trusted profiles"
     },
-    "trustedBaselineBadge": "GÜVENİLEN TABANLAR",
+    "trustedBaselineBadge": "Güvenilen tabanlar",
     "@trustedBaselineBadge": {
         "description": "Badge for a network with an established trusted profile"
     },
-    "dnsEvidenceTitle": "DNS KANITI",
+    "dnsEvidenceTitle": "DNS kanıtı",
     "@dnsEvidenceTitle": {
         "description": "Title for the DNS diagnostic evidence section"
     },
-    "dnsProtocol": "PROTOKOL",
+    "dnsProtocol": "Protokol",
     "@dnsProtocol": {
         "description": "Dns protocol"
     },
@@ -1909,7 +1909,7 @@
     "@netInfoGatewayDesc": {
         "description": "Net info gateway desc"
     },
-    "dnsReadyStatus": "ANALİZE HAZIR",
+    "dnsReadyStatus": "Analize hazır",
     "@dnsReadyStatus": {
         "description": "Dns ready status"
     },
@@ -2097,7 +2097,7 @@
     "@guideNoConnection": {
         "description": "Shown when no Wi-Fi is connected"
     },
-    "currentChannelLabel": "ŞİMDİ",
+    "currentChannelLabel": "Şimdi",
     "@currentChannelLabel": {
         "description": "Badge label for the currently used channel"
     },
@@ -2180,7 +2180,7 @@
     "@countryAllowlistHeader": {
         "description": "Country selector header"
     },
-    "channelIllegalBadge": "İZİNSİZ",
+    "channelIllegalBadge": "İzinsiz",
     "@channelIllegalBadge": {
         "description": "Badge for region-illegal channels"
     },
@@ -2288,7 +2288,7 @@
         },
         "description": "Label for crossBandSiblingHint"
     },
-    "connectedChannelGuideLabel": "SİZ",
+    "connectedChannelGuideLabel": "Siz",
     "@connectedChannelGuideLabel": {
         "description": "Tag for the vertical guide line in the spectrum analyzer pointing at the user's own router"
     },
@@ -2304,7 +2304,7 @@
     "@historyHeatmapInfoBody": {
         "description": "Body of the heatmap info sheet"
     },
-    "clearChannelHistoryTitle": "KANAL GEÇMİŞİNİ TEMİZLE",
+    "clearChannelHistoryTitle": "Kanal geçmişini temizle",
     "@clearChannelHistoryTitle": {
         "description": "Title of the confirmation dialog when clearing channel rating history"
     },
@@ -2312,11 +2312,11 @@
     "@clearChannelHistoryConfirmBody": {
         "description": "Body of the confirmation dialog when clearing channel rating history"
     },
-    "deleteAllLabel": "TÜMÜNÜ SİL",
+    "deleteAllLabel": "Tümünü Sil",
     "@deleteAllLabel": {
         "description": "Label for the destructive confirm button when clearing channel rating history"
     },
-    "dualBandSiblingLabel": "AYNI ROUTER",
+    "dualBandSiblingLabel": "Aynı router",
     "@dualBandSiblingLabel": {
         "description": "Badge shown on a channel tile when the user's connected router exposes another radio on this band (the user is not actually using this radio right now)"
     },
@@ -2332,11 +2332,11 @@
             }
         }
     },
-    "acknowledgedLabel": "ANLAŞILDI",
+    "acknowledgedLabel": "Anlaşıldı",
     "@acknowledgedLabel": {
         "description": "Confirmation button label that closes an info bottom sheet (Topology legend)"
     },
-    "speedDoctorTitle": "HIZ DOKTORU",
+    "speedDoctorTitle": "Hız doktoru",
     "@speedDoctorTitle": {
         "description": "Label for speedDoctorTitle"
     },
@@ -2344,11 +2344,11 @@
     "@speedDoctorTagline": {
         "description": "Speed Doctor subtitle"
     },
-    "evilTwinDetailTitle": "EVIL TWIN DETAYI",
+    "evilTwinDetailTitle": "Evil Twin detayı",
     "@evilTwinDetailTitle": {
         "description": "Evil-twin detail page title"
     },
-    "pingStabilizerTitle": "PING STABİLİZATÖR",
+    "pingStabilizerTitle": "Ping stabilizatör",
     "@pingStabilizerTitle": {
         "description": "Ping Stabilizer feature title"
     },
@@ -2364,15 +2364,15 @@
     "@pingStabilizerDrawerLabel": {
         "description": "Drawer entry label for Ping Stabilizer"
     },
-    "onboardingStartScanning": "TARAMAYA BAŞLA",
+    "onboardingStartScanning": "Taramaya başla",
     "@onboardingStartScanning": {
         "description": "Button label to finish onboarding."
     },
-    "onboardingNext": "İLERİ",
+    "onboardingNext": "İleri",
     "@onboardingNext": {
         "description": "Button label for next slide."
     },
-    "onboardingWelcomeTitle": "TORCAV'A HOŞ GELDİNİZ",
+    "onboardingWelcomeTitle": "Torcav'a hoş geldiniz",
     "@onboardingWelcomeTitle": {
         "description": "Welcome title."
     },
@@ -2380,7 +2380,7 @@
     "@onboardingWelcomeBody": {
         "description": "Welcome body text."
     },
-    "onboardingLocationTitle": "KONUM İZNİ",
+    "onboardingLocationTitle": "Konum izni",
     "@onboardingLocationTitle": {
         "description": "Location permission title."
     },
@@ -2400,7 +2400,7 @@
     "@onboardingAcceptAllHint": {
         "description": "Hint shown when start scan button is disabled on final onboarding slide."
     },
-    "onboardingNotificationsTitle": "GÜVENLİK UYARILARI",
+    "onboardingNotificationsTitle": "Güvenlik uyarıları",
     "@onboardingNotificationsTitle": {
         "description": "Onboarding notifications page key: onboardingNotificationsTitle"
     },
@@ -2416,7 +2416,7 @@
     "@onboardingNotificationsSkip": {
         "description": "Onboarding notifications page key: onboardingNotificationsSkip"
     },
-    "onboardingTourTitle": "ÜÇ SEKME",
+    "onboardingTourTitle": "Üç sekme",
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
@@ -2444,7 +2444,7 @@
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
-    "onboardingContextTitle": "TORCAV'I NEREDE KULLANACAKSINIZ?",
+    "onboardingContextTitle": "Torcav'ı nerede kullanacaksınız?",
     "@onboardingContextTitle": {
         "description": "Network context question."
     },
@@ -2484,7 +2484,7 @@
     "@onboardingContextUnknownBody": {
         "description": "Unknown context description."
     },
-    "onboardingDoneTitle": "HER ŞEY HAZIR",
+    "onboardingDoneTitle": "Her şey hazır",
     "@onboardingDoneTitle": {
         "description": "Completion title."
     },
@@ -2520,7 +2520,7 @@
     "@onboardingConfirmAge": {
         "description": "Age confirmation checkbox."
     },
-    "appTitle": "TORCAV",
+    "appTitle": "Torcav",
     "@appTitle": {
         "description": "The application name."
     },
@@ -2536,19 +2536,19 @@
     "@resetToInferred": {
         "description": "Button to reset network context."
     },
-    "internetSlowQuestion": "İNTERNET YAVAŞ MI?",
+    "internetSlowQuestion": "İnternet yavaş mı?",
     "@internetSlowQuestion": {
         "description": "Question on the speed doctor tile."
     },
-    "securityAlertsTitle": "GÜVENLİK UYARILARI",
+    "securityAlertsTitle": "Güvenlik uyarıları",
     "@securityAlertsTitle": {
         "description": "Title for the security alerts sheet."
     },
-    "markAllRead": "TÜMÜNÜ OKUNDU YAP",
+    "markAllRead": "Tümünü okundu yap",
     "@markAllRead": {
         "description": "Button to mark all alerts as read."
     },
-    "clearAll": "TÜMÜNÜ TEMİZLE",
+    "clearAll": "Tümünü temizle",
     "@clearAll": {
         "description": "Button to clear all alerts."
     },
@@ -2564,43 +2564,43 @@
     "@heuristicDetectionNote": {
         "description": "Note about heuristic detection accuracy."
     },
-    "markAsRead": "OKUNDU YAP",
+    "markAsRead": "Okundu yap",
     "@markAsRead": {
         "description": "Button to mark a single alert as read."
     },
-    "eventTypeRogueAp": "SAHTE AP",
+    "eventTypeRogueAp": "Sahte AP",
     "@eventTypeRogueAp": {
         "description": "Security event type: Rogue AP."
     },
-    "eventTypeEvilTwin": "EVIL TWIN",
+    "eventTypeEvilTwin": "Evil Twin",
     "@eventTypeEvilTwin": {
         "description": "Security event type: Evil Twin."
     },
-    "eventTypeDeauthAttack": "DEAUTH SALDIRISI",
+    "eventTypeDeauthAttack": "Deauth saldırısı",
     "@eventTypeDeauthAttack": {
         "description": "Security event type: Deauth Attack."
     },
-    "eventTypeEncryptionWeakened": "ŞİFRELEME ZAYIFLADI",
+    "eventTypeEncryptionWeakened": "Şifreleme zayıfladı",
     "@eventTypeEncryptionWeakened": {
         "description": "Security event type: Encryption Weakened."
     },
-    "eventTypeDeauthBurst": "DEAUTH PATLAMASI",
+    "eventTypeDeauthBurst": "Deauth Patlaması",
     "@eventTypeDeauthBurst": {
         "description": "Security event type: Deauth Burst."
     },
-    "eventTypeCaptivePortal": "CAPTIVE PORTAL",
+    "eventTypeCaptivePortal": "Captive portal",
     "@eventTypeCaptivePortal": {
         "description": "Security event type: Captive Portal."
     },
-    "eventTypeUnsupported": "DESTEKLENMİYOR",
+    "eventTypeUnsupported": "Desteklenmiyor",
     "@eventTypeUnsupported": {
         "description": "Security event type: Unsupported."
     },
-    "eventTypeArpSpoofing": "ARP SPOOFING",
+    "eventTypeArpSpoofing": "ARP spoofing",
     "@eventTypeArpSpoofing": {
         "description": "Security event type: Arp Spoofing."
     },
-    "eventTypeDnsHijacking": "DNS HIJACKING",
+    "eventTypeDnsHijacking": "DNS hijacking",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
     },
@@ -2613,11 +2613,11 @@
             }
         }
     },
-    "securityAssessmentFailed": "GÜVENLİK DEĞERLENDİRMESİ BAŞARISIZ",
+    "securityAssessmentFailed": "Güvenlik değerlendirmesi başarısız",
     "@securityAssessmentFailed": {
         "description": "Error message when security scan fails."
     },
-    "retryAnalytics": "ANALİZİ YENİDEN DENE",
+    "retryAnalytics": "Analizi yeniden dene",
     "@retryAnalytics": {
         "description": "Button to retry security scan."
     },
@@ -2629,7 +2629,7 @@
     "@guestContextLabel": {
         "description": "Label for guest network context."
     },
-    "clearScanHistoryTitle": "TARAMA GEÇMİŞİNİ TEMİZLE",
+    "clearScanHistoryTitle": "Tarama geçmişini temizle",
     "@clearScanHistoryTitle": {
         "description": "Title for clear scan history dialog."
     },
@@ -2637,11 +2637,11 @@
     "@clearScanHistoryBody": {
         "description": "Body for clear scan history dialog."
     },
-    "cancelLabel": "İPTAL",
+    "cancelLabel": "İptal",
     "@cancelLabel": {
         "description": "Cancel button label."
     },
-    "networkAuditConsentTitle": "AĞ DENETİMİ ONAYI",
+    "networkAuditConsentTitle": "Ağ denetimi onayı",
     "@networkAuditConsentTitle": {
         "description": "Title for network audit consent dialog."
     },
@@ -2665,7 +2665,7 @@
     "@consentConfirmAuth": {
         "description": "Consent point: confirm authorization."
     },
-    "iUnderstand": "ANLADIM",
+    "iUnderstand": "Anladım",
     "@iUnderstand": {
         "description": "Action label for consent dialog."
     },
@@ -2685,7 +2685,7 @@
     "@speedDoctorLongDesc": {
         "description": "Long description for Speed Doctor."
     },
-    "startDiagnosis": "TEŞHİSİ BAŞLAT",
+    "startDiagnosis": "Teşhisi başlat",
     "@startDiagnosis": {
         "description": "Button to start speed doctor."
     },
@@ -2707,15 +2707,15 @@
             }
         }
     },
-    "evidenceLabel": "KANITLAR",
+    "evidenceLabel": "Kanıtlar",
     "@evidenceLabel": {
         "description": "Evidence section header."
     },
-    "runAgain": "TEKRAR ÇALIŞTIR",
+    "runAgain": "Tekrar çalıştır",
     "@runAgain": {
         "description": "Button to rerun diagnosis."
     },
-    "aboutSpeedDoctorTitle": "SPEED DOCTOR HAKKINDA",
+    "aboutSpeedDoctorTitle": "Speed Doctor hakkında",
     "@aboutSpeedDoctorTitle": {
         "description": "About section title."
     },
@@ -2836,11 +2836,11 @@
     "@portScanTimeoutLabel": {
         "description": "Label for portScanTimeoutLabel"
     },
-    "privacyAndDataLabel": "GİZLİLİK VE VERİ",
+    "privacyAndDataLabel": "Gizlilik ve veri",
     "@privacyAndDataLabel": {
         "description": "Label for privacyAndDataLabel"
     },
-    "dataRetentionLabel": "VERİ SAKLAMA",
+    "dataRetentionLabel": "Veri saklama",
     "@dataRetentionLabel": {
         "description": "Label for dataRetentionLabel"
     },
@@ -2872,7 +2872,7 @@
     "@wipeAllDataDesc": {
         "description": "Label for wipeAllDataDesc"
     },
-    "aboutLabel": "HAKKINDA",
+    "aboutLabel": "Hakkında",
     "@aboutLabel": {
         "description": "Label for aboutLabel"
     },
@@ -2884,7 +2884,7 @@
     "@legalDisclaimerBody": {
         "description": "Label for legalDisclaimerBody"
     },
-    "enableDeepScanTitle": "DERİN TARAMA AÇILSIN MI?",
+    "enableDeepScanTitle": "Derin tarama açılsın mı?",
     "@enableDeepScanTitle": {
         "description": "Label for enableDeepScanTitle"
     },
@@ -2892,7 +2892,7 @@
     "@enableDeepScanBody": {
         "description": "Label for enableDeepScanBody"
     },
-    "wifiScanPermissionTitle": "WIFI TARAMA İZNİ",
+    "wifiScanPermissionTitle": "Wi-Fi tarama izni",
     "@wifiScanPermissionTitle": {
         "description": "Label for wifiScanPermissionTitle"
     },
@@ -2912,7 +2912,7 @@
     "@consentNoTracking": {
         "description": "Label for consentNoTracking"
     },
-    "continueLabel": "DEVAM",
+    "continueLabel": "Devam",
     "@continueLabel": {
         "description": "Label for continueLabel"
     },
@@ -2920,7 +2920,7 @@
     "@clearWifiHistoryBody": {
         "description": "Label for clearWifiHistoryBody"
     },
-    "transparentSignalAnalysisTitle": "ŞEFFAF SİNYAL ANALİZİ",
+    "transparentSignalAnalysisTitle": "Şeffaf sinyal analizi",
     "@transparentSignalAnalysisTitle": {
         "description": "Label for transparentSignalAnalysisTitle"
     },
@@ -2936,7 +2936,7 @@
     "@enableDeepScanBodyWifi": {
         "description": "Label for enableDeepScanBodyWifi"
     },
-    "iAmAuthorized": "YETKİLİYİM",
+    "iAmAuthorized": "Yetkiliyim",
     "@iAmAuthorized": {
         "description": "Label for iAmAuthorized"
     },
@@ -2976,11 +2976,11 @@
     "@privacyPolicyTitle": {
         "description": "Label for privacyPolicyTitle"
     },
-    "encryptionAndConfigTitle": "ŞİFRELEME VE YAPILANDIRMA",
+    "encryptionAndConfigTitle": "Şifreleme ve yapılandırma",
     "@encryptionAndConfigTitle": {
         "description": "Label for encryptionAndConfigTitle"
     },
-    "environmentScanTitle": "ORTAM TARAMASI",
+    "environmentScanTitle": "Ortam taraması",
     "@environmentScanTitle": {
         "description": "Label for environmentScanTitle"
     },
@@ -3076,7 +3076,7 @@
     "@wpsRecommendation": {
         "description": "Label for wpsRecommendation"
     },
-    "renderingErrorTitle": "GÖRSELLEŞTİRME HATASI",
+    "renderingErrorTitle": "Görselleştirme hatası",
     "@renderingErrorTitle": {
         "description": "Label for renderingErrorTitle"
     },
@@ -3116,11 +3116,11 @@
     "@appTitleLong": {
         "description": "Label for appTitleLong"
     },
-    "tosTitle": "KULLANIM KOŞULLARI",
+    "tosTitle": "Kullanım koşulları",
     "@tosTitle": {
         "description": "Label for tosTitle"
     },
-    "tosAcceptanceTitle": "1. KABUL",
+    "tosAcceptanceTitle": "1. kabul",
     "@tosAcceptanceTitle": {
         "description": "Label for tosAcceptanceTitle"
     },
@@ -3128,7 +3128,7 @@
     "@tosAcceptanceBody": {
         "description": "Label for tosAcceptanceBody"
     },
-    "tosAuthorizedTestingTitle": "2. YALNIZCA YETKİLİ TEST",
+    "tosAuthorizedTestingTitle": "2. yalnızca yetkili test",
     "@tosAuthorizedTestingTitle": {
         "description": "Label for tosAuthorizedTestingTitle"
     },
@@ -3136,7 +3136,7 @@
     "@tosAuthorizedTestingBody": {
         "description": "Label for tosAuthorizedTestingBody"
     },
-    "tosDisclaimerTitle": "3. GARANTİ REDDİ",
+    "tosDisclaimerTitle": "3. garanti reddi",
     "@tosDisclaimerTitle": {
         "description": "Label for tosDisclaimerTitle"
     },
@@ -3144,7 +3144,7 @@
     "@tosDisclaimerBody": {
         "description": "Label for tosDisclaimerBody"
     },
-    "tosLiabilityTitle": "4. SORUMLULUĞUN SINIRLANDIRILMASI",
+    "tosLiabilityTitle": "4. sorumluluğun sınırlandırılması",
     "@tosLiabilityTitle": {
         "description": "Label for tosLiabilityTitle"
     },
@@ -3152,7 +3152,7 @@
     "@tosLiabilityBody": {
         "description": "Label for tosLiabilityBody"
     },
-    "tosModificationsTitle": "5. DEĞİŞİKLİKLER",
+    "tosModificationsTitle": "5. değişiklikler",
     "@tosModificationsTitle": {
         "description": "Label for tosModificationsTitle"
     },
@@ -3164,7 +3164,7 @@
     "@tosLastUpdated": {
         "description": "Label for tosLastUpdated"
     },
-    "legalNoticeTitle": "YASAL UYARI",
+    "legalNoticeTitle": "Yasal uyarı",
     "@legalNoticeTitle": {
         "description": "Label for legalNoticeTitle"
     },
@@ -3172,7 +3172,7 @@
     "@legalNoticeBody": {
         "description": "Label for legalNoticeBody"
     },
-    "privacyTitle": "GİZLİLİK POLİTİKASI",
+    "privacyTitle": "Gizlilik politikası",
     "@privacyTitle": {
         "description": "Label for privacyTitle"
     },
@@ -3180,7 +3180,7 @@
     "@privacyIntro": {
         "description": "Label for privacyIntro"
     },
-    "privacyViewFullGithub": "TÜM POLİTİKAYI GITHUB'DA GÖRÜNTÜLE",
+    "privacyViewFullGithub": "Tüm politikayı GitHub'da görüntüle",
     "@privacyViewFullGithub": {
         "description": "Label for privacyViewFullGithub"
     },
@@ -3188,7 +3188,7 @@
     "@privacyFullPolicyDesc": {
         "description": "Label for privacyFullPolicyDesc"
     },
-    "privacyResponsibleTitle": "KİM SORUMLU",
+    "privacyResponsibleTitle": "Kim sorumlu",
     "@privacyResponsibleTitle": {
         "description": "Label for privacyResponsibleTitle"
     },
@@ -3205,7 +3205,7 @@
         },
         "description": "Label for privacyDevBody"
     },
-    "privacyDataCollectionTitle": "VERİ TOPLAMA VE KULLANIM",
+    "privacyDataCollectionTitle": "Veri toplama ve kullanım",
     "@privacyDataCollectionTitle": {
         "description": "Label for privacyDataCollectionTitle"
     },
@@ -3249,7 +3249,7 @@
     "@privacyAiBody": {
         "description": "Label for privacyAiBody"
     },
-    "privacyExternalEndpointsTitle": "DIŞ UÇ NOKTALAR",
+    "privacyExternalEndpointsTitle": "Dış uç noktalar",
     "@privacyExternalEndpointsTitle": {
         "description": "Label for privacyExternalEndpointsTitle"
     },
@@ -3293,7 +3293,7 @@
     "@privacyNoTrackersBody": {
         "description": "Label for privacyNoTrackersBody"
     },
-    "privacyRetentionTitle": "SAKLAMA VE SİLME",
+    "privacyRetentionTitle": "Saklama ve silme",
     "@privacyRetentionTitle": {
         "description": "Label for privacyRetentionTitle"
     },
@@ -3313,7 +3313,7 @@
     "@privacyWipeLocalDataBody": {
         "description": "Label for privacyWipeLocalDataBody"
     },
-    "privacyRightsTitle": "HAKLARINIZ",
+    "privacyRightsTitle": "Haklarınız",
     "@privacyRightsTitle": {
         "description": "Label for privacyRightsTitle"
     },
@@ -3346,7 +3346,7 @@
     "@privacyAuthorisedUseBody": {
         "description": "Label for privacyAuthorisedUseBody"
     },
-    "privacyContactLabel": "İLETİŞİM",
+    "privacyContactLabel": "İletişim",
     "@privacyContactLabel": {
         "description": "Label for privacyContactLabel"
     },
@@ -3354,27 +3354,27 @@
     "@privacyEffectiveDate": {
         "description": "Label for privacyEffectiveDate"
     },
-    "hardeningTitle": "YÖNLENDİRİCİ GÜÇLENDİRME",
+    "hardeningTitle": "Yönlendirici güçlendirme",
     "@hardeningTitle": {
         "description": "Label for hardeningTitle"
     },
-    "hardeningMarkDone": "TAMAMLANDI İŞARETLE",
+    "hardeningMarkDone": "Tamamlandı işaretle",
     "@hardeningMarkDone": {
         "description": "Label for hardeningMarkDone"
     },
-    "hardeningOpenAdmin": "YÖNETİCİ PANELİNİ AÇ",
+    "hardeningOpenAdmin": "Yönetici panelini aç",
     "@hardeningOpenAdmin": {
         "description": "Label for hardeningOpenAdmin"
     },
-    "hardeningStepsTitle": "İŞLEM ADIMLARI",
+    "hardeningStepsTitle": "İşlem adımları",
     "@hardeningStepsTitle": {
         "description": "Label for hardeningStepsTitle"
     },
-    "hardeningMenuHintsTitle": "YAYGIN MENÜ İSİMLERİ",
+    "hardeningMenuHintsTitle": "Yaygın menü isimleri",
     "@hardeningMenuHintsTitle": {
         "description": "Label for hardeningMenuHintsTitle"
     },
-    "hardeningCriticalBadge": "KRİTİK",
+    "hardeningCriticalBadge": "Kritik",
     "@hardeningCriticalBadge": {
         "description": "Label for hardeningCriticalBadge"
     },
@@ -3496,7 +3496,7 @@
     "@hardeningConnectWifiHint": {
         "description": "Label for hardeningConnectWifiHint"
     },
-    "progressLabel": "İLERLEME",
+    "progressLabel": "İlerleme",
     "@progressLabel": {
         "description": "Label for progressLabel"
     },
@@ -3520,11 +3520,11 @@
     "@hardeningGatewayHintConnected": {
         "description": "Label for hardeningGatewayHintConnected"
     },
-    "whyThisMattersLabel": "BU NEDEN ÖNEMLİ",
+    "whyThisMattersLabel": "Bu neden önemli",
     "@whyThisMattersLabel": {
         "description": "Label for whyThisMattersLabel"
     },
-    "markAsTodoLabel": "YAPILACAK OLARAK İŞARETLE",
+    "markAsTodoLabel": "Yapılacak olarak işaretle",
     "@markAsTodoLabel": {
         "description": "Label for markAsTodoLabel"
     },
@@ -3532,7 +3532,7 @@
     "@vpnRecommendation": {
         "description": "Label for vpnRecommendation"
     },
-    "exportLocalDataTitle": "YEREL VERİYİ DIŞA AKTAR",
+    "exportLocalDataTitle": "Yerel veriyi dışa aktar",
     "@exportLocalDataTitle": {
         "description": "Label for exportLocalDataTitle"
     },
@@ -3576,7 +3576,7 @@
     "@noIdentifiersToMaskDesc": {
         "description": "Label for noIdentifiersToMaskDesc"
     },
-    "exportingLabel": "DIŞA AKTARILIYOR…",
+    "exportingLabel": "Dışa aktarılıyor…",
     "@exportingLabel": {
         "description": "Label for exportingLabel"
     },
@@ -3695,15 +3695,15 @@
     "@dnsLabel": {
         "description": "Label for dnsLabel"
     },
-    "notNowLabel": "ŞİMDİ DEĞİL",
+    "notNowLabel": "Şimdi değil",
     "@notNowLabel": {
         "description": "Label for notNowLabel"
     },
-    "newNetworkLabel": "+ YENİ",
+    "newNetworkLabel": "+ Yeni",
     "@newNetworkLabel": {
         "description": "Label for newNetworkLabel"
     },
-    "goneNetworkLabel": "KAYIP",
+    "goneNetworkLabel": "Kayıp",
     "@goneNetworkLabel": {
         "description": "Label for goneNetworkLabel"
     },
@@ -3787,35 +3787,35 @@
     "@risksBullet6": {
         "description": "Label for risksBullet6"
     },
-    "shieldIntegrityLabel": "KALKAN BÜTÜNLÜĞÜ",
+    "shieldIntegrityLabel": "Kalkan bütünlüğü",
     "@shieldIntegrityLabel": {
         "description": "Label for shieldIntegrityLabel"
     },
-    "activeThreatsLabel": "AKTİF TEHDİTLER",
+    "activeThreatsLabel": "Aktif tehditler",
     "@activeThreatsLabel": {
         "description": "Label for activeThreatsLabel"
     },
-    "shieldStatusOptimal": "OPTİMAL",
+    "shieldStatusOptimal": "Optimal",
     "@shieldStatusOptimal": {
         "description": "Label for shieldStatusOptimal"
     },
-    "shieldStatusWarning": "UYARI",
+    "shieldStatusWarning": "Uyarı",
     "@shieldStatusWarning": {
         "description": "Label for shieldStatusWarning"
     },
-    "shieldStatusCritical": "KRİTİK",
+    "shieldStatusCritical": "Kritik",
     "@shieldStatusCritical": {
         "description": "Label for shieldStatusCritical"
     },
-    "securityScoreLabel": "GÜVENLİK PUANI",
+    "securityScoreLabel": "Güvenlik puanı",
     "@securityScoreLabel": {
         "description": "Label for securityScoreLabel"
     },
-    "systemStatusLabel": "SİSTEM DURUMU",
+    "systemStatusLabel": "Sistem durumu",
     "@systemStatusLabel": {
         "description": "Label for systemStatusLabel"
     },
-    "scanningAllCaps": "TARIYOR...",
+    "scanningAllCaps": "Tarıyor...",
     "@scanningAllCaps": {
         "description": "Label for scanningAllCaps"
     },
@@ -3837,11 +3837,11 @@
         },
         "description": "Label for gatewayWithIpLabel"
     },
-    "trustedBadge": "GÜVENİLİR",
+    "trustedBadge": "Güvenilir",
     "@trustedBadge": {
         "description": "Label for trustedBadge"
     },
-    "identifiedBadge": "TANIMLANDI",
+    "identifiedBadge": "Tanımlandı",
     "@identifiedBadge": {
         "description": "Label for identifiedBadge"
     },
@@ -3854,7 +3854,7 @@
         },
         "description": "Label for authEstablishedLabel"
     },
-    "revokeTrustTooltip": "GÜVENİ GERİ AL",
+    "revokeTrustTooltip": "Güveni geri al",
     "@revokeTrustTooltip": {
         "description": "Label for revokeTrustTooltip"
     },
@@ -3931,23 +3931,23 @@
         },
         "description": "Label for evilTwinPrefix"
     },
-    "whatIsEvilTwinTitle": "BU NEDİR?",
+    "whatIsEvilTwinTitle": "Bu nedir?",
     "@whatIsEvilTwinTitle": {
         "description": "Label for whatIsEvilTwinTitle"
     },
-    "whyItMattersTitle": "NEDEN ÖNEMLİ?",
+    "whyItMattersTitle": "Neden önemli?",
     "@whyItMattersTitle": {
         "description": "Label for whyItMattersTitle"
     },
-    "whatWeObservedTitle": "NELER GÖZLEMLEDİK?",
+    "whatWeObservedTitle": "Neler gözlemledik?",
     "@whatWeObservedTitle": {
         "description": "Label for whatWeObservedTitle"
     },
-    "whatLookedLegitimateTitle": "NELER MEŞRU GÖRÜNÜYOR?",
+    "whatLookedLegitimateTitle": "Neler meşru görünüyor?",
     "@whatLookedLegitimateTitle": {
         "description": "Label for whatLookedLegitimateTitle"
     },
-    "whatYouShouldDoTitle": "NELER YAPMALISINIZ?",
+    "whatYouShouldDoTitle": "Neler yapmalısınız?",
     "@whatYouShouldDoTitle": {
         "description": "Label for whatYouShouldDoTitle"
     },
@@ -4171,23 +4171,23 @@
     "@hardeningStrongPassphraseStep9": {
         "description": "Label for hardeningStrongPassphraseStep9"
     },
-    "severity_critical": "KRİTİK",
+    "severity_critical": "Kritik",
     "@severity_critical": {
         "description": "Label for severity_critical"
     },
-    "severity_high": "YÜKSEK",
+    "severity_high": "Yüksek",
     "@severity_high": {
         "description": "Label for severity_high"
     },
-    "severity_medium": "ORTA",
+    "severity_medium": "Orta",
     "@severity_medium": {
         "description": "Label for severity_medium"
     },
-    "severity_low": "DÜŞÜK",
+    "severity_low": "Düşük",
     "@severity_low": {
         "description": "Label for severity_low"
     },
-    "severity_info": "BİLGİ",
+    "severity_info": "Bilgi",
     "@severity_info": {
         "description": "Label for severity_info"
     },
@@ -4359,7 +4359,7 @@
     "@rule_hardware_vulnerability_rec": {
         "description": "Label for rule_hardware_vulnerability_rec"
     },
-    "noLiveScanAvailable": "CANLI TARAMA YOK",
+    "noLiveScanAvailable": "Canlı tarama yok",
     "@noLiveScanAvailable": {
         "description": "Label for noLiveScanAvailable"
     },
@@ -4380,7 +4380,7 @@
     "@networkLabel": {
         "description": "Label for networkLabel"
     },
-    "noActivityYet": "HENÜZ ETKİNLİK YOK",
+    "noActivityYet": "Henüz etkinlik yok",
     "@noActivityYet": {
         "description": "Label for noActivityYet"
     },
@@ -4388,7 +4388,7 @@
     "@runFirstScanDesc": {
         "description": "Label for runFirstScanDesc"
     },
-    "networkContextTitle": "AĞ BAĞLAMI",
+    "networkContextTitle": "Ağ bağlamı",
     "@networkContextTitle": {
         "description": "Label for networkContextTitle"
     },
@@ -4498,47 +4498,47 @@
         },
         "description": "Label for signalStability"
     },
-    "metricSignal": "SİNYAL",
+    "metricSignal": "Sinyal",
     "@metricSignal": {
         "description": "Label for metricSignal"
     },
-    "metricScoreTrend": "PUAN TRENDİ",
+    "metricScoreTrend": "Puan trendi",
     "@metricScoreTrend": {
         "description": "Label for metricScoreTrend"
     },
-    "metricChannels": "KANALLAR",
+    "metricChannels": "Kanallar",
     "@metricChannels": {
         "description": "Label for metricChannels"
     },
-    "metricNewDevices": "YENİ CİHAZLAR",
+    "metricNewDevices": "Yeni cihazlar",
     "@metricNewDevices": {
         "description": "Label for metricNewDevices"
     },
-    "metricThreats": "TEHDİTLER",
+    "metricThreats": "Tehditler",
     "@metricThreats": {
         "description": "Label for metricThreats"
     },
-    "metricSpeed": "HIZ",
+    "metricSpeed": "Hız",
     "@metricSpeed": {
         "description": "Label for metricSpeed"
     },
-    "severityCrit": "KRİT",
+    "severityCrit": "Kritik",
     "@severityCrit": {
         "description": "Label for severityCrit"
     },
-    "severityHighShort": "YÜKSEK",
+    "severityHighShort": "Yüksek",
     "@severityHighShort": {
         "description": "Label for severityHighShort"
     },
-    "severityMedShort": "ORTA",
+    "severityMedShort": "Orta",
     "@severityMedShort": {
         "description": "Label for severityMedShort"
     },
-    "severityInfoShort": "BİLGİ",
+    "severityInfoShort": "Bilgi",
     "@severityInfoShort": {
         "description": "Label for severityInfoShort"
     },
-    "hardenRouterTitle": "ROUTER'I SIKILAŞTIR",
+    "hardenRouterTitle": "Router'ı sıkılaştır",
     "@hardenRouterTitle": {
         "description": "Label for hardenRouterTitle"
     },
@@ -4546,11 +4546,11 @@
     "@hardenRouterSubtitle": {
         "description": "Label for hardenRouterSubtitle"
     },
-    "packetLossLabel": "PAKET KAYBI",
+    "packetLossLabel": "Paket kaybı",
     "@packetLossLabel": {
         "description": "Label for packetLossLabel"
     },
-    "loadedLatencyLabel": "YÜK ALTINDA GECİKME",
+    "loadedLatencyLabel": "Yük altında gecikme",
     "@loadedLatencyLabel": {
         "description": "Label for loadedLatencyLabel"
     },
@@ -4578,7 +4578,7 @@
     "@motShort": {
         "description": "Label for motShort"
     },
-    "wifiShort": "WIFI",
+    "wifiShort": "Wi-Fi",
     "@wifiShort": {
         "description": "Label for wifiShort"
     },
@@ -4594,7 +4594,7 @@
     "@finishReviewTooltip": {
         "description": "Label for finishReviewTooltip"
     },
-    "noDataAtLocation": "BU KONUMDA VERİ YOK",
+    "noDataAtLocation": "Bu konumda veri yok",
     "@noDataAtLocation": {
         "description": "Label for noDataAtLocation"
     },
@@ -4602,27 +4602,27 @@
     "@rssiLabel": {
         "description": "Label for rssiLabel"
     },
-    "statusLabel": "DURUM",
+    "statusLabel": "Durum",
     "@statusLabel": {
         "description": "Label for statusLabel"
     },
-    "floorLabel": "KAT",
+    "floorLabel": "Kat",
     "@floorLabel": {
         "description": "Label for floorLabel"
     },
-    "positionLabel": "KONUM",
+    "positionLabel": "Konum",
     "@positionLabel": {
         "description": "Label for positionLabel"
     },
-    "samplesLabel": "ÖRNEKLER",
+    "samplesLabel": "Örnekler",
     "@samplesLabel": {
         "description": "Label for samplesLabel"
     },
-    "capturedLabel": "KAYDEDİLDİ",
+    "capturedLabel": "Kaydedildi",
     "@capturedLabel": {
         "description": "Label for capturedLabel"
     },
-    "heatmapPermissionsTitle": "ISI HARİTASI İZİNLERİ",
+    "heatmapPermissionsTitle": "Isı haritası izinleri",
     "@heatmapPermissionsTitle": {
         "description": "Label for heatmapPermissionsTitle"
     },
@@ -4642,19 +4642,19 @@
     "@resetToAiLabel": {
         "description": "Label for resetToAiLabel"
     },
-    "gatewayCaps": "AĞ GEÇİDİ",
+    "gatewayCaps": "Ağ geçidi",
     "@gatewayCaps": {
         "description": "Label for gatewayCaps"
     },
-    "identifiedCaps": "TANIMLANDI",
+    "identifiedCaps": "Tanımlandı",
     "@identifiedCaps": {
         "description": "Label for identifiedCaps"
     },
-    "unknownMacRestricted": "BİLİNMEYEN MAC (KISITLI)",
+    "unknownMacRestricted": "Bilinmeyen MAC (kısıtlı)",
     "@unknownMacRestricted": {
         "description": "Label for unknownMacRestricted"
     },
-    "scanPortsCaps": "PORTLARI TARA",
+    "scanPortsCaps": "Portları tara",
     "@scanPortsCaps": {
         "description": "Label for scanPortsCaps"
     },
@@ -4662,15 +4662,15 @@
     "@noOpenPortsFound": {
         "description": "Label for noOpenPortsFound"
     },
-    "criticalCaps": "KRİTİK",
+    "criticalCaps": "Kritik",
     "@criticalCaps": {
         "description": "Label for criticalCaps"
     },
-    "wpsActiveCaps": "WPS AKTİF",
+    "wpsActiveCaps": "WPS aktif",
     "@wpsActiveCaps": {
         "description": "Label for wpsActiveCaps"
     },
-    "protectPdfTitle": "PDF'İ PAROLAYLA KORU",
+    "protectPdfTitle": "PDF'i parolayla koru",
     "@protectPdfTitle": {
         "description": "Label for protectPdfTitle"
     },
@@ -4715,7 +4715,7 @@
         },
         "description": "Confirmation after a locked report was unlocked"
     },
-    "understandEnable": "ANLADIM — ETKİNLEŞTİR",
+    "understandEnable": "Anladım — etkinleştir",
     "@understandEnable": {
         "description": "Label for understandEnable"
     },
@@ -4743,15 +4743,15 @@
     "@categoryHealthy": {
         "description": "Label for categoryHealthy"
     },
-    "severityHigh": "YÜKSEK",
+    "severityHigh": "Yüksek",
     "@severityHigh": {
         "description": "Label for severityHigh"
     },
-    "severityMed": "ORTA",
+    "severityMed": "Orta",
     "@severityMed": {
         "description": "Label for severityMed"
     },
-    "severityLow": "DÜŞÜK",
+    "severityLow": "Düşük",
     "@severityLow": {
         "description": "Label for severityLow"
     },
@@ -4811,7 +4811,7 @@
     "@mbps": {
         "description": "Label for mbps"
     },
-    "primaryCauseWeakSignalTitle": "ZAYIF SİNYAL",
+    "primaryCauseWeakSignalTitle": "Zayıf sinyal",
     "@primaryCauseWeakSignalTitle": {
         "description": "Label for primaryCauseWeakSignalTitle"
     },
@@ -4819,7 +4819,7 @@
     "@primaryCauseWeakSignalDesc": {
         "description": "Label for primaryCauseWeakSignalDesc"
     },
-    "primaryCauseCrowdedChannelTitle": "KALABALIK KANAL",
+    "primaryCauseCrowdedChannelTitle": "Kalabalık kanal",
     "@primaryCauseCrowdedChannelTitle": {
         "description": "Label for primaryCauseCrowdedChannelTitle"
     },
@@ -4827,7 +4827,7 @@
     "@primaryCauseCrowdedChannelDesc": {
         "description": "Label for primaryCauseCrowdedChannelDesc"
     },
-    "primaryCauseBufferbloatTitle": "BUFFERBLOAT",
+    "primaryCauseBufferbloatTitle": "Bufferbloat",
     "@primaryCauseBufferbloatTitle": {
         "description": "Label for primaryCauseBufferbloatTitle"
     },
@@ -4835,7 +4835,7 @@
     "@primaryCauseBufferbloatDesc": {
         "description": "Label for primaryCauseBufferbloatDesc"
     },
-    "primaryCauseIspSlowTitle": "ISS HIZ SINIRI",
+    "primaryCauseIspSlowTitle": "İSS hız sınırı",
     "@primaryCauseIspSlowTitle": {
         "description": "Label for primaryCauseIspSlowTitle"
     },
@@ -4843,7 +4843,7 @@
     "@primaryCauseIspSlowDesc": {
         "description": "Label for primaryCauseIspSlowDesc"
     },
-    "primaryCauseSlowDnsTitle": "YAVAŞ DNS",
+    "primaryCauseSlowDnsTitle": "Yavaş DNS",
     "@primaryCauseSlowDnsTitle": {
         "description": "Label for primaryCauseSlowDnsTitle"
     },
@@ -4851,7 +4851,7 @@
     "@primaryCauseSlowDnsDesc": {
         "description": "Label for primaryCauseSlowDnsDesc"
     },
-    "primaryCauseHealthyTitle": "AĞ SAĞLIKLI",
+    "primaryCauseHealthyTitle": "Ağ sağlıklı",
     "@primaryCauseHealthyTitle": {
         "description": "Label for primaryCauseHealthyTitle"
     },
@@ -4883,27 +4883,27 @@
     "@whatIsThisHowToFix": {
         "description": "Label for whatIsThisHowToFix"
     },
-    "reviewing": "İNCELEME",
+    "reviewing": "İnceleme",
     "@reviewing": {
         "description": "Label for reviewing"
     },
-    "idle": "BOŞTA",
+    "idle": "Boşta",
     "@idle": {
         "description": "Label for idle"
     },
-    "surveyComplete": "KEŞİF TAMAMLANDI",
+    "surveyComplete": "Keşif tamamlandı",
     "@surveyComplete": {
         "description": "Label for surveyComplete"
     },
-    "coverage": "KAPSAMA",
+    "coverage": "Kapsama",
     "@coverage": {
         "description": "Label for coverage"
     },
-    "blindSpots": "KÖR NOKTALAR",
+    "blindSpots": "Kör noktalar",
     "@blindSpots": {
         "description": "Label for blindSpots"
     },
-    "saveAndFinish": "KAYDET VE BİTİR",
+    "saveAndFinish": "Kaydet ve bitir",
     "@saveAndFinish": {
         "description": "Label for saveAndFinish"
     },
@@ -4915,11 +4915,11 @@
     "@diagStopLabel": {
         "description": "Button that aborts a running diagnosis."
     },
-    "diagLastRunTitle": "SON TEŞHİS",
+    "diagLastRunTitle": "Son teşhis",
     "@diagLastRunTitle": {
         "description": "Header of the card showing the previously stored diagnosis."
     },
-    "diagReportTitle": "TORCAV — TEŞHİS RAPORU",
+    "diagReportTitle": "Torcav — teşhis raporu",
     "@diagReportTitle": {
         "description": "Title line of the shareable diagnosis text."
     },
@@ -5044,7 +5044,7 @@
             }
         }
     },
-    "heatmapPageTitle": "EV PLANI + WIFI ISI HARİTASI",
+    "heatmapPageTitle": "Ev planı + Wi-Fi ısı haritası",
     "@heatmapPageTitle": {
         "description": "Label for heatmapPageTitle"
     },
@@ -5064,19 +5064,19 @@
     "@heatmapSamplesShort": {
         "description": "Label for heatmapSamplesShort"
     },
-    "heatmapRestartSurvey": "KEŞFİ YENİDEN BAŞLAT",
+    "heatmapRestartSurvey": "Keşfi yeniden başlat",
     "@heatmapRestartSurvey": {
         "description": "Label for heatmapRestartSurvey"
     },
-    "heatmapRenameSurvey": "KEŞFİ YENİDEN ADLANDIR",
+    "heatmapRenameSurvey": "Keşfi yeniden adlandır",
     "@heatmapRenameSurvey": {
         "description": "Label for heatmapRenameSurvey"
     },
-    "heatmapShareHeatmap": "ISI HARİTASINI PAYLAŞ",
+    "heatmapShareHeatmap": "Isı haritasını paylaş",
     "@heatmapShareHeatmap": {
         "description": "Label for heatmapShareHeatmap"
     },
-    "heatmapRenameDialogTitle": "KEŞFİ YENİDEN ADLANDIR",
+    "heatmapRenameDialogTitle": "Keşfi yeniden adlandır",
     "@heatmapRenameDialogTitle": {
         "description": "Label for heatmapRenameDialogTitle"
     },
@@ -5092,11 +5092,11 @@
     "@heatmapShareText": {
         "description": "Label for heatmapShareText"
     },
-    "heatmapSamplesLabel": "ÖRNEKLER",
+    "heatmapSamplesLabel": "Örnekler",
     "@heatmapSamplesLabel": {
         "description": "Label for heatmapSamplesLabel"
     },
-    "heatmapAvgSignalLabel": "ORT. SİNYAL",
+    "heatmapAvgSignalLabel": "Ort. sinyal",
     "@heatmapAvgSignalLabel": {
         "description": "Label for heatmapAvgSignalLabel"
     },
@@ -5120,11 +5120,11 @@
     "@heatmapWalkToBeginBody": {
         "description": "Label for heatmapWalkToBeginBody"
     },
-    "heatmapStartSurvey": "KEŞFE BAŞLA",
+    "heatmapStartSurvey": "Keşfe başla",
     "@heatmapStartSurvey": {
         "description": "Label for heatmapStartSurvey"
     },
-    "heatmapNewSurveyDialogTitle": "YENİ KEŞİF",
+    "heatmapNewSurveyDialogTitle": "Yeni keşif",
     "@heatmapNewSurveyDialogTitle": {
         "description": "Label for heatmapNewSurveyDialogTitle"
     },
@@ -5145,7 +5145,7 @@
     "@heatmapNewSurveyHint": {
         "description": "Label for heatmapNewSurveyHint"
     },
-    "heatmapSavedSurveysTitle": "KAYITLI KEŞİFLER",
+    "heatmapSavedSurveysTitle": "Kayıtlı keşifler",
     "@heatmapSavedSurveysTitle": {
         "description": "Label for heatmapSavedSurveysTitle"
     },
@@ -5197,11 +5197,11 @@
     "@langGerman": {
         "description": "Label for langGerman"
     },
-    "startNowCaps": "BAŞLAT",
+    "startNowCaps": "Başlat",
     "@startNowCaps": {
         "description": "Label for startNowCaps"
     },
-    "howToFixSection": "NASIL DÜZELTİLİR",
+    "howToFixSection": "Nasıl düzeltilir",
     "@howToFixSection": {
         "description": "Section title for fix instructions in evidence card"
     },
@@ -5217,19 +5217,19 @@
     "@endSurveyReviewBody": {
         "description": "Body of end survey dialog when reviewing"
     },
-    "discardAction": "İPTAL ET",
+    "discardAction": "İptal et",
     "@discardAction": {
         "description": "Button label to discard a survey"
     },
-    "exitAction": "ÇIKIŞ",
+    "exitAction": "Çıkış",
     "@exitAction": {
         "description": "Button label to exit review"
     },
-    "continueAction": "DEVAM",
+    "continueAction": "Devam",
     "@continueAction": {
         "description": "Button label to continue with an action"
     },
-    "discardSurveyDialogTitle": "ANKETİ İPTAL ET?",
+    "discardSurveyDialogTitle": "Anketi iptal et?",
     "@discardSurveyDialogTitle": {
         "description": "Title of confirm discard dialog in HUD"
     },
@@ -5245,11 +5245,11 @@
     "@appearanceLabel": {
         "description": "Label for the appearance section in heatmap settings"
     },
-    "clearHistoryAction": "GEÇMİŞİ TEMİZLE",
+    "clearHistoryAction": "Geçmişi temizle",
     "@clearHistoryAction": {
         "description": "Button label to clear channel scan history"
     },
-    "dataUsageWarningTitle": "VERİ KULLANIMI UYARISI",
+    "dataUsageWarningTitle": "Veri kullanımı uyarısı",
     "@dataUsageWarningTitle": {
         "description": "Title of data usage warning dialog before speed test"
     },
@@ -5561,7 +5561,7 @@
     "@loadedLatencyPoorBody": {
         "description": "Loaded latency body for poor grade"
     },
-    "bufferbloatGradeLabel": "BUFFERBLOAT DERECESİ",
+    "bufferbloatGradeLabel": "Bufferbloat derecesi",
     "@bufferbloatGradeLabel": {
         "description": "Label for the bufferbloat grade card"
     },
@@ -5593,7 +5593,7 @@
     "@speedTestDisclaimer": {
         "description": "Disclaimer shown after speed test results"
     },
-    "clearAllHistoryAction": "TÜM GEÇMİŞİ TEMİZLE",
+    "clearAllHistoryAction": "Tüm geçmişi temizle",
     "@clearAllHistoryAction": {
         "description": "Button label to clear all speed test history"
     },
@@ -5601,7 +5601,7 @@
     "@deleteAllHistoryConfirm": {
         "description": "Confirmation body for deleting all speed test history"
     },
-    "deleteAllAction": "TÜMÜNÜ SİL",
+    "deleteAllAction": "Tümünü Sil",
     "@deleteAllAction": {
         "description": "Confirm button label to delete all items"
     },
@@ -5618,23 +5618,23 @@
     "@noSpecificConcerns": {
         "description": "Shown when a device has no specific trust concerns logged"
     },
-    "whatToDoLabel": "NE YAPILMALI",
+    "whatToDoLabel": "Ne yapılmalı",
     "@whatToDoLabel": {
         "description": "Section label for remediation steps in host trust sheet"
     },
-    "trustLevelSafe": "GÜVENLİ",
+    "trustLevelSafe": "Güvenli",
     "@trustLevelSafe": {
         "description": "Trust level label for safe hosts"
     },
-    "trustLevelCaution": "DİKKAT",
+    "trustLevelCaution": "Dikkat",
     "@trustLevelCaution": {
         "description": "Trust level label for hosts that need caution"
     },
-    "trustLevelRisky": "RİSKLİ",
+    "trustLevelRisky": "Riskli",
     "@trustLevelRisky": {
         "description": "Trust level label for risky hosts"
     },
-    "wipeAllDialogTitle": "TÜM VERİYİ SİL",
+    "wipeAllDialogTitle": "Tüm veriyi Sil",
     "@wipeAllDialogTitle": {
         "description": "Title of wipe all data confirmation dialog"
     },
@@ -5642,7 +5642,7 @@
     "@wipeAllDialogBody": {
         "description": "Body of wipe all data confirmation dialog"
     },
-    "wipeAllAction": "TÜMÜNÜ SİL",
+    "wipeAllAction": "Tümünü Sil",
     "@wipeAllAction": {
         "description": "Confirm button label for wipe all data dialog"
     },
@@ -5663,11 +5663,11 @@
             }
         }
     },
-    "legendAndNodes": "EFSANE & DÜĞÜMLER",
+    "legendAndNodes": "Gösterge ve düğümler",
     "@legendAndNodes": {
         "description": "Section header for the legend panel in topology info sheet"
     },
-    "legendGateway": "AĞ GEÇİDİ",
+    "legendGateway": "Ağ geçidi",
     "@legendGateway": {
         "description": "Legend tile label for gateway/router node"
     },
@@ -5675,7 +5675,7 @@
     "@legendGatewayDesc": {
         "description": "Legend tile description for gateway node"
     },
-    "legendAccessPoint": "ERİŞİM NOKTASI",
+    "legendAccessPoint": "Erişim noktası",
     "@legendAccessPoint": {
         "description": "Legend tile label for access point node"
     },
@@ -5683,7 +5683,7 @@
     "@legendAccessPointDesc": {
         "description": "Legend tile description for access point node"
     },
-    "legendMobile": "MOBİL",
+    "legendMobile": "Mobil",
     "@legendMobile": {
         "description": "Legend tile label for mobile device node"
     },
@@ -5691,7 +5691,7 @@
     "@legendMobileDesc": {
         "description": "Legend tile description for mobile device node"
     },
-    "legendIot": "IOT",
+    "legendIot": "IoT",
     "@legendIot": {
         "description": "Legend tile label for IoT device node"
     },
@@ -5699,7 +5699,7 @@
     "@legendIotDesc": {
         "description": "Legend tile description for IoT device node"
     },
-    "legendDevice": "CİHAZ",
+    "legendDevice": "Cihaz",
     "@legendDevice": {
         "description": "Legend tile label for generic device node"
     },
@@ -5707,31 +5707,31 @@
     "@legendDeviceDesc": {
         "description": "Legend tile description for generic device node"
     },
-    "surveyStageStandby": "BEKLEME",
+    "surveyStageStandby": "Bekleme",
     "@surveyStageStandby": {
         "description": "Survey pilot card label for idle stage"
     },
-    "surveyStageInitializing": "BAŞLATILIYOR",
+    "surveyStageInitializing": "Başlatılıyor",
     "@surveyStageInitializing": {
         "description": "Survey pilot card label for calibration stage"
     },
-    "surveyStageSweepRooms": "ODA TARAMASI",
+    "surveyStageSweepRooms": "Oda taraması",
     "@surveyStageSweepRooms": {
         "description": "Survey pilot card label for coverage sweep stage"
     },
-    "surveyStageWeakZone": "ZAYIF BÖLGE",
+    "surveyStageWeakZone": "Zayıf bölge",
     "@surveyStageWeakZone": {
         "description": "Survey pilot card label for weak zone review stage"
     },
-    "surveyStageWrapUp": "TAMAMLANIYOR",
+    "surveyStageWrapUp": "Tamamlanıyor",
     "@surveyStageWrapUp": {
         "description": "Survey pilot card label for wrap up stage"
     },
-    "surveyStageReview": "İNCELEME",
+    "surveyStageReview": "İnceleme",
     "@surveyStageReview": {
         "description": "Survey pilot card label for review stage"
     },
-    "connectionTypesHeader": "BAĞLANTI TÜRLERİ",
+    "connectionTypesHeader": "Bağlantı türleri",
     "@connectionTypesHeader": {
         "description": "Section header for connection types in topology info sheet"
     },
@@ -5759,11 +5759,11 @@
     "@connTypePulsingDesc": {
         "description": "Connection type description for pulsing data point"
     },
-    "uploadLabel": "YÜKLEME",
+    "uploadLabel": "Yükleme",
     "@uploadLabel": {
         "description": "Center label on speedometer arc during upload phase"
     },
-    "downloadLabel": "İNDİRME",
+    "downloadLabel": "İndirme",
     "@downloadLabel": {
         "description": "Center label on speedometer arc during download phase"
     },
@@ -5792,7 +5792,7 @@
             }
         }
     },
-    "measurementLockedTitle": "ÖLÇÜM KİLİTLENDİ",
+    "measurementLockedTitle": "Ölçüm kilitlendi",
     "@measurementLockedTitle": {
         "description": "Banner title when measurement is locked due to no Wi-Fi"
     },
@@ -5809,7 +5809,7 @@
             }
         }
     },
-    "waitingForSignalTitle": "TAZE SİNYAL BEKLENİYOR",
+    "waitingForSignalTitle": "Taze sinyal bekleniyor",
     "@waitingForSignalTitle": {
         "description": "Banner title when RSSI signal is stale"
     },
@@ -5817,7 +5817,7 @@
     "@waitingForSignalBody": {
         "description": "Banner body when RSSI signal is stale"
     },
-    "signalDroppedTitle": "SİNYAL DÜŞTÜ",
+    "signalDroppedTitle": "Sinyal düştü",
     "@signalDroppedTitle": {
         "description": "Banner title when signal is below threshold"
     },
@@ -5825,7 +5825,7 @@
     "@signalDroppedBody": {
         "description": "Banner body when signal is below threshold"
     },
-    "compassDriftTitle": "PUSULA KAYMASI TESPİT EDİLDİ",
+    "compassDriftTitle": "Pusula kayması tespit edildi",
     "@compassDriftTitle": {
         "description": "Banner title when compass drift is detected"
     },
@@ -5833,7 +5833,7 @@
     "@measurementLockMagnetic": {
         "description": "Banner body for magnetic interference / compass drift"
     },
-    "placeSurveyOriginTitle": "ANKET KÖKENİNİ YERLEŞTİRİN",
+    "placeSurveyOriginTitle": "Başlangıç noktasını yerleştirin",
     "@placeSurveyOriginTitle": {
         "description": "Banner title when AR origin not yet placed"
     },
@@ -5841,7 +5841,7 @@
     "@measurementLockAnchor": {
         "description": "Banner body when AR origin not placed"
     },
-    "trackingLostTitle": "İZLEME KAYBOLDU",
+    "trackingLostTitle": "İzleme kayboldu",
     "@trackingLostTitle": {
         "description": "Banner title when motion tracking is lost"
     },
@@ -5853,11 +5853,11 @@
     "@readyBannerTapFinish": {
         "description": "Label shown on the ready banner to finish the scan"
     },
-    "ssidChipLock": "KİLİT",
+    "ssidChipLock": "Kilit",
     "@ssidChipLock": {
         "description": "SSID chip lock state label"
     },
-    "ssidChipHold": "BEKLE",
+    "ssidChipHold": "Bekle",
     "@ssidChipHold": {
         "description": "SSID chip hold state label"
     },
@@ -5889,7 +5889,7 @@
     "@signalProbeHint": {
         "description": "Hint shown when user taps empty area in signal probe overlay"
     },
-    "wifiSecurityOpen": "AÇIK",
+    "wifiSecurityOpen": "Açık",
     "@wifiSecurityOpen": {
         "description": "Security type label for open (unencrypted) Wi-Fi networks"
     },
@@ -5935,31 +5935,31 @@
             }
         }
     },
-    "tapToStart": "BAŞLATMAK İÇİN DOKUN",
+    "tapToStart": "Başlatmak için dokun",
     "@tapToStart": {
         "description": "Speedometer idle state label prompting to start test"
     },
-    "tapToStop": "DURDURMAK İÇİN DOKUN",
+    "tapToStop": "Durdurmak için dokun",
     "@tapToStop": {
         "description": "Speedometer running state label prompting to stop test"
     },
-    "liveWifi": "CANLI WI-FI",
+    "liveWifi": "Canlı Wi-Fi",
     "@liveWifi": {
         "description": "SSID chip fallback label when no SSID is known"
     },
-    "signalProbeTitle": "SİNYAL SONDASI",
+    "signalProbeTitle": "Sinyal sondası",
     "@signalProbeTitle": {
         "description": "Title for the signal probe overlay"
     },
-    "statusOptimal": "EN UYGUN",
+    "statusOptimal": "En uygun",
     "@statusOptimal": {
         "description": "Signal status: optimal"
     },
-    "statusFair": "ORTA",
+    "statusFair": "Orta",
     "@statusFair": {
         "description": "Signal status: fair"
     },
-    "statusCritical": "KRİTİK",
+    "statusCritical": "Kritik",
     "@statusCritical": {
         "description": "Signal status: critical"
     },
@@ -6828,8 +6828,8 @@
     "@securityErrorMessage": {
         "description": "Shown when a SecurityFailure surfaces."
     },
-    "recommendedActionsTitle": "ÖNERİLEN EYLEMLER",
-    "ptsLabel": "PUAN",
+    "recommendedActionsTitle": "Önerilen eylemler",
+    "ptsLabel": "Puan",
     "hardenRouterTaskTitle": "Yönlendiriciyi Güçlendir",
     "hardenRouterTaskDesc": "Yönlendiricinizi yaygın güvenlik açıklarına karşı güvenceye alın.",
     "enableWpa3TaskTitle": "WPA3'ü Etkinleştir",
@@ -6844,12 +6844,12 @@
     "optimizeChannelTaskDesc": "Daha az sıkışık bir WiFi kanalına geçiş yapın.",
     "lanViewListLabel": "Liste",
     "lanViewMapLabel": "Harita",
-    "speedHubTitle": "HIZ",
+    "speedHubTitle": "Hız",
     "speedHubCompareSection": "Ödediğin vs aldığın · Wi-Fi/Mobil karşılaştırma",
     "speedModeQuickTest": "Hızlı Test",
     "speedModeDiagnose": "Teşhis",
-    "opsGroupSecurity": "AĞIM GÜVENLİ Mİ?",
-    "opsGroupSpeed": "HIZIM YETERLİ Mİ?",
+    "opsGroupSecurity": "Ağım güvenli mi?",
+    "opsGroupSpeed": "Hızım yeterli mi?",
     "opsStatusAlerts": "{count} açık uyarı",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6879,9 +6879,9 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "KAPSAMAM NASIL?",
-    "opsGroupReports": "KANIT LAZIM",
-    "opsGroupApp": "UYGULAMA",
+    "opsGroupCoverage": "Kapsamam nasıl?",
+    "opsGroupReports": "Kanıt lazım",
+    "opsGroupApp": "Uygulama",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."
     },
@@ -6926,8 +6926,8 @@
     "dnsInfoDohDesc": "DoH, hangi siteleri ziyaret ettiğini belirleyen DNS sorgularını sıradan HTTPS web trafiğinin içine gizleyerek şifreler. Böylece internet sağlayıcın ya da ağdaki bir saldırgan sorgularını göremez veya seni sahte bir siteye yönlendiremez. 'Erişilebilir' yazıyorsa bu ağ DoH'a izin veriyor demektir.",
     "dnsInfoDotTitle": "DNS over TLS (DoT)",
     "dnsInfoDotDesc": "DoT da DNS sorgularını şifreler, ancak bunu 853 portu üzerinden ayrı bir şifreli kanaldan yapar. Amaç aynıdır: DNS sorgularının gizliliği. Bazı ağlar 853 portunu engeller — o zaman 'Engelli' görürsün ve cihazın şifresiz DNS'e geri düşebilir.",
-    "dashAdvancedMetrics": "GELİŞMİŞ METRİKLER",
-    "dashSectionTools": "ARAÇLAR",
+    "dashAdvancedMetrics": "Gelişmiş metrikler",
+    "dashSectionTools": "Araçlar",
     "@dashSectionTools": {
         "description": "Dashboard section holding the actionable cards (tasks, stabilizer, channel advice)."
     },
@@ -6935,7 +6935,7 @@
     "dashSignalLabel": "Sinyal",
     "dashSsidHidden": "Ağ adı gizli",
     "dashGrantLocationHint": "Ağ adını görmek için konum iznine dokun",
-    "dashConnDetailTitle": "BAĞLANTI DETAYI",
+    "dashConnDetailTitle": "Bağlantı detayı",
     "dashConnDetailCopyHint": "Kopyalamak için bir değere dokun",
     "dashValueCopied": "{label} kopyalandı",
     "dashHeroTopAction": "Şimdi yapılacak en iyi hamle",
@@ -6953,7 +6953,7 @@
     "planSpeedVerdictAcceptable": "Taahhüdünün biraz altında — takipte kal.",
     "planSpeedVerdictUnder": "Ödediğinin çok altında.",
     "planSpeedReportCta": "ISS raporu hazırla",
-    "ispEvidenceTitle": "TORCAV — İNTERNET HIZI KANIT RAPORU",
+    "ispEvidenceTitle": "Torcav — internet hızı kanıt raporu",
     "ispEvidenceGeneratedAt": "Oluşturulma",
     "ispEvidenceBest": "En iyi ölçüm",
     "ispEvidenceSamples": "Ölçümler",
@@ -7406,7 +7406,7 @@
     "deviceNicknameDialogTitle": "Cihaz adı",
     "deviceNicknameHint": "ör. Ayşe'nin tableti",
     "deviceNicknameClear": "Adı kaldır",
-    "opsGroupGuests": "MİSAFİRİN Mİ VAR?",
+    "opsGroupGuests": "Misafirin mi var?",
     "opsWifiShareSubtitle": "Misafirler parola yazmadan, tarayarak bağlansın",
     "wifiShareTitle": "Wi-Fi'ı paylaş",
     "wifiShareIntro": "Ağınız için bir QR kodu oluşturun. Misafirler telefon kamerasını tutup tek dokunuşla bağlanır.",

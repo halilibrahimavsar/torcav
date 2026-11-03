@@ -52,8 +52,8 @@ class _SettingsAboutSection extends StatelessWidget {
                 ListTile(
                   leading: Icon(Icons.privacy_tip_outlined, color: secondary),
                   title: Text(
-                    l10n.privacyPolicyTitle.toUpperCase(),
-                    style: GoogleFonts.orbitron(
+                    l10n.privacyPolicyTitle,
+                    style: GoogleFonts.outfit(
                       color: secondary,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -70,7 +70,7 @@ class _SettingsAboutSection extends StatelessWidget {
                   leading: Icon(Icons.description_outlined, color: secondary),
                   title: Text(
                     l10n.tosTitle,
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color: secondary,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,

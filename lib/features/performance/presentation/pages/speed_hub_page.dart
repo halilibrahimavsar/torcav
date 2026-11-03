@@ -42,9 +42,8 @@ class _SpeedHubPageState extends State<SpeedHubPage> {
         toolbarHeight: isCompact ? 44.0 : 56.0,
         title: Text(
           l10n.speedHubTitle,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             fontWeight: FontWeight.w900,
-            letterSpacing: 2.0,
             fontSize: isCompact ? 16 : 18,
           ),
         ),
@@ -126,7 +125,7 @@ class _CompareSection extends StatelessWidget {
                         l10n.speedHubCompareSection,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.rajdhani(
+                        style: GoogleFonts.outfit(
                           color: scheme.onSurface,
                           fontSize: 13,
                           fontWeight: FontWeight.w700,

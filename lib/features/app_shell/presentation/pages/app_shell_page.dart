@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:torcav/core/theme/app_typography.dart';
@@ -17,6 +15,7 @@ import '../../../dashboard/presentation/pages/dashboard_page.dart';
 import '../../../network_scan/presentation/pages/lan_discovery_page.dart';
 import '../../../wifi_scan/presentation/pages/wifi_scan_page.dart';
 import 'operations_hub_page.dart';
+import 'tab_scroll_inset.dart';
 
 /// Root shell: simplified 3-tab navigation with neon bottom bar.
 ///
@@ -133,17 +132,17 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
           _NeonBarItem(
             icon: Icons.grid_view_outlined,
             selectedIcon: Icons.grid_view_rounded,
-            label: l10n.navDashboard.toUpperCase(),
+            label: l10n.navDashboard,
           ),
           _NeonBarItem(
             icon: Icons.radar_outlined,
             selectedIcon: Icons.radar_rounded,
-            label: l10n.navDiscovery.toUpperCase(),
+            label: l10n.navDiscovery,
           ),
           _NeonBarItem(
             icon: Icons.hub_outlined,
             selectedIcon: Icons.hub_rounded,
-            label: l10n.navOperations.toUpperCase(),
+            label: l10n.navOperations,
           ),
         ],
       ),
@@ -236,12 +235,11 @@ class _DiscoveryTabPageState extends State<DiscoveryTabPage>
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: NeonText(
-          l10n.navDiscovery.toUpperCase(),
-          style: GoogleFonts.orbitron(
+          l10n.navDiscovery,
+          style: GoogleFonts.outfit(
             color: Theme.of(context).colorScheme.primary,
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            letterSpacing: 2,
           ),
           glowRadius: 8,
         ),
@@ -326,7 +324,11 @@ class _DiscoveryTabPageState extends State<DiscoveryTabPage>
   }
 }
 
-// ── Neon Bottom Bar ──────────────────────────────────────────────────
+// ── Bottom Bar ───────────────────────────────────────────────────────
+//
+// Docked, full width, on the card surface with a hairline above it. The
+// selected tab gets a soft pill behind its icon — no glow, no floating
+// glass, no sliding shuttle.
 
 class _NeonBarItem {
   final IconData icon;
@@ -353,90 +355,29 @@ class _NeonBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     return Container(
-      margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-          child: Container(
-            height: 68,
-            decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.surfaceContainer.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.12),
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
+      padding: EdgeInsets.only(top: 8, bottom: 8 + bottomInset),
+      child: SizedBox(
+        height: TabScrollInset.barHeight - 16,
+        child: Row(
+          children: List.generate(items.length, (index) {
+            final item = items[index];
+            final isSelected = currentIndex == index;
+            return Expanded(
+              child: _NeonBarButton(
+                icon: isSelected ? item.selectedIcon : item.icon,
+                label: item.label,
+                isSelected: isSelected,
+                onTap: () => onTap(index),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.primary.withValues(alpha: 0.05),
-                  blurRadius: 24,
-                  offset: const Offset(0, -4),
-                ),
-              ],
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final itemWidth = constraints.maxWidth / items.length;
-                return Stack(
-                  children: [
-                    // Moving Shuttle
-                    AnimatedPositioned(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOutBack,
-                      left: (currentIndex * itemWidth) + (itemWidth * 0.1),
-                      top: 10,
-                      child: Container(
-                        width: itemWidth * 0.8,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primary.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.primary.withValues(alpha: 0.2),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.primary.withValues(alpha: 0.12),
-                              blurRadius: 15,
-                              spreadRadius: 1,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // Items
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: List.generate(items.length, (index) {
-                        final item = items[index];
-                        final isSelected = currentIndex == index;
-                        return _NeonBarButton(
-                          icon: isSelected ? item.selectedIcon : item.icon,
-                          label: item.label,
-                          isSelected: isSelected,
-                          onTap: () => onTap(index),
-                          width: itemWidth,
-                        );
-                      }),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
+            );
+          }),
         ),
       ),
     );
@@ -448,14 +389,12 @@ class _NeonBarButton extends StatelessWidget {
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
-  final double width;
 
   const _NeonBarButton({
     required this.icon,
     required this.label,
     required this.isSelected,
     required this.onTap,
-    required this.width,
   });
 
   @override
@@ -467,26 +406,34 @@ class _NeonBarButton extends StatelessWidget {
       label: label,
       selected: isSelected,
       button: true,
-      child: GestureDetector(
+      excludeSemantics: true,
+      child: InkWell(
         onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: SizedBox(
-          width: width,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: color, size: isSelected ? 24 : 22),
-              const SizedBox(height: 4),
-              AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 200),
-                style: context.type.caption.copyWith(
-                  color: color,
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                ),
-                child: Text(label),
+        borderRadius: BorderRadius.circular(16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: 56,
+              height: 32,
+              decoration: BoxDecoration(
+                color: isSelected ? scheme.primaryContainer : null,
+                borderRadius: BorderRadius.circular(999),
               ),
-            ],
-          ),
+              child: Icon(icon, color: color, size: 22),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.type.label.copyWith(
+                color: color,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+              ),
+            ),
+          ],
         ),
       ),
     );

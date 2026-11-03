@@ -76,11 +76,10 @@ class ReadyBanner extends StatelessWidget {
                       children: [
                         Text(
                           'COVERAGE COMPLETE',
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             color: liveGreen,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            letterSpacing: 1.3,
                           ),
                         ),
                         const SizedBox(height: 2),

@@ -94,7 +94,7 @@ class GamificationTasksCard extends StatelessWidget {
                         children: [
                           Text(
                             task.localizedTitle(context),
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurface,
                               fontSize: 13,
                               fontWeight: FontWeight.bold,
@@ -103,7 +103,7 @@ class GamificationTasksCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             task.localizedDescription(context),
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurfaceVariant,
                               fontSize: 12,
                             ),
@@ -118,7 +118,7 @@ class GamificationTasksCard extends StatelessWidget {
                       children: [
                         NeonText(
                           '+${task.pointValue}',
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             color: Theme.of(context).colorScheme.primary,
                             fontSize: 14,
                             fontWeight: FontWeight.w900,

@@ -33,10 +33,9 @@ class SessionPickerSheet extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
           child: Text(
             copy.savedSurveysTitle,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.primary,
               fontSize: 12,
-              letterSpacing: 1.8,
             ),
           ),
         ),

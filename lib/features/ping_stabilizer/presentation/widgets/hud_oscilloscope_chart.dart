@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
-import '../../../../core/presentation/widgets/hud_bracket_container.dart';
 import '../../../../core/presentation/widgets/hud_telemetry_wave.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/live_stats.dart';
@@ -79,10 +78,13 @@ class HudOscilloscopeChart extends StatelessWidget {
 
     return SizedBox(
       height: height,
-      child: HudBracketContainer(
-        bracketColor: activeColor.withValues(alpha: 0.5),
-        bracketSize: 10.0,
+      child: Container(
         padding: const EdgeInsets.all(8.0),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: scheme.outlineVariant),
+        ),
         child: Stack(
           children: [
             // ── Background Waveform with Phosphor Trails & Graticules ──

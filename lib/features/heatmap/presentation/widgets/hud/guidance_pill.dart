@@ -44,7 +44,7 @@ class GuidancePill extends StatelessWidget {
           _buildStatusDot(color),
           const SizedBox(width: 10),
           Text(
-            (customInstruction ?? _getStageLabel(context, stage)).toUpperCase(),
+            (customInstruction ?? _getStageLabel(context, stage)),
             style: context.type.label.copyWith(
               color: color,
               fontWeight: FontWeight.w700,

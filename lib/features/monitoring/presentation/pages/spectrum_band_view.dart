@@ -110,7 +110,7 @@ class _BandViewState extends State<_BandView> {
                 const SizedBox(height: 12),
                 Text(
                   emptyHint,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: onSurface.withValues(alpha: 0.58),
                     fontSize: 16,
                   ),
@@ -207,11 +207,10 @@ class _BandViewState extends State<_BandView> {
             const SizedBox(width: 8),
             Text(
               l10n.spectrumOverlapTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: accentColor,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
               ),
             ),
             InfoIconButton(
@@ -235,11 +234,10 @@ class _BandViewState extends State<_BandView> {
             const SizedBox(width: 8),
             Text(
               l10n.bandSpectrumTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: accentColor,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
               ),
             ),
             InfoIconButton(
@@ -279,7 +277,7 @@ class _BandViewState extends State<_BandView> {
             ),
             child: Text(
               l10n.dfsCacWarning,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 height: 1.4,
                 color: onSurface.withValues(alpha: 0.85),
@@ -328,10 +326,9 @@ class _BandViewState extends State<_BandView> {
             Expanded(
               child: Text(
                 l10n.bandChannels(bandLabel),
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: onSurface.withValues(alpha: 0.82),
                   fontSize: 13,
-                  letterSpacing: 1,
                 ),
               ),
             ),
@@ -429,7 +426,7 @@ class _HistoricalBestCard extends StatelessWidget {
                 ),
                 Text(
                   l10n.channelLabel(channel),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontSize: 18,
                     color: onSurface,
                     fontWeight: FontWeight.bold,
@@ -443,14 +440,14 @@ class _HistoricalBestCard extends StatelessWidget {
             children: [
               Text(
                 l10n.avgScore,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 12,
                   color: onSurface.withValues(alpha: 0.7),
                 ),
               ),
               Text(
                 avgRating.toStringAsFixed(1),
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 18,
                   color: accentColor,
                   fontWeight: FontWeight.bold,
@@ -503,7 +500,7 @@ class _RecommendationCard extends StatelessWidget {
             child: Center(
               child: Text(
                 '${rating.channel}',
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: accentColor,
@@ -536,7 +533,7 @@ class _RecommendationCard extends StatelessWidget {
                 ),
                 Text(
                   l10n.channelInfo(rating.channel, rating.frequency),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
@@ -545,7 +542,7 @@ class _RecommendationCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   '${rating.rating.toStringAsFixed(1)}/10 · ${_qualityString(l10n, rating.quality)}',
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: onSurface.withValues(alpha: 0.7),
                     fontSize: 14,
                   ),
@@ -580,7 +577,7 @@ class _DeltaLine extends StatelessWidget {
     if (abs < 0.3) {
       return Text(
         l10n.scanComparisonStable,
-        style: GoogleFonts.rajdhani(
+        style: GoogleFonts.outfit(
           fontSize: 12,
           color: onSurface.withValues(alpha: 0.55),
           fontStyle: FontStyle.italic,
@@ -607,7 +604,7 @@ class _DeltaLine extends StatelessWidget {
         Flexible(
           child: Text(
             text,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: context.semantic.of(

@@ -40,7 +40,7 @@ class _NewSessionDialogState extends State<NewSessionDialog> {
     return AlertDialog(
       title: Text(
         widget.copy.newSurveyDialogTitle,
-        style: GoogleFonts.orbitron(fontSize: 14, letterSpacing: 1.6),
+        style: GoogleFonts.outfit(fontSize: 14),
       ),
       content: Column(
         mainAxisSize: MainAxisSize.min,

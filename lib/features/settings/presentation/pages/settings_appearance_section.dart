@@ -54,7 +54,7 @@ class _SettingsAppearanceSection extends StatelessWidget {
                         children: [
                           Text(
                             l10n.settingsLanguage,
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurface,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -62,7 +62,7 @@ class _SettingsAppearanceSection extends StatelessWidget {
                           ),
                           Text(
                             _getLanguageName(locale.languageCode, l10n),
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurfaceVariant,
                               fontSize: 13,
                             ),
@@ -108,7 +108,7 @@ class _SettingsAppearanceSection extends StatelessWidget {
                         children: [
                           Text(
                             l10n.theme,
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurface,
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -116,7 +116,7 @@ class _SettingsAppearanceSection extends StatelessWidget {
                           ),
                           Text(
                             _getThemeName(mode, l10n),
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurfaceVariant,
                               fontSize: 13,
                             ),
@@ -128,54 +128,6 @@ class _SettingsAppearanceSection extends StatelessWidget {
                   ],
                 );
               },
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-
-        // Background Style
-        StaggeredEntry(
-          delay: const Duration(milliseconds: 250),
-          child: NeonCard(
-            glowColor: scheme.tertiary,
-            glowIntensity: 0.04,
-            onTap: () => _showBackgroundStyleDialog(context),
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              children: [
-                _NeonIconCircle(
-                  icon: Icons.wallpaper_rounded,
-                  color: scheme.tertiary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.settingsBackgroundStyle,
-                        style: GoogleFonts.rajdhani(
-                          color: scheme.onSurface,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Text(
-                        _getBackgroundTypeName(settings.backgroundType, l10n),
-                        style: GoogleFonts.rajdhani(
-                          color: scheme.onSurfaceVariant,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: scheme.tertiary.withValues(alpha: 0.4),
-                  size: 20,
-                ),
-              ],
             ),
           ),
         ),
@@ -198,11 +150,10 @@ class _SettingsAppearanceSection extends StatelessWidget {
                 children: [
                   Text(
                     'PRO MODE',
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurface,
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -214,7 +165,7 @@ class _SettingsAppearanceSection extends StatelessWidget {
               ),
               subtitle: Text(
                 'Show raw dBm RSSI, CIDR subnets, DFS channels, and deep telemetry',
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurfaceVariant,
                   fontSize: 12,
                 ),
@@ -341,7 +292,7 @@ class _SettingsAppearanceSection extends StatelessWidget {
           ),
           title: NeonText(
             l10n.settingsLanguage,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 14,
               color: Theme.of(ctx).colorScheme.secondary,
             ),
@@ -373,113 +324,5 @@ class _SettingsAppearanceSection extends StatelessWidget {
         );
       },
     );
-  }
-
-  void _showBackgroundStyleDialog(BuildContext context) {
-    final l10n = context.l10n;
-    showDialog(
-      context: context,
-      builder: (ctx) {
-        return AlertDialog(
-          backgroundColor: Theme.of(ctx).colorScheme.surfaceContainerHigh,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-            side: BorderSide(
-              color: Theme.of(ctx).colorScheme.tertiary.withValues(alpha: 0.15),
-            ),
-          ),
-          title: NeonText(
-            l10n.settingsBackgroundStyle,
-            style: GoogleFonts.orbitron(
-              fontSize: 14,
-              color: Theme.of(ctx).colorScheme.tertiary,
-            ),
-            glowRadius: 4,
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _BackgroundOption(
-                label: l10n.backgroundAegisShield,
-                type: AppBackgroundType.aegisShield,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundQuantumMesh,
-                type: AppBackgroundType.quantumMesh,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundSignalTopography,
-                type: AppBackgroundType.signalTopography,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundNeomorphic,
-                type: AppBackgroundType.neomorphic,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundClassic,
-                type: AppBackgroundType.classic,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundAuroraMesh,
-                type: AppBackgroundType.auroraMesh,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundHoloSphere,
-                type: AppBackgroundType.holoSphere,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-              _BackgroundOption(
-                label: l10n.backgroundNeuralPulse,
-                type: AppBackgroundType.neuralPulse,
-                onSelected: (type) {
-                  onUpdate(settings.copyWith(backgroundType: type));
-                  Navigator.pop(ctx);
-                },
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  String _getBackgroundTypeName(AppBackgroundType type, AppLocalizations l10n) {
-    return switch (type) {
-      AppBackgroundType.neomorphic => l10n.backgroundNeomorphic,
-      AppBackgroundType.classic => l10n.backgroundClassic,
-      AppBackgroundType.auroraMesh => l10n.backgroundAuroraMesh,
-      AppBackgroundType.holoSphere => l10n.backgroundHoloSphere,
-      AppBackgroundType.neuralPulse => l10n.backgroundNeuralPulse,
-      AppBackgroundType.aegisShield => l10n.backgroundAegisShield,
-      AppBackgroundType.signalTopography => l10n.backgroundSignalTopography,
-      AppBackgroundType.quantumMesh => l10n.backgroundQuantumMesh,
-    };
   }
 }

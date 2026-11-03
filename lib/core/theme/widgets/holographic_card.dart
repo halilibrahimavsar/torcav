@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
-// ── Holographic Card ─────────────────────────────────────────────────
+// ── Card (formerly holographic) ──────────────────────────────────────
 
-/// A card with scanline visual styling and neon outline.
+/// A plain card surface.
+///
+/// Before the calm redesign (2026-11) this drew CRT scanlines and a tinted
+/// glow. [color] is accepted for source compatibility and ignored.
 class HolographicCard extends StatelessWidget {
   final Widget child;
   final Color? color;
@@ -11,40 +14,21 @@ class HolographicCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
-
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(
-          context,
-        ).colorScheme.surfaceContainer.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: effectiveColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: effectiveColor.withValues(alpha: 0.1),
-            blurRadius: 20,
-            spreadRadius: -5,
-          ),
-        ],
+        color: scheme.surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: ScanlinePainter(
-                color: effectiveColor.withValues(alpha: 0.05),
-              ),
-            ),
-          ),
-          child,
-        ],
-      ),
+      child: child,
     );
   }
 }
 
+/// Horizontal scanline texture. No longer used by [HolographicCard]; kept
+/// for the one painter that still layers it.
 class ScanlinePainter extends CustomPainter {
   final Color color;
   const ScanlinePainter({required this.color});

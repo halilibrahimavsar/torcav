@@ -137,10 +137,10 @@ void main() {
 
   group('the app speaks in a fixed set of faces', () {
     test('no screen widget reaches for a face outside the set', () {
-      // Four monospace families were doing one job (shareTechMono,
-      // sourceCodePro, firaCode, jetBrainsMono). One is enough, and a fifth
-      // face arriving by copy-paste is how the set grew to seven.
-      const allowed = {'orbitron', 'rajdhani', 'outfit', 'shareTechMono'};
+      // The calm redesign (2026-11) is one reading face (Outfit) plus one
+      // monospace for raw identifiers. Orbitron and Rajdhani are gone; a
+      // third face arriving by copy-paste is how the set once grew to seven.
+      const allowed = {'outfit', 'shareTechMono'};
       final used = <String, Set<String>>{};
       final call = RegExp(r'GoogleFonts\.(\w+)\(');
 
@@ -163,7 +163,7 @@ void main() {
         isEmpty,
         reason:
             'unexpected typefaces; the app uses ${allowed.join(", ")} — add '
-            'a role to AppTypography rather than a fifth family',
+            'a role to AppTypography rather than a third family',
       );
     });
   });

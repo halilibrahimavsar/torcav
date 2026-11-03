@@ -46,7 +46,7 @@ class BatteryOptimization {
             ),
             title: Text(
               l10n.batteryOptimizationTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(ctx).colorScheme.primary,
@@ -54,7 +54,7 @@ class BatteryOptimization {
             ),
             content: Text(
               l10n.batteryOptimizationBody,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: Theme.of(ctx).colorScheme.onSurface,
                 fontSize: 14,
                 height: 1.4,

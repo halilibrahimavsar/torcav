@@ -26,10 +26,9 @@ class TermsOfServicePage extends StatelessWidget {
               centerTitle: true,
               title: Text(
                 l10n.tosTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2.0,
                   color: colorScheme.onSurface,
                 ),
               ),
@@ -117,18 +116,17 @@ class TermsOfServicePage extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             l10n.legalNoticeTitle,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 14,
               fontWeight: FontWeight.w900,
               color: Theme.of(context).colorScheme.error,
-              letterSpacing: 1.2,
             ),
           ),
           const SizedBox(height: 12),
           Text(
             l10n.legalNoticeBody,
             textAlign: TextAlign.center,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               height: 1.4,
@@ -155,17 +153,16 @@ class TermsOfServicePage extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 12,
               fontWeight: FontWeight.bold,
               color: isCritical ? colorScheme.error : colorScheme.primary,
-              letterSpacing: 1.0,
             ),
           ),
           const SizedBox(height: 12),
           Text(
             content,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 15,
               height: 1.5,
               color: colorScheme.onSurface.withValues(alpha: 0.8),

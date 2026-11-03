@@ -55,7 +55,7 @@ class StatBrick extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            label.toUpperCase(),
+            label,
             style: context.type.label.copyWith(
               color:
                   isLight
@@ -247,12 +247,11 @@ class CanvasEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             Text(
-              title.toUpperCase(),
+              title,
               textAlign: TextAlign.center,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
-                letterSpacing: 1.4,
                 fontWeight: FontWeight.w800,
               ),
             ),

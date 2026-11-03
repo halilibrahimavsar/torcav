@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
-// ── Neon Glow Box ────────────────────────────────────────────────────
+// ── Glow Box (retired) ───────────────────────────────────────────────
 
-/// Wraps any child with a subtle pulsating neon glow.
-class NeonGlowBox extends StatefulWidget {
+/// Pass-through wrapper.
+///
+/// Before the calm redesign (2026-11) this pulsed a coloured glow around its
+/// child forever. Motion now has to mean something, so it renders [child]
+/// as-is; the other parameters are accepted for source compatibility and
+/// ignored.
+class NeonGlowBox extends StatelessWidget {
   final Widget child;
   final Color? glowColor;
   final double minOpacity;
@@ -20,69 +25,5 @@ class NeonGlowBox extends StatefulWidget {
   });
 
   @override
-  State<NeonGlowBox> createState() => _NeonGlowBoxState();
-}
-
-class _NeonGlowBoxState extends State<NeonGlowBox>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _animation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(vsync: this, duration: widget.duration);
-    _animation = Tween<double>(
-      begin: widget.minOpacity,
-      end: widget.maxOpacity,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
-    _controller.repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final effectiveGlowColor =
-        widget.glowColor ?? Theme.of(context).colorScheme.primary;
-
-    // Static glow when reduced motion is preferred
-    if (MediaQuery.of(context).disableAnimations) {
-      return Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: effectiveGlowColor.withValues(alpha: widget.minOpacity),
-              blurRadius: 30,
-              spreadRadius: 4,
-            ),
-          ],
-        ),
-        child: widget.child,
-      );
-    }
-
-    return AnimatedBuilder(
-      animation: _animation,
-      builder: (context, child) {
-        return Container(
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: effectiveGlowColor.withValues(alpha: _animation.value),
-                blurRadius: 30,
-                spreadRadius: 4,
-              ),
-            ],
-          ),
-          child: child,
-        );
-      },
-      child: widget.child,
-    );
-  }
+  Widget build(BuildContext context) => child;
 }

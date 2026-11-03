@@ -362,7 +362,7 @@ void main() {
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
-        expect(find.text('TAP TO START'), findsOneWidget);
+        expect(find.text('Tap to start'), findsOneWidget);
         expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
         expect(tester.takeException(), isNull);
 
@@ -379,7 +379,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1000));
         expect(find.text('480.5'), findsAtLeastNWidgets(1));
-        expect(find.textContaining('DOWNLOAD'), findsOneWidget);
+        expect(find.textContaining('Download'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Stage 3: Upload Phase (112.4 Mbps)
@@ -396,7 +396,7 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1000));
         expect(find.text('112.4'), findsAtLeastNWidgets(1));
-        expect(find.textContaining('UPLOAD'), findsOneWidget);
+        expect(find.textContaining('Upload'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Stage 4: Test Completion Summary

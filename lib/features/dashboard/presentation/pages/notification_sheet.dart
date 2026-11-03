@@ -67,11 +67,10 @@ class NotificationSheet extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.l10n.securityAlertsTitle,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.onSurface,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
                   ),
                 ),
               ),
@@ -197,7 +196,7 @@ class NotificationSheet extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     context.l10n.allSystemsClear,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(
                         context,
                       ).colorScheme.onSurface.withValues(alpha: 0.6),
@@ -296,7 +295,7 @@ class NotificationTile extends StatelessWidget {
               ),
               Text(
                 DateFormat('HH:mm').format(event.timestamp),
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: Theme.of(
                     context,
                   ).colorScheme.onSurface.withValues(alpha: 0.6),
@@ -308,7 +307,7 @@ class NotificationTile extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             event.ssid,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 18,
               fontWeight: FontWeight.bold,

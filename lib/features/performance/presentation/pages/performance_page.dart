@@ -51,16 +51,15 @@ class _PerformanceViewState extends State<_PerformanceView> {
             ),
             title: Text(
               l10n.dataUsageWarningTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 color: ctx.semantic.warning,
-                letterSpacing: 1,
               ),
             ),
             content: Text(
               l10n.dataUsageWarningBody,
-              style: GoogleFonts.rajdhani(fontSize: 14, height: 1.4),
+              style: GoogleFonts.outfit(fontSize: 14, height: 1.4),
             ),
             actions: [
               TextButton(
@@ -179,11 +178,10 @@ class _PerformanceViewState extends State<_PerformanceView> {
       child: Row(
         children: [
           Text(
-            context.l10n.performanceTitle.toUpperCase(),
-            style: GoogleFonts.orbitron(
+            context.l10n.performanceTitle,
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.w900,
-              letterSpacing: 2,
               color: scheme.onSurface,
             ),
           ),
@@ -227,7 +225,7 @@ class _PerformanceViewState extends State<_PerformanceView> {
             const SizedBox(width: 12),
           ],
           Text(
-            phaseText.toUpperCase(),
+            phaseText,
             style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: scheme.onSurfaceVariant,
@@ -616,7 +614,7 @@ class _BufferbloatGradeCard extends StatelessWidget {
             child: Center(
               child: Text(
                 _grade,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: color,
                   fontSize: 24,
                   fontWeight: FontWeight.w900,
@@ -639,7 +637,7 @@ class _BufferbloatGradeCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   _description(context),
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 13,
                     height: 1.4,
@@ -701,7 +699,7 @@ class _InterpretationCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   body,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 13,
                     height: 1.4,
@@ -739,7 +737,7 @@ class _DisclaimerCard extends StatelessWidget {
           Expanded(
             child: Text(
               context.l10n.speedTestDisclaimer,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: Theme.of(
                   context,
                 ).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
@@ -812,14 +810,14 @@ class _SpeedTestHistorySectionState extends State<_SpeedTestHistorySection> {
             ),
             title: Text(
               l10n.clearAllHistoryAction,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               l10n.deleteAllHistoryConfirm,
-              style: GoogleFonts.rajdhani(fontSize: 14),
+              style: GoogleFonts.outfit(fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -887,7 +885,7 @@ class _SpeedTestHistorySectionState extends State<_SpeedTestHistorySection> {
             child: Center(
               child: Text(
                 l10n.noSpeedTestHistory,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   fontSize: 13,
                 ),
@@ -979,7 +977,7 @@ class _Stat extends StatelessWidget {
           value < 1000
               ? value.toStringAsFixed(1)
               : '${(value / 1000).toStringAsFixed(1)}G',
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: color,
             fontSize: 12,
             fontWeight: FontWeight.bold,

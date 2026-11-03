@@ -30,7 +30,8 @@ void main() {
   });
 
   testWidgets('adds the gesture inset on top of the bar', (tester) async {
-    // The old hard-coded 100 was below the bar's own 84 plus a gesture bar,
+    // The old hard-coded 100 was below the old floating bar's 84 plus a
+    // gesture bar,
     // so the last row hid underneath on exactly these devices.
     const gestureBar = EdgeInsets.only(bottom: 48);
 
@@ -42,7 +43,7 @@ void main() {
   });
 
   test('the bar extent matches what the shell actually draws', () {
-    // _NeonBottomBar: height 68, margin bottom 16.
-    expect(TabScrollInset.barExtent, 84);
+    // _NeonBottomBar: docked, 56 content + 8 + 8 padding, no margin.
+    expect(TabScrollInset.barExtent, 72);
   });
 }

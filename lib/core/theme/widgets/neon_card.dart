@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import '../app_theme.dart';
 
-// ── Neon Card ────────────────────────────────────────────────────────
+// ── Card ─────────────────────────────────────────────────────────────
 
-/// A card with a subtle neon border glow and dark glassmorphic surface.
+/// A tappable-or-static card surface.
+///
+/// The name predates the calm redesign (2026-11). [glowColor] now only tints
+/// the ink ripple, and [glowIntensity] is accepted for source compatibility
+/// and ignored — the card itself is a solid surface with a hairline border.
 class NeonCard extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
@@ -18,46 +21,33 @@ class NeonCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.glowColor,
     this.glowIntensity = 0.15,
-    this.borderRadius = 16,
+    this.borderRadius = 20,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final effectiveGlowColor =
-        glowColor ?? Theme.of(context).colorScheme.primary;
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(borderRadius);
     final card = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color:
-            isDark
-                ? AppColors.darkSurface.withValues(alpha: 0.8)
-                : Theme.of(context).colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: effectiveGlowColor.withValues(alpha: 0.2)),
-        boxShadow:
-            isDark
-                ? AppColors.glowTiers[GlowTier.low]!(effectiveGlowColor)
-                : [
-                  BoxShadow(
-                    color: effectiveGlowColor.withValues(alpha: 0.12),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+        color: scheme.surface,
+        borderRadius: radius,
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Material(type: MaterialType.transparency, child: child),
     );
 
     if (onTap != null) {
+      final ripple = glowColor ?? scheme.primary;
       return Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(borderRadius),
-          splashColor: effectiveGlowColor.withValues(alpha: 0.1),
-          highlightColor: effectiveGlowColor.withValues(alpha: 0.05),
+          borderRadius: radius,
+          splashColor: ripple.withValues(alpha: 0.08),
+          highlightColor: ripple.withValues(alpha: 0.04),
           child: card,
         ),
       );

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-// ── Neon Chip ────────────────────────────────────────────────────────
+import '../app_typography.dart';
 
-/// A small pill-shaped label with neon border.
+// ── Chip ─────────────────────────────────────────────────────────────
+
+/// A small pill-shaped label on a soft tint of its colour.
 class NeonChip extends StatelessWidget {
   final String label;
   final IconData? icon;
@@ -24,21 +25,14 @@ class NeonChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: effectiveColor.withValues(alpha: 0.1),
-        border: Border.all(color: effectiveColor.withValues(alpha: 0.35)),
-        boxShadow: [
-          BoxShadow(
-            color: effectiveColor.withValues(alpha: 0.08),
-            blurRadius: 8,
-          ),
-        ],
+        borderRadius: BorderRadius.circular(999),
+        color: effectiveColor.withValues(alpha: 0.12),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 14, color: effectiveColor.withValues(alpha: 0.8)),
+            Icon(icon, size: 14, color: effectiveColor),
             const SizedBox(width: 6),
           ],
           Flexible(
@@ -46,9 +40,8 @@ class NeonChip extends StatelessWidget {
               label,
               style:
                   textStyle ??
-                  GoogleFonts.outfit(
-                    color: effectiveColor.withValues(alpha: 0.9),
-                    fontSize: 12,
+                  context.type.caption.copyWith(
+                    color: effectiveColor,
                     fontWeight: FontWeight.w600,
                   ),
               overflow: TextOverflow.ellipsis,

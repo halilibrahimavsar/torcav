@@ -106,7 +106,7 @@ class ScanProfileCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               _description(context),
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: scheme.onSurfaceVariant,
                 fontSize: 12,
                 height: 1.3,

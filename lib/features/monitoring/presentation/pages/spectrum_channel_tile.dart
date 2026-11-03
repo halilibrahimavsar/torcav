@@ -80,7 +80,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                       width: 38,
                       child: Text(
                         '${rating.channel}',
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           color: color,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -96,7 +96,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                             children: [
                               Text(
                                 '${rating.frequency} MHz',
-                                style: GoogleFonts.rajdhani(
+                                style: GoogleFonts.outfit(
                                   color: onSurface.withValues(alpha: 0.68),
                                   fontSize: 13,
                                 ),
@@ -156,7 +156,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                                 ),
                               Text(
                                 _qualityString(l10n, rating.quality),
-                                style: GoogleFonts.rajdhani(
+                                style: GoogleFonts.outfit(
                                   color: color,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
@@ -183,7 +183,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                       child: Text(
                         rating.rating.toStringAsFixed(1),
                         textAlign: TextAlign.right,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           color: color,
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -245,7 +245,7 @@ class _ChannelDrilldown extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: 6, top: 2),
             child: Text(
-              l10n.channelDrilldownHeader.toUpperCase(),
+              l10n.channelDrilldownHeader,
               style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
                 color: accentColor.withValues(alpha: 0.9),
@@ -267,7 +267,7 @@ class _ChannelDrilldown extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Text(
                 l10n.channelDrilldownEmpty,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 12,
                   color: onSurface.withValues(alpha: 0.5),
                 ),
@@ -314,7 +314,7 @@ class _NetworkRow extends StatelessWidget {
                       ? l10n.hiddenSsidPlaceholder
                       : network.ssid,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color:

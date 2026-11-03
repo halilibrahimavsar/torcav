@@ -1,6 +1,6 @@
 {
     "@@locale": "en",
-    "appName": "TORCAV",
+    "appName": "Torcav",
     "@appName": {
         "description": "The name of the application."
     },
@@ -84,7 +84,7 @@
     "@noSignalsDetected": {
         "description": "Empty state for wifi scan."
     },
-    "compareWithPreviousScan": "COMPARE WITH PREVIOUS SCAN",
+    "compareWithPreviousScan": "Compare with previous scan",
     "@compareWithPreviousScan": {
         "description": "Comparison button label."
     },
@@ -113,23 +113,23 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "LIVE PULSE",
+    "livePulse": "Live pulse",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
-    "liveLabel": "LIVE",
+    "liveLabel": "Live",
     "@liveLabel": {
         "description": "Live indicator label"
     },
-    "networkLogs": "NETWORK LOGS",
+    "networkLogs": "Network logs",
     "@networkLogs": {
         "description": "Dashboard logs label."
     },
-    "connectedStatusCaps": "CONNECTED",
+    "connectedStatusCaps": "Connected",
     "@connectedStatusCaps": {
         "description": "Status connected."
     },
-    "disconnectedStatusCaps": "DISCONNECTED",
+    "disconnectedStatusCaps": "Disconnected",
     "@disconnectedStatusCaps": {
         "description": "Status disconnected."
     },
@@ -137,7 +137,7 @@
     "@ipLabel": {
         "description": "IP label."
     },
-    "gatewayLabel": "GATEWAY",
+    "gatewayLabel": "Gateway",
     "@gatewayLabel": {
         "description": "Gateway label."
     },
@@ -149,7 +149,7 @@
     "@noSnapshotAvailable": {
         "description": "Label for noSnapshotAvailable"
     },
-    "scanComparisonTitle": "SCAN COMPARISON",
+    "scanComparisonTitle": "Scan comparison",
     "@scanComparisonTitle": {
         "description": "Comparison page title."
     },
@@ -201,11 +201,11 @@
             }
         }
     },
-    "securityLabel": "SECURITY",
+    "securityLabel": "Security",
     "@securityLabel": {
         "description": "Security Label"
     },
-    "initiatingSpectrumScan": "INITIATING SPECTRUM SCAN...",
+    "initiatingSpectrumScan": "Initiating spectrum scan...",
     "@initiatingSpectrumScan": {
         "description": "Initiating Spectrum Scan"
     },
@@ -234,7 +234,7 @@
             }
         }
     },
-    "bandAll": "ALL BANDS",
+    "bandAll": "All bands",
     "@bandAll": {
         "description": "Band All"
     },
@@ -254,7 +254,7 @@
     "@sortSecurity": {
         "description": "Sort Security"
     },
-    "sortByTitle": "SORT BY",
+    "sortByTitle": "Sort by",
     "@sortByTitle": {
         "description": "Sort By Title"
     },
@@ -274,7 +274,7 @@
     "@channelInterferenceTitle": {
         "description": "Channel Interference Title"
     },
-    "networksLabel": "NETWORKS",
+    "networksLabel": "Networks",
     "@networksLabel": {
         "description": "Networks Label"
     },
@@ -287,7 +287,7 @@
             }
         }
     },
-    "avgSignalLabel": "AVG SIGNAL",
+    "avgSignalLabel": "Avg signal",
     "@avgSignalLabel": {
         "description": "Avg Signal Label"
     },
@@ -295,11 +295,11 @@
     "@notAvailable": {
         "description": "Not Available"
     },
-    "dbmCaps": "DBM",
+    "dbmCaps": "dBm",
     "@dbmCaps": {
         "description": "Dbm Caps"
     },
-    "interfaceLabel": "INTERFACE",
+    "interfaceLabel": "Interface",
     "@interfaceLabel": {
         "description": "Interface Label"
     },
@@ -382,7 +382,7 @@
             }
         }
     },
-    "reportsTitle": "REPORTS",
+    "reportsTitle": "Reports",
     "@reportsTitle": {
         "description": "Reports Title"
     },
@@ -415,15 +415,15 @@
     "@shieldActive": {
         "description": "Shield Active"
     },
-    "threatsDetected": "THREATS DETECTED",
+    "threatsDetected": "Threats detected",
     "@threatsDetected": {
         "description": "Status text when threats are detected"
     },
-    "intelligenceReportTitle": "INTELLIGENCE REPORT",
+    "intelligenceReportTitle": "Intelligence report",
     "@intelligenceReportTitle": {
         "description": "Intelligence Report Title"
     },
-    "discoveredEndpointsTitle": "DISCOVERED ENDPOINTS",
+    "discoveredEndpointsTitle": "Discovered endpoints",
     "@discoveredEndpointsTitle": {
         "description": "Discovered Endpoints Title"
     },
@@ -449,7 +449,7 @@
     "@targetSubnet": {
         "description": "Target Subnet"
     },
-    "scanAllCaps": "SCAN",
+    "scanAllCaps": "Scan",
     "@scanAllCaps": {
         "description": "Scan All Caps"
     },
@@ -485,19 +485,19 @@
     "@analyzing": {
         "description": "Analyzing"
     },
-    "trafficLabel": "TRAFFIC",
+    "trafficLabel": "Traffic",
     "@trafficLabel": {
         "description": "Traffic Label"
     },
-    "normalSpeed": "NORMAL",
+    "normalSpeed": "Normal",
     "@normalSpeed": {
         "description": "Normal Speed"
     },
-    "fastSpeed": "FAST",
+    "fastSpeed": "Fast",
     "@fastSpeed": {
         "description": "Fast Speed"
     },
-    "overdriveSpeed": "OVERDRIVE",
+    "overdriveSpeed": "Overdrive",
     "@overdriveSpeed": {
         "description": "Overdrive Speed"
     },
@@ -509,35 +509,35 @@
     "@runScanFirst": {
         "description": "Run Scan First"
     },
-    "retry": "RETRY",
+    "retry": "Retry",
     "@retry": {
         "description": "Retry"
     },
-    "thisDevice": "THIS DEVICE",
+    "thisDevice": "This device",
     "@thisDevice": {
         "description": "This Device"
     },
-    "gatewayDevice": "GATEWAY",
+    "gatewayDevice": "Gateway",
     "@gatewayDevice": {
         "description": "Gateway Device"
     },
-    "mobileDevice": "MOBILE",
+    "mobileDevice": "Mobile",
     "@mobileDevice": {
         "description": "Mobile Device"
     },
-    "deviceLabel": "DEVICE",
+    "deviceLabel": "Device",
     "@deviceLabel": {
         "description": "Device Label"
     },
-    "iotDevice": "IOT",
+    "iotDevice": "IoT",
     "@iotDevice": {
         "description": "Iot Device"
     },
-    "analyzingNode": "ANALYZING NODE",
+    "analyzingNode": "Analyzing node",
     "@analyzingNode": {
         "description": "Analyzing Node"
     },
-    "topologyGuideTitle": "TOPOLOGY GUIDE",
+    "topologyGuideTitle": "Topology guide",
     "@topologyGuideTitle": {
         "description": "Title for the topology information sheet"
     },
@@ -569,7 +569,7 @@
     "@pathwaysDesc": {
         "description": "Pathways description"
     },
-    "pingAction": "TEST LATENCY",
+    "pingAction": "Test latency",
     "@pingAction": {
         "description": "Action to ping a device"
     },
@@ -685,7 +685,7 @@
     "@reportsSubtitle": {
         "description": "Reports Subtitle"
     },
-    "exportOptionsTitle": "EXPORT OPTIONS",
+    "exportOptionsTitle": "Export options",
     "@exportOptionsTitle": {
         "description": "Export Options Title"
     },
@@ -705,15 +705,15 @@
     "@printPdf": {
         "description": "Print Pdf"
     },
-    "navWifi": "WIFI",
+    "navWifi": "Wi-Fi",
     "@navWifi": {
         "description": "Nav Wifi"
     },
-    "backendLabel": "BACKEND",
+    "backendLabel": "Backend",
     "@backendLabel": {
         "description": "Backend Label"
     },
-    "defenseTitle": "SECURITY CENTER",
+    "defenseTitle": "Security center",
     "@defenseTitle": {
         "description": "Defense Title"
     },
@@ -733,15 +733,15 @@
     "@noSecurityEvents": {
         "description": "No Security Events"
     },
-    "dnsSecurityTitle": "DNS INTEGRITY",
+    "dnsSecurityTitle": "DNS integrity",
     "@dnsSecurityTitle": {
         "description": "Title for DNS Security card"
     },
-    "dnsPerformanceBenchmark": "PERFORMANCE BENCHMARK",
+    "dnsPerformanceBenchmark": "Performance benchmark",
     "@dnsPerformanceBenchmark": {
         "description": "Section title for DNS benchmark"
     },
-    "dnsRecommended": "RECOMMENDED",
+    "dnsRecommended": "Recommended",
     "@dnsRecommended": {
         "description": "Badge for recommended provider"
     },
@@ -770,51 +770,51 @@
     "@osUnknown": {
         "description": "Device or OS label for osUnknown"
     },
-    "osDetectedLabel": "OS DETECTED",
+    "osDetectedLabel": "OS detected",
     "@osDetectedLabel": {
         "description": "OS Detection Label"
     },
-    "hostnameLookupAction": "LOOKUP HOSTNAME",
+    "hostnameLookupAction": "Lookup hostname",
     "@hostnameLookupAction": {
         "description": "Action to lookup hostname of a device"
     },
-    "osDetectAction": "OS DETECT",
+    "osDetectAction": "OS detect",
     "@osDetectAction": {
         "description": "Label for osDetectAction"
     },
-    "portScanAction": "PORT SCAN",
+    "portScanAction": "Port scan",
     "@portScanAction": {
         "description": "Action to scan ports on a device"
     },
-    "latencyLabel": "LATENCY",
+    "latencyLabel": "Latency",
     "@latencyLabel": {
         "description": "Label for latencyLabel"
     },
-    "hostnameLabel": "HOSTNAME",
+    "hostnameLabel": "Hostname",
     "@hostnameLabel": {
         "description": "Label for hostname result"
     },
-    "filterAll": "ALL",
+    "filterAll": "All",
     "@filterAll": {
         "description": "Label for filterAll"
     },
-    "filterCore": "CORE",
+    "filterCore": "Core",
     "@filterCore": {
         "description": "Label for filterCore"
     },
-    "filterMobile": "MOBILE",
+    "filterMobile": "Mobile",
     "@filterMobile": {
         "description": "Label for filterMobile"
     },
-    "filterIot": "IOT",
+    "filterIot": "IoT",
     "@filterIot": {
         "description": "Label for filterIot"
     },
-    "filterOther": "OTHER",
+    "filterOther": "Other",
     "@filterOther": {
         "description": "Label for filterOther"
     },
-    "authLocalSystem": "AUTH_LOCAL_SYSTEM",
+    "authLocalSystem": "Auth local system",
     "@authLocalSystem": {
         "description": "Auth Local System"
     },
@@ -845,23 +845,23 @@
             }
         }
     },
-    "dnsStatusPending": "PENDING",
+    "dnsStatusPending": "Pending",
     "@dnsStatusPending": {
         "description": "Label for pending DNS status."
     },
-    "dnsStatusNotAssessed": "NOT ASSESSED",
+    "dnsStatusNotAssessed": "Not assessed",
     "@dnsStatusNotAssessed": {
         "description": "Label for not assessed DNS status."
     },
-    "dnsStatusInconsistent": "INCONSISTENT",
+    "dnsStatusInconsistent": "Inconsistent",
     "@dnsStatusInconsistent": {
         "description": "Label for inconsistent DNS status."
     },
-    "dnsStatusEnabled": "ENABLED",
+    "dnsStatusEnabled": "Enabled",
     "@dnsStatusEnabled": {
         "description": "Label for enabled status."
     },
-    "dnsStatusDisabled": "DISABLED",
+    "dnsStatusDisabled": "Disabled",
     "@dnsStatusDisabled": {
         "description": "Label for disabled status."
     },
@@ -1016,15 +1016,15 @@
     "@evilTwinActionHardwareVendor": {
         "description": "Label for evilTwinActionHardwareVendor"
     },
-    "ipAddrLabel": "IP_ADDR",
+    "ipAddrLabel": "IP addr",
     "@ipAddrLabel": {
         "description": "Ip Addr Label"
     },
-    "macValLabel": "MAC_VAL",
+    "macValLabel": "MAC",
     "@macValLabel": {
         "description": "Mac Val Label"
     },
-    "mnfrLabel": "MNFR",
+    "mnfrLabel": "Mnfr",
     "@mnfrLabel": {
         "description": "Mnfr Label"
     },
@@ -1085,15 +1085,15 @@
     "@networkSecurity": {
         "description": "Label for network security section"
     },
-    "portScanCommonPorts": "COMMON PORTS",
+    "portScanCommonPorts": "Common ports",
     "@portScanCommonPorts": {
         "description": "Label for common ports scanning mode"
     },
-    "portScanCustomRange": "CUSTOM RANGE",
+    "portScanCustomRange": "Custom range",
     "@portScanCustomRange": {
         "description": "Label for custom port range scanning mode"
     },
-    "portScanAllPorts": "ALL PORTS",
+    "portScanAllPorts": "All ports",
     "@portScanAllPorts": {
         "description": "Label for all ports scanning mode"
     },
@@ -1101,11 +1101,11 @@
     "@portScanFullScanWarning": {
         "description": "Warning message for full port scan"
     },
-    "portScanStartPort": "START PORT",
+    "portScanStartPort": "Start port",
     "@portScanStartPort": {
         "description": "Label for start port input"
     },
-    "portScanEndPort": "END PORT",
+    "portScanEndPort": "End port",
     "@portScanEndPort": {
         "description": "Label for end port input"
     },
@@ -1139,7 +1139,7 @@
     "@portScanNoPortsProbed": {
         "description": "Message shown when no ports have been scanned yet"
     },
-    "capabilitiesLabel": "CAPABILITIES",
+    "capabilitiesLabel": "Capabilities",
     "@capabilitiesLabel": {
         "description": "Capabilities Label"
     },
@@ -1183,7 +1183,7 @@
     "@tagUnknownDesc": {
         "description": "Tag Unknown Desc"
     },
-    "scanProfileLabel": "SCAN PROFILE",
+    "scanProfileLabel": "Scan profile",
     "@scanProfileLabel": {
         "description": "Scan Profile Label"
     },
@@ -1199,7 +1199,7 @@
     "@infoScanProfileAggressiveDesc": {
         "description": "Info Scan Profile Aggressive Desc"
     },
-    "activeNodeRecon": "ACTIVE NODE RECONNAISSANCE",
+    "activeNodeRecon": "Active node reconnaissance",
     "@activeNodeRecon": {
         "description": "Active Node Recon"
     },
@@ -1227,7 +1227,7 @@
     "@servicesLabel": {
         "description": "Services Label"
     },
-    "openPortsLabel": "OPEN PORTS",
+    "openPortsLabel": "Open ports",
     "@openPortsLabel": {
         "description": "Open Ports Label"
     },
@@ -1235,7 +1235,7 @@
     "@subnetLabel": {
         "description": "Subnet Label"
     },
-    "cidrTargetLabel": "CIDR TARGET",
+    "cidrTargetLabel": "CIDR target",
     "@cidrTargetLabel": {
         "description": "Cidr Target Label"
     },
@@ -1248,7 +1248,7 @@
             }
         }
     },
-    "riskLabel": "RISK",
+    "riskLabel": "Risk",
     "@riskLabel": {
         "description": "Risk Label"
     },
@@ -1324,7 +1324,7 @@
     "@refresh": {
         "description": "Label for refresh button."
     },
-    "cancel": "CANCEL",
+    "cancel": "Cancel",
     "@cancel": {
         "description": "Label for cancel"
     },
@@ -1349,15 +1349,15 @@
     "@heatmapTooltip": {
         "description": "Heatmap Tooltip"
     },
-    "signalCaps": "SIGNAL",
+    "signalCaps": "Signal",
     "@signalCaps": {
         "description": "Signal Caps"
     },
-    "channelCaps": "CHANNEL",
+    "channelCaps": "Channel",
     "@channelCaps": {
         "description": "Channel Caps"
     },
-    "frequencyCaps": "FREQ",
+    "frequencyCaps": "Freq",
     "@frequencyCaps": {
         "description": "Frequency Caps"
     },
@@ -1379,7 +1379,7 @@
             }
         }
     },
-    "recommendedChannel": "RECOMMENDED CHANNEL",
+    "recommendedChannel": "Recommended channel",
     "@recommendedChannel": {
         "description": "Recommended Channel"
     },
@@ -1419,11 +1419,11 @@
     "@riskFactorChannelCongested": {
         "description": "Risk factor for channel congestion"
     },
-    "historyCaps": "HISTORY",
+    "historyCaps": "History",
     "@historyCaps": {
         "description": "History Caps"
     },
-    "consistentlyBestChannel": "CONSISTENTLY BEST CHANNEL",
+    "consistentlyBestChannel": "Consistently best channel",
     "@consistentlyBestChannel": {
         "description": "Consistently Best Channel"
     },
@@ -1439,7 +1439,7 @@
     "@channelBondingDesc": {
         "description": "Channel Bonding Desc"
     },
-    "spectrumOptimizationCaps": "SPECTRUM OPTIMIZATION",
+    "spectrumOptimizationCaps": "Spectrum optimization",
     "@spectrumOptimizationCaps": {
         "description": "Spectrum Optimization Caps"
     },
@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "DASHBOARD",
+    "navDashboard": "Dashboard",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "DISCOVERY",
+    "navDiscovery": "Discovery",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "OPERATIONS",
+    "navOperations": "Operations",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -1540,19 +1540,19 @@
     "@interfaceTheme": {
         "description": "Interface Theme"
     },
-    "phasePing": "PHASE: PING",
+    "phasePing": "Phase: ping",
     "@phasePing": {
         "description": "Phase Ping"
     },
-    "phaseDownload": "PHASE: DOWNLOAD",
+    "phaseDownload": "Phase: download",
     "@phaseDownload": {
         "description": "Phase Download"
     },
-    "phaseUpload": "PHASE: UPLOAD",
+    "phaseUpload": "Phase: upload",
     "@phaseUpload": {
         "description": "Phase Upload"
     },
-    "phaseDone": "PHASE: DONE",
+    "phaseDone": "Phase: done",
     "@phaseDone": {
         "description": "Phase Done"
     },
@@ -1560,7 +1560,7 @@
     "@loading": {
         "description": "Loading"
     },
-    "profileTitle": "PROFILE HUB",
+    "profileTitle": "Profile hub",
     "@profileTitle": {
         "description": "Profile Title"
     },
@@ -1568,7 +1568,7 @@
     "@activeSessionLabel": {
         "description": "Active Session Label"
     },
-    "networkStatusLabel": "NETWORK STATUS",
+    "networkStatusLabel": "Network status",
     "@networkStatusLabel": {
         "description": "Network Status Label"
     },
@@ -1576,7 +1576,7 @@
     "@ssid": {
         "description": "Ssid"
     },
-    "lastScanTitle": "LAST SCAN",
+    "lastScanTitle": "Last scan",
     "@lastScanTitle": {
         "description": "Last Scan Title"
     },
@@ -1597,19 +1597,19 @@
             }
         }
     },
-    "historyAllBands": "ALL",
+    "historyAllBands": "All",
     "@historyAllBands": {
         "description": "Label for showing all Wi-Fi bands in history filter."
     },
-    "historyBestChannel": "BEST CHANNEL",
+    "historyBestChannel": "Best channel",
     "@historyBestChannel": {
         "description": "Label for the best channel stat tile in history view."
     },
-    "historyAvgRating": "AVG RATING",
+    "historyAvgRating": "Avg rating",
     "@historyAvgRating": {
         "description": "Label for the average rating stat tile in history view."
     },
-    "historySessions": "SESSIONS",
+    "historySessions": "Sessions",
     "@historySessions": {
         "description": "Label for the sessions count stat tile in history view."
     },
@@ -1629,23 +1629,23 @@
     "@historyChannelRatings": {
         "description": "Section header for channel ratings chart in history."
     },
-    "dnsSecurityTest": "DNS SECURITY TEST",
+    "dnsSecurityTest": "DNS security test",
     "@dnsSecurityTest": {
         "description": "Title for the DNS security test card"
     },
-    "dnsSecure": "SECURE",
+    "dnsSecure": "Secure",
     "@dnsSecure": {
         "description": "Status label for secure DNS"
     },
-    "dnsWarning": "WARNING",
+    "dnsWarning": "Warning",
     "@dnsWarning": {
         "description": "Status label for DNS with warning"
     },
-    "dnsLeakDetected": "LEAK DETECTED",
+    "dnsLeakDetected": "Leak detected",
     "@dnsLeakDetected": {
         "description": "Status label for DNS leak detected"
     },
-    "dnsHijacked": "HIJACKED",
+    "dnsHijacked": "Hijacked",
     "@dnsHijacked": {
         "description": "Status label for hijacked DNS"
     },
@@ -1663,39 +1663,39 @@
             }
         }
     },
-    "dnsTestNow": "TEST NOW",
+    "dnsTestNow": "Test now",
     "@dnsTestNow": {
         "description": "Button label for running DNS test"
     },
-    "dnsTesting": "TESTING...",
+    "dnsTesting": "Testing...",
     "@dnsTesting": {
         "description": "Button label when DNS test is running"
     },
-    "dnsCurrentDns": "CURRENT DNS",
+    "dnsCurrentDns": "Current DNS",
     "@dnsCurrentDns": {
         "description": "Label for current DNS server"
     },
-    "dnsIspProvider": "ISP PROVIDER",
+    "dnsIspProvider": "ISP provider",
     "@dnsIspProvider": {
         "description": "Label for ISP provider in DNS test"
     },
-    "phaseIdle": "READY",
+    "phaseIdle": "Ready",
     "@phaseIdle": {
         "description": "Idle phase label"
     },
-    "performanceTitle": "SPEED TEST",
+    "performanceTitle": "Speed test",
     "@performanceTitle": {
         "description": "Performance page title"
     },
-    "jitterLabel": "JITTER",
+    "jitterLabel": "Jitter",
     "@jitterLabel": {
         "description": "Jitter stat label"
     },
-    "whatThisMeans": "WHAT THIS MEANS",
+    "whatThisMeans": "What this means",
     "@whatThisMeans": {
         "description": "Interpretation section header"
     },
-    "channelRecommendation": "CHANNEL RECOMMENDATION",
+    "channelRecommendation": "Channel Recommendation",
     "@channelRecommendation": {
         "description": "Channel recommendation card header"
     },
@@ -1712,7 +1712,7 @@
     "@channelCongestionHint": {
         "description": "Channel congestion hint"
     },
-    "evilTwinAlertTitle": "CRITICAL: EVIL TWIN DETECTED",
+    "evilTwinAlertTitle": "Critical: Evil Twin detected",
     "@evilTwinAlertTitle": {
         "description": "Evil twin alert title"
     },
@@ -1720,7 +1720,7 @@
     "@evilTwinAlertBody": {
         "description": "Evil twin alert body"
     },
-    "wpsWarningTitle": "WPS VULNERABILITY DETECTED",
+    "wpsWarningTitle": "WPS vulnerability detected",
     "@wpsWarningTitle": {
         "description": "WPS warning title"
     },
@@ -1728,7 +1728,7 @@
     "@wpsWarningBody": {
         "description": "WPS warning body"
     },
-    "heatmapTutorialTitle": "HOW TO READ THE HEATMAP",
+    "heatmapTutorialTitle": "How to read the heatmap",
     "@heatmapTutorialTitle": {
         "description": "Label for heatmapTutorialTitle"
     },
@@ -1748,11 +1748,11 @@
     "@heatmapTutorialStep4": {
         "description": "Label for heatmapTutorialStep4"
     },
-    "gotIt": "GOT IT",
+    "gotIt": "Got it",
     "@gotIt": {
         "description": "Dismiss tutorial button"
     },
-    "speedTestHistory": "TEST HISTORY",
+    "speedTestHistory": "Test history",
     "@speedTestHistory": {
         "description": "Speed test history section header"
     },
@@ -1760,7 +1760,7 @@
     "@noSpeedTestHistory": {
         "description": "Empty speed test history"
     },
-    "vulnLabTitle": "VULNERABILITY LAB",
+    "vulnLabTitle": "Vulnerability lab",
     "@vulnLabTitle": {
         "description": "Vulnerability Lab screen title"
     },
@@ -1768,11 +1768,11 @@
     "@vulnLabSubtitle": {
         "description": "Vulnerability Lab subtitle"
     },
-    "vulnLabRunAll": "RUN ALL TESTS",
+    "vulnLabRunAll": "Run all tests",
     "@vulnLabRunAll": {
         "description": "Button to run all vulnerability tests"
     },
-    "vulnLabRunning": "SCANNING...",
+    "vulnLabRunning": "Scanning...",
     "@vulnLabRunning": {
         "description": "Shown while vulnerability tests are running"
     },
@@ -1793,23 +1793,23 @@
             }
         }
     },
-    "trustNetwork": "TRUST NETWORK",
+    "trustNetwork": "Trust network",
     "@trustNetwork": {
         "description": "Button to trust a network baseline"
     },
-    "untrustNetwork": "UNTRUST NETWORK",
+    "untrustNetwork": "Untrust network",
     "@untrustNetwork": {
         "description": "Button to remove a network from trusted profiles"
     },
-    "trustedBaselineBadge": "TRUSTED BASELINES",
+    "trustedBaselineBadge": "Trusted baselines",
     "@trustedBaselineBadge": {
         "description": "Badge for a network with an established trusted profile"
     },
-    "dnsEvidenceTitle": "DNS EVIDENCE",
+    "dnsEvidenceTitle": "DNS evidence",
     "@dnsEvidenceTitle": {
         "description": "Title for the DNS diagnostic evidence section"
     },
-    "dnsProtocol": "PROTOCOL",
+    "dnsProtocol": "Protocol",
     "@dnsProtocol": {
         "description": "Dns protocol"
     },
@@ -1909,7 +1909,7 @@
     "@netInfoGatewayDesc": {
         "description": "Net info gateway desc"
     },
-    "dnsReadyStatus": "READY FOR ASSESSMENT",
+    "dnsReadyStatus": "Ready for assessment",
     "@dnsReadyStatus": {
         "description": "Dns ready status"
     },
@@ -2097,7 +2097,7 @@
     "@guideNoConnection": {
         "description": "Shown when no Wi-Fi is connected"
     },
-    "currentChannelLabel": "ON NOW",
+    "currentChannelLabel": "On now",
     "@currentChannelLabel": {
         "description": "Badge label for the currently used channel"
     },
@@ -2180,7 +2180,7 @@
     "@countryAllowlistHeader": {
         "description": "Country selector header"
     },
-    "channelIllegalBadge": "NOT ALLOWED",
+    "channelIllegalBadge": "Not allowed",
     "@channelIllegalBadge": {
         "description": "Badge for region-illegal channels"
     },
@@ -2288,7 +2288,7 @@
         },
         "description": "Label for crossBandSiblingHint"
     },
-    "connectedChannelGuideLabel": "YOU",
+    "connectedChannelGuideLabel": "You",
     "@connectedChannelGuideLabel": {
         "description": "Tag for the vertical guide line in the spectrum analyzer pointing at the user's own router"
     },
@@ -2304,7 +2304,7 @@
     "@historyHeatmapInfoBody": {
         "description": "Body of the heatmap info sheet"
     },
-    "clearChannelHistoryTitle": "CLEAR CHANNEL HISTORY",
+    "clearChannelHistoryTitle": "Clear channel history",
     "@clearChannelHistoryTitle": {
         "description": "Title of the confirmation dialog when clearing channel rating history"
     },
@@ -2312,11 +2312,11 @@
     "@clearChannelHistoryConfirmBody": {
         "description": "Body of the confirmation dialog when clearing channel rating history"
     },
-    "deleteAllLabel": "DELETE ALL",
+    "deleteAllLabel": "Delete all",
     "@deleteAllLabel": {
         "description": "Label for the destructive confirm button when clearing channel rating history"
     },
-    "dualBandSiblingLabel": "DUAL BAND",
+    "dualBandSiblingLabel": "Dual band",
     "@dualBandSiblingLabel": {
         "description": "Badge shown on a channel tile when the user's connected router exposes another radio on this band (the user is not actually using this radio right now)"
     },
@@ -2332,11 +2332,11 @@
             }
         }
     },
-    "acknowledgedLabel": "ACKNOWLEDGED",
+    "acknowledgedLabel": "Acknowledged",
     "@acknowledgedLabel": {
         "description": "Confirmation button label that closes an info bottom sheet (Topology legend)"
     },
-    "speedDoctorTitle": "SPEED DOCTOR",
+    "speedDoctorTitle": "Speed Doctor",
     "@speedDoctorTitle": {
         "description": "Label for speedDoctorTitle"
     },
@@ -2344,11 +2344,11 @@
     "@speedDoctorTagline": {
         "description": "Speed Doctor subtitle"
     },
-    "evilTwinDetailTitle": "EVIL TWIN DETAIL",
+    "evilTwinDetailTitle": "Evil Twin detail",
     "@evilTwinDetailTitle": {
         "description": "Evil-twin detail page title"
     },
-    "pingStabilizerTitle": "PING STABILIZER",
+    "pingStabilizerTitle": "Ping stabilizer",
     "@pingStabilizerTitle": {
         "description": "Ping Stabilizer feature title"
     },
@@ -2364,15 +2364,15 @@
     "@pingStabilizerDrawerLabel": {
         "description": "Drawer entry label for Ping Stabilizer"
     },
-    "onboardingStartScanning": "START SCANNING",
+    "onboardingStartScanning": "Start scanning",
     "@onboardingStartScanning": {
         "description": "Button label to finish onboarding."
     },
-    "onboardingNext": "NEXT",
+    "onboardingNext": "Next",
     "@onboardingNext": {
         "description": "Button label for next slide."
     },
-    "onboardingWelcomeTitle": "WELCOME TO TORCAV",
+    "onboardingWelcomeTitle": "Welcome to Torcav",
     "@onboardingWelcomeTitle": {
         "description": "Welcome title."
     },
@@ -2380,7 +2380,7 @@
     "@onboardingWelcomeBody": {
         "description": "Welcome body text."
     },
-    "onboardingLocationTitle": "LOCATION PERMISSION",
+    "onboardingLocationTitle": "Location permission",
     "@onboardingLocationTitle": {
         "description": "Location permission title."
     },
@@ -2400,7 +2400,7 @@
     "@onboardingAcceptAllHint": {
         "description": "Hint shown when start scan button is disabled on final onboarding slide."
     },
-    "onboardingNotificationsTitle": "SECURITY ALERTS",
+    "onboardingNotificationsTitle": "Security alerts",
     "@onboardingNotificationsTitle": {
         "description": "Onboarding notifications page key: onboardingNotificationsTitle"
     },
@@ -2416,7 +2416,7 @@
     "@onboardingNotificationsSkip": {
         "description": "Onboarding notifications page key: onboardingNotificationsSkip"
     },
-    "onboardingTourTitle": "THREE TABS",
+    "onboardingTourTitle": "Three tabs",
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
@@ -2444,7 +2444,7 @@
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
-    "onboardingContextTitle": "WHERE WILL YOU USE TORCAV?",
+    "onboardingContextTitle": "Where will you use Torcav?",
     "@onboardingContextTitle": {
         "description": "Network context question."
     },
@@ -2484,7 +2484,7 @@
     "@onboardingContextUnknownBody": {
         "description": "Unknown context description."
     },
-    "onboardingDoneTitle": "ALL SET",
+    "onboardingDoneTitle": "All set",
     "@onboardingDoneTitle": {
         "description": "Completion title."
     },
@@ -2520,7 +2520,7 @@
     "@onboardingConfirmAge": {
         "description": "Age confirmation checkbox."
     },
-    "appTitle": "TORCAV",
+    "appTitle": "Torcav",
     "@appTitle": {
         "description": "The application name."
     },
@@ -2536,19 +2536,19 @@
     "@resetToInferred": {
         "description": "Button to reset network context."
     },
-    "internetSlowQuestion": "IS INTERNET SLOW?",
+    "internetSlowQuestion": "Is internet slow?",
     "@internetSlowQuestion": {
         "description": "Question on the speed doctor tile."
     },
-    "securityAlertsTitle": "SECURITY ALERTS",
+    "securityAlertsTitle": "Security alerts",
     "@securityAlertsTitle": {
         "description": "Title for the security alerts sheet."
     },
-    "markAllRead": "MARK ALL READ",
+    "markAllRead": "Mark all read",
     "@markAllRead": {
         "description": "Button to mark all alerts as read."
     },
-    "clearAll": "CLEAR ALL",
+    "clearAll": "Clear all",
     "@clearAll": {
         "description": "Button to clear all alerts."
     },
@@ -2564,43 +2564,43 @@
     "@heuristicDetectionNote": {
         "description": "Note about heuristic detection accuracy."
     },
-    "markAsRead": "MARK AS READ",
+    "markAsRead": "Mark as read",
     "@markAsRead": {
         "description": "Button to mark a single alert as read."
     },
-    "eventTypeRogueAp": "ROGUE AP",
+    "eventTypeRogueAp": "Rogue AP",
     "@eventTypeRogueAp": {
         "description": "Security event type: Rogue AP."
     },
-    "eventTypeEvilTwin": "EVIL TWIN",
+    "eventTypeEvilTwin": "Evil Twin",
     "@eventTypeEvilTwin": {
         "description": "Security event type: Evil Twin."
     },
-    "eventTypeDeauthAttack": "DEAUTH ATTACK",
+    "eventTypeDeauthAttack": "Deauth attack",
     "@eventTypeDeauthAttack": {
         "description": "Security event type: Deauth Attack."
     },
-    "eventTypeEncryptionWeakened": "ENCRYPTION WEAKENED",
+    "eventTypeEncryptionWeakened": "Encryption weakened",
     "@eventTypeEncryptionWeakened": {
         "description": "Security event type: Encryption Weakened."
     },
-    "eventTypeDeauthBurst": "DEAUTH BURST",
+    "eventTypeDeauthBurst": "Deauth Burst",
     "@eventTypeDeauthBurst": {
         "description": "Security event type: Deauth Burst."
     },
-    "eventTypeCaptivePortal": "CAPTIVE PORTAL",
+    "eventTypeCaptivePortal": "Captive Portal",
     "@eventTypeCaptivePortal": {
         "description": "Security event type: Captive Portal."
     },
-    "eventTypeUnsupported": "UNSUPPORTED",
+    "eventTypeUnsupported": "Unsupported",
     "@eventTypeUnsupported": {
         "description": "Security event type: Unsupported."
     },
-    "eventTypeArpSpoofing": "ARP SPOOFING",
+    "eventTypeArpSpoofing": "ARP spoofing",
     "@eventTypeArpSpoofing": {
         "description": "Security event type: Arp Spoofing."
     },
-    "eventTypeDnsHijacking": "DNS HIJACKING",
+    "eventTypeDnsHijacking": "DNS hijacking",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
     },
@@ -2613,11 +2613,11 @@
             }
         }
     },
-    "securityAssessmentFailed": "SECURITY ASSESSMENT FAILED",
+    "securityAssessmentFailed": "Security assessment failed",
     "@securityAssessmentFailed": {
         "description": "Error message when security scan fails."
     },
-    "retryAnalytics": "RETRY ANALYTICS",
+    "retryAnalytics": "Retry analytics",
     "@retryAnalytics": {
         "description": "Button to retry security scan."
     },
@@ -2629,7 +2629,7 @@
     "@guestContextLabel": {
         "description": "Label for guest network context."
     },
-    "clearScanHistoryTitle": "CLEAR SCAN HISTORY",
+    "clearScanHistoryTitle": "Clear scan history",
     "@clearScanHistoryTitle": {
         "description": "Title for clear scan history dialog."
     },
@@ -2637,11 +2637,11 @@
     "@clearScanHistoryBody": {
         "description": "Body for clear scan history dialog."
     },
-    "cancelLabel": "CANCEL",
+    "cancelLabel": "Cancel",
     "@cancelLabel": {
         "description": "Cancel button label."
     },
-    "networkAuditConsentTitle": "NETWORK AUDIT CONSENT",
+    "networkAuditConsentTitle": "Network audit consent",
     "@networkAuditConsentTitle": {
         "description": "Title for network audit consent dialog."
     },
@@ -2665,7 +2665,7 @@
     "@consentConfirmAuth": {
         "description": "Consent point: confirm authorization."
     },
-    "iUnderstand": "I UNDERSTAND",
+    "iUnderstand": "I understand",
     "@iUnderstand": {
         "description": "Action label for consent dialog."
     },
@@ -2685,7 +2685,7 @@
     "@speedDoctorLongDesc": {
         "description": "Long description for Speed Doctor."
     },
-    "startDiagnosis": "START DIAGNOSIS",
+    "startDiagnosis": "Start diagnosis",
     "@startDiagnosis": {
         "description": "Button to start speed doctor."
     },
@@ -2707,15 +2707,15 @@
             }
         }
     },
-    "evidenceLabel": "EVIDENCE",
+    "evidenceLabel": "Evidence",
     "@evidenceLabel": {
         "description": "Evidence section header."
     },
-    "runAgain": "RUN AGAIN",
+    "runAgain": "Run again",
     "@runAgain": {
         "description": "Button to rerun diagnosis."
     },
-    "aboutSpeedDoctorTitle": "ABOUT SPEED DOCTOR",
+    "aboutSpeedDoctorTitle": "About speed Doctor",
     "@aboutSpeedDoctorTitle": {
         "description": "About section title."
     },
@@ -2836,11 +2836,11 @@
     "@portScanTimeoutLabel": {
         "description": "Label for portScanTimeoutLabel"
     },
-    "privacyAndDataLabel": "PRIVACY & DATA",
+    "privacyAndDataLabel": "Privacy & data",
     "@privacyAndDataLabel": {
         "description": "Label for privacyAndDataLabel"
     },
-    "dataRetentionLabel": "DATA RETENTION",
+    "dataRetentionLabel": "Data retention",
     "@dataRetentionLabel": {
         "description": "Label for dataRetentionLabel"
     },
@@ -2872,7 +2872,7 @@
     "@wipeAllDataDesc": {
         "description": "Label for wipeAllDataDesc"
     },
-    "aboutLabel": "ABOUT",
+    "aboutLabel": "About",
     "@aboutLabel": {
         "description": "Label for aboutLabel"
     },
@@ -2884,7 +2884,7 @@
     "@legalDisclaimerBody": {
         "description": "Label for legalDisclaimerBody"
     },
-    "enableDeepScanTitle": "ENABLE DEEP SCAN?",
+    "enableDeepScanTitle": "Enable deep scan?",
     "@enableDeepScanTitle": {
         "description": "Label for enableDeepScanTitle"
     },
@@ -2892,7 +2892,7 @@
     "@enableDeepScanBody": {
         "description": "Label for enableDeepScanBody"
     },
-    "wifiScanPermissionTitle": "WIFI SCAN PERMISSION",
+    "wifiScanPermissionTitle": "Wi-Fi scan permission",
     "@wifiScanPermissionTitle": {
         "description": "Label for wifiScanPermissionTitle"
     },
@@ -2912,7 +2912,7 @@
     "@consentNoTracking": {
         "description": "Label for consentNoTracking"
     },
-    "continueLabel": "CONTINUE",
+    "continueLabel": "Continue",
     "@continueLabel": {
         "description": "Label for continueLabel"
     },
@@ -2920,7 +2920,7 @@
     "@clearWifiHistoryBody": {
         "description": "Label for clearWifiHistoryBody"
     },
-    "transparentSignalAnalysisTitle": "TRANSPARENT SIGNAL ANALYSIS",
+    "transparentSignalAnalysisTitle": "Transparent signal analysis",
     "@transparentSignalAnalysisTitle": {
         "description": "Label for transparentSignalAnalysisTitle"
     },
@@ -2936,7 +2936,7 @@
     "@enableDeepScanBodyWifi": {
         "description": "Label for enableDeepScanBodyWifi"
     },
-    "iAmAuthorized": "I AM AUTHORIZED",
+    "iAmAuthorized": "I am authorized",
     "@iAmAuthorized": {
         "description": "Label for iAmAuthorized"
     },
@@ -2976,11 +2976,11 @@
     "@privacyPolicyTitle": {
         "description": "Label for privacyPolicyTitle"
     },
-    "encryptionAndConfigTitle": "ENCRYPTION & CONFIG",
+    "encryptionAndConfigTitle": "Encryption & config",
     "@encryptionAndConfigTitle": {
         "description": "Label for encryptionAndConfigTitle"
     },
-    "environmentScanTitle": "ENVIRONMENT SCAN",
+    "environmentScanTitle": "Environment scan",
     "@environmentScanTitle": {
         "description": "Label for environmentScanTitle"
     },
@@ -3076,7 +3076,7 @@
     "@wpsRecommendation": {
         "description": "Label for wpsRecommendation"
     },
-    "renderingErrorTitle": "RENDERING ERROR",
+    "renderingErrorTitle": "Rendering error",
     "@renderingErrorTitle": {
         "description": "Label for renderingErrorTitle"
     },
@@ -3116,11 +3116,11 @@
     "@appTitleLong": {
         "description": "Label for appTitleLong"
     },
-    "tosTitle": "TERMS OF SERVICE",
+    "tosTitle": "Terms of service",
     "@tosTitle": {
         "description": "Label for tosTitle"
     },
-    "tosAcceptanceTitle": "1. ACCEPTANCE",
+    "tosAcceptanceTitle": "1. acceptance",
     "@tosAcceptanceTitle": {
         "description": "Label for tosAcceptanceTitle"
     },
@@ -3128,7 +3128,7 @@
     "@tosAcceptanceBody": {
         "description": "Label for tosAcceptanceBody"
     },
-    "tosAuthorizedTestingTitle": "2. AUTHORIZED TESTING ONLY",
+    "tosAuthorizedTestingTitle": "2. authorized testing only",
     "@tosAuthorizedTestingTitle": {
         "description": "Label for tosAuthorizedTestingTitle"
     },
@@ -3136,7 +3136,7 @@
     "@tosAuthorizedTestingBody": {
         "description": "Label for tosAuthorizedTestingBody"
     },
-    "tosDisclaimerTitle": "3. DISCLAIMER OF WARRANTIES",
+    "tosDisclaimerTitle": "3. disclaimer of warranties",
     "@tosDisclaimerTitle": {
         "description": "Label for tosDisclaimerTitle"
     },
@@ -3144,7 +3144,7 @@
     "@tosDisclaimerBody": {
         "description": "Label for tosDisclaimerBody"
     },
-    "tosLiabilityTitle": "4. LIMITATION OF LIABILITY",
+    "tosLiabilityTitle": "4. limitation of liability",
     "@tosLiabilityTitle": {
         "description": "Label for tosLiabilityTitle"
     },
@@ -3152,7 +3152,7 @@
     "@tosLiabilityBody": {
         "description": "Label for tosLiabilityBody"
     },
-    "tosModificationsTitle": "5. MODIFICATIONS",
+    "tosModificationsTitle": "5. modifications",
     "@tosModificationsTitle": {
         "description": "Label for tosModificationsTitle"
     },
@@ -3164,7 +3164,7 @@
     "@tosLastUpdated": {
         "description": "Label for tosLastUpdated"
     },
-    "legalNoticeTitle": "LEGAL NOTICE",
+    "legalNoticeTitle": "Legal notice",
     "@legalNoticeTitle": {
         "description": "Label for legalNoticeTitle"
     },
@@ -3172,7 +3172,7 @@
     "@legalNoticeBody": {
         "description": "Label for legalNoticeBody"
     },
-    "privacyTitle": "PRIVACY POLICY",
+    "privacyTitle": "Privacy policy",
     "@privacyTitle": {
         "description": "Label for privacyTitle"
     },
@@ -3180,7 +3180,7 @@
     "@privacyIntro": {
         "description": "Label for privacyIntro"
     },
-    "privacyViewFullGithub": "VIEW FULL POLICY ON GITHUB",
+    "privacyViewFullGithub": "View full policy on GitHub",
     "@privacyViewFullGithub": {
         "description": "Label for privacyViewFullGithub"
     },
@@ -3188,7 +3188,7 @@
     "@privacyFullPolicyDesc": {
         "description": "Label for privacyFullPolicyDesc"
     },
-    "privacyResponsibleTitle": "WHO IS RESPONSIBLE",
+    "privacyResponsibleTitle": "Who is responsible",
     "@privacyResponsibleTitle": {
         "description": "Label for privacyResponsibleTitle"
     },
@@ -3205,7 +3205,7 @@
         },
         "description": "Label for privacyDevBody"
     },
-    "privacyDataCollectionTitle": "DATA COLLECTION & USAGE",
+    "privacyDataCollectionTitle": "Data collection & usage",
     "@privacyDataCollectionTitle": {
         "description": "Label for privacyDataCollectionTitle"
     },
@@ -3249,7 +3249,7 @@
     "@privacyAiBody": {
         "description": "Label for privacyAiBody"
     },
-    "privacyExternalEndpointsTitle": "EXTERNAL ENDPOINTS",
+    "privacyExternalEndpointsTitle": "External endpoints",
     "@privacyExternalEndpointsTitle": {
         "description": "Label for privacyExternalEndpointsTitle"
     },
@@ -3293,7 +3293,7 @@
     "@privacyNoTrackersBody": {
         "description": "Label for privacyNoTrackersBody"
     },
-    "privacyRetentionTitle": "RETENTION & DELETION",
+    "privacyRetentionTitle": "Retention & deletion",
     "@privacyRetentionTitle": {
         "description": "Label for privacyRetentionTitle"
     },
@@ -3313,7 +3313,7 @@
     "@privacyWipeLocalDataBody": {
         "description": "Label for privacyWipeLocalDataBody"
     },
-    "privacyRightsTitle": "YOUR RIGHTS",
+    "privacyRightsTitle": "Your rights",
     "@privacyRightsTitle": {
         "description": "Label for privacyRightsTitle"
     },
@@ -3346,7 +3346,7 @@
     "@privacyAuthorisedUseBody": {
         "description": "Label for privacyAuthorisedUseBody"
     },
-    "privacyContactLabel": "CONTACT",
+    "privacyContactLabel": "Contact",
     "@privacyContactLabel": {
         "description": "Label for privacyContactLabel"
     },
@@ -3354,27 +3354,27 @@
     "@privacyEffectiveDate": {
         "description": "Label for privacyEffectiveDate"
     },
-    "hardeningTitle": "ROUTER HARDENING",
+    "hardeningTitle": "Router hardening",
     "@hardeningTitle": {
         "description": "Label for hardeningTitle"
     },
-    "hardeningMarkDone": "MARK DONE",
+    "hardeningMarkDone": "Mark done",
     "@hardeningMarkDone": {
         "description": "Label for hardeningMarkDone"
     },
-    "hardeningOpenAdmin": "OPEN ADMIN PANEL",
+    "hardeningOpenAdmin": "Open admin panel",
     "@hardeningOpenAdmin": {
         "description": "Label for hardeningOpenAdmin"
     },
-    "hardeningStepsTitle": "ACTION STEPS",
+    "hardeningStepsTitle": "Action steps",
     "@hardeningStepsTitle": {
         "description": "Label for hardeningStepsTitle"
     },
-    "hardeningMenuHintsTitle": "COMMON MENU NAMES",
+    "hardeningMenuHintsTitle": "Common menu names",
     "@hardeningMenuHintsTitle": {
         "description": "Label for hardeningMenuHintsTitle"
     },
-    "hardeningCriticalBadge": "CRITICAL",
+    "hardeningCriticalBadge": "Critical",
     "@hardeningCriticalBadge": {
         "description": "Label for hardeningCriticalBadge"
     },
@@ -3496,7 +3496,7 @@
     "@hardeningConnectWifiHint": {
         "description": "Label for hardeningConnectWifiHint"
     },
-    "progressLabel": "PROGRESS",
+    "progressLabel": "Progress",
     "@progressLabel": {
         "description": "Label for progressLabel"
     },
@@ -3520,7 +3520,7 @@
     "@hardeningGatewayHintConnected": {
         "description": "Label for hardeningGatewayHintConnected"
     },
-    "whyThisMattersLabel": "WHY THIS MATTERS",
+    "whyThisMattersLabel": "Why this matters",
     "@whyThisMattersLabel": {
         "description": "Label for whyThisMattersLabel"
     },
@@ -3532,7 +3532,7 @@
     "@vpnRecommendation": {
         "description": "Label for vpnRecommendation"
     },
-    "exportLocalDataTitle": "EXPORT LOCAL DATA",
+    "exportLocalDataTitle": "Export local data",
     "@exportLocalDataTitle": {
         "description": "Label for exportLocalDataTitle"
     },
@@ -3576,7 +3576,7 @@
     "@noIdentifiersToMaskDesc": {
         "description": "Label for noIdentifiersToMaskDesc"
     },
-    "exportingLabel": "EXPORTING…",
+    "exportingLabel": "Exporting…",
     "@exportingLabel": {
         "description": "Label for exportingLabel"
     },
@@ -3695,15 +3695,15 @@
     "@dnsLabel": {
         "description": "Label for dnsLabel"
     },
-    "notNowLabel": "NOT NOW",
+    "notNowLabel": "Not now",
     "@notNowLabel": {
         "description": "Label for notNowLabel"
     },
-    "newNetworkLabel": "+ NEW",
+    "newNetworkLabel": "+ New",
     "@newNetworkLabel": {
         "description": "Label for newNetworkLabel"
     },
-    "goneNetworkLabel": "GONE",
+    "goneNetworkLabel": "Gone",
     "@goneNetworkLabel": {
         "description": "Label for goneNetworkLabel"
     },
@@ -3787,35 +3787,35 @@
     "@risksBullet6": {
         "description": "Label for risksBullet6"
     },
-    "shieldIntegrityLabel": "SHIELD INTEGRITY",
+    "shieldIntegrityLabel": "Shield integrity",
     "@shieldIntegrityLabel": {
         "description": "Label for shieldIntegrityLabel"
     },
-    "activeThreatsLabel": "ACTIVE THREATS",
+    "activeThreatsLabel": "Active threats",
     "@activeThreatsLabel": {
         "description": "Label for activeThreatsLabel"
     },
-    "shieldStatusOptimal": "OPTIMAL",
+    "shieldStatusOptimal": "Optimal",
     "@shieldStatusOptimal": {
         "description": "Label for shieldStatusOptimal"
     },
-    "shieldStatusWarning": "WARNING",
+    "shieldStatusWarning": "Warning",
     "@shieldStatusWarning": {
         "description": "Label for shieldStatusWarning"
     },
-    "shieldStatusCritical": "CRITICAL",
+    "shieldStatusCritical": "Critical",
     "@shieldStatusCritical": {
         "description": "Label for shieldStatusCritical"
     },
-    "securityScoreLabel": "SECURITY SCORE",
+    "securityScoreLabel": "Security score",
     "@securityScoreLabel": {
         "description": "Label for securityScoreLabel"
     },
-    "systemStatusLabel": "SYSTEM STATUS",
+    "systemStatusLabel": "System status",
     "@systemStatusLabel": {
         "description": "Label for systemStatusLabel"
     },
-    "scanningAllCaps": "SCANNING",
+    "scanningAllCaps": "Scanning",
     "@scanningAllCaps": {
         "description": "Label for scanningAllCaps"
     },
@@ -3837,11 +3837,11 @@
         },
         "description": "Label for gatewayWithIpLabel"
     },
-    "trustedBadge": "TRUSTED",
+    "trustedBadge": "Trusted",
     "@trustedBadge": {
         "description": "Label for trustedBadge"
     },
-    "identifiedBadge": "IDENTIFIED",
+    "identifiedBadge": "Identified",
     "@identifiedBadge": {
         "description": "Label for identifiedBadge"
     },
@@ -3854,7 +3854,7 @@
         },
         "description": "Label for authEstablishedLabel"
     },
-    "revokeTrustTooltip": "REVOKE TRUST",
+    "revokeTrustTooltip": "Revoke trust",
     "@revokeTrustTooltip": {
         "description": "Label for revokeTrustTooltip"
     },
@@ -3862,7 +3862,7 @@
     "@apsLabel": {
         "description": "Label for apsLabel"
     },
-    "openLabel": "OPEN",
+    "openLabel": "Open",
     "@openLabel": {
         "description": "Label for openLabel"
     },
@@ -3874,11 +3874,11 @@
     "@wepLabel": {
         "description": "Label for wepLabel"
     },
-    "publicWifiLabel": "PUBLIC WI-FI",
+    "publicWifiLabel": "Public Wi-Fi",
     "@publicWifiLabel": {
         "description": "Label for publicWifiLabel"
     },
-    "guestNetworkLabel": "GUEST NETWORK",
+    "guestNetworkLabel": "Guest network",
     "@guestNetworkLabel": {
         "description": "Label for guestNetworkLabel"
     },
@@ -4171,23 +4171,23 @@
     "@hardeningStrongPassphraseStep9": {
         "description": "Label for hardeningStrongPassphraseStep9"
     },
-    "severity_critical": "CRITICAL",
+    "severity_critical": "Critical",
     "@severity_critical": {
         "description": "Label for severity_critical"
     },
-    "severity_high": "HIGH",
+    "severity_high": "High",
     "@severity_high": {
         "description": "Label for severity_high"
     },
-    "severity_medium": "MEDIUM",
+    "severity_medium": "Medium",
     "@severity_medium": {
         "description": "Label for severity_medium"
     },
-    "severity_low": "LOW",
+    "severity_low": "Low",
     "@severity_low": {
         "description": "Label for severity_low"
     },
-    "severity_info": "INFO",
+    "severity_info": "Info",
     "@severity_info": {
         "description": "Label for severity_info"
     },
@@ -4359,7 +4359,7 @@
     "@rule_hardware_vulnerability_rec": {
         "description": "Label for rule_hardware_vulnerability_rec"
     },
-    "noLiveScanAvailable": "NO LIVE SCAN AVAILABLE",
+    "noLiveScanAvailable": "No live scan available",
     "@noLiveScanAvailable": {
         "description": "Label for noLiveScanAvailable"
     },
@@ -4380,7 +4380,7 @@
     "@networkLabel": {
         "description": "Label for networkLabel"
     },
-    "noActivityYet": "NO ACTIVITY YET",
+    "noActivityYet": "No activity yet",
     "@noActivityYet": {
         "description": "Label for noActivityYet"
     },
@@ -4388,7 +4388,7 @@
     "@runFirstScanDesc": {
         "description": "Label for runFirstScanDesc"
     },
-    "networkContextTitle": "NETWORK CONTEXT",
+    "networkContextTitle": "Network context",
     "@networkContextTitle": {
         "description": "Label for networkContextTitle"
     },
@@ -4498,47 +4498,47 @@
         },
         "description": "Label for signalStability"
     },
-    "metricSignal": "SIGNAL",
+    "metricSignal": "Signal",
     "@metricSignal": {
         "description": "Label for metricSignal"
     },
-    "metricScoreTrend": "SCORE TREND",
+    "metricScoreTrend": "Score trend",
     "@metricScoreTrend": {
         "description": "Label for metricScoreTrend"
     },
-    "metricChannels": "CHANNELS",
+    "metricChannels": "Channels",
     "@metricChannels": {
         "description": "Label for metricChannels"
     },
-    "metricNewDevices": "NEW DEVICES",
+    "metricNewDevices": "New devices",
     "@metricNewDevices": {
         "description": "Label for metricNewDevices"
     },
-    "metricThreats": "THREATS",
+    "metricThreats": "Threats",
     "@metricThreats": {
         "description": "Label for metricThreats"
     },
-    "metricSpeed": "SPEED",
+    "metricSpeed": "Speed",
     "@metricSpeed": {
         "description": "Label for metricSpeed"
     },
-    "severityCrit": "CRIT",
+    "severityCrit": "Crit.",
     "@severityCrit": {
         "description": "Label for severityCrit"
     },
-    "severityHighShort": "HIGH",
+    "severityHighShort": "High",
     "@severityHighShort": {
         "description": "Label for severityHighShort"
     },
-    "severityMedShort": "MED",
+    "severityMedShort": "Med",
     "@severityMedShort": {
         "description": "Label for severityMedShort"
     },
-    "severityInfoShort": "INFO",
+    "severityInfoShort": "Info",
     "@severityInfoShort": {
         "description": "Label for severityInfoShort"
     },
-    "hardenRouterTitle": "HARDEN ROUTER",
+    "hardenRouterTitle": "Harden router",
     "@hardenRouterTitle": {
         "description": "Label for hardenRouterTitle"
     },
@@ -4546,11 +4546,11 @@
     "@hardenRouterSubtitle": {
         "description": "Label for hardenRouterSubtitle"
     },
-    "packetLossLabel": "PACKET LOSS",
+    "packetLossLabel": "Packet loss",
     "@packetLossLabel": {
         "description": "Label for packetLossLabel"
     },
-    "loadedLatencyLabel": "LOADED LATENCY",
+    "loadedLatencyLabel": "Loaded latency",
     "@loadedLatencyLabel": {
         "description": "Label for loadedLatencyLabel"
     },
@@ -4578,7 +4578,7 @@
     "@motShort": {
         "description": "Label for motShort"
     },
-    "wifiShort": "WIFI",
+    "wifiShort": "Wi-Fi",
     "@wifiShort": {
         "description": "Label for wifiShort"
     },
@@ -4594,7 +4594,7 @@
     "@finishReviewTooltip": {
         "description": "Label for finishReviewTooltip"
     },
-    "noDataAtLocation": "NO DATA AT THIS LOCATION",
+    "noDataAtLocation": "No data at this location",
     "@noDataAtLocation": {
         "description": "Label for noDataAtLocation"
     },
@@ -4602,27 +4602,27 @@
     "@rssiLabel": {
         "description": "Label for rssiLabel"
     },
-    "statusLabel": "STATUS",
+    "statusLabel": "Status",
     "@statusLabel": {
         "description": "Label for statusLabel"
     },
-    "floorLabel": "FLOOR",
+    "floorLabel": "Floor",
     "@floorLabel": {
         "description": "Label for floorLabel"
     },
-    "positionLabel": "POSITION",
+    "positionLabel": "Position",
     "@positionLabel": {
         "description": "Label for positionLabel"
     },
-    "samplesLabel": "SAMPLES",
+    "samplesLabel": "Samples",
     "@samplesLabel": {
         "description": "Label for samplesLabel"
     },
-    "capturedLabel": "CAPTURED",
+    "capturedLabel": "Captured",
     "@capturedLabel": {
         "description": "Label for capturedLabel"
     },
-    "heatmapPermissionsTitle": "HEATMAP PERMISSIONS",
+    "heatmapPermissionsTitle": "Heatmap permissions",
     "@heatmapPermissionsTitle": {
         "description": "Label for heatmapPermissionsTitle"
     },
@@ -4642,19 +4642,19 @@
     "@resetToAiLabel": {
         "description": "Label for resetToAiLabel"
     },
-    "gatewayCaps": "GATEWAY",
+    "gatewayCaps": "Gateway",
     "@gatewayCaps": {
         "description": "Label for gatewayCaps"
     },
-    "identifiedCaps": "IDENTIFIED",
+    "identifiedCaps": "Identified",
     "@identifiedCaps": {
         "description": "Label for identifiedCaps"
     },
-    "unknownMacRestricted": "UNKNOWN MAC (RESTRICTED)",
+    "unknownMacRestricted": "Unknown MAC (restricted)",
     "@unknownMacRestricted": {
         "description": "Label for unknownMacRestricted"
     },
-    "scanPortsCaps": "SCAN PORTS",
+    "scanPortsCaps": "Scan ports",
     "@scanPortsCaps": {
         "description": "Label for scanPortsCaps"
     },
@@ -4662,15 +4662,15 @@
     "@noOpenPortsFound": {
         "description": "Label for noOpenPortsFound"
     },
-    "criticalCaps": "CRITICAL",
+    "criticalCaps": "Critical",
     "@criticalCaps": {
         "description": "Label for criticalCaps"
     },
-    "wpsActiveCaps": "WPS ACTIVE",
+    "wpsActiveCaps": "WPS active",
     "@wpsActiveCaps": {
         "description": "Label for wpsActiveCaps"
     },
-    "protectPdfTitle": "PROTECT PDF WITH A PASSWORD",
+    "protectPdfTitle": "Protect PDF with a password",
     "@protectPdfTitle": {
         "description": "Label for protectPdfTitle"
     },
@@ -4715,7 +4715,7 @@
         },
         "description": "Confirmation after a locked report was unlocked"
     },
-    "understandEnable": "I UNDERSTAND — ENABLE",
+    "understandEnable": "I understand — enable",
     "@understandEnable": {
         "description": "Label for understandEnable"
     },
@@ -4743,15 +4743,15 @@
     "@categoryHealthy": {
         "description": "Label for categoryHealthy"
     },
-    "severityHigh": "HIGH",
+    "severityHigh": "High",
     "@severityHigh": {
         "description": "Label for severityHigh"
     },
-    "severityMed": "MED",
+    "severityMed": "Med",
     "@severityMed": {
         "description": "Label for severityMed"
     },
-    "severityLow": "LOW",
+    "severityLow": "Low",
     "@severityLow": {
         "description": "Label for severityLow"
     },
@@ -4811,7 +4811,7 @@
     "@mbps": {
         "description": "Label for mbps"
     },
-    "primaryCauseWeakSignalTitle": "WEAK SIGNAL",
+    "primaryCauseWeakSignalTitle": "Weak signal",
     "@primaryCauseWeakSignalTitle": {
         "description": "Label for primaryCauseWeakSignalTitle"
     },
@@ -4819,7 +4819,7 @@
     "@primaryCauseWeakSignalDesc": {
         "description": "Label for primaryCauseWeakSignalDesc"
     },
-    "primaryCauseCrowdedChannelTitle": "CROWDED CHANNEL",
+    "primaryCauseCrowdedChannelTitle": "Crowded channel",
     "@primaryCauseCrowdedChannelTitle": {
         "description": "Label for primaryCauseCrowdedChannelTitle"
     },
@@ -4827,7 +4827,7 @@
     "@primaryCauseCrowdedChannelDesc": {
         "description": "Label for primaryCauseCrowdedChannelDesc"
     },
-    "primaryCauseBufferbloatTitle": "BUFFERBLOAT",
+    "primaryCauseBufferbloatTitle": "Bufferbloat",
     "@primaryCauseBufferbloatTitle": {
         "description": "Label for primaryCauseBufferbloatTitle"
     },
@@ -4835,7 +4835,7 @@
     "@primaryCauseBufferbloatDesc": {
         "description": "Label for primaryCauseBufferbloatDesc"
     },
-    "primaryCauseIspSlowTitle": "ISP THROUGHPUT LIMIT",
+    "primaryCauseIspSlowTitle": "ISP throughput limit",
     "@primaryCauseIspSlowTitle": {
         "description": "Label for primaryCauseIspSlowTitle"
     },
@@ -4843,7 +4843,7 @@
     "@primaryCauseIspSlowDesc": {
         "description": "Label for primaryCauseIspSlowDesc"
     },
-    "primaryCauseSlowDnsTitle": "SLOW DNS",
+    "primaryCauseSlowDnsTitle": "Slow DNS",
     "@primaryCauseSlowDnsTitle": {
         "description": "Label for primaryCauseSlowDnsTitle"
     },
@@ -4851,7 +4851,7 @@
     "@primaryCauseSlowDnsDesc": {
         "description": "Label for primaryCauseSlowDnsDesc"
     },
-    "primaryCauseHealthyTitle": "NETWORK HEALTHY",
+    "primaryCauseHealthyTitle": "Network healthy",
     "@primaryCauseHealthyTitle": {
         "description": "Label for primaryCauseHealthyTitle"
     },
@@ -4883,27 +4883,27 @@
     "@whatIsThisHowToFix": {
         "description": "Label for whatIsThisHowToFix"
     },
-    "reviewing": "REVIEW",
+    "reviewing": "Review",
     "@reviewing": {
         "description": "Label for reviewing"
     },
-    "idle": "IDLE",
+    "idle": "Idle",
     "@idle": {
         "description": "Label for idle"
     },
-    "surveyComplete": "SURVEY COMPLETE",
+    "surveyComplete": "Survey complete",
     "@surveyComplete": {
         "description": "Label for surveyComplete"
     },
-    "coverage": "COVERAGE",
+    "coverage": "Coverage",
     "@coverage": {
         "description": "Label for coverage"
     },
-    "blindSpots": "BLIND SPOTS",
+    "blindSpots": "Blind spots",
     "@blindSpots": {
         "description": "Label for blindSpots"
     },
-    "saveAndFinish": "SAVE & FINISH",
+    "saveAndFinish": "Save & finish",
     "@saveAndFinish": {
         "description": "Label for saveAndFinish"
     },
@@ -4915,11 +4915,11 @@
     "@diagStopLabel": {
         "description": "Button that aborts a running diagnosis."
     },
-    "diagLastRunTitle": "LAST DIAGNOSIS",
+    "diagLastRunTitle": "Last diagnosis",
     "@diagLastRunTitle": {
         "description": "Header of the card showing the previously stored diagnosis."
     },
-    "diagReportTitle": "TORCAV — DIAGNOSIS REPORT",
+    "diagReportTitle": "Torcav — diagnosis report",
     "@diagReportTitle": {
         "description": "Title line of the shareable diagnosis text."
     },
@@ -5044,7 +5044,7 @@
             }
         }
     },
-    "heatmapPageTitle": "HOME PLAN + WIFI HEATMAP",
+    "heatmapPageTitle": "Home plan + Wi-Fi heatmap",
     "@heatmapPageTitle": {
         "description": "Label for heatmapPageTitle"
     },
@@ -5064,19 +5064,19 @@
     "@heatmapSamplesShort": {
         "description": "Label for heatmapSamplesShort"
     },
-    "heatmapRestartSurvey": "RESTART SURVEY",
+    "heatmapRestartSurvey": "Restart survey",
     "@heatmapRestartSurvey": {
         "description": "Label for heatmapRestartSurvey"
     },
-    "heatmapRenameSurvey": "RENAME SURVEY",
+    "heatmapRenameSurvey": "Rename survey",
     "@heatmapRenameSurvey": {
         "description": "Label for heatmapRenameSurvey"
     },
-    "heatmapShareHeatmap": "SHARE HEATMAP",
+    "heatmapShareHeatmap": "Share heatmap",
     "@heatmapShareHeatmap": {
         "description": "Label for heatmapShareHeatmap"
     },
-    "heatmapRenameDialogTitle": "RENAME SURVEY",
+    "heatmapRenameDialogTitle": "Rename survey",
     "@heatmapRenameDialogTitle": {
         "description": "Label for heatmapRenameDialogTitle"
     },
@@ -5092,11 +5092,11 @@
     "@heatmapShareText": {
         "description": "Label for heatmapShareText"
     },
-    "heatmapSamplesLabel": "SAMPLES",
+    "heatmapSamplesLabel": "Samples",
     "@heatmapSamplesLabel": {
         "description": "Label for heatmapSamplesLabel"
     },
-    "heatmapAvgSignalLabel": "AVG SIGNAL",
+    "heatmapAvgSignalLabel": "Avg signal",
     "@heatmapAvgSignalLabel": {
         "description": "Label for heatmapAvgSignalLabel"
     },
@@ -5120,11 +5120,11 @@
     "@heatmapWalkToBeginBody": {
         "description": "Label for heatmapWalkToBeginBody"
     },
-    "heatmapStartSurvey": "START SURVEY",
+    "heatmapStartSurvey": "Start survey",
     "@heatmapStartSurvey": {
         "description": "Label for heatmapStartSurvey"
     },
-    "heatmapNewSurveyDialogTitle": "NEW SURVEY",
+    "heatmapNewSurveyDialogTitle": "New survey",
     "@heatmapNewSurveyDialogTitle": {
         "description": "Label for heatmapNewSurveyDialogTitle"
     },
@@ -5145,7 +5145,7 @@
     "@heatmapNewSurveyHint": {
         "description": "Label for heatmapNewSurveyHint"
     },
-    "heatmapSavedSurveysTitle": "SAVED SURVEYS",
+    "heatmapSavedSurveysTitle": "Saved surveys",
     "@heatmapSavedSurveysTitle": {
         "description": "Label for heatmapSavedSurveysTitle"
     },
@@ -5197,11 +5197,11 @@
     "@langGerman": {
         "description": "Label for langGerman"
     },
-    "startNowCaps": "START",
+    "startNowCaps": "Start",
     "@startNowCaps": {
         "description": "Label for startNowCaps"
     },
-    "howToFixSection": "HOW TO FIX",
+    "howToFixSection": "How to fix",
     "@howToFixSection": {
         "description": "Section title for fix instructions in evidence card"
     },
@@ -5217,19 +5217,19 @@
     "@endSurveyReviewBody": {
         "description": "Body of end survey dialog when reviewing"
     },
-    "discardAction": "DISCARD",
+    "discardAction": "Discard",
     "@discardAction": {
         "description": "Button label to discard a survey"
     },
-    "exitAction": "EXIT",
+    "exitAction": "Exit",
     "@exitAction": {
         "description": "Button label to exit review"
     },
-    "continueAction": "CONTINUE",
+    "continueAction": "Continue",
     "@continueAction": {
         "description": "Button label to continue with an action"
     },
-    "discardSurveyDialogTitle": "DISCARD SURVEY?",
+    "discardSurveyDialogTitle": "Discard survey?",
     "@discardSurveyDialogTitle": {
         "description": "Title of confirm discard dialog in HUD"
     },
@@ -5245,11 +5245,11 @@
     "@appearanceLabel": {
         "description": "Label for the appearance section in heatmap settings"
     },
-    "clearHistoryAction": "CLEAR HISTORY",
+    "clearHistoryAction": "Clear history",
     "@clearHistoryAction": {
         "description": "Button label to clear channel scan history"
     },
-    "dataUsageWarningTitle": "DATA USAGE WARNING",
+    "dataUsageWarningTitle": "Data usage warning",
     "@dataUsageWarningTitle": {
         "description": "Title of data usage warning dialog before speed test"
     },
@@ -5561,7 +5561,7 @@
     "@loadedLatencyPoorBody": {
         "description": "Loaded latency body for poor grade"
     },
-    "bufferbloatGradeLabel": "BUFFERBLOAT GRADE",
+    "bufferbloatGradeLabel": "Bufferbloat grade",
     "@bufferbloatGradeLabel": {
         "description": "Label for the bufferbloat grade card"
     },
@@ -5593,7 +5593,7 @@
     "@speedTestDisclaimer": {
         "description": "Disclaimer shown after speed test results"
     },
-    "clearAllHistoryAction": "CLEAR ALL HISTORY",
+    "clearAllHistoryAction": "Clear all history",
     "@clearAllHistoryAction": {
         "description": "Button label to clear all speed test history"
     },
@@ -5601,7 +5601,7 @@
     "@deleteAllHistoryConfirm": {
         "description": "Confirmation body for deleting all speed test history"
     },
-    "deleteAllAction": "DELETE ALL",
+    "deleteAllAction": "Delete all",
     "@deleteAllAction": {
         "description": "Confirm button label to delete all items"
     },
@@ -5618,23 +5618,23 @@
     "@noSpecificConcerns": {
         "description": "Shown when a device has no specific trust concerns logged"
     },
-    "whatToDoLabel": "WHAT TO DO",
+    "whatToDoLabel": "What to do",
     "@whatToDoLabel": {
         "description": "Section label for remediation steps in host trust sheet"
     },
-    "trustLevelSafe": "SAFE",
+    "trustLevelSafe": "Safe",
     "@trustLevelSafe": {
         "description": "Trust level label for safe hosts"
     },
-    "trustLevelCaution": "CAUTION",
+    "trustLevelCaution": "Caution",
     "@trustLevelCaution": {
         "description": "Trust level label for hosts that need caution"
     },
-    "trustLevelRisky": "RISKY",
+    "trustLevelRisky": "Risky",
     "@trustLevelRisky": {
         "description": "Trust level label for risky hosts"
     },
-    "wipeAllDialogTitle": "WIPE ALL DATA",
+    "wipeAllDialogTitle": "Wipe all data",
     "@wipeAllDialogTitle": {
         "description": "Title of wipe all data confirmation dialog"
     },
@@ -5642,7 +5642,7 @@
     "@wipeAllDialogBody": {
         "description": "Body of wipe all data confirmation dialog"
     },
-    "wipeAllAction": "WIPE ALL",
+    "wipeAllAction": "Wipe all",
     "@wipeAllAction": {
         "description": "Confirm button label for wipe all data dialog"
     },
@@ -5663,11 +5663,11 @@
             }
         }
     },
-    "legendAndNodes": "LEGEND & NODES",
+    "legendAndNodes": "Legend & nodes",
     "@legendAndNodes": {
         "description": "Section header for the legend panel in topology info sheet"
     },
-    "legendGateway": "GATEWAY",
+    "legendGateway": "Gateway",
     "@legendGateway": {
         "description": "Legend tile label for gateway/router node"
     },
@@ -5675,7 +5675,7 @@
     "@legendGatewayDesc": {
         "description": "Legend tile description for gateway node"
     },
-    "legendAccessPoint": "ACCESS POINT",
+    "legendAccessPoint": "Access point",
     "@legendAccessPoint": {
         "description": "Legend tile label for access point node"
     },
@@ -5683,7 +5683,7 @@
     "@legendAccessPointDesc": {
         "description": "Legend tile description for access point node"
     },
-    "legendMobile": "MOBILE",
+    "legendMobile": "Mobile",
     "@legendMobile": {
         "description": "Legend tile label for mobile device node"
     },
@@ -5691,7 +5691,7 @@
     "@legendMobileDesc": {
         "description": "Legend tile description for mobile device node"
     },
-    "legendIot": "IOT",
+    "legendIot": "IoT",
     "@legendIot": {
         "description": "Legend tile label for IoT device node"
     },
@@ -5699,7 +5699,7 @@
     "@legendIotDesc": {
         "description": "Legend tile description for IoT device node"
     },
-    "legendDevice": "DEVICE",
+    "legendDevice": "Device",
     "@legendDevice": {
         "description": "Legend tile label for generic device node"
     },
@@ -5707,31 +5707,31 @@
     "@legendDeviceDesc": {
         "description": "Legend tile description for generic device node"
     },
-    "surveyStageStandby": "STANDBY",
+    "surveyStageStandby": "Standby",
     "@surveyStageStandby": {
         "description": "Survey pilot card label for idle stage"
     },
-    "surveyStageInitializing": "INITIALIZING",
+    "surveyStageInitializing": "Initializing",
     "@surveyStageInitializing": {
         "description": "Survey pilot card label for calibration stage"
     },
-    "surveyStageSweepRooms": "SWEEP ROOMS",
+    "surveyStageSweepRooms": "Sweep rooms",
     "@surveyStageSweepRooms": {
         "description": "Survey pilot card label for coverage sweep stage"
     },
-    "surveyStageWeakZone": "WEAK ZONE",
+    "surveyStageWeakZone": "Weak zone",
     "@surveyStageWeakZone": {
         "description": "Survey pilot card label for weak zone review stage"
     },
-    "surveyStageWrapUp": "WRAP UP",
+    "surveyStageWrapUp": "Wrap up",
     "@surveyStageWrapUp": {
         "description": "Survey pilot card label for wrap up stage"
     },
-    "surveyStageReview": "REVIEW",
+    "surveyStageReview": "Review",
     "@surveyStageReview": {
         "description": "Survey pilot card label for review stage"
     },
-    "connectionTypesHeader": "CONNECTION TYPES",
+    "connectionTypesHeader": "Connection types",
     "@connectionTypesHeader": {
         "description": "Section header for connection types in topology info sheet"
     },
@@ -5759,11 +5759,11 @@
     "@connTypePulsingDesc": {
         "description": "Connection type description for pulsing data point"
     },
-    "uploadLabel": "UPLOAD",
+    "uploadLabel": "Upload",
     "@uploadLabel": {
         "description": "Center label on speedometer arc during upload phase"
     },
-    "downloadLabel": "DOWNLOAD",
+    "downloadLabel": "Download",
     "@downloadLabel": {
         "description": "Center label on speedometer arc during download phase"
     },
@@ -5792,7 +5792,7 @@
             }
         }
     },
-    "measurementLockedTitle": "MEASUREMENT LOCKED",
+    "measurementLockedTitle": "Measurement locked",
     "@measurementLockedTitle": {
         "description": "Banner title when measurement is locked due to no Wi-Fi"
     },
@@ -5809,7 +5809,7 @@
             }
         }
     },
-    "waitingForSignalTitle": "WAITING FOR FRESH SIGNAL",
+    "waitingForSignalTitle": "Waiting for fresh signal",
     "@waitingForSignalTitle": {
         "description": "Banner title when RSSI signal is stale"
     },
@@ -5817,7 +5817,7 @@
     "@waitingForSignalBody": {
         "description": "Banner body when RSSI signal is stale"
     },
-    "signalDroppedTitle": "SIGNAL DROPPED",
+    "signalDroppedTitle": "Signal dropped",
     "@signalDroppedTitle": {
         "description": "Banner title when signal is below threshold"
     },
@@ -5825,7 +5825,7 @@
     "@signalDroppedBody": {
         "description": "Banner body when signal is below threshold"
     },
-    "compassDriftTitle": "COMPASS DRIFT DETECTED",
+    "compassDriftTitle": "Compass drift detected",
     "@compassDriftTitle": {
         "description": "Banner title when compass drift is detected"
     },
@@ -5833,7 +5833,7 @@
     "@measurementLockMagnetic": {
         "description": "Banner body for magnetic interference / compass drift"
     },
-    "placeSurveyOriginTitle": "PLACE SURVEY ORIGIN",
+    "placeSurveyOriginTitle": "Place survey origin",
     "@placeSurveyOriginTitle": {
         "description": "Banner title when AR origin not yet placed"
     },
@@ -5841,7 +5841,7 @@
     "@measurementLockAnchor": {
         "description": "Banner body when AR origin not placed"
     },
-    "trackingLostTitle": "TRACKING LOST",
+    "trackingLostTitle": "Tracking lost",
     "@trackingLostTitle": {
         "description": "Banner title when motion tracking is lost"
     },
@@ -5853,11 +5853,11 @@
     "@readyBannerTapFinish": {
         "description": "Label shown on the ready banner to finish the scan"
     },
-    "ssidChipLock": "LOCK",
+    "ssidChipLock": "Lock",
     "@ssidChipLock": {
         "description": "SSID chip lock state label"
     },
-    "ssidChipHold": "HOLD",
+    "ssidChipHold": "Hold",
     "@ssidChipHold": {
         "description": "SSID chip hold state label"
     },
@@ -5889,7 +5889,7 @@
     "@signalProbeHint": {
         "description": "Hint shown when user taps empty area in signal probe overlay"
     },
-    "wifiSecurityOpen": "OPEN",
+    "wifiSecurityOpen": "Open",
     "@wifiSecurityOpen": {
         "description": "Security type label for open (unencrypted) Wi-Fi networks"
     },
@@ -5935,31 +5935,31 @@
             }
         }
     },
-    "tapToStart": "TAP TO START",
+    "tapToStart": "Tap to start",
     "@tapToStart": {
         "description": "Speedometer idle state label prompting to start test"
     },
-    "tapToStop": "TAP TO STOP",
+    "tapToStop": "Tap to stop",
     "@tapToStop": {
         "description": "Speedometer running state label prompting to stop test"
     },
-    "liveWifi": "LIVE WI-FI",
+    "liveWifi": "Live Wi-Fi",
     "@liveWifi": {
         "description": "SSID chip fallback label when no SSID is known"
     },
-    "signalProbeTitle": "SIGNAL PROBE",
+    "signalProbeTitle": "Signal probe",
     "@signalProbeTitle": {
         "description": "Title for the signal probe overlay"
     },
-    "statusOptimal": "OPTIMAL",
+    "statusOptimal": "Optimal",
     "@statusOptimal": {
         "description": "Signal status: optimal"
     },
-    "statusFair": "FAIR",
+    "statusFair": "Fair",
     "@statusFair": {
         "description": "Signal status: fair"
     },
-    "statusCritical": "CRITICAL",
+    "statusCritical": "Critical",
     "@statusCritical": {
         "description": "Signal status: critical"
     },
@@ -6828,8 +6828,8 @@
     "@securityErrorMessage": {
         "description": "Shown when a SecurityFailure surfaces."
     },
-    "recommendedActionsTitle": "RECOMMENDED ACTIONS",
-    "ptsLabel": "PTS",
+    "recommendedActionsTitle": "Recommended actions",
+    "ptsLabel": "pts",
     "hardenRouterTaskTitle": "Harden Router",
     "hardenRouterTaskDesc": "Secure your router against common vulnerabilities.",
     "enableWpa3TaskTitle": "Enable WPA3",
@@ -6844,12 +6844,12 @@
     "optimizeChannelTaskDesc": "Switch to a less congested WiFi channel.",
     "lanViewListLabel": "List",
     "lanViewMapLabel": "Map",
-    "speedHubTitle": "SPEED",
+    "speedHubTitle": "Speed",
     "speedHubCompareSection": "Paying vs getting · Wi-Fi/mobile comparison",
     "speedModeQuickTest": "Quick Test",
     "speedModeDiagnose": "Diagnose",
-    "opsGroupSecurity": "IS MY NETWORK SAFE?",
-    "opsGroupSpeed": "AM I GETTING THE SPEED?",
+    "opsGroupSecurity": "Is my network safe?",
+    "opsGroupSpeed": "Am I getting the speed?",
     "opsStatusAlerts": "{count} open alerts",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6879,9 +6879,9 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "HOW'S MY COVERAGE?",
-    "opsGroupReports": "I NEED EVIDENCE",
-    "opsGroupApp": "APP",
+    "opsGroupCoverage": "How's my coverage?",
+    "opsGroupReports": "I need evidence",
+    "opsGroupApp": "App",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."
     },
@@ -6934,8 +6934,8 @@
     "dnsInfoDohDesc": "DoH encrypts the DNS queries that reveal which sites you visit, hiding them inside ordinary HTTPS web traffic. This stops your internet provider or an attacker on the network from seeing your queries or redirecting you to a fake site. 'Reachable' means this network allows DoH.",
     "dnsInfoDotTitle": "DNS over TLS (DoT)",
     "dnsInfoDotDesc": "DoT also encrypts your DNS queries, but over a separate encrypted channel on port 853. The goal is the same: keeping DNS lookups private. Some networks block port 853 — then you see 'Blocked' and your device may fall back to unencrypted DNS.",
-    "dashAdvancedMetrics": "ADVANCED METRICS",
-    "dashSectionTools": "TOOLS",
+    "dashAdvancedMetrics": "Advanced metrics",
+    "dashSectionTools": "Tools",
     "@dashSectionTools": {
         "description": "Dashboard section holding the actionable cards (tasks, stabilizer, channel advice)."
     },
@@ -6952,7 +6952,7 @@
     "@dashGrantLocationHint": {
         "description": "Tappable hint under the connection bar title asking for location permission."
     },
-    "dashConnDetailTitle": "CONNECTION DETAILS",
+    "dashConnDetailTitle": "Connection details",
     "@dashConnDetailTitle": {
         "description": "Title of the bottom sheet opened by tapping the dashboard connection bar."
     },
@@ -7039,7 +7039,7 @@
     "@planSpeedReportCta": {
         "description": "Button that shares the plain-text ISP evidence."
     },
-    "ispEvidenceTitle": "TORCAV — INTERNET SPEED EVIDENCE",
+    "ispEvidenceTitle": "Torcav — internet speed evidence",
     "@ispEvidenceTitle": {
         "description": "First line of the shared ISP evidence text."
     },
@@ -7540,7 +7540,7 @@
     "@deviceNicknameClear": {
         "description": "Clears a device nickname"
     },
-    "opsGroupGuests": "HAVING GUESTS?",
+    "opsGroupGuests": "Having guests?",
     "@opsGroupGuests": {
         "description": "Operations hub group header for guest features"
     },

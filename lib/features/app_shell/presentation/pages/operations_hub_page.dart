@@ -10,7 +10,6 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
-import '../../../../core/presentation/widgets/hud_bracket_container.dart';
 import '../bloc/operations_status_cubit.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 
@@ -242,18 +241,20 @@ class _OperationRow extends StatelessWidget {
       delay: Duration(milliseconds: delay),
       child: Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: HudBracketContainer(
-          bracketColor: highlighted ? color : color.withValues(alpha: 0.65),
-          bracketSize: 10.0,
-          bracketStrokeWidth: 1.5,
-          showGlow: highlighted,
-          backgroundColor: scheme.surface.withValues(alpha: 0.35),
-          padding: EdgeInsets.zero,
+        child: Container(
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: highlighted ? color : scheme.outlineVariant,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
           child: Material(
             color: Colors.transparent,
             child: InkWell(
               onTap: onTap,
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(20),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,

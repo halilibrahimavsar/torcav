@@ -125,14 +125,13 @@ class SurveyConclusionOverlay extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            copy.surveyCompleteTitle.toUpperCase(),
+                            copy.surveyCompleteTitle,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               color: theme.colorScheme.onSurface,
                               fontSize: 15,
                               fontWeight: FontWeight.w900,
-                              letterSpacing: 1.8,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -252,7 +251,7 @@ class _MiniStat extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            label.toUpperCase(),
+            label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: context.type.label.copyWith(

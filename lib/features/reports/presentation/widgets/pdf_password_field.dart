@@ -167,11 +167,10 @@ class _PdfPasswordFieldState extends State<PdfPasswordField> {
                     children: [
                       Text(
                         l10n.protectPdfTitle,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           color: theme.colorScheme.primary,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          letterSpacing: 1,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -179,7 +178,7 @@ class _PdfPasswordFieldState extends State<PdfPasswordField> {
                         widget.value.isEmpty
                             ? l10n.pdfLockedHint
                             : l10n.pdfLockedLabel,
-                        style: GoogleFonts.rajdhani(
+                        style: GoogleFonts.outfit(
                           color: theme.colorScheme.onSurfaceVariant,
                           fontSize: 12,
                           height: 1.3,

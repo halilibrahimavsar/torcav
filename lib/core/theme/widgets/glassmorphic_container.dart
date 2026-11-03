@@ -1,11 +1,13 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 
-// ── Glassmorphic Container ──────────────────────────────────────────
+// ── Surface Container ───────────────────────────────────────────────
 
-/// A frosted-glass container with optional neon border glow.
+/// A card surface: solid fill, hairline border, rounded corners.
 ///
-/// Optimizes render performance by bypassing [BackdropFilter] if [blurSigma] <= 0.
+/// The name predates the calm redesign (2026-11), when this was frosted glass
+/// with a tinted glow. [blurSigma] is accepted for source compatibility and
+/// ignored; [borderColor] no longer tints the edge — every card shares the
+/// same quiet hairline so emphasis comes from content, not from the frame.
 class GlassmorphicContainer extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
@@ -21,10 +23,10 @@ class GlassmorphicContainer extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(16),
-    this.borderRadius = const BorderRadius.all(Radius.circular(16)),
+    this.borderRadius = const BorderRadius.all(Radius.circular(20)),
     this.borderColor,
     this.borderWidth = 1,
-    this.blurSigma = 12,
+    this.blurSigma = 0,
     this.backgroundColor,
     this.width,
     this.height,
@@ -32,48 +34,17 @@ class GlassmorphicContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final effectiveBorder =
-        borderColor ?? Theme.of(context).colorScheme.primary;
-    final theme = Theme.of(context);
-    final effectiveBg =
-        backgroundColor ??
-        (isDark
-            ? theme.colorScheme.surfaceContainerLow.withValues(alpha: 0.15)
-            : theme.colorScheme.surfaceContainerHigh.withValues(alpha: 0.35));
-
-    final content = Container(
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
       width: width,
       height: height,
       padding: padding,
       decoration: BoxDecoration(
-        color: effectiveBg,
+        color: backgroundColor ?? scheme.surface,
         borderRadius: borderRadius,
-        border: Border.all(
-          color: effectiveBorder.withValues(alpha: isDark ? 0.2 : 0.35),
-          width: borderWidth,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: effectiveBorder.withValues(alpha: isDark ? 0.05 : 0.08),
-            blurRadius: 20,
-            spreadRadius: 1,
-          ),
-        ],
+        border: Border.all(color: scheme.outlineVariant, width: borderWidth),
       ),
       child: Material(type: MaterialType.transparency, child: child),
-    );
-
-    if (blurSigma <= 0) {
-      return ClipRRect(borderRadius: borderRadius, child: content);
-    }
-
-    return ClipRRect(
-      borderRadius: borderRadius,
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
-        child: content,
-      ),
     );
   }
 }

@@ -73,10 +73,9 @@ class DashboardPage extends StatelessWidget {
               centerTitle: true,
               title: NeonText(
                 l10n.appTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontWeight: FontWeight.bold,
                   fontSize: 20,
-                  letterSpacing: 4,
                   color: scheme.primary,
                 ),
                 glowRadius: 15,

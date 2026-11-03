@@ -51,7 +51,7 @@ class _NetworkContextBadge extends StatelessWidget {
             Icon(_contextIcon(context), size: 14, color: color),
             const SizedBox(width: 8),
             Text(
-              _getNetworkContextLabel(buildContext, context).toUpperCase(),
+              _getNetworkContextLabel(buildContext, context),
               style: buildContext.type.label.copyWith(color: color),
             ),
             const SizedBox(width: 6),
@@ -114,18 +114,17 @@ class _NetworkContextSheet extends StatelessWidget {
               const SizedBox(height: 20),
               NeonText(
                 l10n.networkContextTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: scheme.primary,
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2,
                 ),
                 glowRadius: 6,
               ),
               const SizedBox(height: 4),
               Text(
                 ssid,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurfaceVariant,
                   fontSize: 13,
                 ),
@@ -153,7 +152,7 @@ class _NetworkContextSheet extends StatelessWidget {
                 },
                 child: Text(
                   l10n.resetToInferred,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: scheme.primary,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
@@ -212,18 +211,17 @@ class _ContextOption extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _getNetworkContextLabel(context, type).toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                      _getNetworkContextLabel(context, type),
+                      style: GoogleFonts.outfit(
                         color: color,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       description,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: scheme.onSurface,
                         fontSize: 13,
                         height: 1.3,

@@ -74,12 +74,11 @@ class EvilTwinAlertBanner extends StatelessWidget {
                         children: [
                           Expanded(
                             child: NeonText(
-                              l10n.evilTwinAlertTitle.toUpperCase(),
-                              style: GoogleFonts.orbitron(
+                              l10n.evilTwinAlertTitle,
+                              style: GoogleFonts.outfit(
                                 color: errorColor,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w900,
-                                letterSpacing: 1.5,
                               ),
                               glowColor: errorColor,
                               glowRadius: 8,
@@ -95,7 +94,7 @@ class EvilTwinAlertBanner extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         l10n.evilTwinAlertBody,
-                        style: GoogleFonts.rajdhani(
+                        style: GoogleFonts.outfit(
                           color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -164,12 +163,11 @@ class WpsWarningCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: NeonText(
-                            l10n.wpsWarningTitle.toUpperCase(),
-                            style: GoogleFonts.orbitron(
+                            l10n.wpsWarningTitle,
+                            style: GoogleFonts.outfit(
                               color: warnColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w900,
-                              letterSpacing: 1.2,
                             ),
                             glowColor: warnColor,
                             glowRadius: 5,
@@ -184,7 +182,7 @@ class WpsWarningCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       l10n.wpsWarningBody,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: warnColor.withValues(alpha: 0.9),
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

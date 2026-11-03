@@ -31,7 +31,7 @@ class HudDock extends StatelessWidget {
                       backgroundColor: Colors.black.withValues(alpha: 0.9),
                       title: Text(
                         context.l10n.discardSurveyDialogTitle,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           color: context.semantic.warning,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -46,7 +46,7 @@ class HudDock extends StatelessWidget {
                           onPressed: () => Navigator.pop(context, false),
                           child: Text(
                             context.l10n.cancel,
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               color: Colors.white,
                               fontSize: 12,
                             ),
@@ -56,7 +56,7 @@ class HudDock extends StatelessWidget {
                           onPressed: () => Navigator.pop(context, true),
                           child: Text(
                             context.l10n.discardAction,
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               color: context.semantic.warning,
                               fontSize: 12,
                               fontWeight: FontWeight.bold,

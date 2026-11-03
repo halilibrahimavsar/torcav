@@ -77,11 +77,10 @@ class ExportActionCard extends StatelessWidget {
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: color,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 0.5,
                   ),
                 ),
               ],

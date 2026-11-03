@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'TORCAV';
+  String get appName => 'Torcav';
 
   @override
   String get deviceTypeRouterGateway => 'Router/Gateway';
@@ -73,7 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSignalsDetected => 'No Signals Detected';
 
   @override
-  String get compareWithPreviousScan => 'COMPARE WITH PREVIOUS SCAN';
+  String get compareWithPreviousScan => 'Compare with previous scan';
 
   @override
   String networksCount(int count) {
@@ -96,25 +96,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityAlertsTooltip => 'View security alerts';
 
   @override
-  String get livePulse => 'LIVE PULSE';
+  String get livePulse => 'Live pulse';
 
   @override
-  String get liveLabel => 'LIVE';
+  String get liveLabel => 'Live';
 
   @override
-  String get networkLogs => 'NETWORK LOGS';
+  String get networkLogs => 'Network logs';
 
   @override
-  String get connectedStatusCaps => 'CONNECTED';
+  String get connectedStatusCaps => 'Connected';
 
   @override
-  String get disconnectedStatusCaps => 'DISCONNECTED';
+  String get disconnectedStatusCaps => 'Disconnected';
 
   @override
   String get ipLabel => 'IP';
 
   @override
-  String get gatewayLabel => 'GATEWAY';
+  String get gatewayLabel => 'Gateway';
 
   @override
   String get latestSnapshotTitle => 'Latest Network Snapshot';
@@ -124,7 +124,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'No scan snapshot is available yet. Run a Wi-Fi scan first.';
 
   @override
-  String get scanComparisonTitle => 'SCAN COMPARISON';
+  String get scanComparisonTitle => 'Scan comparison';
 
   @override
   String get comparisonNeedsTwoScans =>
@@ -158,10 +158,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get securityLabel => 'SECURITY';
+  String get securityLabel => 'Security';
 
   @override
-  String get initiatingSpectrumScan => 'INITIATING SPECTRUM SCAN...';
+  String get initiatingSpectrumScan => 'Initiating spectrum scan...';
 
   @override
   String get broadcastingProbeRequests =>
@@ -182,7 +182,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bandAll => 'ALL BANDS';
+  String get bandAll => 'All bands';
 
   @override
   String get sortSignal => 'Signal';
@@ -197,7 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sortSecurity => 'Security';
 
   @override
-  String get sortByTitle => 'SORT BY';
+  String get sortByTitle => 'Sort by';
 
   @override
   String recommendationTip(String channels, String band) {
@@ -208,7 +208,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get channelInterferenceTitle => 'Channel Interference';
 
   @override
-  String get networksLabel => 'NETWORKS';
+  String get networksLabel => 'Networks';
 
   @override
   String openCount(int count) {
@@ -216,16 +216,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get avgSignalLabel => 'AVG SIGNAL';
+  String get avgSignalLabel => 'Avg signal';
 
   @override
   String get notAvailable => 'N/A';
 
   @override
-  String get dbmCaps => 'DBM';
+  String get dbmCaps => 'dBm';
 
   @override
-  String get interfaceLabel => 'INTERFACE';
+  String get interfaceLabel => 'Interface';
 
   @override
   String bandwidthLabel(int width) {
@@ -278,7 +278,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reportsTitle => 'REPORTS';
+  String get reportsTitle => 'Reports';
 
   @override
   String get saveReportDialog => 'Save Report';
@@ -301,13 +301,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shieldActive => 'Shield Active';
 
   @override
-  String get threatsDetected => 'THREATS DETECTED';
+  String get threatsDetected => 'Threats detected';
 
   @override
-  String get intelligenceReportTitle => 'INTELLIGENCE REPORT';
+  String get intelligenceReportTitle => 'Intelligence report';
 
   @override
-  String get discoveredEndpointsTitle => 'DISCOVERED ENDPOINTS';
+  String get discoveredEndpointsTitle => 'Discovered endpoints';
 
   @override
   String newDeviceFound(String ip) {
@@ -323,7 +323,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get targetSubnet => 'Target IP / Subnet';
 
   @override
-  String get scanAllCaps => 'SCAN';
+  String get scanAllCaps => 'Scan';
 
   @override
   String get refreshScanTooltip => 'Refresh Scan';
@@ -350,16 +350,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyzing => 'Analyzing...';
 
   @override
-  String get trafficLabel => 'TRAFFIC';
+  String get trafficLabel => 'Traffic';
 
   @override
-  String get normalSpeed => 'NORMAL';
+  String get normalSpeed => 'Normal';
 
   @override
-  String get fastSpeed => 'FAST';
+  String get fastSpeed => 'Fast';
 
   @override
-  String get overdriveSpeed => 'OVERDRIVE';
+  String get overdriveSpeed => 'Overdrive';
 
   @override
   String get noTopologyData => 'No Topology Data';
@@ -368,28 +368,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get runScanFirst => 'Run a scan first to build the network map';
 
   @override
-  String get retry => 'RETRY';
+  String get retry => 'Retry';
 
   @override
-  String get thisDevice => 'THIS DEVICE';
+  String get thisDevice => 'This device';
 
   @override
-  String get gatewayDevice => 'GATEWAY';
+  String get gatewayDevice => 'Gateway';
 
   @override
-  String get mobileDevice => 'MOBILE';
+  String get mobileDevice => 'Mobile';
 
   @override
-  String get deviceLabel => 'DEVICE';
+  String get deviceLabel => 'Device';
 
   @override
-  String get iotDevice => 'IOT';
+  String get iotDevice => 'IoT';
 
   @override
-  String get analyzingNode => 'ANALYZING NODE';
+  String get analyzingNode => 'Analyzing node';
 
   @override
-  String get topologyGuideTitle => 'TOPOLOGY GUIDE';
+  String get topologyGuideTitle => 'Topology guide';
 
   @override
   String get topologyGuideDesc =>
@@ -417,7 +417,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Modern networks mix wired (Ethernet) and wireless (Wi-Fi) connections. Solid lines indicate high-speed wired links, while dashed lines show wireless segments.';
 
   @override
-  String get pingAction => 'TEST LATENCY';
+  String get pingAction => 'Test latency';
 
   @override
   String get settingsTitle => 'Settings';
@@ -505,7 +505,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportsSubtitle => 'Network Scan & Security Intelligence';
 
   @override
-  String get exportOptionsTitle => 'EXPORT OPTIONS';
+  String get exportOptionsTitle => 'Export options';
 
   @override
   String get exportJson => 'Export JSON';
@@ -520,13 +520,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get printPdf => 'Print PDF';
 
   @override
-  String get navWifi => 'WIFI';
+  String get navWifi => 'Wi-Fi';
 
   @override
-  String get backendLabel => 'BACKEND';
+  String get backendLabel => 'Backend';
 
   @override
-  String get defenseTitle => 'SECURITY CENTER';
+  String get defenseTitle => 'Security center';
 
   @override
   String get knownNetworks => 'Known Networks';
@@ -542,13 +542,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noSecurityEvents => 'No security events recorded';
 
   @override
-  String get dnsSecurityTitle => 'DNS INTEGRITY';
+  String get dnsSecurityTitle => 'DNS integrity';
 
   @override
-  String get dnsPerformanceBenchmark => 'PERFORMANCE BENCHMARK';
+  String get dnsPerformanceBenchmark => 'Performance benchmark';
 
   @override
-  String get dnsRecommended => 'RECOMMENDED';
+  String get dnsRecommended => 'Recommended';
 
   @override
   String dnsResultLatency(int ms) {
@@ -568,40 +568,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get osUnknown => 'Unknown OS';
 
   @override
-  String get osDetectedLabel => 'OS DETECTED';
+  String get osDetectedLabel => 'OS detected';
 
   @override
-  String get hostnameLookupAction => 'LOOKUP HOSTNAME';
+  String get hostnameLookupAction => 'Lookup hostname';
 
   @override
-  String get osDetectAction => 'OS DETECT';
+  String get osDetectAction => 'OS detect';
 
   @override
-  String get portScanAction => 'PORT SCAN';
+  String get portScanAction => 'Port scan';
 
   @override
-  String get latencyLabel => 'LATENCY';
+  String get latencyLabel => 'Latency';
 
   @override
-  String get hostnameLabel => 'HOSTNAME';
+  String get hostnameLabel => 'Hostname';
 
   @override
-  String get filterAll => 'ALL';
+  String get filterAll => 'All';
 
   @override
-  String get filterCore => 'CORE';
+  String get filterCore => 'Core';
 
   @override
-  String get filterMobile => 'MOBILE';
+  String get filterMobile => 'Mobile';
 
   @override
-  String get filterIot => 'IOT';
+  String get filterIot => 'IoT';
 
   @override
-  String get filterOther => 'OTHER';
+  String get filterOther => 'Other';
 
   @override
-  String get authLocalSystem => 'AUTH_LOCAL_SYSTEM';
+  String get authLocalSystem => 'Auth local system';
 
   @override
   String remoteNodeIdLabel(String id) {
@@ -619,19 +619,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dnsStatusPending => 'PENDING';
+  String get dnsStatusPending => 'Pending';
 
   @override
-  String get dnsStatusNotAssessed => 'NOT ASSESSED';
+  String get dnsStatusNotAssessed => 'Not assessed';
 
   @override
-  String get dnsStatusInconsistent => 'INCONSISTENT';
+  String get dnsStatusInconsistent => 'Inconsistent';
 
   @override
-  String get dnsStatusEnabled => 'ENABLED';
+  String get dnsStatusEnabled => 'Enabled';
 
   @override
-  String get dnsStatusDisabled => 'DISABLED';
+  String get dnsStatusDisabled => 'Disabled';
 
   @override
   String get notAvailableCaps => 'N/A';
@@ -770,13 +770,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'The two routers come from different hardware vendors — your real router shouldn\'t suddenly change manufacturer.';
 
   @override
-  String get ipAddrLabel => 'IP_ADDR';
+  String get ipAddrLabel => 'IP addr';
 
   @override
-  String get macValLabel => 'MAC_VAL';
+  String get macValLabel => 'MAC';
 
   @override
-  String get mnfrLabel => 'MNFR';
+  String get mnfrLabel => 'Mnfr';
 
   @override
   String get hiddenNetwork => 'Hidden Network';
@@ -821,23 +821,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get networkSecurity => 'Network Security';
 
   @override
-  String get portScanCommonPorts => 'COMMON PORTS';
+  String get portScanCommonPorts => 'Common ports';
 
   @override
-  String get portScanCustomRange => 'CUSTOM RANGE';
+  String get portScanCustomRange => 'Custom range';
 
   @override
-  String get portScanAllPorts => 'ALL PORTS';
+  String get portScanAllPorts => 'All ports';
 
   @override
   String get portScanFullScanWarning =>
       'Scanning all 65,535 ports will take considerable time.';
 
   @override
-  String get portScanStartPort => 'START PORT';
+  String get portScanStartPort => 'Start port';
 
   @override
-  String get portScanEndPort => 'END PORT';
+  String get portScanEndPort => 'End port';
 
   @override
   String get portScanTooManyPorts => 'Scanning too many ports might be slow';
@@ -861,7 +861,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'No ports probed yet. Run a port scan to discover open services.';
 
   @override
-  String get capabilitiesLabel => 'CAPABILITIES';
+  String get capabilitiesLabel => 'Capabilities';
 
   @override
   String get wifi7MldLabel => 'Wi-Fi 7 MLD';
@@ -902,7 +902,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagUnknownDesc => 'Network capability flag from the beacon frame.';
 
   @override
-  String get scanProfileLabel => 'SCAN PROFILE';
+  String get scanProfileLabel => 'Scan profile';
 
   @override
   String get infoScanProfileFastDesc =>
@@ -917,7 +917,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Aggressive: Full port scan — most thorough but slowest.';
 
   @override
-  String get activeNodeRecon => 'ACTIVE NODE RECONNAISSANCE';
+  String get activeNodeRecon => 'Active node reconnaissance';
 
   @override
   String get interrogatingSubnet =>
@@ -939,13 +939,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get servicesLabel => 'Services';
 
   @override
-  String get openPortsLabel => 'OPEN PORTS';
+  String get openPortsLabel => 'Open ports';
 
   @override
   String get subnetLabel => 'Subnet';
 
   @override
-  String get cidrTargetLabel => 'CIDR TARGET';
+  String get cidrTargetLabel => 'CIDR target';
 
   @override
   String portsCountLabel(int count) {
@@ -953,7 +953,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get riskLabel => 'RISK';
+  String get riskLabel => 'Risk';
 
   @override
   String get searchLanPlaceholder => 'Search by IP, hostname, or vendor...';
@@ -1015,7 +1015,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refresh => 'Refresh';
 
   @override
-  String get cancel => 'CANCEL';
+  String get cancel => 'Cancel';
 
   @override
   String get save => 'Save';
@@ -1032,13 +1032,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heatmapTooltip => 'Heatmap';
 
   @override
-  String get signalCaps => 'SIGNAL';
+  String get signalCaps => 'Signal';
 
   @override
-  String get channelCaps => 'CHANNEL';
+  String get channelCaps => 'Channel';
 
   @override
-  String get frequencyCaps => 'FREQ';
+  String get frequencyCaps => 'Freq';
 
   @override
   String errorPrefix(String message) {
@@ -1051,7 +1051,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get recommendedChannel => 'RECOMMENDED CHANNEL';
+  String get recommendedChannel => 'Recommended channel';
 
   @override
   String channelInfo(int ch, int freq) {
@@ -1078,10 +1078,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get riskFactorChannelCongested => 'Channel is heavily congested';
 
   @override
-  String get historyCaps => 'HISTORY';
+  String get historyCaps => 'History';
 
   @override
-  String get consistentlyBestChannel => 'CONSISTENTLY BEST CHANNEL';
+  String get consistentlyBestChannel => 'Consistently best channel';
 
   @override
   String get avgScore => 'Avg Score';
@@ -1094,7 +1094,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Channel bonding combines 2 or more adjacent channels to increase bandwidth (40 MHz = 2×, 80 MHz = 4×, 160 MHz = 8×). Wider channels deliver faster speeds but may interfere with more neighboring networks.';
 
   @override
-  String get spectrumOptimizationCaps => 'SPECTRUM OPTIMIZATION';
+  String get spectrumOptimizationCaps => 'Spectrum optimization';
 
   @override
   String get qualityExcellent => 'Excellent';
@@ -1147,13 +1147,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get channelHeader => 'CH';
 
   @override
-  String get navDashboard => 'DASHBOARD';
+  String get navDashboard => 'Dashboard';
 
   @override
-  String get navDiscovery => 'DISCOVERY';
+  String get navDiscovery => 'Discovery';
 
   @override
-  String get navOperations => 'OPERATIONS';
+  String get navOperations => 'Operations';
 
   @override
   String get navLan => 'LAN';
@@ -1165,34 +1165,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interfaceTheme => 'Interface Theme';
 
   @override
-  String get phasePing => 'PHASE: PING';
+  String get phasePing => 'Phase: ping';
 
   @override
-  String get phaseDownload => 'PHASE: DOWNLOAD';
+  String get phaseDownload => 'Phase: download';
 
   @override
-  String get phaseUpload => 'PHASE: UPLOAD';
+  String get phaseUpload => 'Phase: upload';
 
   @override
-  String get phaseDone => 'PHASE: DONE';
+  String get phaseDone => 'Phase: done';
 
   @override
   String get loading => 'Loading...';
 
   @override
-  String get profileTitle => 'PROFILE HUB';
+  String get profileTitle => 'Profile hub';
 
   @override
   String get activeSessionLabel => 'Active Session';
 
   @override
-  String get networkStatusLabel => 'NETWORK STATUS';
+  String get networkStatusLabel => 'Network status';
 
   @override
   String get ssid => 'SSID';
 
   @override
-  String get lastScanTitle => 'LAST SCAN';
+  String get lastScanTitle => 'Last scan';
 
   @override
   String get lastSnapshot => 'Last Snapshot';
@@ -1219,16 +1219,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get historyAllBands => 'ALL';
+  String get historyAllBands => 'All';
 
   @override
-  String get historyBestChannel => 'BEST CHANNEL';
+  String get historyBestChannel => 'Best channel';
 
   @override
-  String get historyAvgRating => 'AVG RATING';
+  String get historyAvgRating => 'Avg rating';
 
   @override
-  String get historySessions => 'SESSIONS';
+  String get historySessions => 'Sessions';
 
   @override
   String get historyLineChart => 'Line chart';
@@ -1243,19 +1243,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyChannelRatings => 'Channel Ratings';
 
   @override
-  String get dnsSecurityTest => 'DNS SECURITY TEST';
+  String get dnsSecurityTest => 'DNS security test';
 
   @override
-  String get dnsSecure => 'SECURE';
+  String get dnsSecure => 'Secure';
 
   @override
-  String get dnsWarning => 'WARNING';
+  String get dnsWarning => 'Warning';
 
   @override
-  String get dnsLeakDetected => 'LEAK DETECTED';
+  String get dnsLeakDetected => 'Leak detected';
 
   @override
-  String get dnsHijacked => 'HIJACKED';
+  String get dnsHijacked => 'Hijacked';
 
   @override
   String dnsLastCheck(String hour, String minute) {
@@ -1263,31 +1263,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dnsTestNow => 'TEST NOW';
+  String get dnsTestNow => 'Test now';
 
   @override
-  String get dnsTesting => 'TESTING...';
+  String get dnsTesting => 'Testing...';
 
   @override
-  String get dnsCurrentDns => 'CURRENT DNS';
+  String get dnsCurrentDns => 'Current DNS';
 
   @override
-  String get dnsIspProvider => 'ISP PROVIDER';
+  String get dnsIspProvider => 'ISP provider';
 
   @override
-  String get phaseIdle => 'READY';
+  String get phaseIdle => 'Ready';
 
   @override
-  String get performanceTitle => 'SPEED TEST';
+  String get performanceTitle => 'Speed test';
 
   @override
-  String get jitterLabel => 'JITTER';
+  String get jitterLabel => 'Jitter';
 
   @override
-  String get whatThisMeans => 'WHAT THIS MEANS';
+  String get whatThisMeans => 'What this means';
 
   @override
-  String get channelRecommendation => 'CHANNEL RECOMMENDATION';
+  String get channelRecommendation => 'Channel Recommendation';
 
   @override
   String switchToChannel(int channel) {
@@ -1299,21 +1299,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your current channel is congested. Switching may improve speed.';
 
   @override
-  String get evilTwinAlertTitle => 'CRITICAL: EVIL TWIN DETECTED';
+  String get evilTwinAlertTitle => 'Critical: Evil Twin detected';
 
   @override
   String get evilTwinAlertBody =>
       'A suspicious access point with a matching SSID but different security parameters has been identified.';
 
   @override
-  String get wpsWarningTitle => 'WPS VULNERABILITY DETECTED';
+  String get wpsWarningTitle => 'WPS vulnerability detected';
 
   @override
   String get wpsWarningBody =>
       'One or more nearby networks have WPS active. This can be exploited to gain unauthorized access.';
 
   @override
-  String get heatmapTutorialTitle => 'HOW TO READ THE HEATMAP';
+  String get heatmapTutorialTitle => 'How to read the heatmap';
 
   @override
   String get heatmapTutorialStep1 =>
@@ -1332,27 +1332,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Finish and open the result. The screen will then show the plan, signal, and weak zones together.';
 
   @override
-  String get gotIt => 'GOT IT';
+  String get gotIt => 'Got it';
 
   @override
-  String get speedTestHistory => 'TEST HISTORY';
+  String get speedTestHistory => 'Test history';
 
   @override
   String get noSpeedTestHistory =>
       'No tests recorded yet. Run your first test above.';
 
   @override
-  String get vulnLabTitle => 'VULNERABILITY LAB';
+  String get vulnLabTitle => 'Vulnerability lab';
 
   @override
   String get vulnLabSubtitle =>
       'Run security tests against your connected network';
 
   @override
-  String get vulnLabRunAll => 'RUN ALL TESTS';
+  String get vulnLabRunAll => 'Run all tests';
 
   @override
-  String get vulnLabRunning => 'SCANNING...';
+  String get vulnLabRunning => 'Scanning...';
 
   @override
   String get vulnLabNoNetwork =>
@@ -1368,19 +1368,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trustNetwork => 'TRUST NETWORK';
+  String get trustNetwork => 'Trust network';
 
   @override
-  String get untrustNetwork => 'UNTRUST NETWORK';
+  String get untrustNetwork => 'Untrust network';
 
   @override
-  String get trustedBaselineBadge => 'TRUSTED BASELINES';
+  String get trustedBaselineBadge => 'Trusted baselines';
 
   @override
-  String get dnsEvidenceTitle => 'DNS EVIDENCE';
+  String get dnsEvidenceTitle => 'DNS evidence';
 
   @override
-  String get dnsProtocol => 'PROTOCOL';
+  String get dnsProtocol => 'Protocol';
 
   @override
   String get dnsSsec => 'DNSSEC';
@@ -1465,7 +1465,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The local IP address of your router. All your traffic passes through this point. If this changes unexpectedly, it could indicate a Man-in-the-Middle attack.';
 
   @override
-  String get dnsReadyStatus => 'READY FOR ASSESSMENT';
+  String get dnsReadyStatus => 'Ready for assessment';
 
   @override
   String get dnsIdleDescription =>
@@ -1625,7 +1625,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Not connected to a Wi-Fi network — connect first to see your router\'s admin address and a tailored guide.';
 
   @override
-  String get currentChannelLabel => 'ON NOW';
+  String get currentChannelLabel => 'On now';
 
   @override
   String currentChannelBannerYouAreOn(String channel) {
@@ -1680,7 +1680,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countryAllowlistHeader => 'Region';
 
   @override
-  String get channelIllegalBadge => 'NOT ALLOWED';
+  String get channelIllegalBadge => 'Not allowed';
 
   @override
   String get channelIllegalTooltip =>
@@ -1761,7 +1761,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get connectedChannelGuideLabel => 'YOU';
+  String get connectedChannelGuideLabel => 'You';
 
   @override
   String get unstableChannelTooltip =>
@@ -1775,17 +1775,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each row is a channel and each column is a moment in time when you ran a scan. The cell colour is the channel score at that moment: red (poor) → yellow (ok) → green (excellent). Empty cells mean the channel was not visible in that scan. Look for solid green rows — those are channels that stay clean over time.';
 
   @override
-  String get clearChannelHistoryTitle => 'CLEAR CHANNEL HISTORY';
+  String get clearChannelHistoryTitle => 'Clear channel history';
 
   @override
   String get clearChannelHistoryConfirmBody =>
       'Delete all channel rating records? This cannot be undone.';
 
   @override
-  String get deleteAllLabel => 'DELETE ALL';
+  String get deleteAllLabel => 'Delete all';
 
   @override
-  String get dualBandSiblingLabel => 'DUAL BAND';
+  String get dualBandSiblingLabel => 'Dual band';
 
   @override
   String dualBandSiblingBanner(String band, String channel) {
@@ -1793,19 +1793,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get acknowledgedLabel => 'ACKNOWLEDGED';
+  String get acknowledgedLabel => 'Acknowledged';
 
   @override
-  String get speedDoctorTitle => 'SPEED DOCTOR';
+  String get speedDoctorTitle => 'Speed Doctor';
 
   @override
   String get speedDoctorTagline => 'Why is the internet slow?';
 
   @override
-  String get evilTwinDetailTitle => 'EVIL TWIN DETAIL';
+  String get evilTwinDetailTitle => 'Evil Twin detail';
 
   @override
-  String get pingStabilizerTitle => 'PING STABILIZER';
+  String get pingStabilizerTitle => 'Ping stabilizer';
 
   @override
   String get pingStabilizerSubtitle => 'On-device latency tunnel';
@@ -1817,20 +1817,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pingStabilizerDrawerLabel => 'Ping Stabilizer';
 
   @override
-  String get onboardingStartScanning => 'START SCANNING';
+  String get onboardingStartScanning => 'Start scanning';
 
   @override
-  String get onboardingNext => 'NEXT';
+  String get onboardingNext => 'Next';
 
   @override
-  String get onboardingWelcomeTitle => 'WELCOME TO TORCAV';
+  String get onboardingWelcomeTitle => 'Welcome to Torcav';
 
   @override
   String get onboardingWelcomeBody =>
       'A cyberpunk Wi-Fi analyzer that helps you understand your wireless environment, find the best channel, and detect security threats.';
 
   @override
-  String get onboardingLocationTitle => 'LOCATION PERMISSION';
+  String get onboardingLocationTitle => 'Location permission';
 
   @override
   String get onboardingLocationBody =>
@@ -1847,7 +1847,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please accept all terms above to continue';
 
   @override
-  String get onboardingNotificationsTitle => 'SECURITY ALERTS';
+  String get onboardingNotificationsTitle => 'Security alerts';
 
   @override
   String get onboardingNotificationsBody =>
@@ -1860,7 +1860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingNotificationsSkip => 'Skip for now';
 
   @override
-  String get onboardingTourTitle => 'THREE TABS';
+  String get onboardingTourTitle => 'Three tabs';
 
   @override
   String get onboardingTourDashboardLabel => 'Dashboard';
@@ -1884,7 +1884,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Security, speed, coverage, reports and settings';
 
   @override
-  String get onboardingContextTitle => 'WHERE WILL YOU USE TORCAV?';
+  String get onboardingContextTitle => 'Where will you use Torcav?';
 
   @override
   String get onboardingContextBody =>
@@ -1919,7 +1919,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'No strong default. We\'ll guess from each network\'s fingerprint and let you correct it.';
 
   @override
-  String get onboardingDoneTitle => 'ALL SET';
+  String get onboardingDoneTitle => 'All set';
 
   @override
   String get onboardingDoneBody =>
@@ -1948,7 +1948,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingConfirmAge => 'I confirm I am 13 years of age or older.';
 
   @override
-  String get appTitle => 'TORCAV';
+  String get appTitle => 'Torcav';
 
   @override
   String get ssidLabel => 'SSID';
@@ -1960,16 +1960,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetToInferred => 'Reset to inferred';
 
   @override
-  String get internetSlowQuestion => 'IS INTERNET SLOW?';
+  String get internetSlowQuestion => 'Is internet slow?';
 
   @override
-  String get securityAlertsTitle => 'SECURITY ALERTS';
+  String get securityAlertsTitle => 'Security alerts';
 
   @override
-  String get markAllRead => 'MARK ALL READ';
+  String get markAllRead => 'Mark all read';
 
   @override
-  String get clearAll => 'CLEAR ALL';
+  String get clearAll => 'Clear all';
 
   @override
   String get eventsRetentionInfo =>
@@ -1983,34 +1983,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Heuristic detection — not a confirmed attack. False positives may occur in congested environments.';
 
   @override
-  String get markAsRead => 'MARK AS READ';
+  String get markAsRead => 'Mark as read';
 
   @override
-  String get eventTypeRogueAp => 'ROGUE AP';
+  String get eventTypeRogueAp => 'Rogue AP';
 
   @override
-  String get eventTypeEvilTwin => 'EVIL TWIN';
+  String get eventTypeEvilTwin => 'Evil Twin';
 
   @override
-  String get eventTypeDeauthAttack => 'DEAUTH ATTACK';
+  String get eventTypeDeauthAttack => 'Deauth attack';
 
   @override
-  String get eventTypeEncryptionWeakened => 'ENCRYPTION WEAKENED';
+  String get eventTypeEncryptionWeakened => 'Encryption weakened';
 
   @override
-  String get eventTypeDeauthBurst => 'DEAUTH BURST';
+  String get eventTypeDeauthBurst => 'Deauth Burst';
 
   @override
-  String get eventTypeCaptivePortal => 'CAPTIVE PORTAL';
+  String get eventTypeCaptivePortal => 'Captive Portal';
 
   @override
-  String get eventTypeUnsupported => 'UNSUPPORTED';
+  String get eventTypeUnsupported => 'Unsupported';
 
   @override
-  String get eventTypeArpSpoofing => 'ARP SPOOFING';
+  String get eventTypeArpSpoofing => 'ARP spoofing';
 
   @override
-  String get eventTypeDnsHijacking => 'DNS HIJACKING';
+  String get eventTypeDnsHijacking => 'DNS hijacking';
 
   @override
   String deepScanSuppressed(String context) {
@@ -2018,10 +2018,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get securityAssessmentFailed => 'SECURITY ASSESSMENT FAILED';
+  String get securityAssessmentFailed => 'Security assessment failed';
 
   @override
-  String get retryAnalytics => 'RETRY ANALYTICS';
+  String get retryAnalytics => 'Retry analytics';
 
   @override
   String get publicContextLabel => 'public';
@@ -2030,17 +2030,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestContextLabel => 'guest';
 
   @override
-  String get clearScanHistoryTitle => 'CLEAR SCAN HISTORY';
+  String get clearScanHistoryTitle => 'Clear scan history';
 
   @override
   String get clearScanHistoryBody =>
       'Delete all LAN scan records? This cannot be undone.';
 
   @override
-  String get cancelLabel => 'CANCEL';
+  String get cancelLabel => 'Cancel';
 
   @override
-  String get networkAuditConsentTitle => 'NETWORK AUDIT CONSENT';
+  String get networkAuditConsentTitle => 'Network audit consent';
 
   @override
   String get networkAuditConsentDesc =>
@@ -2060,7 +2060,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Confirm you have authorization for this network';
 
   @override
-  String get iUnderstand => 'I UNDERSTAND';
+  String get iUnderstand => 'I understand';
 
   @override
   String get iosLanDiscoveryLimited =>
@@ -2079,7 +2079,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Runs signal, channel, speed and DNS probes in ~30 seconds and tells you which link in the chain is the bottleneck.';
 
   @override
-  String get startDiagnosis => 'START DIAGNOSIS';
+  String get startDiagnosis => 'Start diagnosis';
 
   @override
   String speedDoctorDataCostKnown(int megabytes) {
@@ -2092,13 +2092,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get evidenceLabel => 'EVIDENCE';
+  String get evidenceLabel => 'Evidence';
 
   @override
-  String get runAgain => 'RUN AGAIN';
+  String get runAgain => 'Run again';
 
   @override
-  String get aboutSpeedDoctorTitle => 'ABOUT SPEED DOCTOR';
+  String get aboutSpeedDoctorTitle => 'About speed Doctor';
 
   @override
   String get sdAboutWhatTitle => 'What is it?';
@@ -2205,10 +2205,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portScanTimeoutLabel => 'Port Scan Timeout';
 
   @override
-  String get privacyAndDataLabel => 'PRIVACY & DATA';
+  String get privacyAndDataLabel => 'Privacy & data';
 
   @override
-  String get dataRetentionLabel => 'DATA RETENTION';
+  String get dataRetentionLabel => 'Data retention';
 
   @override
   String get scanHistoryRetentionLabel => 'Scan History';
@@ -2233,7 +2233,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deletes all scan history, speed tests, security events and channel ratings from this device.';
 
   @override
-  String get aboutLabel => 'ABOUT';
+  String get aboutLabel => 'About';
 
   @override
   String get legalDisclaimerTitle => 'Legal Disclaimer';
@@ -2243,14 +2243,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This application performs network observation and authorized LAN discovery. Active probing is strictly limited to service identification and security assessment. No brute-force authentication, frame injection, deauthentication packets, ARP poisoning, or credential harvesting are performed.\n\nUse of this application on networks you do not own or are not authorized to test may violate applicable laws (TCK 243/244, EU Directive 2013/40, CFAA). The user is solely responsible for ensuring lawful use.';
 
   @override
-  String get enableDeepScanTitle => 'ENABLE DEEP SCAN?';
+  String get enableDeepScanTitle => 'Enable deep scan?';
 
   @override
   String get enableDeepScanBody =>
       'Deep scan performs banner grabbing and service exposure analysis. This mode must only be used on networks you own or are explicitly authorized to test.\n\nProceeding on unauthorized networks may violate applicable laws.';
 
   @override
-  String get wifiScanPermissionTitle => 'WIFI SCAN PERMISSION';
+  String get wifiScanPermissionTitle => 'Wi-Fi scan permission';
 
   @override
   String get wifiScanPermissionDesc =>
@@ -2266,14 +2266,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentNoTracking => 'Torcav never tracks or shares your location';
 
   @override
-  String get continueLabel => 'CONTINUE';
+  String get continueLabel => 'Continue';
 
   @override
   String get clearWifiHistoryBody =>
       'Delete all saved Wi-Fi scan sessions? This cannot be undone.';
 
   @override
-  String get transparentSignalAnalysisTitle => 'TRANSPARENT SIGNAL ANALYSIS';
+  String get transparentSignalAnalysisTitle => 'Transparent signal analysis';
 
   @override
   String get transparentSignalAnalysisDesc =>
@@ -2288,7 +2288,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Deep Scan performs banner grabbing and exposure analysis. Use only on networks you are authorized to scan. Unauthorized use may violate TCK 243/244 and similar laws.';
 
   @override
-  String get iAmAuthorized => 'I AM AUTHORIZED';
+  String get iAmAuthorized => 'I am authorized';
 
   @override
   String get iosWifiScanLimited =>
@@ -2319,10 +2319,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicyTitle => 'Privacy Policy';
 
   @override
-  String get encryptionAndConfigTitle => 'ENCRYPTION & CONFIG';
+  String get encryptionAndConfigTitle => 'Encryption & config';
 
   @override
-  String get environmentScanTitle => 'ENVIRONMENT SCAN';
+  String get environmentScanTitle => 'Environment scan';
 
   @override
   String get dnsTestFailedTitle => 'DNS Test Failed';
@@ -2395,7 +2395,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Disable WPS on your router. If these are not your networks, be aware that nearby APs may be less secure.';
 
   @override
-  String get renderingErrorTitle => 'RENDERING ERROR';
+  String get renderingErrorTitle => 'Rendering error';
 
   @override
   String get renderingErrorBody =>
@@ -2431,38 +2431,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitleLong => 'Torcav Wi-Fi Analyzer';
 
   @override
-  String get tosTitle => 'TERMS OF SERVICE';
+  String get tosTitle => 'Terms of service';
 
   @override
-  String get tosAcceptanceTitle => '1. ACCEPTANCE';
+  String get tosAcceptanceTitle => '1. acceptance';
 
   @override
   String get tosAcceptanceBody =>
       'By accessing or using Torcav, you agree to be bound by these Terms. If you do not agree, you must immediately cease use of the App.';
 
   @override
-  String get tosAuthorizedTestingTitle => '2. AUTHORIZED TESTING ONLY';
+  String get tosAuthorizedTestingTitle => '2. authorized testing only';
 
   @override
   String get tosAuthorizedTestingBody =>
       'You represent and warrant that you will only use the App to analyze networks and devices that you own or for which you have received explicit, written authorization to test. Unauthorized access to networks is strictly prohibited and may be illegal in your jurisdiction.';
 
   @override
-  String get tosDisclaimerTitle => '3. DISCLAIMER OF WARRANTIES';
+  String get tosDisclaimerTitle => '3. disclaimer of warranties';
 
   @override
   String get tosDisclaimerBody =>
       'The App is provided \"as is\" and \"as available\". We do not guarantee that the App will identify all security vulnerabilities or that its results are 100% accurate. Use at your own risk.';
 
   @override
-  String get tosLiabilityTitle => '4. LIMITATION OF LIABILITY';
+  String get tosLiabilityTitle => '4. limitation of liability';
 
   @override
   String get tosLiabilityBody =>
       'In no event shall the developers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the App.';
 
   @override
-  String get tosModificationsTitle => '5. MODIFICATIONS';
+  String get tosModificationsTitle => '5. modifications';
 
   @override
   String get tosModificationsBody =>
@@ -2472,28 +2472,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tosLastUpdated => 'Last Updated: April 2026';
 
   @override
-  String get legalNoticeTitle => 'LEGAL NOTICE';
+  String get legalNoticeTitle => 'Legal notice';
 
   @override
   String get legalNoticeBody =>
       'This application is a security auditing tool. Misuse of this software to access or monitor networks without permission is strictly prohibited.';
 
   @override
-  String get privacyTitle => 'PRIVACY POLICY';
+  String get privacyTitle => 'Privacy policy';
 
   @override
   String get privacyIntro =>
       'Torcav is built on the principle of \"Privacy by Default\". Almost every byte stays on your device — no accounts, no cloud sync, no analytics, no advertising. A handful of features connect to public technical endpoints (Cloudflare, Google\'s captive-portal probe, public DNS resolvers) — those see only your IP, never any Torcav-internal identifier. You can wipe every persisted record with one tap.';
 
   @override
-  String get privacyViewFullGithub => 'VIEW FULL POLICY ON GITHUB';
+  String get privacyViewFullGithub => 'View full policy on GitHub';
 
   @override
   String get privacyFullPolicyDesc =>
       'The card list below is a summary. The canonical, KVKK + GDPR-formatted policy is hosted at github.io.';
 
   @override
-  String get privacyResponsibleTitle => 'WHO IS RESPONSIBLE';
+  String get privacyResponsibleTitle => 'Who is responsible';
 
   @override
   String get privacyIndividualDev => 'Individual Developer';
@@ -2504,7 +2504,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get privacyDataCollectionTitle => 'DATA COLLECTION & USAGE';
+  String get privacyDataCollectionTitle => 'Data collection & usage';
 
   @override
   String get privacyWifiAnalysisTitle => 'Wi-Fi & Network Analysis';
@@ -2542,7 +2542,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Device-type identification uses a local ONNX model. No proprietary or vendor data leaves the device.';
 
   @override
-  String get privacyExternalEndpointsTitle => 'EXTERNAL ENDPOINTS';
+  String get privacyExternalEndpointsTitle => 'External endpoints';
 
   @override
   String get privacyCloudflareTitle => 'Cloudflare Speed Test';
@@ -2581,7 +2581,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'There are zero analytics SDKs, zero advertising IDs, zero crash-reporting services in v1.0. We do not phone home on app start.';
 
   @override
-  String get privacyRetentionTitle => 'RETENTION & DELETION';
+  String get privacyRetentionTitle => 'Retention & deletion';
 
   @override
   String get privacyConfigRetentionTitle => 'Configurable Retention';
@@ -2598,7 +2598,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A single tap in Settings → Privacy clears every persisted record: scans, devices, security events, heatmap sessions, LAN history, exports. Irreversible.';
 
   @override
-  String get privacyRightsTitle => 'YOUR RIGHTS';
+  String get privacyRightsTitle => 'Your rights';
 
   @override
   String get privacyKvkkGdprTitle => 'KVKK (Turkey) + GDPR (EU/EEA)';
@@ -2623,28 +2623,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use Torcav on networks you own or are explicitly authorised to scan. Active LAN discovery and port scanning on networks you do not own may violate Turkish, EU, and US laws.';
 
   @override
-  String get privacyContactLabel => 'CONTACT';
+  String get privacyContactLabel => 'Contact';
 
   @override
   String get privacyEffectiveDate => 'Effective 2026-05-08 • Version 1.0';
 
   @override
-  String get hardeningTitle => 'ROUTER HARDENING';
+  String get hardeningTitle => 'Router hardening';
 
   @override
-  String get hardeningMarkDone => 'MARK DONE';
+  String get hardeningMarkDone => 'Mark done';
 
   @override
-  String get hardeningOpenAdmin => 'OPEN ADMIN PANEL';
+  String get hardeningOpenAdmin => 'Open admin panel';
 
   @override
-  String get hardeningStepsTitle => 'ACTION STEPS';
+  String get hardeningStepsTitle => 'Action steps';
 
   @override
-  String get hardeningMenuHintsTitle => 'COMMON MENU NAMES';
+  String get hardeningMenuHintsTitle => 'Common menu names';
 
   @override
-  String get hardeningCriticalBadge => 'CRITICAL';
+  String get hardeningCriticalBadge => 'Critical';
 
   @override
   String get hardeningChangeAdminPasswordTitle =>
@@ -2752,7 +2752,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Connect to your home Wi-Fi to track progress per router. The checklist still works without a connection.';
 
   @override
-  String get progressLabel => 'PROGRESS';
+  String get progressLabel => 'Progress';
 
   @override
   String get tapToCopy => 'tap to copy';
@@ -2773,7 +2773,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Doesn\'t open? Tap the gateway IP above to copy it, then paste it into your browser\'s address bar (Chrome, Firefox, etc.).';
 
   @override
-  String get whyThisMattersLabel => 'WHY THIS MATTERS';
+  String get whyThisMattersLabel => 'Why this matters';
 
   @override
   String get markAsTodoLabel => 'MARK AS todo';
@@ -2783,7 +2783,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use a trusted VPN when connecting to unknown or untrusted networks.';
 
   @override
-  String get exportLocalDataTitle => 'EXPORT LOCAL DATA';
+  String get exportLocalDataTitle => 'Export local data';
 
   @override
   String get exportLocalDataDesc =>
@@ -2819,7 +2819,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This category has no identifiers to mask.';
 
   @override
-  String get exportingLabel => 'EXPORTING…';
+  String get exportingLabel => 'Exporting…';
 
   @override
   String exportAsLabel(String format) {
@@ -2905,13 +2905,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsLabel => 'DNS';
 
   @override
-  String get notNowLabel => 'NOT NOW';
+  String get notNowLabel => 'Not now';
 
   @override
-  String get newNetworkLabel => '+ NEW';
+  String get newNetworkLabel => '+ New';
 
   @override
-  String get goneNetworkLabel => 'GONE';
+  String get goneNetworkLabel => 'Gone';
 
   @override
   String get hiddenNetworkLabel => '[Hidden]';
@@ -2988,28 +2988,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Battery use is small (~3-5%/hr in our tests) but non-zero — turn it off when you\'re done playing.';
 
   @override
-  String get shieldIntegrityLabel => 'SHIELD INTEGRITY';
+  String get shieldIntegrityLabel => 'Shield integrity';
 
   @override
-  String get activeThreatsLabel => 'ACTIVE THREATS';
+  String get activeThreatsLabel => 'Active threats';
 
   @override
-  String get shieldStatusOptimal => 'OPTIMAL';
+  String get shieldStatusOptimal => 'Optimal';
 
   @override
-  String get shieldStatusWarning => 'WARNING';
+  String get shieldStatusWarning => 'Warning';
 
   @override
-  String get shieldStatusCritical => 'CRITICAL';
+  String get shieldStatusCritical => 'Critical';
 
   @override
-  String get securityScoreLabel => 'SECURITY SCORE';
+  String get securityScoreLabel => 'Security score';
 
   @override
-  String get systemStatusLabel => 'SYSTEM STATUS';
+  String get systemStatusLabel => 'System status';
 
   @override
-  String get scanningAllCaps => 'SCANNING';
+  String get scanningAllCaps => 'Scanning';
 
   @override
   String bssidLabel(String bssid) {
@@ -3022,10 +3022,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trustedBadge => 'TRUSTED';
+  String get trustedBadge => 'Trusted';
 
   @override
-  String get identifiedBadge => 'IDENTIFIED';
+  String get identifiedBadge => 'Identified';
 
   @override
   String authEstablishedLabel(String date) {
@@ -3033,13 +3033,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get revokeTrustTooltip => 'REVOKE TRUST';
+  String get revokeTrustTooltip => 'Revoke trust';
 
   @override
   String get apsLabel => 'APs';
 
   @override
-  String get openLabel => 'OPEN';
+  String get openLabel => 'Open';
 
   @override
   String get wpsLabel => 'WPS';
@@ -3048,10 +3048,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wepLabel => 'WEP';
 
   @override
-  String get publicWifiLabel => 'PUBLIC WI-FI';
+  String get publicWifiLabel => 'Public Wi-Fi';
 
   @override
-  String get guestNetworkLabel => 'GUEST NETWORK';
+  String get guestNetworkLabel => 'Guest network';
 
   @override
   String get publicWifiDesc =>
@@ -3315,19 +3315,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Come back here and tap MARK DONE.';
 
   @override
-  String get severity_critical => 'CRITICAL';
+  String get severity_critical => 'Critical';
 
   @override
-  String get severity_high => 'HIGH';
+  String get severity_high => 'High';
 
   @override
-  String get severity_medium => 'MEDIUM';
+  String get severity_medium => 'Medium';
 
   @override
-  String get severity_low => 'LOW';
+  String get severity_low => 'Low';
 
   @override
-  String get severity_info => 'INFO';
+  String get severity_info => 'Info';
 
   @override
   String get rule_scan_deep_scan_active_title => 'Active Probing Active';
@@ -3484,7 +3484,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check for manufacturer firmware updates addressing known CVEs for this model.';
 
   @override
-  String get noLiveScanAvailable => 'NO LIVE SCAN AVAILABLE';
+  String get noLiveScanAvailable => 'No live scan available';
 
   @override
   String noLiveScanDesc(String ssid) {
@@ -3498,14 +3498,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get networkLabel => 'Network';
 
   @override
-  String get noActivityYet => 'NO ACTIVITY YET';
+  String get noActivityYet => 'No activity yet';
 
   @override
   String get runFirstScanDesc =>
       'Run your first scan to populate the timeline.';
 
   @override
-  String get networkContextTitle => 'NETWORK CONTEXT';
+  String get networkContextTitle => 'Network context';
 
   @override
   String get networkContextHomeDesc =>
@@ -3581,46 +3581,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get metricSignal => 'SIGNAL';
+  String get metricSignal => 'Signal';
 
   @override
-  String get metricScoreTrend => 'SCORE TREND';
+  String get metricScoreTrend => 'Score trend';
 
   @override
-  String get metricChannels => 'CHANNELS';
+  String get metricChannels => 'Channels';
 
   @override
-  String get metricNewDevices => 'NEW DEVICES';
+  String get metricNewDevices => 'New devices';
 
   @override
-  String get metricThreats => 'THREATS';
+  String get metricThreats => 'Threats';
 
   @override
-  String get metricSpeed => 'SPEED';
+  String get metricSpeed => 'Speed';
 
   @override
-  String get severityCrit => 'CRIT';
+  String get severityCrit => 'Crit.';
 
   @override
-  String get severityHighShort => 'HIGH';
+  String get severityHighShort => 'High';
 
   @override
-  String get severityMedShort => 'MED';
+  String get severityMedShort => 'Med';
 
   @override
-  String get severityInfoShort => 'INFO';
+  String get severityInfoShort => 'Info';
 
   @override
-  String get hardenRouterTitle => 'HARDEN ROUTER';
+  String get hardenRouterTitle => 'Harden router';
 
   @override
   String get hardenRouterSubtitle => 'Security checklist';
 
   @override
-  String get packetLossLabel => 'PACKET LOSS';
+  String get packetLossLabel => 'Packet loss';
 
   @override
-  String get loadedLatencyLabel => 'LOADED LATENCY';
+  String get loadedLatencyLabel => 'Loaded latency';
 
   @override
   String get clearHistoryTooltip => 'Clear all history';
@@ -3641,7 +3641,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get motShort => 'MOT';
 
   @override
-  String get wifiShort => 'WIFI';
+  String get wifiShort => 'Wi-Fi';
 
   @override
   String get camShort => 'CAM';
@@ -3653,28 +3653,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finishReviewTooltip => 'Finish & Review';
 
   @override
-  String get noDataAtLocation => 'NO DATA AT THIS LOCATION';
+  String get noDataAtLocation => 'No data at this location';
 
   @override
   String get rssiLabel => 'RSSI';
 
   @override
-  String get statusLabel => 'STATUS';
+  String get statusLabel => 'Status';
 
   @override
-  String get floorLabel => 'FLOOR';
+  String get floorLabel => 'Floor';
 
   @override
-  String get positionLabel => 'POSITION';
+  String get positionLabel => 'Position';
 
   @override
-  String get samplesLabel => 'SAMPLES';
+  String get samplesLabel => 'Samples';
 
   @override
-  String get capturedLabel => 'CAPTURED';
+  String get capturedLabel => 'Captured';
 
   @override
-  String get heatmapPermissionsTitle => 'HEATMAP PERMISSIONS';
+  String get heatmapPermissionsTitle => 'Heatmap permissions';
 
   @override
   String get realignCompassTooltip => 'Realign Compass';
@@ -3689,28 +3689,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get resetToAiLabel => 'Reset to AI label';
 
   @override
-  String get gatewayCaps => 'GATEWAY';
+  String get gatewayCaps => 'Gateway';
 
   @override
-  String get identifiedCaps => 'IDENTIFIED';
+  String get identifiedCaps => 'Identified';
 
   @override
-  String get unknownMacRestricted => 'UNKNOWN MAC (RESTRICTED)';
+  String get unknownMacRestricted => 'Unknown MAC (restricted)';
 
   @override
-  String get scanPortsCaps => 'SCAN PORTS';
+  String get scanPortsCaps => 'Scan ports';
 
   @override
   String get noOpenPortsFound => 'No open ports found';
 
   @override
-  String get criticalCaps => 'CRITICAL';
+  String get criticalCaps => 'Critical';
 
   @override
-  String get wpsActiveCaps => 'WPS ACTIVE';
+  String get wpsActiveCaps => 'WPS active';
 
   @override
-  String get protectPdfTitle => 'PROTECT PDF WITH A PASSWORD';
+  String get protectPdfTitle => 'Protect PDF with a password';
 
   @override
   String get pdfLockedHint =>
@@ -3747,7 +3747,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get understandEnable => 'I UNDERSTAND — ENABLE';
+  String get understandEnable => 'I understand — enable';
 
   @override
   String get categorySignal => 'Signal';
@@ -3768,13 +3768,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryHealthy => 'Healthy';
 
   @override
-  String get severityHigh => 'HIGH';
+  String get severityHigh => 'High';
 
   @override
-  String get severityMed => 'MED';
+  String get severityMed => 'Med';
 
   @override
-  String get severityLow => 'LOW';
+  String get severityLow => 'Low';
 
   @override
   String get speedDoctorActionMoveCloser => 'Move closer to router';
@@ -3819,42 +3819,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mbps => 'Mbps';
 
   @override
-  String get primaryCauseWeakSignalTitle => 'WEAK SIGNAL';
+  String get primaryCauseWeakSignalTitle => 'Weak signal';
 
   @override
   String get primaryCauseWeakSignalDesc =>
       'Your device is far from the router or has too many walls in the way. Move closer or add a mesh node in this area.';
 
   @override
-  String get primaryCauseCrowdedChannelTitle => 'CROWDED CHANNEL';
+  String get primaryCauseCrowdedChannelTitle => 'Crowded channel';
 
   @override
   String get primaryCauseCrowdedChannelDesc =>
       'Several neighbouring access points are sharing your channel. Switching to a less crowded channel — or to 5/6 GHz — should help.';
 
   @override
-  String get primaryCauseBufferbloatTitle => 'BUFFERBLOAT';
+  String get primaryCauseBufferbloatTitle => 'Bufferbloat';
 
   @override
   String get primaryCauseBufferbloatDesc =>
       'Latency spikes when the link is busy. Enable QoS / SQM on your router to manage traffic spikes.';
 
   @override
-  String get primaryCauseIspSlowTitle => 'ISP THROUGHPUT LIMIT';
+  String get primaryCauseIspSlowTitle => 'ISP throughput limit';
 
   @override
   String get primaryCauseIspSlowDesc =>
       'Your Wi-Fi link is healthy but the download speed is low. The bottleneck is most likely your internet plan or upstream provider.';
 
   @override
-  String get primaryCauseSlowDnsTitle => 'SLOW DNS';
+  String get primaryCauseSlowDnsTitle => 'Slow DNS';
 
   @override
   String get primaryCauseSlowDnsDesc =>
       'Names take too long to resolve. Switching DNS provider or enabling DoH/DoT typically removes the delay.';
 
   @override
-  String get primaryCauseHealthyTitle => 'NETWORK HEALTHY';
+  String get primaryCauseHealthyTitle => 'Network healthy';
 
   @override
   String get primaryCauseHealthyDesc =>
@@ -3879,22 +3879,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatIsThisHowToFix => 'What is this? · How to fix';
 
   @override
-  String get reviewing => 'REVIEW';
+  String get reviewing => 'Review';
 
   @override
-  String get idle => 'IDLE';
+  String get idle => 'Idle';
 
   @override
-  String get surveyComplete => 'SURVEY COMPLETE';
+  String get surveyComplete => 'Survey complete';
 
   @override
-  String get coverage => 'COVERAGE';
+  String get coverage => 'Coverage';
 
   @override
-  String get blindSpots => 'BLIND SPOTS';
+  String get blindSpots => 'Blind spots';
 
   @override
-  String get saveAndFinish => 'SAVE & FINISH';
+  String get saveAndFinish => 'Save & finish';
 
   @override
   String get diagStepFinalizing => 'Finalising diagnosis';
@@ -3903,10 +3903,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diagStopLabel => 'Stop';
 
   @override
-  String get diagLastRunTitle => 'LAST DIAGNOSIS';
+  String get diagLastRunTitle => 'Last diagnosis';
 
   @override
-  String get diagReportTitle => 'TORCAV — DIAGNOSIS REPORT';
+  String get diagReportTitle => 'Torcav — diagnosis report';
 
   @override
   String get diagReportNetwork => 'Network';
@@ -3976,7 +3976,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get heatmapPageTitle => 'HOME PLAN + WIFI HEATMAP';
+  String get heatmapPageTitle => 'Home plan + Wi-Fi heatmap';
 
   @override
   String get heatmapPageSubtitle => 'Outline, coverage, and weak zones';
@@ -3991,16 +3991,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heatmapSamplesShort => 'samples';
 
   @override
-  String get heatmapRestartSurvey => 'RESTART SURVEY';
+  String get heatmapRestartSurvey => 'Restart survey';
 
   @override
-  String get heatmapRenameSurvey => 'RENAME SURVEY';
+  String get heatmapRenameSurvey => 'Rename survey';
 
   @override
-  String get heatmapShareHeatmap => 'SHARE HEATMAP';
+  String get heatmapShareHeatmap => 'Share heatmap';
 
   @override
-  String get heatmapRenameDialogTitle => 'RENAME SURVEY';
+  String get heatmapRenameDialogTitle => 'Rename survey';
 
   @override
   String get heatmapSave => 'Save';
@@ -4013,10 +4013,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'I just mapped my home Wi-Fi with Torcav! Check out the dead zones. Find out why your internet is slow and download Torcav today: torcav.com';
 
   @override
-  String get heatmapSamplesLabel => 'SAMPLES';
+  String get heatmapSamplesLabel => 'Samples';
 
   @override
-  String get heatmapAvgSignalLabel => 'AVG SIGNAL';
+  String get heatmapAvgSignalLabel => 'Avg signal';
 
   @override
   String get heatmapNotAvailable => 'Not ready';
@@ -4036,10 +4036,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The trail and signal points appear as you take a few steps in each room.';
 
   @override
-  String get heatmapStartSurvey => 'START SURVEY';
+  String get heatmapStartSurvey => 'Start survey';
 
   @override
-  String get heatmapNewSurveyDialogTitle => 'NEW SURVEY';
+  String get heatmapNewSurveyDialogTitle => 'New survey';
 
   @override
   String heatmapDefaultSessionName(String time) {
@@ -4054,7 +4054,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Once the survey starts, signal samples are added automatically as you move. Switch to AR if you want a stronger room outline.';
 
   @override
-  String get heatmapSavedSurveysTitle => 'SAVED SURVEYS';
+  String get heatmapSavedSurveysTitle => 'Saved surveys';
 
   @override
   String get heatmapNoSavedSurveys => 'No saved surveys yet.';
@@ -4085,10 +4085,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get langGerman => 'Deutsch';
 
   @override
-  String get startNowCaps => 'START';
+  String get startNowCaps => 'Start';
 
   @override
-  String get howToFixSection => 'HOW TO FIX';
+  String get howToFixSection => 'How to fix';
 
   @override
   String get endSurveyDialogTitle => 'End Survey?';
@@ -4101,16 +4101,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endSurveyReviewBody => 'Exit session review?';
 
   @override
-  String get discardAction => 'DISCARD';
+  String get discardAction => 'Discard';
 
   @override
-  String get exitAction => 'EXIT';
+  String get exitAction => 'Exit';
 
   @override
-  String get continueAction => 'CONTINUE';
+  String get continueAction => 'Continue';
 
   @override
-  String get discardSurveyDialogTitle => 'DISCARD SURVEY?';
+  String get discardSurveyDialogTitle => 'Discard survey?';
 
   @override
   String get discardSurveyDialogBody =>
@@ -4123,10 +4123,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceLabel => 'Appearance';
 
   @override
-  String get clearHistoryAction => 'CLEAR HISTORY';
+  String get clearHistoryAction => 'Clear history';
 
   @override
-  String get dataUsageWarningTitle => 'DATA USAGE WARNING';
+  String get dataUsageWarningTitle => 'Data usage warning';
 
   @override
   String get dataUsageWarningBody =>
@@ -4340,7 +4340,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'High Bufferbloat. Connection becomes unresponsive during large downloads. Consider enabling QoS on your router.';
 
   @override
-  String get bufferbloatGradeLabel => 'BUFFERBLOAT GRADE';
+  String get bufferbloatGradeLabel => 'Bufferbloat grade';
 
   @override
   String get bufferbloatGradeA =>
@@ -4371,14 +4371,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Results reflect speed to Cloudflare\'s nearest server and are affected by Wi-Fi, device hardware, and PoP distance. They are not a direct measure of your ISP contract speed.';
 
   @override
-  String get clearAllHistoryAction => 'CLEAR ALL HISTORY';
+  String get clearAllHistoryAction => 'Clear all history';
 
   @override
   String get deleteAllHistoryConfirm =>
       'Delete all speed test records? This cannot be undone.';
 
   @override
-  String get deleteAllAction => 'DELETE ALL';
+  String get deleteAllAction => 'Delete all';
 
   @override
   String whyIsThisLabel(String level) {
@@ -4390,26 +4390,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'No specific concerns logged for this device. The badge reflects an aggregate score.';
 
   @override
-  String get whatToDoLabel => 'WHAT TO DO';
+  String get whatToDoLabel => 'What to do';
 
   @override
-  String get trustLevelSafe => 'SAFE';
+  String get trustLevelSafe => 'Safe';
 
   @override
-  String get trustLevelCaution => 'CAUTION';
+  String get trustLevelCaution => 'Caution';
 
   @override
-  String get trustLevelRisky => 'RISKY';
+  String get trustLevelRisky => 'Risky';
 
   @override
-  String get wipeAllDialogTitle => 'WIPE ALL DATA';
+  String get wipeAllDialogTitle => 'Wipe all data';
 
   @override
   String get wipeAllDialogBody =>
       'This will permanently delete all local scan history, speed test records, security events, channel ratings and in-memory snapshots. This action cannot be undone.';
 
   @override
-  String get wipeAllAction => 'WIPE ALL';
+  String get wipeAllAction => 'Wipe all';
 
   @override
   String get allDataWiped => 'All local data wiped.';
@@ -4423,58 +4423,58 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get legendAndNodes => 'LEGEND & NODES';
+  String get legendAndNodes => 'Legend & nodes';
 
   @override
-  String get legendGateway => 'GATEWAY';
+  String get legendGateway => 'Gateway';
 
   @override
   String get legendGatewayDesc => 'Central network entry point';
 
   @override
-  String get legendAccessPoint => 'ACCESS POINT';
+  String get legendAccessPoint => 'Access point';
 
   @override
   String get legendAccessPointDesc => 'WiFi signal distributor';
 
   @override
-  String get legendMobile => 'MOBILE';
+  String get legendMobile => 'Mobile';
 
   @override
   String get legendMobileDesc => 'Personal handheld devices';
 
   @override
-  String get legendIot => 'IOT';
+  String get legendIot => 'IoT';
 
   @override
   String get legendIotDesc => 'Smart home & sensors';
 
   @override
-  String get legendDevice => 'DEVICE';
+  String get legendDevice => 'Device';
 
   @override
   String get legendDeviceDesc => 'Computers, TVs, etc.';
 
   @override
-  String get surveyStageStandby => 'STANDBY';
+  String get surveyStageStandby => 'Standby';
 
   @override
-  String get surveyStageInitializing => 'INITIALIZING';
+  String get surveyStageInitializing => 'Initializing';
 
   @override
-  String get surveyStageSweepRooms => 'SWEEP ROOMS';
+  String get surveyStageSweepRooms => 'Sweep rooms';
 
   @override
-  String get surveyStageWeakZone => 'WEAK ZONE';
+  String get surveyStageWeakZone => 'Weak zone';
 
   @override
-  String get surveyStageWrapUp => 'WRAP UP';
+  String get surveyStageWrapUp => 'Wrap up';
 
   @override
-  String get surveyStageReview => 'REVIEW';
+  String get surveyStageReview => 'Review';
 
   @override
-  String get connectionTypesHeader => 'CONNECTION TYPES';
+  String get connectionTypesHeader => 'Connection types';
 
   @override
   String get connTypeSolidLineLabel => 'Solid Line (Blue)';
@@ -4495,10 +4495,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connTypePulsingDesc => 'Active traffic detected on the link';
 
   @override
-  String get uploadLabel => 'UPLOAD';
+  String get uploadLabel => 'Upload';
 
   @override
-  String get downloadLabel => 'DOWNLOAD';
+  String get downloadLabel => 'Download';
 
   @override
   String get speedTestSemanticsIdle => 'Speed test gauge. Tap to start.';
@@ -4514,7 +4514,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get measurementLockedTitle => 'MEASUREMENT LOCKED';
+  String get measurementLockedTitle => 'Measurement locked';
 
   @override
   String get measurementLockNoWifi =>
@@ -4526,35 +4526,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get waitingForSignalTitle => 'WAITING FOR FRESH SIGNAL';
+  String get waitingForSignalTitle => 'Waiting for fresh signal';
 
   @override
   String get waitingForSignalBody =>
       'RSSI is older than 3 seconds. Walk briefly or hold position for a new scan.';
 
   @override
-  String get signalDroppedTitle => 'SIGNAL DROPPED';
+  String get signalDroppedTitle => 'Signal dropped';
 
   @override
   String get signalDroppedBody =>
       'Wi-Fi signal is below -85dBm. Move closer to the Access Point.';
 
   @override
-  String get compassDriftTitle => 'COMPASS DRIFT DETECTED';
+  String get compassDriftTitle => 'Compass drift detected';
 
   @override
   String get measurementLockMagnetic =>
       'Magnetic interference found. Walk in a figure-8 or tap Realign.';
 
   @override
-  String get placeSurveyOriginTitle => 'PLACE SURVEY ORIGIN';
+  String get placeSurveyOriginTitle => 'Place survey origin';
 
   @override
   String get measurementLockAnchor =>
       'Tap a detected plane to anchor the AR survey before recording points.';
 
   @override
-  String get trackingLostTitle => 'TRACKING LOST';
+  String get trackingLostTitle => 'Tracking lost';
 
   @override
   String get measurementLockTracking =>
@@ -4564,10 +4564,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readyBannerTapFinish => 'Tap to finish scan';
 
   @override
-  String get ssidChipLock => 'LOCK';
+  String get ssidChipLock => 'Lock';
 
   @override
-  String get ssidChipHold => 'HOLD';
+  String get ssidChipHold => 'Hold';
 
   @override
   String get guidanceStageIdle => 'Idle';
@@ -4592,7 +4592,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try tapping closer to a captured signal point.';
 
   @override
-  String get wifiSecurityOpen => 'OPEN';
+  String get wifiSecurityOpen => 'Open';
 
   @override
   String get newSessionPermissionsBody =>
@@ -4627,25 +4627,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tapToStart => 'TAP TO START';
+  String get tapToStart => 'Tap to start';
 
   @override
-  String get tapToStop => 'TAP TO STOP';
+  String get tapToStop => 'Tap to stop';
 
   @override
-  String get liveWifi => 'LIVE WI-FI';
+  String get liveWifi => 'Live Wi-Fi';
 
   @override
-  String get signalProbeTitle => 'SIGNAL PROBE';
+  String get signalProbeTitle => 'Signal probe';
 
   @override
-  String get statusOptimal => 'OPTIMAL';
+  String get statusOptimal => 'Optimal';
 
   @override
-  String get statusFair => 'FAIR';
+  String get statusFair => 'Fair';
 
   @override
-  String get statusCritical => 'CRITICAL';
+  String get statusCritical => 'Critical';
 
   @override
   String daysCount(int count) {
@@ -5234,10 +5234,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityErrorMessage => 'Security check failed.';
 
   @override
-  String get recommendedActionsTitle => 'RECOMMENDED ACTIONS';
+  String get recommendedActionsTitle => 'Recommended actions';
 
   @override
-  String get ptsLabel => 'PTS';
+  String get ptsLabel => 'pts';
 
   @override
   String get hardenRouterTaskTitle => 'Harden Router';
@@ -5287,7 +5287,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lanViewMapLabel => 'Map';
 
   @override
-  String get speedHubTitle => 'SPEED';
+  String get speedHubTitle => 'Speed';
 
   @override
   String get speedHubCompareSection =>
@@ -5300,10 +5300,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speedModeDiagnose => 'Diagnose';
 
   @override
-  String get opsGroupSecurity => 'IS MY NETWORK SAFE?';
+  String get opsGroupSecurity => 'Is my network safe?';
 
   @override
-  String get opsGroupSpeed => 'AM I GETTING THE SPEED?';
+  String get opsGroupSpeed => 'Am I getting the speed?';
 
   @override
   String opsStatusAlerts(int count) {
@@ -5322,13 +5322,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get opsStatusNeverRun => 'Not run yet';
 
   @override
-  String get opsGroupCoverage => 'HOW\'S MY COVERAGE?';
+  String get opsGroupCoverage => 'How\'s my coverage?';
 
   @override
-  String get opsGroupReports => 'I NEED EVIDENCE';
+  String get opsGroupReports => 'I need evidence';
 
   @override
-  String get opsGroupApp => 'APP';
+  String get opsGroupApp => 'App';
 
   @override
   String get opsProfileSubtitle => 'Device, network and permission state';
@@ -5457,10 +5457,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'DoT also encrypts your DNS queries, but over a separate encrypted channel on port 853. The goal is the same: keeping DNS lookups private. Some networks block port 853 — then you see \'Blocked\' and your device may fall back to unencrypted DNS.';
 
   @override
-  String get dashAdvancedMetrics => 'ADVANCED METRICS';
+  String get dashAdvancedMetrics => 'Advanced metrics';
 
   @override
-  String get dashSectionTools => 'TOOLS';
+  String get dashSectionTools => 'Tools';
 
   @override
   String get dashHeroOtherIssues => 'Other findings';
@@ -5476,7 +5476,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow location access to see the network name';
 
   @override
-  String get dashConnDetailTitle => 'CONNECTION DETAILS';
+  String get dashConnDetailTitle => 'Connection details';
 
   @override
   String get dashConnDetailCopyHint => 'Tap a value to copy it';
@@ -5539,7 +5539,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planSpeedReportCta => 'Prepare ISP report';
 
   @override
-  String get ispEvidenceTitle => 'TORCAV — INTERNET SPEED EVIDENCE';
+  String get ispEvidenceTitle => 'Torcav — internet speed evidence';
 
   @override
   String get ispEvidenceGeneratedAt => 'Generated';
@@ -5927,7 +5927,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceNicknameClear => 'Remove name';
 
   @override
-  String get opsGroupGuests => 'HAVING GUESTS?';
+  String get opsGroupGuests => 'Having guests?';
 
   @override
   String get opsWifiShareSubtitle =>

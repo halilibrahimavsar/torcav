@@ -182,7 +182,7 @@ class _SecurityCoreState extends State<SecurityCore>
                         PulsingDot(color: status),
                       SizedBox(height: 12 * scale),
                       Text(
-                        widget.label.toUpperCase(),
+                        widget.label,
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -199,7 +199,7 @@ class _SecurityCoreState extends State<SecurityCore>
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             color: Theme.of(context).colorScheme.onSurface,
                             fontSize: math.max(12.0, 16 * scale),
                             fontWeight: FontWeight.w700,

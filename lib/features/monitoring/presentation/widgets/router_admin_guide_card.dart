@@ -124,11 +124,10 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
             leading: Icon(Icons.router_rounded, color: color, size: 22),
             title: Text(
               l10n.howToChangeChannelTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: color,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
               ),
             ),
             subtitle: Padding(
@@ -239,7 +238,7 @@ class _NoConnectionHint extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.rajdhani(fontSize: 13, height: 1.4),
+              style: GoogleFonts.outfit(fontSize: 13, height: 1.4),
             ),
           ),
         ],
@@ -303,7 +302,7 @@ class _DetectedHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           '$label: ',
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 12,
             color: onSurface.withValues(alpha: 0.55),
           ),
@@ -352,7 +351,7 @@ class _StepBlock extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           body,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 13,
             height: 1.45,
             color: onSurface.withValues(alpha: 0.82),
@@ -430,7 +429,7 @@ class _AdminAddressRow extends StatelessWidget {
             onPressed: () => _open(context),
             icon: const Icon(Icons.open_in_new_rounded, size: 14),
             label: Text(
-              l10n.guideOpenInBrowser.toUpperCase(),
+              l10n.guideOpenInBrowser,
               style: context.type.label.copyWith(fontWeight: FontWeight.bold),
             ),
             style: ElevatedButton.styleFrom(
@@ -519,7 +518,7 @@ class _CredentialsSubSectionState extends State<_CredentialsSubSection> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Text(
                 widget.body,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 13,
                   height: 1.55,
                   color: widget.onSurface.withValues(alpha: 0.85),
@@ -557,7 +556,7 @@ class _MenuPathRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            pathLabel.toUpperCase(),
+            pathLabel,
             style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: color.withValues(alpha: 0.7),
@@ -643,7 +642,7 @@ class _CollapsibleNoteState extends State<_CollapsibleNote> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Text(
                 widget.body,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 13,
                   height: 1.5,
                   color: widget.onSurface.withValues(alpha: 0.85),

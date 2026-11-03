@@ -114,12 +114,11 @@ class _ReportsViewState extends State<ReportsView> {
       child: Scaffold(
         appBar: AppBar(
           title: NeonText(
-            l10n.reportsTitle.toUpperCase(),
-            style: GoogleFonts.orbitron(
+            l10n.reportsTitle,
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.primary,
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              letterSpacing: 2,
             ),
             glowRadius: 8,
           ),
@@ -141,7 +140,7 @@ class _ReportsViewState extends State<ReportsView> {
               delay: const Duration(milliseconds: 150),
               child: Text(
                 l10n.reportsSubtitle,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                   fontSize: 15,
                 ),
@@ -178,7 +177,7 @@ class _ReportsViewState extends State<ReportsView> {
                       Expanded(
                         child: Text(
                           l10n.noSnapshotAvailable,
-                          style: GoogleFonts.rajdhani(
+                          style: GoogleFonts.outfit(
                             color:
                                 Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: 16,

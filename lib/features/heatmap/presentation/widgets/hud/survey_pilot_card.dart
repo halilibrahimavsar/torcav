@@ -36,8 +36,7 @@ class SurveyPilotCard extends StatelessWidget {
                   Flexible(
                     child: Text(
                       (guidance.customInstruction ??
-                              _stageLabel(context, guidance.stage))
-                          .toUpperCase(),
+                          _stageLabel(context, guidance.stage)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.type.label.copyWith(
@@ -55,7 +54,7 @@ class SurveyPilotCard extends StatelessWidget {
                 children: [
                   Text(
                     '${(guidance.overallProgress * 100).toInt()}%',
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 24,
                       fontWeight: FontWeight.w900,

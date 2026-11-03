@@ -61,11 +61,10 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                 const SizedBox(width: 8),
                 Text(
                   l10n.channelBondingHeader(bonded.length),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: widget.accentColor,
-                    letterSpacing: 1,
                   ),
                 ),
                 const SizedBox(width: 4),
@@ -95,7 +94,7 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                 children: [
                   Text(
                     l10n.channelLabel(n.channel),
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: widget.accentColor,
@@ -104,7 +103,7 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                   const Spacer(),
                   Text(
                     n.ssid.isEmpty ? l10n.hiddenSsidLabel : n.ssid,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       fontSize: 13,
                       color: onSurface.withValues(alpha: 0.7),
                     ),
@@ -252,11 +251,10 @@ class _InfoChip extends StatelessWidget {
                       Expanded(
                         child: Text(
                           sheetTitle,
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: color,
-                            letterSpacing: 1,
                           ),
                         ),
                       ),
@@ -265,7 +263,7 @@ class _InfoChip extends StatelessWidget {
                   const SizedBox(height: 14),
                   Text(
                     sheetBody,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       fontSize: 14,
                       height: 1.55,
                       color: onSurface.withValues(alpha: 0.85),
@@ -402,7 +400,7 @@ class _CurrentChannelBanner extends StatelessWidget {
                   l10n.channelLabel(recommended.channel),
                   delta.toStringAsFixed(1),
                 ),
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 13,
               color: onSurface.withValues(alpha: 0.85),
             ),
@@ -629,11 +627,10 @@ class _DfsBadge extends StatelessWidget {
                     Expanded(
                       child: Text(
                         l10n.dfsInfoTitle,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: context.semantic.warning,
-                          letterSpacing: 1,
                         ),
                       ),
                     ),
@@ -642,7 +639,7 @@ class _DfsBadge extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   l10n.dfsInfoBody,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     fontSize: 14,
                     height: 1.5,
                     color: Theme.of(

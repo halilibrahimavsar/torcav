@@ -232,7 +232,7 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
         const SizedBox(height: 8),
         Text(
           context.l10n.historySummaryInfo(sessions.length, filtered.length),
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 12,
             color: Theme.of(
               context,
@@ -313,7 +313,7 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
         child: Text(
           context.l10n.noHistoryPlaceholder,
           textAlign: TextAlign.center,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 15,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
             height: 1.5,
@@ -348,7 +348,7 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
         Center(
           child: Text(
             context.l10n.historyNoDataForFilter,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 15,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               height: 1.5,
@@ -495,7 +495,7 @@ class _ControlBar extends StatelessWidget {
         ),
         child: Text(
           _timeRangeLabels[idx],
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: isSelected ? primary : onSurface.withValues(alpha: 0.4),
@@ -670,7 +670,7 @@ class _InteractiveLegend extends StatelessWidget {
             ],
             Text(
               'CH $ch',
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 color: color,
                 fontWeight: FontWeight.bold,
@@ -847,7 +847,7 @@ class _BarView extends StatelessWidget {
                   final ch = channels[group.x];
                   return BarTooltipItem(
                     'CH $ch\n${rod.toY.toStringAsFixed(0)}',
-                    GoogleFonts.rajdhani(
+                    GoogleFonts.outfit(
                       color: colorForIndex(groupIndex, channels.length),
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -1076,7 +1076,7 @@ class _LineView extends StatelessWidget {
                     return LineTooltipItem(
                       'CH $ch: ${spot.y.toStringAsFixed(0)}'
                       '${time.isNotEmpty ? '\n$time' : ''}',
-                      GoogleFonts.rajdhani(
+                      GoogleFonts.outfit(
                         color:
                             spot.bar.color ??
                             Theme.of(context).colorScheme.primary,

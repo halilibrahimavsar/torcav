@@ -79,7 +79,7 @@ class HealthHeroCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              context.l10n.dashHeroTopAction.toUpperCase(),
+              context.l10n.dashHeroTopAction,
               style: context.type.label.copyWith(
                 color: scheme.onSurfaceVariant,
                 fontWeight: FontWeight.bold,
@@ -95,7 +95,7 @@ class HealthHeroCard extends StatelessWidget {
             if (_secondaryCategories.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(
-                context.l10n.dashHeroOtherIssues.toUpperCase(),
+                context.l10n.dashHeroOtherIssues,
                 style: context.type.label.copyWith(
                   color: scheme.onSurfaceVariant,
                   fontWeight: FontWeight.bold,
@@ -122,7 +122,7 @@ class HealthHeroCard extends StatelessWidget {
                     onPressed: onFullDiagnosis,
                     child: Text(
                       context.l10n.dashHeroSeeFullDiagnosis,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: scheme.onSurfaceVariant,
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -193,7 +193,7 @@ class _SecondaryIssueChip extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               category.title(context.l10n),
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: scheme.onSurface,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -240,7 +240,7 @@ class _VerdictRow extends StatelessWidget {
                 children: [
                   NeonText(
                     '$score',
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color: scoreColor,
                       fontSize: 26,
                       fontWeight: FontWeight.w900,
@@ -252,7 +252,7 @@ class _VerdictRow extends StatelessWidget {
                   const SizedBox(height: 1),
                   Text(
                     '/100',
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurfaceVariant,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -275,11 +275,10 @@ class _VerdictRow extends StatelessWidget {
                   Flexible(
                     child: Text(
                       category.title(context.l10n),
-                      style: GoogleFonts.orbitron(
+                      style: GoogleFonts.outfit(
                         color: causeColor,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1,
                       ),
                     ),
                   ),
@@ -290,7 +289,7 @@ class _VerdictRow extends StatelessWidget {
                 category.description(context.l10n),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurface,
                   fontSize: 13,
                   height: 1.3,
@@ -350,7 +349,7 @@ class _ActionButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurface,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -381,7 +380,7 @@ class _DisconnectedBody extends StatelessWidget {
         Expanded(
           child: Text(
             context.l10n.dashHeroDisconnectedHint,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurface,
               fontSize: 14,
               height: 1.3,

@@ -90,10 +90,9 @@ class _Header extends StatelessWidget {
               Flexible(
                 child: Text(
                   context.l10n.callHealthTitle,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 1,
                     color: scheme.onSurface,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -131,7 +130,7 @@ class _Header extends StatelessWidget {
                       : const Icon(Icons.refresh_rounded, size: 14),
               label: Text(
                 context.l10n.callHealthRunTest,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
@@ -157,7 +156,7 @@ class _InitialView extends StatelessWidget {
       children: [
         Text(
           context.l10n.callHealthSubtitle,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 13,
             color: scheme.onSurfaceVariant,
             height: 1.3,
@@ -171,7 +170,7 @@ class _InitialView extends StatelessWidget {
             icon: const Icon(Icons.play_arrow_rounded, size: 16),
             label: Text(
               context.l10n.callHealthRunTest,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
@@ -203,7 +202,7 @@ class _TestingView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               context.l10n.callHealthTesting,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: scheme.onSurfaceVariant,
@@ -296,7 +295,7 @@ class _SuccessView extends StatelessWidget {
                   children: [
                     Text(
                       ratingLabel,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: scheme.onSurface,
@@ -304,7 +303,7 @@ class _SuccessView extends StatelessWidget {
                     ),
                     Text(
                       'ITU-T G.107 • R-Factor ${result.rFactor.toStringAsFixed(0)}/100',
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         fontSize: 12,
                         color: scheme.onSurfaceVariant,
                       ),
@@ -424,7 +423,7 @@ class _MetricChip extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     fontSize: 12,
                     color: scheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,

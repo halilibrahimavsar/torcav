@@ -56,40 +56,39 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
   /// takes its colour from the scheme.
   final List<Color> categorical;
 
-  /// Dark theme. Neon where neon reads, adjusted where it did not: the stock
-  /// `neonRed` sits at 4.29:1 on `darkSurfaceLight`, just under the bar.
+  /// Dark theme — the calm palette (2026-11). Each tone keeps 4.5:1 on the
+  /// dark ground, the card surface and the raised surface.
   static const dark = SemanticColors(
-    good: Color(0xFF39FF14),
-    warning: Color(0xFFFF6E27),
-    critical: Color(0xFFFF5C7A),
-    info: Color(0xFF00F5FF),
-    neutral: Color(0xFF98A2B3),
+    good: Color(0xFF4CC38A),
+    warning: Color(0xFFF0A23B),
+    critical: Color(0xFFFF7B7B),
+    info: Color(0xFF8AA6FF),
+    neutral: Color(0xFF8D96A3),
     categorical: [
-      Color(0xFF00F5FF), // cyan
-      Color(0xFF39FF14), // green
-      Color(0xFFBF40FF), // purple
-      Color(0xFFFF6E27), // orange
-      Color(0xFFFF5C7A), // red
-      Color(0xFF448AFF), // blue
+      Color(0xFF8AA6FF), // blue
+      Color(0xFF4CC38A), // green
+      Color(0xFFC39BFF), // violet
+      Color(0xFFF0A23B), // amber
+      Color(0xFFFF7B7B), // red
+      Color(0xFF66C2E6), // sky
     ],
   );
 
-  /// Light theme. The `ink*` family was written for exactly this and then
-  /// never called; these are its members, darkened where they fell short
-  /// (`inkOrange` was 3.49:1, `inkRed` 4.43:1).
+  /// Light theme — the calm palette (2026-11). Each tone keeps 4.5:1 on white
+  /// cards and on the light ground.
   static const light = SemanticColors(
-    good: Color(0xFF1B5E20),
-    warning: Color(0xFF9A3412),
-    critical: Color(0xFF991B1B),
-    info: Color(0xFF006064),
-    neutral: Color(0xFF4B5563),
+    good: Color(0xFF12703A),
+    warning: Color(0xFFA84B05),
+    critical: Color(0xFFC0262D),
+    info: Color(0xFF2453D6),
+    neutral: Color(0xFF5F6775),
     categorical: [
-      Color(0xFF006064), // cyan
-      Color(0xFF1B5E20), // green
-      Color(0xFF4A148C), // purple
-      Color(0xFF9A3412), // orange
-      Color(0xFF991B1B), // red
-      Color(0xFF0D47A1), // blue
+      Color(0xFF2453D6), // blue
+      Color(0xFF12703A), // green
+      Color(0xFF6D3FC0), // violet
+      Color(0xFFA84B05), // amber
+      Color(0xFFC0262D), // red
+      Color(0xFF0E7490), // teal
     ],
   );
 

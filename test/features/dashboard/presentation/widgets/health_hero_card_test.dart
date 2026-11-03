@@ -58,12 +58,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('92'), findsOneWidget);
-    expect(find.text('NETWORK HEALTHY'), findsOneWidget);
-    expect(find.text('IS INTERNET SLOW?'), findsOneWidget);
+    expect(find.text('Network healthy'), findsOneWidget);
+    expect(find.text('Is internet slow?'), findsOneWidget);
     // Healthy state must not duplicate the diagnosis entry point.
     expect(find.text('See full diagnosis'), findsNothing);
 
-    await tester.tap(find.text('IS INTERNET SLOW?'));
+    await tester.tap(find.text('Is internet slow?'));
     expect(tapped, RootCauseCategory.healthy);
   });
 
@@ -83,8 +83,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('55'), findsOneWidget);
-    expect(find.text('CROWDED CHANNEL'), findsOneWidget);
-    expect(find.text('BEST NEXT MOVE'), findsOneWidget);
+    expect(find.text('Crowded channel'), findsOneWidget);
+    expect(find.text('Best next move'), findsOneWidget);
     expect(find.text('Change Wi-Fi channel'), findsOneWidget);
     expect(find.text('See full diagnosis'), findsOneWidget);
 
@@ -98,7 +98,7 @@ void main() {
     await pumpAppWidget(tester, _hero(), surfaceSize: const Size(800, 900));
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('NETWORK HEALTHY'), findsOneWidget);
+    expect(find.text('Network healthy'), findsOneWidget);
   });
 
   testWidgets('disconnected state hides score and shows connect hint', (
@@ -134,7 +134,7 @@ void main() {
       expect(find.byType(SecurityCore), findsOneWidget);
       expect(find.text('92'), findsOneWidget);
       expect(find.text('/100'), findsOneWidget);
-      expect(find.text('NETWORK HEALTHY'), findsOneWidget);
+      expect(find.text('Network healthy'), findsOneWidget);
     },
   );
 

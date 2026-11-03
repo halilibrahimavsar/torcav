@@ -249,7 +249,7 @@ class _LanScanBar extends StatelessWidget {
                     value: profile,
                     isDense: true,
                     underline: const SizedBox.shrink(),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.primary,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -337,14 +337,12 @@ class _ScanButton extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 (isScanning
-                        ? AppLocalizations.of(context)!.cancelLabel
-                        : AppLocalizations.of(context)!.scanAllCaps)
-                    .toUpperCase(),
-                style: GoogleFonts.orbitron(
+                    ? AppLocalizations.of(context)!.cancelLabel
+                    : AppLocalizations.of(context)!.scanAllCaps),
+                style: GoogleFonts.outfit(
                   color: color,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
                 ),
               ),
             ],

@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import 'neon_divider.dart';
+import '../app_typography.dart';
 
-// ── Neon Section Header ──────────────────────────────────────────────
+// ── Section Header ───────────────────────────────────────────────────
 
-/// Section header used across pages with neon styling.
+/// A section header: optional icon, the label in sentence case, optional
+/// leading badge and trailing widget pushed to the end.
+///
+/// The name predates the calm redesign (2026-11), when the label was forced
+/// to uppercase and followed by a glowing rule. [color] now tints the icon
+/// only; the label stays in the theme's secondary ink.
 class NeonSectionHeader extends StatelessWidget {
   final String label;
   final IconData? icon;
@@ -24,32 +28,34 @@ class NeonSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
+    final scheme = Theme.of(context).colorScheme;
     return Row(
       children: [
         if (icon != null) ...[
-          Icon(icon, color: effectiveColor, size: 16),
+          Icon(icon, color: color ?? scheme.onSurfaceVariant, size: 18),
           const SizedBox(width: 8),
         ],
-        // Flexible, not fixed: the divider beside it can shrink to nothing,
-        // but an unbounded label cannot — so a long header (or a longer
-        // translation of a short one) pushed the whole row past the edge.
-        Flexible(
-          child: Text(
-            label.toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.orbitron(
-              color: effectiveColor.withValues(alpha: 0.7),
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-            ),
+        // The label takes the free space so [trailing] sits at the end; inside
+        // it the text is Flexible, not fixed, so a long label (or a longer
+        // translation of a short one) ellipsizes instead of pushing the row
+        // past the edge, and [leading] stays right after the text.
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.type.section.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              if (leading != null) ...[const SizedBox(width: 8), leading!],
+            ],
           ),
         ),
-        if (leading != null) ...[const SizedBox(width: 8), leading!],
-        const SizedBox(width: 12),
-        Expanded(child: NeonDivider(color: effectiveColor)),
         if (trailing != null) ...[const SizedBox(width: 12), trailing!],
       ],
     );

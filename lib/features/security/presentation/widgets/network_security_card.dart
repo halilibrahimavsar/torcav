@@ -36,7 +36,7 @@ class NetworkSecurityCard extends StatelessWidget {
               child: Center(
                 child: Text(
                   l10n.noIdentifiedNetworks,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: scheme.onSurfaceVariant,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -132,12 +132,11 @@ class NetworkCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: NeonText(
-                            network.ssid.toUpperCase(),
-                            style: GoogleFonts.orbitron(
+                            network.ssid,
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurface,
                               fontWeight: FontWeight.w900,
                               fontSize: 13,
-                              letterSpacing: 1,
                             ),
                             glowRadius: isTrusted ? 6 : 0,
                             glowColor: activeColor,
@@ -179,8 +178,7 @@ class NetworkCard extends StatelessWidget {
                         Flexible(
                           child: Text(
                             context.l10n.gatewayWithIpLabel(
-                              network.gateway?.toUpperCase() ??
-                                  l10n.notAvailableCaps,
+                              network.gateway ?? l10n.notAvailableCaps,
                             ),
                             style: context.type.data.copyWith(
                               color: scheme.onSurfaceVariant.withValues(
@@ -249,12 +247,11 @@ class TrustedProfileCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     NeonText(
-                      profile.ssid.toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                      profile.ssid,
+                      style: GoogleFonts.outfit(
                         color: scheme.onSurface,
                         fontWeight: FontWeight.w900,
                         fontSize: 13,
-                        letterSpacing: 1,
                       ),
                       glowRadius: 8,
                       glowColor: tertiary,

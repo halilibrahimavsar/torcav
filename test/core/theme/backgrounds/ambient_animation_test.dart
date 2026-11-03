@@ -98,10 +98,7 @@ void main() {
     // one that calls repeat() itself would ignore the motion preference the
     // same way all nine used to.
     final offenders = <String>[];
-    for (final dir in [
-      Directory('lib/core/theme/backgrounds'),
-      Directory('lib/features/splash/presentation/widgets'),
-    ]) {
+    for (final dir in [Directory('lib/core/theme/backgrounds')]) {
       for (final entity in dir.listSync()) {
         if (entity is! File || !entity.path.endsWith('.dart')) continue;
         if (entity.path.endsWith('ambient_animation.dart')) continue;

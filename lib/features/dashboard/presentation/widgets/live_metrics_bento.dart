@@ -320,7 +320,7 @@ class SignalWaveform extends StatelessWidget {
           alignment: Alignment.bottomLeft,
           child: Text(
             pct != null ? '$pct%' : '—',
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               color: scheme.onSurface,
               fontSize: 18,
               fontWeight: FontWeight.w900,
@@ -357,7 +357,7 @@ class _ScoreSparkline extends StatelessWidget {
               scores.isEmpty ? '—' : '${scores.last}%',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: scheme.onSurface,
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
@@ -419,7 +419,7 @@ class _ScoreSparkline extends StatelessWidget {
             children: [
               Text(
                 '${scores.last}%',
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: color,
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
@@ -545,7 +545,7 @@ class _NewDeviceCounter extends StatelessWidget {
             builder: (context, v, _) {
               return NeonText(
                 '${v.round()}',
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: context.semantic.warning,
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
@@ -671,7 +671,7 @@ class _ThreatSeverity extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     '${e.count}',
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurface,
                       fontSize: 12,
                       fontWeight: FontWeight.w900,
@@ -737,7 +737,7 @@ class _SpeedSnapshot extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   downloadMbps!.toStringAsFixed(1),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: scheme.primary,
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
@@ -769,7 +769,7 @@ class _SpeedSnapshot extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   (uploadMbps ?? 0).toStringAsFixed(1),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: scheme.secondary,
                     fontSize: 14,
                     fontWeight: FontWeight.w900,

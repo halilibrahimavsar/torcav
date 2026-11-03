@@ -66,7 +66,7 @@ class _LiveSignalTagState extends State<LiveSignalTag> {
                       children: [
                         Text(
                           '${slice.rssi}',
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             color: Colors.white,
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
@@ -75,7 +75,7 @@ class _LiveSignalTagState extends State<LiveSignalTag> {
                       ],
                     ),
                     Text(
-                      signalTierLabel(tier).toUpperCase(),
+                      signalTierLabel(tier),
                       style: context.type.caption.copyWith(
                         color: color,
                         fontWeight: FontWeight.w700,

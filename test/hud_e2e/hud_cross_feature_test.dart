@@ -221,7 +221,7 @@ void main() {
       if (err is FlutterError) {
         debugPrint('DEBUG DEEP ERROR:\n${err.toStringDeep()}');
       }
-      expect(find.text('SCANNING'), findsWidgets);
+      expect(find.textContaining('Scanning'), findsWidgets);
       expect(err, isNull);
 
       // 3. Loaded State with secure evaluation
@@ -246,7 +246,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1000));
       expect(find.text('94'), findsOneWidget);
-      expect(find.text('SHIELD ACTIVE'), findsOneWidget);
+      expect(find.text('Shield Active'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

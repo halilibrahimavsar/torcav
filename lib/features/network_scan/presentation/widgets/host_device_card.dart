@@ -62,7 +62,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
             backgroundColor: scheme.surfaceContainerHigh,
             title: Text(
               context.l10n.setDeviceType,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 color: scheme.primary,
                 fontWeight: FontWeight.bold,
@@ -74,7 +74,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                   onPressed: () => Navigator.pop(ctx, category),
                   child: Text(
                     context.translateDeviceType(category),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color:
                           category == (_customLabel ?? widget.host.deviceType)
                               ? scheme.primary
@@ -91,10 +91,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                 onPressed: () => Navigator.pop(ctx, '__clear__'),
                 child: Text(
                   context.l10n.resetToAiLabel,
-                  style: GoogleFonts.rajdhani(
-                    color: scheme.error,
-                    fontSize: 13,
-                  ),
+                  style: GoogleFonts.outfit(color: scheme.error, fontSize: 13),
                 ),
               ),
             ],
@@ -201,12 +198,11 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                               _nickname ??
                                   (widget.host.hostName.isEmpty
                                       ? '${widget.host.ip} (${context.translateDeviceType(widget.host.deviceType).toUpperCase()})'
-                                      : widget.host.hostName.toUpperCase()),
-                              style: GoogleFonts.orbitron(
+                                      : widget.host.hostName),
+                              style: GoogleFonts.outfit(
                                 color: scheme.onSurface,
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
-                                letterSpacing: 1,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -251,11 +247,9 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                               ),
                             ),
                             Text(
-                              context
-                                  .translateDeviceType(
-                                    _customLabel ?? widget.host.deviceType,
-                                  )
-                                  .toUpperCase(),
+                              context.translateDeviceType(
+                                _customLabel ?? widget.host.deviceType,
+                              ),
                               style: context.type.caption.copyWith(
                                 color:
                                     _customLabel != null
@@ -305,10 +299,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _TechDetail(
-                      label:
-                          context
-                              .translateVendor(widget.host.vendor)
-                              .toUpperCase(),
+                      label: context.translateVendor(widget.host.vendor),
                       icon: Icons.factory_rounded,
                       color: scheme.secondary,
                     ),
@@ -473,7 +464,7 @@ class _AiBadge extends StatelessWidget {
             Icon(Icons.auto_awesome_rounded, size: 8, color: tertiary),
             const SizedBox(width: 4),
             Text(
-              context.l10n.aiBadgeLabel.toUpperCase(),
+              context.l10n.aiBadgeLabel,
               style: context.type.label.copyWith(
                 fontWeight: FontWeight.w900,
                 color: tertiary,
@@ -526,7 +517,7 @@ class _RiskIndicator extends StatelessWidget {
       children: [
         NeonText(
           score.toStringAsFixed(1),
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: color,
             fontWeight: FontWeight.w900,
             fontSize: 16,
@@ -567,7 +558,7 @@ class _TechDetail extends StatelessWidget {
         Flexible(
           child: Text(
             label,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: color,
               fontSize: 12,
               fontWeight: FontWeight.w600,

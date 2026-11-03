@@ -21,7 +21,8 @@ class NeonIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
+    final effectiveColor =
+        color ?? Theme.of(context).colorScheme.onSurfaceVariant;
     final button = IconButton(
       onPressed: onTap,
       icon: Icon(icon, color: effectiveColor, size: size),

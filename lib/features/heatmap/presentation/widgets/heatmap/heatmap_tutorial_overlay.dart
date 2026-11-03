@@ -50,11 +50,10 @@ class HeatmapTutorialOverlay extends StatelessWidget {
               const SizedBox(height: 20),
               NeonText(
                 copy.tutorialTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: theme.colorScheme.primary,
                   fontSize: 14,
                   fontWeight: FontWeight.w900,
-                  letterSpacing: 2,
                 ),
                 glowColor: theme.colorScheme.primary,
                 glowRadius: 8,
@@ -87,10 +86,9 @@ class HeatmapTutorialOverlay extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.gotIt,
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       fontWeight: FontWeight.w900,
                       fontSize: 13,
-                      letterSpacing: 2,
                     ),
                   ),
                 ),
@@ -141,7 +139,7 @@ class _TutorialStep extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.onSurface.withValues(
                 alpha: isLight ? 0.8 : 0.85,
               ),

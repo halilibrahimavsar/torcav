@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../app_theme.dart';
+// ── Primary Button ───────────────────────────────────────────────────
 
-// ── Neon Button ──────────────────────────────────────────────────────
-
-/// A premium neon-styled button with optional icon and glow.
+/// A filled primary button with an optional leading icon.
+///
+/// The name predates the calm redesign (2026-11), when this was an outlined
+/// glowing uppercase button. The label is now shown as written.
 class NeonButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String label;
@@ -19,72 +20,61 @@ class NeonButton extends StatelessWidget {
     required this.label,
     this.icon,
     this.color,
-    this.height = 50,
+    this.height = 52,
   });
+
+  /// Whichever of white or near-black reads better on [fill] — measured, not
+  /// guessed from a brightness estimate.
+  static Color foregroundOn(Color fill) {
+    const light = Color(0xFFFFFFFF);
+    const dark = Color(0xFF0E1116);
+    double ratio(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      final hi = la > lb ? la : lb;
+      final lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    return ratio(light, fill) >= ratio(dark, fill) ? light : dark;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final fill = color ?? Theme.of(context).colorScheme.primary;
+    final fg = foregroundOn(fill);
 
     return Material(
-      color: Colors.transparent,
+      color: fill,
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(12),
-        splashColor: effectiveColor.withValues(alpha: 0.2),
-        child: Container(
+        borderRadius: BorderRadius.circular(16),
+        child: SizedBox(
           height: height,
-          decoration: BoxDecoration(
-            color:
-                isDark
-                    ? AppColors.darkSurface.withValues(alpha: 0.85)
-                    : Theme.of(
-                      context,
-                    ).colorScheme.primaryContainer.withValues(alpha: 0.8),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color:
-                  isDark
-                      ? effectiveColor.withValues(alpha: 0.5)
-                      : effectiveColor.withValues(alpha: 0.2),
-              width: 1.5,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: effectiveColor.withValues(alpha: 0.15),
-                blurRadius: 10,
-                spreadRadius: 1,
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (icon != null) ...[
-                Icon(
-                  icon,
-                  color:
-                      isDark
-                          ? effectiveColor
-                          : Theme.of(context).colorScheme.onPrimaryContainer,
-                  size: 20,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, color: fg, size: 20),
+                  const SizedBox(width: 10),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.outfit(
+                      color: fg,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 10),
               ],
-              Text(
-                label.toUpperCase(),
-                style: GoogleFonts.orbitron(
-                  color:
-                      isDark
-                          ? effectiveColor
-                          : Theme.of(context).colorScheme.onPrimaryContainer,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

@@ -49,10 +49,9 @@ class _PingStabilizerView extends StatelessWidget {
         elevation: 0,
         title: Text(
           context.l10n.pingStabilizerTitle,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            letterSpacing: 2,
             color: scheme.primary,
           ),
         ),
@@ -94,10 +93,9 @@ class _PingStabilizerView extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 context.l10n.notificationsBlockedTitle,
-                                style: GoogleFonts.orbitron(
+                                style: GoogleFonts.outfit(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
-                                  letterSpacing: 1,
                                 ),
                               ),
                             ),
@@ -106,7 +104,7 @@ class _PingStabilizerView extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           context.l10n.notificationsBlockedDesc,
-                          style: GoogleFonts.rajdhani(
+                          style: GoogleFonts.outfit(
                             fontSize: 14,
                             color: scheme.onSurfaceVariant,
                           ),
@@ -141,10 +139,9 @@ class _PingStabilizerView extends StatelessWidget {
                     children: [
                       Text(
                         context.l10n.liveLatencyLabel,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
                           color: scheme.onSurface,
                         ),
                       ),
@@ -177,7 +174,7 @@ class _PingStabilizerView extends StatelessWidget {
                             context.l10n.baselineLatencyLabel(
                               state.baselineLatencyMs.toString(),
                             ),
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               fontSize: 12,
                               color: scheme.onSurfaceVariant,
                             ),
@@ -203,10 +200,9 @@ class _PingStabilizerView extends StatelessWidget {
                         context.l10n.jitterThresholdLabel(
                           state.jitterThresholdMs.toStringAsFixed(0),
                         ),
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
                           color: scheme.onSurface,
                         ),
                       ),

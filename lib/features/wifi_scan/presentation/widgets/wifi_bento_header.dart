@@ -106,7 +106,7 @@ class WifiBentoHeader extends StatelessWidget {
                               Expanded(
                                 child: BentoStatTile(
                                   label: context.l10n.interfaceLabel,
-                                  value: snapshot.interfaceName.toUpperCase(),
+                                  value: snapshot.interfaceName,
                                   icon: Icons.lan_rounded,
                                   color: context.semantic.category(3),
                                 ),
@@ -153,7 +153,7 @@ class WifiBentoHeader extends StatelessWidget {
                               const Spacer(),
                               Text(
                                 context.l10n.networksCount(band.networkCount),
-                                style: GoogleFonts.rajdhani(
+                                style: GoogleFonts.outfit(
                                   color:
                                       Theme.of(context).colorScheme.onSurface,
                                   fontSize: 12,

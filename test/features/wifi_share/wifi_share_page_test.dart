@@ -43,6 +43,11 @@ void main() {
     await tester.pump();
 
     expect(find.byType(QrCodeView), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Share code'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Share code'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

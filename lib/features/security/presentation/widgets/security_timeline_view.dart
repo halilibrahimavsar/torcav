@@ -32,7 +32,7 @@ class SecurityTimelineView extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 l10n.noSecurityEvents,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurfaceVariant,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -196,7 +196,7 @@ class SecurityEventCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       NeonText(
-                        l10n.securityEventType(event.type.name).toUpperCase(),
+                        l10n.securityEventType(event.type.name),
                         style: context.type.label.copyWith(
                           color: sevColor,
                           fontWeight: FontWeight.w900,
@@ -249,7 +249,7 @@ class SecurityEventCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     context.translateSecurityEvidence(event.evidence),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurfaceVariant,
                       fontSize: 12,
                       height: 1.4,

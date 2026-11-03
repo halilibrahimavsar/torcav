@@ -44,9 +44,7 @@ class SsidChip extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      slice.ssid.isEmpty
-                          ? context.l10n.liveWifi
-                          : slice.ssid.toUpperCase(),
+                      slice.ssid.isEmpty ? context.l10n.liveWifi : slice.ssid,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.type.label.copyWith(

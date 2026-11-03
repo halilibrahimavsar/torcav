@@ -34,11 +34,10 @@ class StabilizerExplainer extends StatelessWidget {
           leading: Icon(Icons.info_outline_rounded, color: scheme.primary),
           title: Text(
             l10n.howPingStabilizerWorksTitle,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 13,
               fontWeight: FontWeight.bold,
               color: scheme.onSurface,
-              letterSpacing: 1.2,
             ),
           ),
           subtitle: Text(

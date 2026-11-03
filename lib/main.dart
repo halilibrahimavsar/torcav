@@ -24,7 +24,6 @@ import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/core/storage/secure_storage_service.dart';
 import 'package:torcav/core/router/launch_routes.dart';
 import 'package:torcav/core/router/router.dart';
-import 'package:torcav/core/theme/backgrounds/cyber_grid_background.dart';
 
 void main() {
   runZonedGuarded(
@@ -140,11 +139,10 @@ class _NeonErrorWidget extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               l10n?.renderingErrorTitle ?? 'RENDERING FAILURE',
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: const Color(0xFFFF4444),
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2,
               ),
             ),
             const SizedBox(height: 8),
@@ -153,7 +151,7 @@ class _NeonErrorWidget extends StatelessWidget {
                   ? (l10n?.renderingErrorBody ??
                       'An unexpected system error occurred.')
                   : details.exceptionAsString(),
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: const Color(0xFF888888),
                 fontSize: 12,
               ),
@@ -198,76 +196,23 @@ class TorcavApp extends StatelessWidget {
                   builder: (context, child) {
                     final theme = Theme.of(context);
                     final isDark = theme.brightness == Brightness.dark;
-                    final topPadding = MediaQuery.of(context).viewPadding.top;
-                    final overlayBg =
-                        isDark ? const Color(0xFF040506) : AppColors.lightBg;
 
                     return AnnotatedRegion<SystemUiOverlayStyle>(
                       value: SystemUiOverlayStyle(
                         statusBarColor: Colors.transparent,
                         statusBarIconBrightness:
                             isDark ? Brightness.light : Brightness.dark,
-                        systemNavigationBarColor:
-                            isDark
-                                ? AppColors.deepBlack
-                                : AppColors.lightSurface,
+                        systemNavigationBarColor: theme.colorScheme.surface,
                         systemNavigationBarIconBrightness:
                             isDark ? Brightness.light : Brightness.dark,
                       ),
-                      child: CyberGridBackground(
-                        color:
-                            theme
-                                .colorScheme
-                                .primary, // Dynamic color from current theme
-                        child: Stack(
-                          children: [
-                            // 1. Main App Content (Respects SafeArea)
-                            NotificationListener<ScrollNotification>(
-                              onNotification: (notification) {
-                                if (notification is ScrollUpdateNotification) {
-                                  final velocity =
-                                      notification.scrollDelta ?? 0;
-                                  CyberGridBackground.updateScrollVelocity(
-                                    velocity,
-                                  );
-                                }
-                                return false;
-                              },
-                              child: SafeArea(
-                                bottom: false,
-                                child: child ?? const SizedBox.shrink(),
-                              ),
-                            ),
-
-                            // 2. Premium Status Bar Overlay (Frosted Glass + Fade)
-                            if (topPadding > 0)
-                              Positioned(
-                                top: 0,
-                                left: 0,
-                                right: 0,
-                                height: topPadding,
-                                child: ClipRect(
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 12.0,
-                                      sigmaY: 12.0,
-                                    ),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            overlayBg.withValues(alpha: 0.85),
-                                            overlayBg.withValues(alpha: 0.2),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
+                      // One quiet ground for the whole app; scaffolds stay
+                      // transparent so every page sits on it.
+                      child: ColoredBox(
+                        color: AppTheme.groundOf(theme.brightness),
+                        child: SafeArea(
+                          bottom: false,
+                          child: child ?? const SizedBox.shrink(),
                         ),
                       ),
                     );

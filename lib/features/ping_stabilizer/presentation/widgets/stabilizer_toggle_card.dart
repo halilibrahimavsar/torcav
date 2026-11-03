@@ -58,7 +58,7 @@ class StabilizerToggleCard extends StatelessWidget {
                       children: [
                         Text(
                           l10n.pingStabilizerDrawerLabel,
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: scheme.onSurface,

@@ -112,14 +112,12 @@ class WifiNetworkCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               (network.ssid.isEmpty
-                                      ? l10n.hiddenNetwork
-                                      : network.ssid)
-                                  .toUpperCase(),
-                              style: GoogleFonts.orbitron(
+                                  ? l10n.hiddenNetwork
+                                  : network.ssid),
+                              style: GoogleFonts.outfit(
                                 color: Theme.of(context).colorScheme.onSurface,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
-                                letterSpacing: 1,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -140,8 +138,8 @@ class WifiNetworkCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${network.vendor.toUpperCase()} • ${network.bssid}',
-                        style: GoogleFonts.rajdhani(
+                        '${network.vendor} • ${network.bssid}',
+                        style: GoogleFonts.outfit(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -173,7 +171,7 @@ class WifiNetworkCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     NeonText(
                       '${network.avgSignalDbm}',
-                      style: GoogleFonts.orbitron(
+                      style: GoogleFonts.outfit(
                         color: signalColor,
                         fontWeight: FontWeight.w900,
                         fontSize: 18,

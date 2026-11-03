@@ -22,7 +22,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
         StaggeredEntry(
           delay: const Duration(milliseconds: 300),
           child: NeonSectionHeader(
-            label: l10n.settingsScanBehavior.toUpperCase(),
+            label: l10n.settingsScanBehavior,
             icon: Icons.tune_rounded,
             color: tertiary,
           ),
@@ -93,7 +93,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                               value: backend,
                               child: Text(
                                 backend.name.toUpperCase(),
-                                style: GoogleFonts.rajdhani(
+                                style: GoogleFonts.outfit(
                                   color:
                                       Theme.of(context).colorScheme.onSurface,
                                 ),
@@ -115,7 +115,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: tertiary,
                   title: Text(
                     l10n.settingsIncludeHidden,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -123,7 +123,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.settingsIncludeHiddenDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -138,7 +138,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.primary,
                   title: Text(
                     l10n.settingsAiClassification,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -146,7 +146,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.settingsAiClassificationDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -161,7 +161,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.primary,
                   title: Text(
                     l10n.autoScanLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -169,7 +169,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.autoScanDesc(settings.scanIntervalSeconds),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -184,7 +184,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.error,
                   title: Text(
                     l10n.settingsStrictSafety,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -192,7 +192,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.settingsStrictSafetyDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -207,7 +207,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.error,
                   title: Text(
                     l10n.deepScanLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -215,7 +215,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.deepScanDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -234,7 +234,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.primary,
                   title: Text(
                     l10n.restrictDeepScanPublicLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -242,7 +242,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.restrictDeepScanPublicDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -259,7 +259,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.primary,
                   title: Text(
                     l10n.backgroundMonitoringLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -267,7 +267,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.backgroundMonitoringDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -298,7 +298,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   activeThumbColor: Theme.of(context).colorScheme.primary,
                   title: Text(
                     l10n.scheduledSpeedTestLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -306,7 +306,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.scheduledSpeedTestDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -366,7 +366,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
             ),
             title: Text(
               l10n.enableDeepScanTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(ctx).colorScheme.error,
@@ -374,7 +374,7 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
             ),
             content: Text(
               l10n.enableDeepScanBody,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: Theme.of(ctx).colorScheme.onSurface,
                 fontSize: 14,
                 height: 1.4,

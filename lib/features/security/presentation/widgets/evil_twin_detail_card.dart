@@ -110,9 +110,7 @@ class EvilTwinDetailCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.l10n.evilTwinPrefix(
-                        exp.confidenceLabel.toUpperCase(),
-                      ),
+                      context.l10n.evilTwinPrefix(exp.confidenceLabel),
                       style: context.type.label.copyWith(
                         color: palette,
                         fontWeight: FontWeight.w800,
@@ -121,7 +119,7 @@ class EvilTwinDetailCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       headline,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: theme.colorScheme.onSurface,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -144,7 +142,7 @@ class EvilTwinDetailCard extends StatelessWidget {
             ),
             child: Text(
               phrase,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
                 height: 1.4,
@@ -267,7 +265,7 @@ class _Section extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          title.toUpperCase(),
+          title,
           style: context.type.label.copyWith(
             color: theme.colorScheme.primary,
             fontWeight: FontWeight.w700,
@@ -276,7 +274,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           body,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: theme.colorScheme.onSurface,
             fontSize: 13,
             height: 1.4,
@@ -311,7 +309,7 @@ class _BulletBlock extends StatelessWidget {
             Icon(icon, size: 16, color: titleColor),
             const SizedBox(width: 6),
             Text(
-              title.toUpperCase(),
+              title,
               style: context.type.label.copyWith(
                 color: titleColor,
                 fontWeight: FontWeight.w700,
@@ -337,7 +335,7 @@ class _BulletBlock extends StatelessWidget {
                 Expanded(
                   child: Text(
                     item,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: theme.colorScheme.onSurface,
                       fontSize: 13,
                       height: 1.35,

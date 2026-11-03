@@ -71,12 +71,11 @@ class _ProfileHubPageState extends State<ProfileHubPage> {
           backgroundColor: Colors.transparent,
           appBar: AppBar(
             title: NeonText(
-              l10n.profileTitle.toUpperCase(),
-              style: GoogleFonts.orbitron(
+              l10n.profileTitle,
+              style: GoogleFonts.outfit(
                 color: Theme.of(context).colorScheme.primary,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2,
               ),
               glowRadius: 8,
             ),
@@ -119,11 +118,10 @@ class _ProfileHubPageState extends State<ProfileHubPage> {
                       const SizedBox(height: 16),
                       NeonText(
                         l10n.appName,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           color: Theme.of(context).colorScheme.primary,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 3,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -278,12 +276,11 @@ class _ProfileHubPageState extends State<ProfileHubPage> {
         ),
         const SizedBox(width: 12),
         Text(
-          title.toUpperCase(),
-          style: GoogleFonts.orbitron(
+          title,
+          style: GoogleFonts.outfit(
             color: Theme.of(context).colorScheme.onSurface,
             fontSize: 13,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.5,
           ),
         ),
       ],

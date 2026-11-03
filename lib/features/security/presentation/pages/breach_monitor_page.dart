@@ -55,11 +55,7 @@ class _BreachMonitorLocked extends StatelessWidget {
         elevation: 0,
         title: Text(
           l10n.breachMonitorTitle,
-          style: GoogleFonts.orbitron(
-            fontWeight: FontWeight.w900,
-            letterSpacing: 2.0,
-            fontSize: 16,
-          ),
+          style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16),
         ),
         centerTitle: true,
       ),
@@ -74,7 +70,7 @@ class _BreachMonitorLocked extends StatelessWidget {
               Text(
                 l10n.breachMonitorSubtitle,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
@@ -151,11 +147,7 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
         elevation: 0,
         title: Text(
           l10n.breachMonitorTitle,
-          style: GoogleFonts.orbitron(
-            fontWeight: FontWeight.w900,
-            letterSpacing: 2.0,
-            fontSize: 16,
-          ),
+          style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16),
         ),
         centerTitle: true,
       ),
@@ -280,7 +272,7 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
     );
   }
 
-  TextStyle _bodyStyle(ColorScheme scheme) => GoogleFonts.rajdhani(
+  TextStyle _bodyStyle(ColorScheme scheme) => GoogleFonts.outfit(
     color: scheme.onSurfaceVariant,
     fontSize: 13,
     fontWeight: FontWeight.w600,
@@ -317,7 +309,7 @@ class _ExplainerCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
                   ),
@@ -367,7 +359,7 @@ class _NumberedStep extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurfaceVariant,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -398,7 +390,7 @@ class _SafetyBullet extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurface,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -445,7 +437,7 @@ class _TransparencyReadout extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                l10n.breachTransparencyLabel.toUpperCase(),
+                l10n.breachTransparencyLabel,
                 style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
                   color: scheme.primary,
@@ -492,7 +484,7 @@ class _TransparencyReadout extends StatelessWidget {
           else
             Text(
               l10n.breachTransparencyEmpty,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: scheme.onSurfaceVariant,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -549,14 +541,12 @@ class _ResultArea extends StatelessWidget {
                   Expanded(
                     child: NeonText(
                       (compromised
-                              ? l10n.breachResultCompromisedTitle
-                              : l10n.breachResultSafeTitle)
-                          .toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                          ? l10n.breachResultCompromisedTitle
+                          : l10n.breachResultSafeTitle),
+                      style: GoogleFonts.outfit(
                         color: color,
                         fontSize: 15,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 1,
                       ),
                       glowRadius: 6,
                     ),
@@ -568,7 +558,7 @@ class _ResultArea extends StatelessWidget {
                 compromised
                     ? l10n.breachResultCompromised(result.exposureCount)
                     : l10n.breachResultSafe,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurface,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -579,7 +569,7 @@ class _ResultArea extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   l10n.breachAdvice,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: scheme.onSurfaceVariant,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

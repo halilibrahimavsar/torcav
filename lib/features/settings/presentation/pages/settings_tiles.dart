@@ -58,7 +58,7 @@ class _NeonSliderTile extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -109,7 +109,7 @@ class _SystemLanguageOption extends StatelessWidget {
               children: [
                 Text(
                   AppLocalizations.of(context)!.systemDefault,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.onSurface,
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -171,7 +171,7 @@ class _LanguageOption extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color:
                         isSelected
                             ? secondary
@@ -183,70 +183,6 @@ class _LanguageOption extends StatelessWidget {
                 const Spacer(),
                 if (isSelected)
                   Icon(Icons.check_circle_rounded, color: secondary, size: 20),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ── Background Option ────────────────────────────────────────────────
-
-class _BackgroundOption extends StatelessWidget {
-  final String label;
-  final AppBackgroundType type;
-  final ValueChanged<AppBackgroundType> onSelected;
-
-  const _BackgroundOption({
-    required this.label,
-    required this.type,
-    required this.onSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final settingsStore = getIt<AppSettingsStore>();
-    final isSelected = settingsStore.value.backgroundType == type;
-    final tertiary = Theme.of(context).colorScheme.tertiary;
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: () => onSelected(type),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color:
-                  isSelected
-                      ? tertiary.withValues(alpha: 0.1)
-                      : Colors.transparent,
-              border:
-                  isSelected
-                      ? Border.all(color: tertiary.withValues(alpha: 0.3))
-                      : null,
-            ),
-            child: Row(
-              children: [
-                Text(
-                  label,
-                  style: GoogleFonts.rajdhani(
-                    color:
-                        isSelected
-                            ? tertiary
-                            : Theme.of(context).colorScheme.onSurface,
-                    fontSize: 16,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                  ),
-                ),
-                const Spacer(),
-                if (isSelected)
-                  Icon(Icons.check_circle_rounded, color: tertiary, size: 20),
               ],
             ),
           ),

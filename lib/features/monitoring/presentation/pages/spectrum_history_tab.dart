@@ -58,22 +58,19 @@ class _HistoryTabState extends State<_HistoryTab> {
             ),
             title: Text(
               l10n.clearChannelHistoryTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               l10n.clearChannelHistoryConfirmBody,
-              style: GoogleFonts.rajdhani(fontSize: 14),
+              style: GoogleFonts.outfit(fontSize: 14),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(
-                  l10n.cancel.toUpperCase(),
-                  style: context.type.label,
-                ),
+                child: Text(l10n.cancel, style: context.type.label),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
@@ -154,10 +151,9 @@ class _HistoryTabState extends State<_HistoryTab> {
                   const SizedBox(width: 8),
                   Text(
                     context.l10n.hourlyHeatmapTitle,
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
                       color: Theme.of(context).colorScheme.primary,
                     ),
                   ),

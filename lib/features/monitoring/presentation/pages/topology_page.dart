@@ -436,14 +436,14 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
       child: TextField(
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val),
-        style: GoogleFonts.rajdhani(
+        style: GoogleFonts.outfit(
           color: colorScheme.onSurface,
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
         decoration: InputDecoration(
           hintText: context.l10n.searchSsidBssidVendor,
-          hintStyle: GoogleFonts.rajdhani(
+          hintStyle: GoogleFonts.outfit(
             color: colorScheme.onSurface.withValues(alpha: 0.4),
             fontSize: 13,
           ),
@@ -484,7 +484,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
           const SizedBox(height: 16),
           Text(
             AppLocalizations.of(context)!.noTopologyData,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(
                 context,
               ).colorScheme.onSurface.withValues(alpha: 0.6),
@@ -495,7 +495,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
           const SizedBox(height: 8),
           Text(
             AppLocalizations.of(context)!.runScanFirst,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(
                 context,
               ).colorScheme.onSurface.withValues(alpha: 0.4),
@@ -738,11 +738,10 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
             const SizedBox(height: 16),
             Text(
               AppLocalizations.of(context)!.analyzingNode,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: Theme.of(context).colorScheme.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2,
               ),
             ),
           ],
@@ -793,8 +792,8 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.translateTopologyLabel(node.label).toUpperCase(),
-                    style: GoogleFonts.orbitron(
+                    context.translateTopologyLabel(node.label),
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -1041,7 +1040,7 @@ class _TopologyPageContentState extends State<_TopologyPageContent>
                   const SizedBox(height: 4),
                   Text(
                     node.latencyMs != null ? '${node.latencyMs}ms' : '--',
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color:
                           node.latencyMs != null
                               ? (node.latencyMs! < 50

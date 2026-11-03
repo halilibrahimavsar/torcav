@@ -156,12 +156,11 @@ class WifiDetailsPage extends StatelessWidget {
                           context.l10n.securityStatusAtRisk,
                         SecurityStatus.critical =>
                           context.l10n.securityStatusCritical,
-                      }.toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                      },
+                      style: GoogleFonts.outfit(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: color,
-                        letterSpacing: 1,
                       ),
                     ),
                     const SizedBox(width: 4),
@@ -182,7 +181,7 @@ class WifiDetailsPage extends StatelessWidget {
                     SecurityStatus.critical =>
                       context.l10n.securitySummaryCritical,
                   },
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     fontSize: 14,
                     color: Theme.of(
                       context,
@@ -232,7 +231,7 @@ class WifiDetailsPage extends StatelessWidget {
             children: [
               Text(
                 '$score',
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 64,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -246,12 +245,11 @@ class WifiDetailsPage extends StatelessWidget {
                   SecurityStatus.atRisk => context.l10n.securityStatusAtRisk,
                   SecurityStatus.critical =>
                     context.l10n.securityStatusCritical,
-                }).toUpperCase(),
-                style: GoogleFonts.rajdhani(
+                }),
+                style: GoogleFonts.outfit(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: color,
-                  letterSpacing: 2,
                 ),
               ),
               if (isTrusted) ...[
@@ -282,7 +280,7 @@ class WifiDetailsPage extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        context.l10n.trustedBaselineBadge.toUpperCase(),
+                        context.l10n.trustedBaselineBadge,
                         style: context.type.label.copyWith(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).colorScheme.tertiary,
@@ -313,7 +311,7 @@ class WifiDetailsPage extends StatelessWidget {
                     () => context.read<WifiDetailsBloc>().add(
                       WifiDetailsUntrustRequested(network),
                     ),
-                label: l10n.untrustNetwork.toUpperCase(),
+                label: l10n.untrustNetwork,
                 icon: Icons.gpp_bad_rounded,
                 color: error,
               )
@@ -322,7 +320,7 @@ class WifiDetailsPage extends StatelessWidget {
                     () => context.read<WifiDetailsBloc>().add(
                       WifiDetailsTrustRequested(network),
                     ),
-                label: l10n.trustNetwork.toUpperCase(),
+                label: l10n.trustNetwork,
                 icon: Icons.verified_user_rounded,
                 color: tertiary,
               ),
@@ -372,14 +370,14 @@ class WifiDetailsPage extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 16,
             ),
           ),
           Text(
             value,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.secondary,
               fontSize: 16,
             ),
@@ -416,8 +414,8 @@ class WifiDetailsPage extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  title.toUpperCase(),
-                  style: GoogleFonts.orbitron(
+                  title,
+                  style: GoogleFonts.outfit(
                     color: color,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -438,7 +436,7 @@ class WifiDetailsPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.recommendationLabel(rec),
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.secondary,
               fontWeight: FontWeight.w600,
             ),
@@ -502,11 +500,10 @@ class WifiDetailsPage extends StatelessWidget {
       children: [
         Text(
           context.l10n.capabilitiesLabel,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             fontSize: 13,
             fontWeight: FontWeight.bold,
             color: Theme.of(context).colorScheme.primary,
-            letterSpacing: 1,
           ),
         ),
         const SizedBox(height: 8),
@@ -563,7 +560,7 @@ class WifiDetailsPage extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.noVulnerabilities,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: Theme.of(context).colorScheme.tertiary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

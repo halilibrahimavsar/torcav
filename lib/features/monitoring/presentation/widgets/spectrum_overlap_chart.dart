@@ -63,7 +63,7 @@ class _SpectrumOverlapChartState extends State<SpectrumOverlapChart> {
         ),
         child: Text(
           l10n.spectrumOverlapEmptyHint,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             fontSize: 13,
             color: onSurface.withValues(alpha: 0.55),
           ),

@@ -57,23 +57,12 @@ class _PulsingDotState extends State<PulsingDot>
             isLight
                 ? 0.6 + (_controller.value * 0.4)
                 : 0.4 + (_controller.value * 0.6);
-        final glowRadius =
-            (isLight ? 2.0 : 4.0) + (_controller.value * (isLight ? 4.0 : 8.0));
         return Container(
           width: widget.size,
           height: widget.size,
           decoration: BoxDecoration(
             color: effectiveColor.withValues(alpha: opacity),
             shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: effectiveColor.withValues(
-                  alpha: opacity * (isLight ? 0.3 : 0.5),
-                ),
-                blurRadius: glowRadius,
-                spreadRadius: isLight ? 0.5 : 1,
-              ),
-            ],
           ),
         );
       },

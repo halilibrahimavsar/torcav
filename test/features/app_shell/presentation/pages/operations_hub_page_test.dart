@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
-import 'package:torcav/core/presentation/widgets/hud_bracket_container.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/app_shell/presentation/bloc/operations_status_cubit.dart';
 import 'package:torcav/features/app_shell/presentation/pages/operations_hub_page.dart';
@@ -195,12 +194,6 @@ void main() {
         );
       }
     }
-  });
-
-  testWidgets('wraps operation rows with HudBracketContainer', (tester) async {
-    await pump(tester);
-
-    expect(find.byType(HudBracketContainer), findsNWidgets(9));
   });
 
   testWidgets(

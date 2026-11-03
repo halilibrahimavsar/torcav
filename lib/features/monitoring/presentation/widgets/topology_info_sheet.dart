@@ -73,17 +73,16 @@ class TopologyInfoSheet extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              l10n.topologyGuideTitle.toUpperCase(),
-                              style: GoogleFonts.orbitron(
+                              l10n.topologyGuideTitle,
+                              style: GoogleFonts.outfit(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                                 color: colorScheme.primary,
-                                letterSpacing: 1.5,
                               ),
                             ),
                             Text(
                               l10n.topologyGuideDesc,
-                              style: GoogleFonts.rajdhani(
+                              style: GoogleFonts.outfit(
                                 fontSize: 14,
                                 color: colorScheme.onSurface.withValues(
                                   alpha: 0.6,
@@ -146,11 +145,10 @@ class TopologyInfoSheet extends StatelessWidget {
               ),
               child: Text(
                 l10n.acknowledgedLabel,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: colorScheme.primary,
-                  letterSpacing: 2,
                 ),
               ),
             ),
@@ -309,7 +307,7 @@ class TopologyInfoSheet extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.onSurface,
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
@@ -317,7 +315,7 @@ class TopologyInfoSheet extends StatelessWidget {
                 ),
                 Text(
                   desc,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(
                       context,
                     ).colorScheme.onSurface.withValues(alpha: 0.6),
@@ -343,11 +341,10 @@ class TopologyInfoSheet extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           title,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: Theme.of(context).colorScheme.onSurface,
             fontSize: 12,
             fontWeight: FontWeight.bold,
-            letterSpacing: 1.5,
           ),
         ),
       ],
@@ -381,7 +378,7 @@ class _InfoSection extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -390,7 +387,7 @@ class _InfoSection extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 description,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 14,
                   color: Theme.of(
                     context,

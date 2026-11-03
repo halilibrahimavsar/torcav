@@ -9,8 +9,6 @@ abstract final class BundledFonts {
   static const _dir = 'assets/google_fonts';
 
   static const _licenses = {
-    'Orbitron': 'OFL-orbitron.txt',
-    'Rajdhani': 'OFL-rajdhani.txt',
     'Outfit': 'OFL-outfit.txt',
     'Share Tech Mono': 'OFL-sharetechmono.txt',
   };

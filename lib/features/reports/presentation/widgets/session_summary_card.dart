@@ -57,16 +57,15 @@ class SessionSummaryCard extends StatelessWidget {
                   children: [
                     Text(
                       l10n.latestSnapshotTitle,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: primary,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
                       ),
                     ),
                     Text(
                       '${timestamp.day}/${timestamp.month}/${timestamp.year} ${timestamp.hour}:${timestamp.minute.toString().padLeft(2, '0')}',
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: Theme.of(context).colorScheme.onSurface,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -82,7 +81,7 @@ class SessionSummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: SummaryMetric(
-                  label: l10n.navWifi.toUpperCase(),
+                  label: l10n.navWifi,
                   value: '$networksCount',
                   icon: Icons.wifi_tethering_rounded,
                   color: primary,
@@ -98,7 +97,7 @@ class SessionSummaryCard extends StatelessWidget {
               ),
               Expanded(
                 child: SummaryMetric(
-                  label: l10n.backendLabel.toUpperCase(),
+                  label: l10n.backendLabel,
                   value: backend.toUpperCase(),
                   icon: Icons.dns_rounded,
                   color: Theme.of(context).colorScheme.secondary,
@@ -148,7 +147,7 @@ class SummaryMetric extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           value,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: color,
             fontSize: 14,
             fontWeight: FontWeight.bold,

@@ -114,17 +114,16 @@ class _HostTrustSheet extends StatelessWidget {
                   context.l10n.whyIsThisLabel(
                     _levelText(context, assessment.level),
                   ),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: theme.colorScheme.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   assessment.headline,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: theme.colorScheme.onSurface,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -135,7 +134,7 @@ class _HostTrustSheet extends StatelessWidget {
                 if (assessment.reasons.isEmpty)
                   Text(
                     context.l10n.noSpecificConcerns,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: theme.colorScheme.onSurfaceVariant,
                       fontSize: 13,
                       height: 1.4,
@@ -161,7 +160,7 @@ class _HostTrustSheet extends StatelessWidget {
                         children: [
                           Text(
                             reason.summary,
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: theme.colorScheme.onSurface,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -181,7 +180,7 @@ class _HostTrustSheet extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               reason.remediation!,
-                              style: GoogleFonts.rajdhani(
+                              style: GoogleFonts.outfit(
                                 color: theme.colorScheme.onSurface,
                                 fontSize: 13,
                                 height: 1.4,

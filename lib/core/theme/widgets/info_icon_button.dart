@@ -92,11 +92,10 @@ class _InfoSheet extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: color,
-                    letterSpacing: 0.5,
                   ),
                 ),
               ),
@@ -105,7 +104,7 @@ class _InfoSheet extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             body,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 15,
               color: Theme.of(
                 context,

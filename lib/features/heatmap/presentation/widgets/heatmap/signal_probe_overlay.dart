@@ -112,16 +112,15 @@ class SignalProbeOverlay extends StatelessWidget {
                               children: [
                                 Text(
                                   context.l10n.signalProbeTitle,
-                                  style: GoogleFonts.orbitron(
+                                  style: GoogleFonts.outfit(
                                     color: color,
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
-                                    letterSpacing: 2,
                                   ),
                                 ),
                                 if (apName.isNotEmpty)
                                   Text(
-                                    apName.toUpperCase(),
+                                    apName,
                                     style: context.type.caption.copyWith(
                                       color: theme.colorScheme.onSurface
                                           .withValues(alpha: 0.5),

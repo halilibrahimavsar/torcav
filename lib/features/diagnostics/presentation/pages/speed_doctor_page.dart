@@ -61,9 +61,8 @@ class _SpeedDoctorView extends StatelessWidget {
               ? AppBar(
                 title: Text(
                   l10n.speedDoctorTitle,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.4,
                     fontSize: 16,
                   ),
                 ),
@@ -148,7 +147,7 @@ class _Header extends StatelessWidget {
       children: [
         Text(
           l10n.speedDoctorTagline,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: Theme.of(context).colorScheme.secondary,
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -157,7 +156,7 @@ class _Header extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           l10n.speedDoctorLongDesc,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: theme.colorScheme.onSurfaceVariant,
             fontSize: 14,
             height: 1.4,
@@ -191,7 +190,7 @@ class _IdleBody extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           _dataCost(context),
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: theme.colorScheme.onSurfaceVariant,
             fontSize: 12,
             height: 1.5,
@@ -263,11 +262,10 @@ class _ResultBody extends StatelessWidget {
         if (result.allEvidence.isNotEmpty) ...[
           Text(
             context.l10n.evidenceLabel,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.primary,
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.4,
             ),
           ),
           const SizedBox(height: 10),
@@ -299,7 +297,7 @@ class _ResultBody extends StatelessWidget {
                   icon: const Icon(Icons.ios_share_rounded, size: 18),
                   label: Text(
                     context.l10n.diagShareLabel,
-                    style: GoogleFonts.rajdhani(fontWeight: FontWeight.w700),
+                    style: GoogleFonts.outfit(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -399,11 +397,10 @@ class _AboutSectionState extends State<_AboutSection> {
                 const SizedBox(width: 6),
                 Text(
                   context.l10n.aboutSpeedDoctorTitle,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: theme.colorScheme.primary,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.3,
                   ),
                 ),
               ],
@@ -469,7 +466,7 @@ class _AboutBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          title.toUpperCase(),
+          title,
           style: context.type.label.copyWith(
             color: theme.colorScheme.primary,
             fontWeight: FontWeight.w700,
@@ -479,7 +476,7 @@ class _AboutBlock extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             body,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.onSurface,
               fontSize: 13,
               height: 1.4,
@@ -505,7 +502,7 @@ class _AboutBlock extends StatelessWidget {
                   Expanded(
                     child: Text(
                       b,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: theme.colorScheme.onSurface,
                         fontSize: 12,
                         height: 1.35,

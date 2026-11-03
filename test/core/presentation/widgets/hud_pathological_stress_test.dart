@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:torcav/core/presentation/widgets/hud_bracket_container.dart';
 import 'package:torcav/core/presentation/widgets/hud_telemetry_wave.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
@@ -76,27 +75,6 @@ void main() {
   });
 
   group('Adversarial Stress: Degenerate Dimensions', () {
-    testWidgets('0x0 size: HudBracketContainer does not crash or overflow', (
-      tester,
-    ) async {
-      await pumpAppWidget(
-        tester,
-        const SizedBox(
-          width: 0,
-          height: 0,
-          child: HudBracketContainer(
-            padding: EdgeInsets.zero,
-            showGlow: true,
-            showScanlines: true,
-            showCornerDots: true,
-            child: SizedBox(),
-          ),
-        ),
-      );
-      await tester.pump();
-      expect(tester.takeException(), isNull);
-    });
-
     testWidgets('0x0 size: HudTelemetryWave does not crash or divide-by-zero', (
       tester,
     ) async {
@@ -118,28 +96,6 @@ void main() {
     });
 
     testWidgets(
-      '1x1 pixel size: HudBracketContainer renders safely without path crossover',
-      (tester) async {
-        await pumpAppWidget(
-          tester,
-          const SizedBox(
-            width: 1,
-            height: 1,
-            child: HudBracketContainer(
-              padding: EdgeInsets.zero,
-              showGlow: true,
-              showScanlines: true,
-              showCornerDots: true,
-              child: SizedBox(),
-            ),
-          ),
-        );
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
       '1x1 pixel size: HudTelemetryWave renders safely without NaN or coordinate crash',
       (tester) async {
         await pumpAppWidget(
@@ -158,35 +114,6 @@ void main() {
         );
         await tester.pump();
         expect(tester.takeException(), isNull);
-      },
-    );
-
-    test(
-      'Negative size direct paint invocation early-exits safely on both painters',
-      () {
-        final canvas = FiniteCoordinateAssertingCanvas();
-
-        // HudBracketPainter with negative size
-        const bracketPainter = HudBracketPainter(
-          bracketColor: AppColors.neonCyan,
-          bracketSize: 12.0,
-          borderWidth: 1.0,
-          bracketStrokeWidth: 2.0,
-          showBorder: true,
-          showGlow: true,
-          showScanlines: true,
-          showCornerDots: true,
-          backgroundColor: null,
-          cornerOffset: 0.0,
-          isDark: true,
-        );
-
-        // Must not throw and must not call canvas primitives
-        bracketPainter.paint(canvas, const Size(-10, -10));
-        bracketPainter.paint(canvas, const Size(0, -5));
-        bracketPainter.paint(canvas, const Size(-5, 0));
-        expect(canvas.drawRectCount, 0);
-        expect(canvas.drawPathCount, 0);
       },
     );
   });
@@ -344,151 +271,5 @@ void main() {
       await tester.pump();
       expect(tester.takeException(), isNull);
     });
-  });
-
-  group('Adversarial Stress: Extreme Bracket Parameters', () {
-    testWidgets(
-      'Extreme bracketSize (500 in 50x50 box): clamps arm to 24px, zero crossover',
-      (tester) async {
-        await pumpAppWidget(
-          tester,
-          const SizedBox(
-            width: 50,
-            height: 50,
-            child: HudBracketContainer(
-              bracketSize: 500.0,
-              showGlow: true,
-              showCornerDots: true,
-              padding: EdgeInsets.zero,
-              child: SizedBox(),
-            ),
-          ),
-        );
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
-      'Negative bracketSize (-50.0): clamped to 0.0, safely early-exits without rendering inverted paths',
-      (tester) async {
-        await pumpAppWidget(
-          tester,
-          const SizedBox(
-            width: 60,
-            height: 60,
-            child: HudBracketContainer(
-              bracketSize: -50.0,
-              padding: EdgeInsets.zero,
-              child: SizedBox(),
-            ),
-          ),
-        );
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
-      'Extreme cornerOffset (100 in 50x50 box): early-exits safely without crash',
-      (tester) async {
-        await pumpAppWidget(
-          tester,
-          const SizedBox(
-            width: 50,
-            height: 50,
-            child: HudBracketContainer(
-              cornerOffset: 100.0,
-              padding: EdgeInsets.zero,
-              child: SizedBox(),
-            ),
-          ),
-        );
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-      },
-    );
-
-    testWidgets(
-      'Extreme stroke width (50.0 in 20x20 box): early-exits safely without crash',
-      (tester) async {
-        await pumpAppWidget(
-          tester,
-          const SizedBox(
-            width: 20,
-            height: 20,
-            child: HudBracketContainer(
-              bracketStrokeWidth: 50.0,
-              padding: EdgeInsets.zero,
-              child: SizedBox(),
-            ),
-          ),
-        );
-        await tester.pump();
-        expect(tester.takeException(), isNull);
-      },
-    );
-  });
-
-  group('Adversarial Stress: Canvas Coordinate Finiteness Oracle', () {
-    test(
-      'FiniteCoordinateAssertingCanvas confirms zero NaN or Inf calls for all edge cases',
-      () {
-        final canvas = FiniteCoordinateAssertingCanvas();
-
-        // Test extreme bracket container painter
-        const extremeBracketPainter = HudBracketPainter(
-          bracketColor: AppColors.neonCyan,
-          bracketSize: 500.0,
-          borderWidth: 5.0,
-          bracketStrokeWidth: 2.0,
-          showBorder: true,
-          showGlow: true,
-          showScanlines: true,
-          showCornerDots: true,
-          backgroundColor: AppColors.darkSurface,
-          cornerOffset: 2.0,
-          isDark: true,
-        );
-        extremeBracketPainter.paint(canvas, const Size(50.0, 50.0));
-        expect(canvas.drawRectCount, greaterThan(0));
-        expect(canvas.drawPathCount, greaterThan(0));
-
-        // Test 1x1 pixel with hairline stroke
-        final microCanvas = FiniteCoordinateAssertingCanvas();
-        const microBracketPainter = HudBracketPainter(
-          bracketColor: AppColors.neonCyan,
-          bracketSize: 12.0,
-          borderWidth: 0.5,
-          bracketStrokeWidth: 0.2,
-          showBorder: true,
-          showGlow: false,
-          showScanlines: false,
-          showCornerDots: false,
-          backgroundColor: null,
-          cornerOffset: 0.0,
-          isDark: true,
-        );
-        microBracketPainter.paint(microCanvas, const Size(1.0, 1.0));
-
-        // Test extreme scanline density
-        final scanlineCanvas = FiniteCoordinateAssertingCanvas();
-        const scanlineBracketPainter = HudBracketPainter(
-          bracketColor: AppColors.neonCyan,
-          bracketSize: 20.0,
-          borderWidth: 1.0,
-          bracketStrokeWidth: 2.0,
-          showBorder: true,
-          showGlow: true,
-          showScanlines: true,
-          showCornerDots: true,
-          backgroundColor: null,
-          cornerOffset: 0.0,
-          isDark: true,
-        );
-        scanlineBracketPainter.paint(scanlineCanvas, const Size(360.0, 780.0));
-        expect(scanlineCanvas.drawPathCount, greaterThan(0));
-      },
-    );
   });
 }

@@ -191,25 +191,23 @@ class _WifiScanViewState extends State<_WifiScanView> {
                               children: [
                                 Text(
                                   context.l10n.initiatingSpectrumScan,
-                                  style: GoogleFonts.orbitron(
+                                  style: GoogleFonts.outfit(
                                     color:
                                         Theme.of(context).colorScheme.primary,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
-                                    letterSpacing: 2,
                                   ),
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
                                   context.l10n.broadcastingProbeRequests,
-                                  style: GoogleFonts.rajdhani(
+                                  style: GoogleFonts.outfit(
                                     color:
                                         Theme.of(
                                           context,
                                         ).colorScheme.onSurfaceVariant,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    letterSpacing: 1,
                                   ),
                                 ),
                               ],
@@ -245,7 +243,7 @@ class _WifiScanViewState extends State<_WifiScanView> {
                       Center(
                         child: NeonText(
                           l10n.readyToScan,
-                          style: GoogleFonts.rajdhani(
+                          style: GoogleFonts.outfit(
                             color:
                                 Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: 18,
@@ -293,14 +291,14 @@ class _SnapshotViewState extends State<_SnapshotView> {
           (ctx) => AlertDialog(
             title: Text(
               context.l10n.clearScanHistoryTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               context.l10n.clearWifiHistoryBody,
-              style: GoogleFonts.rajdhani(fontSize: 14),
+              style: GoogleFonts.outfit(fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -351,18 +349,17 @@ class _SnapshotViewState extends State<_SnapshotView> {
             ),
             const SizedBox(height: 24),
             Text(
-              context.l10n.noSignalsDetected.toUpperCase(),
-              style: GoogleFonts.orbitron(
+              context.l10n.noSignalsDetected,
+              style: GoogleFonts.outfit(
                 color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 2,
               ),
             ),
             const SizedBox(height: 8),
             Text(
               context.l10n.noRadiosInRange,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -544,7 +541,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
                         ),
                         title: Text(
                           context.l10n.enableDeepScanTitle,
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: Theme.of(ctx).colorScheme.error,
@@ -552,10 +549,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
                         ),
                         content: Text(
                           context.l10n.enableDeepScanBodyWifi,
-                          style: GoogleFonts.rajdhani(
-                            fontSize: 14,
-                            height: 1.4,
-                          ),
+                          style: GoogleFonts.outfit(fontSize: 14, height: 1.4),
                         ),
                         actions: [
                           TextButton(
@@ -654,7 +648,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
               child: Center(
                 child: Text(
                   context.l10n.noNetworksMatchFilter,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontSize: 15,
                   ),
@@ -704,7 +698,7 @@ class _IosPlatformBanner extends StatelessWidget {
           Expanded(
             child: Text(
               context.l10n.iosWifiScanLimited,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: Colors.orange,
                 fontSize: 12,
                 height: 1.3,

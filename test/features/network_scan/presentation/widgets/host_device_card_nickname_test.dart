@@ -58,9 +58,9 @@ void main() {
       tester,
       const SingleChildScrollView(child: HostDeviceCard(host: _host)),
     );
-    expect(find.text('IPAD'), findsOneWidget);
+    expect(find.text('ipad'), findsOneWidget);
 
-    await tester.tap(find.text('IPAD'));
+    await tester.tap(find.text('ipad'));
     await tester.pump();
     await tester.tap(find.text('Name this device'));
     await tester.pumpAndSettle();
@@ -71,6 +71,6 @@ void main() {
 
     expect(nicknames.names['AA:BB:CC:DD:EE:FF'], "Ayşe's iPad");
     expect(find.text("Ayşe's iPad"), findsOneWidget);
-    expect(find.text('IPAD'), findsNothing);
+    expect(find.text('ipad'), findsNothing);
   });
 }

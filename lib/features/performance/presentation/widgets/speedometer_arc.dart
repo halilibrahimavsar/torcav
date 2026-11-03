@@ -226,11 +226,10 @@ class _SpeedometerArcState extends State<SpeedometerArc>
           const SizedBox(height: 12),
           Text(
             context.l10n.tapToStart,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 14,
               fontWeight: FontWeight.w900,
               color: dlColor.withValues(alpha: 0.8),
-              letterSpacing: 3,
             ),
           ),
         ],
@@ -242,7 +241,7 @@ class _SpeedometerArcState extends State<SpeedometerArc>
       children: [
         NeonText(
           centerValue.toStringAsFixed(1),
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             fontSize: 56,
             fontWeight: FontWeight.w900,
             color: isDark ? Colors.white : scheme.onSurface,

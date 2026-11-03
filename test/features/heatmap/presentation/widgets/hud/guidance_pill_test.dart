@@ -11,18 +11,18 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
-  testWidgets('renders the idle stage label uppercased', (tester) async {
+  testWidgets('renders the idle stage label as written', (tester) async {
     await pumpAppWidget(
       tester,
       const GuidancePill(stage: SurveyStage.idle, tone: SurveyTone.info),
     );
     await tester.pump();
 
-    // Real label content depends on l10n; assert presence of a single Text
-    // with uppercase content (e.g. "PRESS START").
+    // Sentence case since the calm redesign: the label is the l10n string
+    // itself, not an uppercased copy of it.
     final textWidget = tester.widget<Text>(find.byType(Text));
     expect(textWidget.data, isNotNull);
-    expect(textWidget.data, equals(textWidget.data!.toUpperCase()));
+    expect(textWidget.data, isNot(equals(textWidget.data!.toUpperCase())));
   });
 
   testWidgets('renders customInstruction when provided', (tester) async {
@@ -36,7 +36,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('WALK SLOWLY'), findsOneWidget);
+    expect(find.text('Walk slowly'), findsOneWidget);
   });
 
   testWidgets('renders without exception for every stage', (tester) async {

@@ -117,7 +117,7 @@ class _GroupRow extends StatelessWidget {
               child: Text(
                 group.ssid,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: onSurface.withValues(alpha: 0.9),

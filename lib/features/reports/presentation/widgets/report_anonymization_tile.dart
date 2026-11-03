@@ -43,7 +43,7 @@ class ReportAnonymizationTile extends StatelessWidget {
                   ),
                   Text(
                     context.l10n.reportsMacMaskDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,

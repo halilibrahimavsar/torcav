@@ -48,20 +48,19 @@ class ProminentDisclosureDialog extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                title.toUpperCase(),
+                title,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: onSurface,
-                  letterSpacing: 1.5,
                 ),
               ),
               const SizedBox(height: 16),
               Text(
                 description,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 15,
                   color: onSurface.withValues(alpha: 0.8),
                   height: 1.4,
@@ -94,7 +93,7 @@ class ProminentDisclosureDialog extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   point,
-                                  style: GoogleFonts.rajdhani(
+                                  style: GoogleFonts.outfit(
                                     fontSize: 13,
                                     color: onSurface.withValues(alpha: 0.7),
                                   ),
@@ -140,7 +139,7 @@ class ProminentDisclosureDialog extends StatelessWidget {
                         shadowColor: effectiveColor.withValues(alpha: 0.5),
                       ),
                       child: Text(
-                        actionLabel.toUpperCase(),
+                        actionLabel,
                         style: context.type.label.copyWith(
                           fontWeight: FontWeight.bold,
                         ),

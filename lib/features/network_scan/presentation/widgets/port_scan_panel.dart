@@ -333,7 +333,7 @@ class _PortScanSection extends StatelessWidget {
           if (services.isEmpty) ...[
             Text(
               context.l10n.portScanNoPortsProbed,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: scheme.onSurfaceVariant,
                 fontSize: 12,
               ),
@@ -384,7 +384,7 @@ class _PortScanSection extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 context.l10n.noOpenPortsFound,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurfaceVariant,
                   fontSize: 12,
                 ),
@@ -474,7 +474,7 @@ class _StopButton extends StatelessWidget {
             Icon(Icons.stop_rounded, size: 14, color: scheme.error),
             const SizedBox(width: 6),
             Text(
-              context.l10n.cancelLabel.toUpperCase(),
+              context.l10n.cancelLabel,
               style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
                 color: scheme.error,
@@ -522,7 +522,7 @@ class _ModeTab extends StatelessWidget {
           ),
         ),
         child: Text(
-          label.toUpperCase(),
+          label,
           style: context.type.label.copyWith(
             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
             color: color,
@@ -546,7 +546,7 @@ class _PortField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label.toUpperCase(),
+          label,
           style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: scheme.onSurface.withValues(alpha: 0.5),

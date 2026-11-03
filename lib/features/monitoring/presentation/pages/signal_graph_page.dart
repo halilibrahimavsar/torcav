@@ -141,14 +141,11 @@ class _SignalGraphContentState extends State<_SignalGraphContent>
       children: [
         Text(
           label,
-          style: GoogleFonts.rajdhani(
-            color: Colors.grey.shade500,
-            fontSize: 14,
-          ),
+          style: GoogleFonts.outfit(color: Colors.grey.shade500, fontSize: 14),
         ),
         Text(
           value,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.bold,
             fontSize: 20,

@@ -246,7 +246,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1500));
 
     // German GESCHWINDIGKEIT must have maxLines 1 and TextOverflow.ellipsis
-    final speedTitleFinder = find.text('GESCHWINDIGKEIT');
+    final speedTitleFinder = find.text('Geschwindigkeit');
     expect(speedTitleFinder, findsOneWidget);
     final speedText = tester.widget<Text>(speedTitleFinder);
     expect(speedText.maxLines, 1);

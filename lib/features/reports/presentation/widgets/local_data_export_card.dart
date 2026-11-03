@@ -143,11 +143,10 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
               const SizedBox(width: 10),
               NeonText(
                 l10n.exportLocalDataTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: scheme.primary,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.6,
                 ),
                 glowColor: scheme.primary,
                 glowRadius: 5,
@@ -157,7 +156,7 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
           const SizedBox(height: 6),
           Text(
             l10n.exportLocalDataDesc,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurfaceVariant,
               fontSize: 12,
               height: 1.3,
@@ -169,7 +168,7 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
             isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.exportCategoryLabel,
-              labelStyle: GoogleFonts.rajdhani(fontSize: 13),
+              labelStyle: GoogleFonts.outfit(fontSize: 13),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -220,7 +219,7 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
             isExpanded: true,
             decoration: InputDecoration(
               labelText: l10n.exportFormatLabel,
-              labelStyle: GoogleFonts.rajdhani(fontSize: 13),
+              labelStyle: GoogleFonts.outfit(fontSize: 13),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -294,7 +293,7 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
             contentPadding: EdgeInsets.zero,
             title: Text(
               l10n.anonymizeIdentifiersLabel,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -326,10 +325,9 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
                       : const Icon(Icons.share_rounded, size: 18),
               label: Text(
                 _busy ? l10n.exportingLabel : l10n.exportAsLabel(_format.label),
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1.4,
                 ),
               ),
               style: ElevatedButton.styleFrom(

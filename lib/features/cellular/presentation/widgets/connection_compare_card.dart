@@ -46,7 +46,7 @@ class _CardBody extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      l10n.connCompareTitle.toUpperCase(),
+                      l10n.connCompareTitle,
                       style: context.type.label.copyWith(
                         fontWeight: FontWeight.bold,
                         color: scheme.onSurfaceVariant,
@@ -218,7 +218,7 @@ class _LinkColumn extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               title,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: scheme.onSurface,
@@ -236,7 +236,7 @@ class _LinkColumn extends StatelessWidget {
               line,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 color: scheme.onSurfaceVariant,
               ),
@@ -305,7 +305,7 @@ class _VerdictLine extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: color,

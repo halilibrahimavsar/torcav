@@ -106,7 +106,7 @@ class _SettingsPrivacySection extends StatelessWidget {
                   ),
                   title: Text(
                     l10n.replayOnboardingLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
@@ -114,7 +114,7 @@ class _SettingsPrivacySection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.replayOnboardingDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -144,7 +144,7 @@ class _SettingsPrivacySection extends StatelessWidget {
                   ),
                   title: Text(
                     l10n.wipeAllDataLabel,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
@@ -152,7 +152,7 @@ class _SettingsPrivacySection extends StatelessWidget {
                   ),
                   subtitle: Text(
                     l10n.wipeAllDataDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 12,
                     ),
@@ -194,7 +194,7 @@ class _SettingsPrivacySection extends StatelessWidget {
             ),
             title: Text(
               context.l10n.wipeAllDialogTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: Theme.of(ctx).colorScheme.error,
@@ -202,7 +202,7 @@ class _SettingsPrivacySection extends StatelessWidget {
             ),
             content: Text(
               context.l10n.wipeAllDialogBody,
-              style: GoogleFonts.rajdhani(fontSize: 14, height: 1.4),
+              style: GoogleFonts.outfit(fontSize: 14, height: 1.4),
             ),
             actions: [
               TextButton(

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+
+import '../app_typography.dart';
 
 // ── Neon Text ────────────────────────────────────────────────────────
 
-/// Text with a subtle neon glow shadow behind it.
+/// Title text.
+///
+/// The name predates the calm redesign (2026-11), when this painted a glow
+/// behind the text. It now renders plain text in the given style; [glowColor]
+/// and [glowRadius] are accepted for source compatibility and ignored.
 class NeonText extends StatelessWidget {
   final String text;
   final TextStyle? style;
@@ -24,50 +29,16 @@ class NeonText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final effectiveStyle =
         style ??
-        GoogleFonts.orbitron(
-          color: isDark ? scheme.primary : scheme.onSurface,
-          fontSize: 18,
+        context.type.title.copyWith(
+          color: Theme.of(context).colorScheme.onSurface,
         );
-    final effectiveGlow =
-        glowColor ??
-        (isDark ? scheme.primary : scheme.primary.withValues(alpha: 0.3));
-
     return Text(
       text,
       overflow: overflow,
       maxLines: maxLines,
-      style: effectiveStyle.copyWith(
-        shadows:
-            isDark
-                ? [
-                  Shadow(
-                    color: effectiveGlow.withValues(alpha: 0.8),
-                    blurRadius: 2,
-                  ),
-                  Shadow(
-                    color: effectiveGlow.withValues(alpha: 0.4),
-                    blurRadius: 10,
-                  ),
-                  Shadow(
-                    color: effectiveGlow.withValues(alpha: 0.2),
-                    blurRadius: 24,
-                  ),
-                ]
-                : [
-                  Shadow(
-                    color: effectiveGlow.withValues(alpha: 0.35),
-                    blurRadius: 1,
-                  ),
-                  Shadow(
-                    color: effectiveGlow.withValues(alpha: 0.1),
-                    blurRadius: 2,
-                  ),
-                ],
-      ),
+      style: effectiveStyle,
     );
   }
 }

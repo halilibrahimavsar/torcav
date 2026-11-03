@@ -46,11 +46,10 @@ class AboutSpectrumPanel extends StatelessWidget {
             leading: Icon(Icons.info_outline_rounded, color: color, size: 22),
             title: Text(
               l10n.aboutSpectrumTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: color,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
               ),
             ),
             children: [
@@ -80,7 +79,7 @@ class AboutSpectrumPanel extends StatelessWidget {
               const SizedBox(height: 16),
               // ── Advanced topics ────────────────────────────────────
               Text(
-                l10n.advancedTopicsHeader.toUpperCase(),
+                l10n.advancedTopicsHeader,
                 style: context.type.label.copyWith(
                   fontWeight: FontWeight.bold,
                   color: onSurface.withValues(alpha: 0.5),
@@ -183,7 +182,7 @@ class _AdvancedTileState extends State<_AdvancedTile> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Text(
                 widget.body,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 13,
                   height: 1.5,
                   color: widget.onSurface.withValues(alpha: 0.85),
@@ -232,7 +231,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           body,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: onSurface.withValues(alpha: 0.82),
             fontSize: 13.5,
             height: 1.4,

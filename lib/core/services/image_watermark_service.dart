@@ -49,7 +49,7 @@ class ImageWatermarkService {
       color: Colors.white,
       fontSize: width * 0.04,
       fontWeight: FontWeight.bold,
-      fontFamily: 'Orbitron',
+      fontFamily: 'Outfit',
       shadows: [
         Shadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 4),
       ],
@@ -90,7 +90,7 @@ class ImageWatermarkService {
       color: const Color(0xFF00FFFF), // AppColors.neonCyan
       fontSize: width * 0.05,
       fontWeight: FontWeight.w900,
-      fontFamily: 'Orbitron',
+      fontFamily: 'Outfit',
       letterSpacing: 2.0,
       shadows: [
         Shadow(

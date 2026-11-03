@@ -1,6 +1,6 @@
 {
     "@@locale": "ku",
-    "appName": "TORCAV",
+    "appName": "Torcav",
     "@appName": {
         "description": "The name of the application."
     },
@@ -84,7 +84,7 @@
     "@noSignalsDetected": {
         "description": "Empty state for wifi scan."
     },
-    "compareWithPreviousScan": "BI TARANA BERÊ RE BERAWIRD BIKE",
+    "compareWithPreviousScan": "Bi tarana berê re berawird bike",
     "@compareWithPreviousScan": {
         "description": "Comparison button label."
     },
@@ -113,23 +113,23 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "NEBZA ZINDÎ",
+    "livePulse": "Nebza zindî",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
-    "liveLabel": "ZINDÎ",
+    "liveLabel": "Zindî",
     "@liveLabel": {
         "description": "Live indicator label"
     },
-    "networkLogs": "LOGÊN TORÊ",
+    "networkLogs": "Logên torê",
     "@networkLogs": {
         "description": "Dashboard logs label."
     },
-    "connectedStatusCaps": "GIRÊDAYÎ",
+    "connectedStatusCaps": "Girêdayî",
     "@connectedStatusCaps": {
         "description": "Status connected."
     },
-    "disconnectedStatusCaps": "QUTKIRÎ",
+    "disconnectedStatusCaps": "Qutkirî",
     "@disconnectedStatusCaps": {
         "description": "Status disconnected."
     },
@@ -137,7 +137,7 @@
     "@ipLabel": {
         "description": "IP label."
     },
-    "gatewayLabel": "DERGEH",
+    "gatewayLabel": "Dergeh",
     "@gatewayLabel": {
         "description": "Gateway label."
     },
@@ -149,7 +149,7 @@
     "@noSnapshotAvailable": {
         "description": "Label for noSnapshotAvailable"
     },
-    "scanComparisonTitle": "BERAWIRDKIRINA TARANÊ",
+    "scanComparisonTitle": "Berawirdkirina taranê",
     "@scanComparisonTitle": {
         "description": "Comparison page title."
     },
@@ -201,15 +201,15 @@
             }
         }
     },
-    "securityLabel": "EWLEKARÎ",
+    "securityLabel": "Ewlekarî",
     "@securityLabel": {
         "description": "Security Label"
     },
-    "initiatingSpectrumScan": "TARANA SPEKTRUMÊ DEST PÊ DIKE...",
+    "initiatingSpectrumScan": "Tarana spektrumê dest pê dike...",
     "@initiatingSpectrumScan": {
         "description": "Initiating Spectrum Scan"
     },
-    "broadcastingProbeRequests": "DAXWAZÊN PROBE TÊN WEŞANDIN...",
+    "broadcastingProbeRequests": "Daxwazên probe tên weşandin...",
     "@broadcastingProbeRequests": {
         "description": "Text shown during wifi scan instead of broadcasting probes."
     },
@@ -234,7 +234,7 @@
             }
         }
     },
-    "bandAll": "HEMÛ BAND",
+    "bandAll": "Hemû band",
     "@bandAll": {
         "description": "Band All"
     },
@@ -254,7 +254,7 @@
     "@sortSecurity": {
         "description": "Sort Security"
     },
-    "sortByTitle": "RÊZKIRIN BI",
+    "sortByTitle": "Rêzkirin bi",
     "@sortByTitle": {
         "description": "Sort By Title"
     },
@@ -274,7 +274,7 @@
     "@channelInterferenceTitle": {
         "description": "Channel Interference Title"
     },
-    "networksLabel": "TOR",
+    "networksLabel": "Tor",
     "@networksLabel": {
         "description": "Networks Label"
     },
@@ -287,7 +287,7 @@
             }
         }
     },
-    "avgSignalLabel": "SÎNYALA NAVÎN",
+    "avgSignalLabel": "Sînyala navîn",
     "@avgSignalLabel": {
         "description": "Avg Signal Label"
     },
@@ -295,11 +295,11 @@
     "@notAvailable": {
         "description": "Not Available"
     },
-    "dbmCaps": "DBM",
+    "dbmCaps": "dBm",
     "@dbmCaps": {
         "description": "Dbm Caps"
     },
-    "interfaceLabel": "NAVBER",
+    "interfaceLabel": "Navber",
     "@interfaceLabel": {
         "description": "Interface Label"
     },
@@ -382,7 +382,7 @@
             }
         }
     },
-    "reportsTitle": "RAPOR",
+    "reportsTitle": "Rapor",
     "@reportsTitle": {
         "description": "Reports Title"
     },
@@ -415,15 +415,15 @@
     "@shieldActive": {
         "description": "Shield Active"
     },
-    "threatsDetected": "XETER HATIN DÎTIN",
+    "threatsDetected": "Xeter hatin dîtin",
     "@threatsDetected": {
         "description": "Status text when threats are detected"
     },
-    "intelligenceReportTitle": "RAPORA ÎSTÎXBARATÊ",
+    "intelligenceReportTitle": "Rapora îstîxbaratê",
     "@intelligenceReportTitle": {
         "description": "Intelligence Report Title"
     },
-    "discoveredEndpointsTitle": "NAVNÎŞANÊN HATINE DÎTIN",
+    "discoveredEndpointsTitle": "Navnîşanên hatine dîtin",
     "@discoveredEndpointsTitle": {
         "description": "Discovered Endpoints Title"
     },
@@ -449,7 +449,7 @@
     "@targetSubnet": {
         "description": "Target Subnet"
     },
-    "scanAllCaps": "TARA",
+    "scanAllCaps": "Tara",
     "@scanAllCaps": {
         "description": "Scan All Caps"
     },
@@ -485,19 +485,19 @@
     "@analyzing": {
         "description": "Analyzing"
     },
-    "trafficLabel": "TRAFÎK",
+    "trafficLabel": "Trafîk",
     "@trafficLabel": {
         "description": "Traffic Label"
     },
-    "normalSpeed": "NORMAL",
+    "normalSpeed": "Normal",
     "@normalSpeed": {
         "description": "Normal Speed"
     },
-    "fastSpeed": "BILEZ",
+    "fastSpeed": "Bilez",
     "@fastSpeed": {
         "description": "Fast Speed"
     },
-    "overdriveSpeed": "OVERDRIVE",
+    "overdriveSpeed": "Overdrive",
     "@overdriveSpeed": {
         "description": "Overdrive Speed"
     },
@@ -509,35 +509,35 @@
     "@runScanFirst": {
         "description": "Run Scan First"
     },
-    "retry": "DISA CERIBANDIN",
+    "retry": "Disa ceribandin",
     "@retry": {
         "description": "Retry"
     },
-    "thisDevice": "EV AMÛR",
+    "thisDevice": "Ev amûr",
     "@thisDevice": {
         "description": "This Device"
     },
-    "gatewayDevice": "DERGEH",
+    "gatewayDevice": "Dergeh",
     "@gatewayDevice": {
         "description": "Gateway Device"
     },
-    "mobileDevice": "MOBÎL",
+    "mobileDevice": "Mobîl",
     "@mobileDevice": {
         "description": "Mobile Device"
     },
-    "deviceLabel": "AMÛR",
+    "deviceLabel": "Amûr",
     "@deviceLabel": {
         "description": "Device Label"
     },
-    "iotDevice": "IOT",
+    "iotDevice": "IoT",
     "@iotDevice": {
         "description": "Iot Device"
     },
-    "analyzingNode": "GIRÊK ANALÎZ DIKE",
+    "analyzingNode": "Girêk analîz dike",
     "@analyzingNode": {
         "description": "Analyzing Node"
     },
-    "topologyGuideTitle": "REHBERA TOPOLOJIYÊ",
+    "topologyGuideTitle": "Rehbera topolojiyê",
     "@topologyGuideTitle": {
         "description": "Title for the topology information sheet"
     },
@@ -569,11 +569,11 @@
     "@pathwaysDesc": {
         "description": "Pathways description"
     },
-    "pingAction": "GECIKIYAYÎ TEST BIKE",
+    "pingAction": "Gecikiyayî test bike",
     "@pingAction": {
         "description": "Action to ping a device"
     },
-    "settingsTitle": "MÎHENG",
+    "settingsTitle": "Mîheng",
     "@settingsTitle": {
         "description": "Label for settingsTitle"
     },
@@ -685,7 +685,7 @@
     "@reportsSubtitle": {
         "description": "Reports Subtitle"
     },
-    "exportOptionsTitle": "VEBIJARKÊN DERXISTINÊ",
+    "exportOptionsTitle": "Vebijarkên derxistinê",
     "@exportOptionsTitle": {
         "description": "Export Options Title"
     },
@@ -709,11 +709,11 @@
     "@navWifi": {
         "description": "Nav Wifi"
     },
-    "backendLabel": "BACKEND",
+    "backendLabel": "Backend",
     "@backendLabel": {
         "description": "Backend Label"
     },
-    "defenseTitle": "PARASTIN",
+    "defenseTitle": "Parastin",
     "@defenseTitle": {
         "description": "Defense Title"
     },
@@ -733,15 +733,15 @@
     "@noSecurityEvents": {
         "description": "No Security Events"
     },
-    "dnsSecurityTitle": "TEVAHIYA DNS",
+    "dnsSecurityTitle": "Tevahiya DNS",
     "@dnsSecurityTitle": {
         "description": "Title for DNS Security card"
     },
-    "dnsPerformanceBenchmark": "PÎVANA PERFORMANSÊ",
+    "dnsPerformanceBenchmark": "Pîvana performansê",
     "@dnsPerformanceBenchmark": {
         "description": "Section title for DNS benchmark"
     },
-    "dnsRecommended": "TÊNE PÊŞNIYARKIRIN",
+    "dnsRecommended": "Têne pêşniyarkirin",
     "@dnsRecommended": {
         "description": "Badge for recommended provider"
     },
@@ -770,51 +770,51 @@
     "@osUnknown": {
         "description": "Device or OS label for osUnknown"
     },
-    "osDetectedLabel": "OS HAT DÎTIN",
+    "osDetectedLabel": "OS hat dîtin",
     "@osDetectedLabel": {
         "description": "OS Detection Label"
     },
-    "hostnameLookupAction": "HOSTNAME LI BER BIGERE",
+    "hostnameLookupAction": "Hostname li ber bigere",
     "@hostnameLookupAction": {
         "description": "Action to lookup hostname of a device"
     },
-    "osDetectAction": "OS BIBÎNE",
+    "osDetectAction": "OS bibîne",
     "@osDetectAction": {
         "description": "Label for osDetectAction"
     },
-    "portScanAction": "PORTAN BITARE",
+    "portScanAction": "Portan bitare",
     "@portScanAction": {
         "description": "Action to scan ports on a device"
     },
-    "latencyLabel": "DERENGÎ",
+    "latencyLabel": "Derengî",
     "@latencyLabel": {
         "description": "Label for latencyLabel"
     },
-    "hostnameLabel": "HOSTNAME",
+    "hostnameLabel": "Hostname",
     "@hostnameLabel": {
         "description": "Label for hostname result"
     },
-    "filterAll": "HEMÛ",
+    "filterAll": "Hemû",
     "@filterAll": {
         "description": "Label for filterAll"
     },
-    "filterCore": "BINGEHÎN",
+    "filterCore": "Bingehîn",
     "@filterCore": {
         "description": "Label for filterCore"
     },
-    "filterMobile": "MOBÎL",
+    "filterMobile": "Mobîl",
     "@filterMobile": {
         "description": "Label for filterMobile"
     },
-    "filterIot": "IOT",
+    "filterIot": "IoT",
     "@filterIot": {
         "description": "Label for filterIot"
     },
-    "filterOther": "YÊN DIN",
+    "filterOther": "Yên din",
     "@filterOther": {
         "description": "Label for filterOther"
     },
-    "authLocalSystem": "AUTH_SÎSTEMA_XWECÎHÎ",
+    "authLocalSystem": "Auth sîstema xwecîhî",
     "@authLocalSystem": {
         "description": "Auth Local System"
     },
@@ -845,27 +845,27 @@
             }
         }
     },
-    "dnsStatusPending": "LI BENDÊ",
+    "dnsStatusPending": "Li bendê",
     "@dnsStatusPending": {
         "description": "Label for pending DNS status."
     },
-    "dnsStatusNotAssessed": "NEHATIYE NIRXANDIN",
+    "dnsStatusNotAssessed": "Nehatiye Nirxandin",
     "@dnsStatusNotAssessed": {
         "description": "Label for not assessed DNS status."
     },
-    "dnsStatusInconsistent": "NEBIÇEWT",
+    "dnsStatusInconsistent": "Nebiçewt",
     "@dnsStatusInconsistent": {
         "description": "Label for inconsistent DNS status."
     },
-    "dnsStatusEnabled": "ÇALAK",
+    "dnsStatusEnabled": "Çalak",
     "@dnsStatusEnabled": {
         "description": "Label for enabled status."
     },
-    "dnsStatusDisabled": "NEÇALAK",
+    "dnsStatusDisabled": "Neçalak",
     "@dnsStatusDisabled": {
         "description": "Label for disabled status."
     },
-    "notAvailableCaps": "TUNE",
+    "notAvailableCaps": "Tune",
     "@notAvailableCaps": {
         "description": "N/A in capital letters."
     },
@@ -1016,15 +1016,15 @@
     "@evilTwinActionHardwareVendor": {
         "description": "Label for evilTwinActionHardwareVendor"
     },
-    "ipAddrLabel": "NAVNÎŞANA_IP",
+    "ipAddrLabel": "Navnîşana IP",
     "@ipAddrLabel": {
         "description": "Ip Addr Label"
     },
-    "macValLabel": "NIRXÊ_MAC",
+    "macValLabel": "Nirxê MAC",
     "@macValLabel": {
         "description": "Mac Val Label"
     },
-    "mnfrLabel": "FIROŞKAR",
+    "mnfrLabel": "Firoşkar",
     "@mnfrLabel": {
         "description": "Mnfr Label"
     },
@@ -1093,7 +1093,7 @@
     "@portScanCustomRange": {
         "description": "Label for custom port range scanning mode"
     },
-    "portScanAllPorts": "HEMÛ PORT",
+    "portScanAllPorts": "Hemû port",
     "@portScanAllPorts": {
         "description": "Label for all ports scanning mode"
     },
@@ -1139,7 +1139,7 @@
     "@portScanNoPortsProbed": {
         "description": "Message shown when no ports have been scanned yet"
     },
-    "capabilitiesLabel": "TAYBETMENDÎ",
+    "capabilitiesLabel": "Taybetmendî",
     "@capabilitiesLabel": {
         "description": "Capabilities Label"
     },
@@ -1183,7 +1183,7 @@
     "@tagUnknownDesc": {
         "description": "Tag Unknown Desc"
     },
-    "scanProfileLabel": "PROFÎLA TARANÊ",
+    "scanProfileLabel": "Profîla taranê",
     "@scanProfileLabel": {
         "description": "Scan Profile Label"
     },
@@ -1199,7 +1199,7 @@
     "@infoScanProfileAggressiveDesc": {
         "description": "Info Scan Profile Aggressive Desc"
     },
-    "activeNodeRecon": "NASÎNA AKTÎF A NAVENDAN",
+    "activeNodeRecon": "Nasîna aktîf a navendan",
     "@activeNodeRecon": {
         "description": "Active Node Recon"
     },
@@ -1227,7 +1227,7 @@
     "@servicesLabel": {
         "description": "Services Label"
     },
-    "openPortsLabel": "PORTÊN VEKIRÎ",
+    "openPortsLabel": "Portên vekirî",
     "@openPortsLabel": {
         "description": "Open Ports Label"
     },
@@ -1235,7 +1235,7 @@
     "@subnetLabel": {
         "description": "Subnet Label"
     },
-    "cidrTargetLabel": "ARMANCA CIDR",
+    "cidrTargetLabel": "Armanca CIDR",
     "@cidrTargetLabel": {
         "description": "Cidr Target Label"
     },
@@ -1248,7 +1248,7 @@
             }
         }
     },
-    "riskLabel": "RÎSK",
+    "riskLabel": "Rîsk",
     "@riskLabel": {
         "description": "Risk Label"
     },
@@ -1349,15 +1349,15 @@
     "@heatmapTooltip": {
         "description": "Heatmap Tooltip"
     },
-    "signalCaps": "SÎNYAL",
+    "signalCaps": "Sînyal",
     "@signalCaps": {
         "description": "Signal Caps"
     },
-    "channelCaps": "KANAL",
+    "channelCaps": "Kanal",
     "@channelCaps": {
         "description": "Channel Caps"
     },
-    "frequencyCaps": "FREKANS",
+    "frequencyCaps": "Frekans",
     "@frequencyCaps": {
         "description": "Frequency Caps"
     },
@@ -1379,7 +1379,7 @@
             }
         }
     },
-    "recommendedChannel": "KANALA PÊŞNIYARKIRÎ",
+    "recommendedChannel": "Kanala pêşniyarkirî",
     "@recommendedChannel": {
         "description": "Recommended Channel"
     },
@@ -1419,11 +1419,11 @@
     "@riskFactorChannelCongested": {
         "description": "Risk factor for channel congestion"
     },
-    "historyCaps": "DÎROK",
+    "historyCaps": "Dîrok",
     "@historyCaps": {
         "description": "History Caps"
     },
-    "consistentlyBestChannel": "KANALA HERÎ BAŞ A BERDEWAM",
+    "consistentlyBestChannel": "Kanala herî baş a berdewam",
     "@consistentlyBestChannel": {
         "description": "Consistently Best Channel"
     },
@@ -1439,7 +1439,7 @@
     "@channelBondingDesc": {
         "description": "Channel Bonding Desc"
     },
-    "spectrumOptimizationCaps": "OPTMÎZASYONA SPEKTRUMÊ",
+    "spectrumOptimizationCaps": "Optmîzasyona spektrumê",
     "@spectrumOptimizationCaps": {
         "description": "Spectrum Optimization Caps"
     },
@@ -1516,15 +1516,15 @@
     "@channelHeader": {
         "description": "Channel Header"
     },
-    "navDashboard": "DASHBOARD",
+    "navDashboard": "Dashboard",
     "@navDashboard": {
         "description": "Nav Dashboard"
     },
-    "navDiscovery": "VEDÎTIN",
+    "navDiscovery": "Vedîtin",
     "@navDiscovery": {
         "description": "Nav Discovery"
     },
-    "navOperations": "OPERASYON",
+    "navOperations": "Operasyon",
     "@navOperations": {
         "description": "Nav Operations"
     },
@@ -1540,19 +1540,19 @@
     "@interfaceTheme": {
         "description": "Interface Theme"
     },
-    "phasePing": "QONAX: PING",
+    "phasePing": "Qonax: ping",
     "@phasePing": {
         "description": "Phase Ping"
     },
-    "phaseDownload": "QONAX: DAXISTIN",
+    "phaseDownload": "Qonax: Daxistin",
     "@phaseDownload": {
         "description": "Phase Download"
     },
-    "phaseUpload": "QONAX: BARKIRIN",
+    "phaseUpload": "Qonax: barkirin",
     "@phaseUpload": {
         "description": "Phase Upload"
     },
-    "phaseDone": "QONAX: TEMAM",
+    "phaseDone": "Qonax: temam",
     "@phaseDone": {
         "description": "Phase Done"
     },
@@ -1560,7 +1560,7 @@
     "@loading": {
         "description": "Loading"
     },
-    "profileTitle": "NAVENDA PROFILÊ",
+    "profileTitle": "Navenda profilê",
     "@profileTitle": {
         "description": "Profile Title"
     },
@@ -1568,7 +1568,7 @@
     "@activeSessionLabel": {
         "description": "Active Session Label"
     },
-    "networkStatusLabel": "REWŞA TORÊ",
+    "networkStatusLabel": "Rewşa torê",
     "@networkStatusLabel": {
         "description": "Network Status Label"
     },
@@ -1576,7 +1576,7 @@
     "@ssid": {
         "description": "Ssid"
     },
-    "lastScanTitle": "SKANA DAWÎ",
+    "lastScanTitle": "Skana dawî",
     "@lastScanTitle": {
         "description": "Last Scan Title"
     },
@@ -1597,19 +1597,19 @@
             }
         }
     },
-    "historyAllBands": "HEMÛ",
+    "historyAllBands": "Hemû",
     "@historyAllBands": {
         "description": "Label for showing all Wi-Fi bands in history filter."
     },
-    "historyBestChannel": "KANALA HERÎ BAŞ",
+    "historyBestChannel": "Kanala herî baş",
     "@historyBestChannel": {
         "description": "Label for the best channel stat tile in history view."
     },
-    "historyAvgRating": "NAVG. PUAN",
+    "historyAvgRating": "Navg. puan",
     "@historyAvgRating": {
         "description": "Label for the average rating stat tile in history view."
     },
-    "historySessions": "DANIŞÎN",
+    "historySessions": "Danişîn",
     "@historySessions": {
         "description": "Label for the sessions count stat tile in history view."
     },
@@ -1629,23 +1629,23 @@
     "@historyChannelRatings": {
         "description": "Section header for channel ratings chart in history."
     },
-    "dnsSecurityTest": "TESTA EWLEHIYA DNS",
+    "dnsSecurityTest": "Testa Ewlehiya DNS",
     "@dnsSecurityTest": {
         "description": "Title for the DNS security test card"
     },
-    "dnsSecure": "EWLE",
+    "dnsSecure": "Ewle",
     "@dnsSecure": {
         "description": "Status label for secure DNS"
     },
-    "dnsWarning": "HIŞYARÎ",
+    "dnsWarning": "Hişyarî",
     "@dnsWarning": {
         "description": "Status label for DNS with warning"
     },
-    "dnsLeakDetected": "DERKETIN HAT DÎTIN",
+    "dnsLeakDetected": "Derketin hat dîtin",
     "@dnsLeakDetected": {
         "description": "Status label for DNS leak detected"
     },
-    "dnsHijacked": "HAT REVANDIN",
+    "dnsHijacked": "Hat revandin",
     "@dnsHijacked": {
         "description": "Status label for hijacked DNS"
     },
@@ -1663,39 +1663,39 @@
             }
         }
     },
-    "dnsTestNow": "NIHA TEST BIKE",
+    "dnsTestNow": "Niha test bike",
     "@dnsTestNow": {
         "description": "Button label for running DNS test"
     },
-    "dnsTesting": "TÊ TESTKIRIN...",
+    "dnsTesting": "Tê testkirin...",
     "@dnsTesting": {
         "description": "Button label when DNS test is running"
     },
-    "dnsCurrentDns": "DNS YA NIHA",
+    "dnsCurrentDns": "DNS ya niha",
     "@dnsCurrentDns": {
         "description": "Label for current DNS server"
     },
-    "dnsIspProvider": "DABÎNKERÊ ISP",
+    "dnsIspProvider": "Dabînkerê ISP",
     "@dnsIspProvider": {
         "description": "Label for ISP provider in DNS test"
     },
-    "phaseIdle": "AMADE",
+    "phaseIdle": "Amade",
     "@phaseIdle": {
         "description": "Idle phase label"
     },
-    "performanceTitle": "TESTA LEZÊ",
+    "performanceTitle": "Testa lezê",
     "@performanceTitle": {
         "description": "Performance page title"
     },
-    "jitterLabel": "JITTER",
+    "jitterLabel": "Jitter",
     "@jitterLabel": {
         "description": "Jitter stat label"
     },
-    "whatThisMeans": "ÊVÊ ÇI TÊ WATEYA",
+    "whatThisMeans": "Êvê çi tê wateya",
     "@whatThisMeans": {
         "description": "Interpretation section header"
     },
-    "channelRecommendation": "PÊŞNIYARA KANALÊ",
+    "channelRecommendation": "Pêşniyara kanalê",
     "@channelRecommendation": {
         "description": "Channel recommendation card header"
     },
@@ -1712,7 +1712,7 @@
     "@channelCongestionHint": {
         "description": "Channel congestion hint"
     },
-    "evilTwinAlertTitle": "XALÊ GIHÎŞTINÊ YÊ DEREWÎN HATE DÎTIN",
+    "evilTwinAlertTitle": "Xalê gihîştinê yê derewîn hate dîtin",
     "@evilTwinAlertTitle": {
         "description": "Evil twin alert title"
     },
@@ -1720,7 +1720,7 @@
     "@evilTwinAlertBody": {
         "description": "Evil twin alert body"
     },
-    "wpsWarningTitle": "WPS VEKIRÎ YE",
+    "wpsWarningTitle": "WPS vekirî ye",
     "@wpsWarningTitle": {
         "description": "WPS warning title"
     },
@@ -1728,7 +1728,7 @@
     "@wpsWarningBody": {
         "description": "WPS warning body"
     },
-    "heatmapTutorialTitle": "NEXŞEYA GERMAHIYÊ ÇAWA BIKAR BÎNIM",
+    "heatmapTutorialTitle": "Nexşeya germahiyê çawa bikar bînim",
     "@heatmapTutorialTitle": {
         "description": "Label for heatmapTutorialTitle"
     },
@@ -1748,11 +1748,11 @@
     "@heatmapTutorialStep4": {
         "description": "Label for heatmapTutorialStep4"
     },
-    "gotIt": "FÊHM KIR",
+    "gotIt": "Fêhm kir",
     "@gotIt": {
         "description": "Dismiss tutorial button"
     },
-    "speedTestHistory": "DÎROKA TESTÊ",
+    "speedTestHistory": "Dîroka testê",
     "@speedTestHistory": {
         "description": "Speed test history section header"
     },
@@ -1760,7 +1760,7 @@
     "@noSpeedTestHistory": {
         "description": "Empty speed test history"
     },
-    "vulnLabTitle": "LABORATÛWARA QELSIYAN",
+    "vulnLabTitle": "Laboratûwara qelsiyan",
     "@vulnLabTitle": {
         "description": "Vulnerability Lab screen title"
     },
@@ -1768,11 +1768,11 @@
     "@vulnLabSubtitle": {
         "description": "Vulnerability Lab subtitle"
     },
-    "vulnLabRunAll": "HEMÛ TESTAN BIMEŞÎNE",
+    "vulnLabRunAll": "Hemû testan bimeşîne",
     "@vulnLabRunAll": {
         "description": "Button to run all vulnerability tests"
     },
-    "vulnLabRunning": "TÊ TARANDIN...",
+    "vulnLabRunning": "Tê tarandin...",
     "@vulnLabRunning": {
         "description": "Shown while vulnerability tests are running"
     },
@@ -1793,23 +1793,23 @@
             }
         }
     },
-    "trustNetwork": "BI TORÊ BAWER BIKE",
+    "trustNetwork": "Bi torê bawer bike",
     "@trustNetwork": {
         "description": "Button to trust a network baseline"
     },
-    "untrustNetwork": "BAWERIYÊ RAKE",
+    "untrustNetwork": "Baweriyê rake",
     "@untrustNetwork": {
         "description": "Button to remove a network from trusted profiles"
     },
-    "trustedBaselineBadge": "BINGEHÊN BAWER",
+    "trustedBaselineBadge": "Bingehên bawer",
     "@trustedBaselineBadge": {
         "description": "Badge for a network with an established trusted profile"
     },
-    "dnsEvidenceTitle": "DELÎLÊN DNS",
+    "dnsEvidenceTitle": "Delîlên DNS",
     "@dnsEvidenceTitle": {
         "description": "Title for the DNS diagnostic evidence section"
     },
-    "dnsProtocol": "PROTOKOL",
+    "dnsProtocol": "Protokol",
     "@dnsProtocol": {
         "description": "Dns protocol"
     },
@@ -1909,7 +1909,7 @@
     "@netInfoGatewayDesc": {
         "description": "Net info gateway desc"
     },
-    "dnsReadyStatus": "AMADE JI BO NIRXANDINÊ",
+    "dnsReadyStatus": "Amade ji bo nirxandinê",
     "@dnsReadyStatus": {
         "description": "Dns ready status"
     },
@@ -2097,7 +2097,7 @@
     "@guideNoConnection": {
         "description": "Shown when no Wi-Fi is connected"
     },
-    "currentChannelLabel": "NIHA",
+    "currentChannelLabel": "Niha",
     "@currentChannelLabel": {
         "description": "Badge label for the currently used channel"
     },
@@ -2180,7 +2180,7 @@
     "@countryAllowlistHeader": {
         "description": "Country selector header"
     },
-    "channelIllegalBadge": "QEDEXEYÎ",
+    "channelIllegalBadge": "Qedexeyî",
     "@channelIllegalBadge": {
         "description": "Badge for region-illegal channels"
     },
@@ -2288,7 +2288,7 @@
         },
         "description": "Label for crossBandSiblingHint"
     },
-    "connectedChannelGuideLabel": "TU",
+    "connectedChannelGuideLabel": "Tu",
     "@connectedChannelGuideLabel": {
         "description": "Tag for the vertical guide line in the spectrum analyzer pointing at the user's own router"
     },
@@ -2304,7 +2304,7 @@
     "@historyHeatmapInfoBody": {
         "description": "Body of the heatmap info sheet"
     },
-    "clearChannelHistoryTitle": "DÎROKA KANALÊ PAQIJ BIKE",
+    "clearChannelHistoryTitle": "Dîroka kanalê paqij bike",
     "@clearChannelHistoryTitle": {
         "description": "Title of the confirmation dialog when clearing channel rating history"
     },
@@ -2312,11 +2312,11 @@
     "@clearChannelHistoryConfirmBody": {
         "description": "Body of the confirmation dialog when clearing channel rating history"
     },
-    "deleteAllLabel": "HEMÛ JÊBIBE",
+    "deleteAllLabel": "Hemû jêbibe",
     "@deleteAllLabel": {
         "description": "Label for the destructive confirm button when clearing channel rating history"
     },
-    "dualBandSiblingLabel": "DU-BAND",
+    "dualBandSiblingLabel": "Du-band",
     "@dualBandSiblingLabel": {
         "description": "Badge shown on a channel tile when the user's connected router exposes another radio on this band (the user is not actually using this radio right now)"
     },
@@ -2332,11 +2332,11 @@
             }
         }
     },
-    "acknowledgedLabel": "TÊGEHIŞTÎ",
+    "acknowledgedLabel": "Têgehiştî",
     "@acknowledgedLabel": {
         "description": "Confirmation button label that closes an info bottom sheet (Topology legend)"
     },
-    "speedDoctorTitle": "DOKTORÊ LEZ",
+    "speedDoctorTitle": "Doktorê lez",
     "@speedDoctorTitle": {
         "description": "Label for speedDoctorTitle"
     },
@@ -2344,11 +2344,11 @@
     "@speedDoctorTagline": {
         "description": "Speed Doctor subtitle"
     },
-    "evilTwinDetailTitle": "BÊTIRA EVIL TWIN",
+    "evilTwinDetailTitle": "Bêtira Evil Twin",
     "@evilTwinDetailTitle": {
         "description": "Evil-twin detail page title"
     },
-    "pingStabilizerTitle": "STABÎLÎZATORÊ PING",
+    "pingStabilizerTitle": "Stabîlîzatorê ping",
     "@pingStabilizerTitle": {
         "description": "Ping Stabilizer feature title"
     },
@@ -2364,15 +2364,15 @@
     "@pingStabilizerDrawerLabel": {
         "description": "Drawer entry label for Ping Stabilizer"
     },
-    "onboardingStartScanning": "TARANDINÊ DEST PÊ BIKE",
+    "onboardingStartScanning": "Tarandinê dest pê bike",
     "@onboardingStartScanning": {
         "description": "Button label to finish onboarding."
     },
-    "onboardingNext": "PÊŞ",
+    "onboardingNext": "Pêş",
     "@onboardingNext": {
         "description": "Button label for next slide."
     },
-    "onboardingWelcomeTitle": "BI XÊR HATIN TORCAVÊ",
+    "onboardingWelcomeTitle": "Bi xêr hatin Torcavê",
     "@onboardingWelcomeTitle": {
         "description": "Welcome title."
     },
@@ -2380,7 +2380,7 @@
     "@onboardingWelcomeBody": {
         "description": "Welcome body text."
     },
-    "onboardingLocationTitle": "DESTÛRA CIH",
+    "onboardingLocationTitle": "Destûra Cih",
     "@onboardingLocationTitle": {
         "description": "Location permission title."
     },
@@ -2400,7 +2400,7 @@
     "@onboardingAcceptAllHint": {
         "description": "Hint shown when start scan button is disabled on final onboarding slide."
     },
-    "onboardingNotificationsTitle": "HIŞYARÎYÊN EWLEHIYÊ",
+    "onboardingNotificationsTitle": "Hişyarîyên ewlehiyê",
     "@onboardingNotificationsTitle": {
         "description": "Onboarding notifications page key: onboardingNotificationsTitle"
     },
@@ -2416,7 +2416,7 @@
     "@onboardingNotificationsSkip": {
         "description": "Onboarding notifications page key: onboardingNotificationsSkip"
     },
-    "onboardingTourTitle": "SÊ TAB",
+    "onboardingTourTitle": "Sê tab",
     "@onboardingTourTitle": {
         "description": "Tour section title."
     },
@@ -2444,7 +2444,7 @@
     "@onboardingTourOperationsDesc": {
         "description": "Operations description in tour."
     },
-    "onboardingContextTitle": "HÛN Ê LI KU DERÊ TORCAVÊ BIKAR TÎNIN?",
+    "onboardingContextTitle": "Hûn ê li ku derê Torcavê bikar tînin?",
     "@onboardingContextTitle": {
         "description": "Network context question."
     },
@@ -2484,7 +2484,7 @@
     "@onboardingContextUnknownBody": {
         "description": "Unknown context description."
     },
-    "onboardingDoneTitle": "HEMÛ AMADE YE",
+    "onboardingDoneTitle": "Hemû amade ye",
     "@onboardingDoneTitle": {
         "description": "Completion title."
     },
@@ -2520,7 +2520,7 @@
     "@onboardingConfirmAge": {
         "description": "Age confirmation checkbox."
     },
-    "appTitle": "TORCAV",
+    "appTitle": "Torcav",
     "@appTitle": {
         "description": "The application name."
     },
@@ -2536,19 +2536,19 @@
     "@resetToInferred": {
         "description": "Button to reset network context."
     },
-    "internetSlowQuestion": "GELO INTERNET HÊDÎ YE?",
+    "internetSlowQuestion": "Gelo internet hêdî ye?",
     "@internetSlowQuestion": {
         "description": "Question on the speed doctor tile."
     },
-    "securityAlertsTitle": "HIŞYARIYÊN EWLEHIYÊ",
+    "securityAlertsTitle": "Hişyariyên ewlehiyê",
     "@securityAlertsTitle": {
         "description": "Title for the security alerts sheet."
     },
-    "markAllRead": "HEMÛYAN WEK XWENDÎ NÎŞAN BIKE",
+    "markAllRead": "Hemûyan wek xwendî nîşan bike",
     "@markAllRead": {
         "description": "Button to mark all alerts as read."
     },
-    "clearAll": "HEMÛYAN PAK BIKE",
+    "clearAll": "Hemûyan pak bike",
     "@clearAll": {
         "description": "Button to clear all alerts."
     },
@@ -2564,43 +2564,43 @@
     "@heuristicDetectionNote": {
         "description": "Note about heuristic detection accuracy."
     },
-    "markAsRead": "WEK XWENDÎ NÎŞAN BIKE",
+    "markAsRead": "Wek xwendî nîşan bike",
     "@markAsRead": {
         "description": "Button to mark a single alert as read."
     },
-    "eventTypeRogueAp": "AP XIRAB",
+    "eventTypeRogueAp": "AP xirab",
     "@eventTypeRogueAp": {
         "description": "Security event type: Rogue AP."
     },
-    "eventTypeEvilTwin": "EVIL TWIN",
+    "eventTypeEvilTwin": "Evil Twin",
     "@eventTypeEvilTwin": {
         "description": "Security event type: Evil Twin."
     },
-    "eventTypeDeauthAttack": "ÊRIŞA DEAUTH",
+    "eventTypeDeauthAttack": "Êrişa deauth",
     "@eventTypeDeauthAttack": {
         "description": "Security event type: Deauth Attack."
     },
-    "eventTypeEncryptionWeakened": "ŞÎFREKIRIN LAWAZ BÛ",
+    "eventTypeEncryptionWeakened": "Şîfrekirin lawaz bû",
     "@eventTypeEncryptionWeakened": {
         "description": "Security event type: Encryption Weakened."
     },
-    "eventTypeDeauthBurst": "PELÎSTOKA DEAUTH",
+    "eventTypeDeauthBurst": "Pelîstoka deauth",
     "@eventTypeDeauthBurst": {
         "description": "Security event type: Deauth Burst."
     },
-    "eventTypeCaptivePortal": "PORTALA GIRTÎ",
+    "eventTypeCaptivePortal": "Portala girtî",
     "@eventTypeCaptivePortal": {
         "description": "Security event type: Captive Portal."
     },
-    "eventTypeUnsupported": "NAYÊ PIŞTGIRIKIRIN",
+    "eventTypeUnsupported": "Nayê piştgirikirin",
     "@eventTypeUnsupported": {
         "description": "Security event type: Unsupported."
     },
-    "eventTypeArpSpoofing": "XAPANDINA ARP",
+    "eventTypeArpSpoofing": "Xapandina ARP",
     "@eventTypeArpSpoofing": {
         "description": "Security event type: Arp Spoofing."
     },
-    "eventTypeDnsHijacking": "REVANDINA DNS",
+    "eventTypeDnsHijacking": "Revandina DNS",
     "@eventTypeDnsHijacking": {
         "description": "Security event type: Dns Hijacking."
     },
@@ -2613,11 +2613,11 @@
             }
         }
     },
-    "securityAssessmentFailed": "NIRXANDINA EWLEHIYÊ ŞKEST",
+    "securityAssessmentFailed": "Nirxandina ewlehiyê şkest",
     "@securityAssessmentFailed": {
         "description": "Error message when security scan fails."
     },
-    "retryAnalytics": "ANALÎZÊ DÎSA BICEHRIBÎNE",
+    "retryAnalytics": "Analîzê dîsa bicehribîne",
     "@retryAnalytics": {
         "description": "Button to retry security scan."
     },
@@ -2629,7 +2629,7 @@
     "@guestContextLabel": {
         "description": "Label for guest network context."
     },
-    "clearScanHistoryTitle": "DÎROKA TARANDINÊ PAK BIKE",
+    "clearScanHistoryTitle": "Dîroka tarandinê pak bike",
     "@clearScanHistoryTitle": {
         "description": "Title for clear scan history dialog."
     },
@@ -2637,11 +2637,11 @@
     "@clearScanHistoryBody": {
         "description": "Body for clear scan history dialog."
     },
-    "cancelLabel": "BETAL BIKE",
+    "cancelLabel": "Betal bike",
     "@cancelLabel": {
         "description": "Cancel button label."
     },
-    "networkAuditConsentTitle": "RAZIBÛNA TEFTÎŞA TORÊ",
+    "networkAuditConsentTitle": "Razibûna teftîşa torê",
     "@networkAuditConsentTitle": {
         "description": "Title for network audit consent dialog."
     },
@@ -2665,7 +2665,7 @@
     "@consentConfirmAuth": {
         "description": "Consent point: confirm authorization."
     },
-    "iUnderstand": "FÊM KIRIM",
+    "iUnderstand": "Fêm kirim",
     "@iUnderstand": {
         "description": "Action label for consent dialog."
     },
@@ -2685,7 +2685,7 @@
     "@speedDoctorLongDesc": {
         "description": "Long description for Speed Doctor."
     },
-    "startDiagnosis": "TEŞHÎSÊ DEST PÊ BIKE",
+    "startDiagnosis": "Teşhîsê dest pê bike",
     "@startDiagnosis": {
         "description": "Button to start speed doctor."
     },
@@ -2707,15 +2707,15 @@
             }
         }
     },
-    "evidenceLabel": "DELÎL",
+    "evidenceLabel": "Delîl",
     "@evidenceLabel": {
         "description": "Evidence section header."
     },
-    "runAgain": "DÎSA BIMEŞÎNE",
+    "runAgain": "Dîsa bimeşîne",
     "@runAgain": {
         "description": "Button to rerun diagnosis."
     },
-    "aboutSpeedDoctorTitle": "DERBARÊ SPEED DOCTOR",
+    "aboutSpeedDoctorTitle": "Derbarê Speed Doctor",
     "@aboutSpeedDoctorTitle": {
         "description": "About section title."
     },
@@ -2836,11 +2836,11 @@
     "@portScanTimeoutLabel": {
         "description": "Label for portScanTimeoutLabel"
     },
-    "privacyAndDataLabel": "NEPENÎTÎ Û DANE",
+    "privacyAndDataLabel": "Nepenîtî û dane",
     "@privacyAndDataLabel": {
         "description": "Label for privacyAndDataLabel"
     },
-    "dataRetentionLabel": "HILANÎNA DANEYAN",
+    "dataRetentionLabel": "Hilanîna daneyan",
     "@dataRetentionLabel": {
         "description": "Label for dataRetentionLabel"
     },
@@ -2872,7 +2872,7 @@
     "@wipeAllDataDesc": {
         "description": "Label for wipeAllDataDesc"
     },
-    "aboutLabel": "DERBARÊ",
+    "aboutLabel": "Derbarê",
     "@aboutLabel": {
         "description": "Label for aboutLabel"
     },
@@ -2884,7 +2884,7 @@
     "@legalDisclaimerBody": {
         "description": "Label for legalDisclaimerBody"
     },
-    "enableDeepScanTitle": "TARANDINA KÛR ÇALAK BIKE?",
+    "enableDeepScanTitle": "Tarandina kûr çalak bike?",
     "@enableDeepScanTitle": {
         "description": "Label for enableDeepScanTitle"
     },
@@ -2892,7 +2892,7 @@
     "@enableDeepScanBody": {
         "description": "Label for enableDeepScanBody"
     },
-    "wifiScanPermissionTitle": "DESTÛRA TARANDINA WIFI",
+    "wifiScanPermissionTitle": "Destûra tarandina Wi-Fi",
     "@wifiScanPermissionTitle": {
         "description": "Label for wifiScanPermissionTitle"
     },
@@ -2912,7 +2912,7 @@
     "@consentNoTracking": {
         "description": "Label for consentNoTracking"
     },
-    "continueLabel": "BERDEWAM",
+    "continueLabel": "Berdewam",
     "@continueLabel": {
         "description": "Label for continueLabel"
     },
@@ -2920,7 +2920,7 @@
     "@clearWifiHistoryBody": {
         "description": "Label for clearWifiHistoryBody"
     },
-    "transparentSignalAnalysisTitle": "ANALÎZA SÎNYALÊ YA ŞEFAF",
+    "transparentSignalAnalysisTitle": "Analîza sînyalê ya şefaf",
     "@transparentSignalAnalysisTitle": {
         "description": "Label for transparentSignalAnalysisTitle"
     },
@@ -2936,7 +2936,7 @@
     "@enableDeepScanBodyWifi": {
         "description": "Label for enableDeepScanBodyWifi"
     },
-    "iAmAuthorized": "DESTÛRA MIN HEYE",
+    "iAmAuthorized": "Destûra min heye",
     "@iAmAuthorized": {
         "description": "Label for iAmAuthorized"
     },
@@ -2976,11 +2976,11 @@
     "@privacyPolicyTitle": {
         "description": "Label for privacyPolicyTitle"
     },
-    "encryptionAndConfigTitle": "ŞÎFREKIRIN & MÎHENG",
+    "encryptionAndConfigTitle": "Şîfrekirin & Mîheng",
     "@encryptionAndConfigTitle": {
         "description": "Label for encryptionAndConfigTitle"
     },
-    "environmentScanTitle": "TARANDINA HAWÎRDORÊ",
+    "environmentScanTitle": "Tarandina hawîrdorê",
     "@environmentScanTitle": {
         "description": "Label for environmentScanTitle"
     },
@@ -3076,7 +3076,7 @@
     "@wpsRecommendation": {
         "description": "Label for wpsRecommendation"
     },
-    "renderingErrorTitle": "ÇEWTIYA RENDERKIRINÊ",
+    "renderingErrorTitle": "Çewtiya renderkirinê",
     "@renderingErrorTitle": {
         "description": "Label for renderingErrorTitle"
     },
@@ -3116,11 +3116,11 @@
     "@appTitleLong": {
         "description": "Label for appTitleLong"
     },
-    "tosTitle": "MERCÊN XIZMETÊ",
+    "tosTitle": "Mercên xizmetê",
     "@tosTitle": {
         "description": "Label for tosTitle"
     },
-    "tosAcceptanceTitle": "1. QEBÛLKIRIN",
+    "tosAcceptanceTitle": "1. qebûlkirin",
     "@tosAcceptanceTitle": {
         "description": "Label for tosAcceptanceTitle"
     },
@@ -3128,7 +3128,7 @@
     "@tosAcceptanceBody": {
         "description": "Label for tosAcceptanceBody"
     },
-    "tosAuthorizedTestingTitle": "2. TENÊ TESTA BI DESTÛR",
+    "tosAuthorizedTestingTitle": "2. tenê testa bi destûr",
     "@tosAuthorizedTestingTitle": {
         "description": "Label for tosAuthorizedTestingTitle"
     },
@@ -3136,7 +3136,7 @@
     "@tosAuthorizedTestingBody": {
         "description": "Label for tosAuthorizedTestingBody"
     },
-    "tosDisclaimerTitle": "3. REDKIRINA GARANTIYAN",
+    "tosDisclaimerTitle": "3. redkirina garantiyan",
     "@tosDisclaimerTitle": {
         "description": "Label for tosDisclaimerTitle"
     },
@@ -3144,7 +3144,7 @@
     "@tosDisclaimerBody": {
         "description": "Label for tosDisclaimerBody"
     },
-    "tosLiabilityTitle": "4. SÎNORKIRINA BERPIRSIYARIYÊ",
+    "tosLiabilityTitle": "4. sînorkirina berpirsiyariyê",
     "@tosLiabilityTitle": {
         "description": "Label for tosLiabilityTitle"
     },
@@ -3152,7 +3152,7 @@
     "@tosLiabilityBody": {
         "description": "Label for tosLiabilityBody"
     },
-    "tosModificationsTitle": "5. GUHERÎN",
+    "tosModificationsTitle": "5. guherîn",
     "@tosModificationsTitle": {
         "description": "Label for tosModificationsTitle"
     },
@@ -3164,7 +3164,7 @@
     "@tosLastUpdated": {
         "description": "Label for tosLastUpdated"
     },
-    "legalNoticeTitle": "AGAHDARIYA HIQÛQÎ",
+    "legalNoticeTitle": "Agahdariya hiqûqî",
     "@legalNoticeTitle": {
         "description": "Label for legalNoticeTitle"
     },
@@ -3172,7 +3172,7 @@
     "@legalNoticeBody": {
         "description": "Label for legalNoticeBody"
     },
-    "privacyTitle": "SIYASETA NEPENÎTIYÊ",
+    "privacyTitle": "Siyaseta nepenîtiyê",
     "@privacyTitle": {
         "description": "Label for privacyTitle"
     },
@@ -3180,7 +3180,7 @@
     "@privacyIntro": {
         "description": "Label for privacyIntro"
     },
-    "privacyViewFullGithub": "SIYASETA TEVAHÎ LI SER GITHUBÊ BIBÎNE",
+    "privacyViewFullGithub": "Siyaseta tevahî li ser GitHubê bibîne",
     "@privacyViewFullGithub": {
         "description": "Label for privacyViewFullGithub"
     },
@@ -3188,7 +3188,7 @@
     "@privacyFullPolicyDesc": {
         "description": "Label for privacyFullPolicyDesc"
     },
-    "privacyResponsibleTitle": "KÎ BERPIRSIYAR E",
+    "privacyResponsibleTitle": "Kî berpirsiyar e",
     "@privacyResponsibleTitle": {
         "description": "Label for privacyResponsibleTitle"
     },
@@ -3205,7 +3205,7 @@
         },
         "description": "Label for privacyDevBody"
     },
-    "privacyDataCollectionTitle": "BERHEVKIRIN Û BIKARANÎNA DANEYAN",
+    "privacyDataCollectionTitle": "Berhevkirin û bikaranîna daneyan",
     "@privacyDataCollectionTitle": {
         "description": "Label for privacyDataCollectionTitle"
     },
@@ -3249,7 +3249,7 @@
     "@privacyAiBody": {
         "description": "Label for privacyAiBody"
     },
-    "privacyExternalEndpointsTitle": "ENDPOINTÊN DERVEYÎ",
+    "privacyExternalEndpointsTitle": "Endpointên derveyî",
     "@privacyExternalEndpointsTitle": {
         "description": "Label for privacyExternalEndpointsTitle"
     },
@@ -3293,7 +3293,7 @@
     "@privacyNoTrackersBody": {
         "description": "Label for privacyNoTrackersBody"
     },
-    "privacyRetentionTitle": "HILANÎN Û JÊBIRIN",
+    "privacyRetentionTitle": "Hilanîn û jêbirin",
     "@privacyRetentionTitle": {
         "description": "Label for privacyRetentionTitle"
     },
@@ -3313,7 +3313,7 @@
     "@privacyWipeLocalDataBody": {
         "description": "Label for privacyWipeLocalDataBody"
     },
-    "privacyRightsTitle": "MAFÊN WE",
+    "privacyRightsTitle": "Mafên we",
     "@privacyRightsTitle": {
         "description": "Label for privacyRightsTitle"
     },
@@ -3346,7 +3346,7 @@
     "@privacyAuthorisedUseBody": {
         "description": "Label for privacyAuthorisedUseBody"
     },
-    "privacyContactLabel": "TÊKILÎ",
+    "privacyContactLabel": "Têkilî",
     "@privacyContactLabel": {
         "description": "Label for privacyContactLabel"
     },
@@ -3354,27 +3354,27 @@
     "@privacyEffectiveDate": {
         "description": "Label for privacyEffectiveDate"
     },
-    "hardeningTitle": "TUNDKIRINA ROUTERÊ",
+    "hardeningTitle": "Tundkirina routerê",
     "@hardeningTitle": {
         "description": "Label for hardeningTitle"
     },
-    "hardeningMarkDone": "WEK QEDIYAYÎ NÎŞAN BIKE",
+    "hardeningMarkDone": "Wek qediyayî nîşan bike",
     "@hardeningMarkDone": {
         "description": "Label for hardeningMarkDone"
     },
-    "hardeningOpenAdmin": "PANELA ADMIN VEKE",
+    "hardeningOpenAdmin": "Panela admin veke",
     "@hardeningOpenAdmin": {
         "description": "Label for hardeningOpenAdmin"
     },
-    "hardeningStepsTitle": "GAVÊN ÇALAKIYÊ",
+    "hardeningStepsTitle": "Gavên çalakiyê",
     "@hardeningStepsTitle": {
         "description": "Label for hardeningStepsTitle"
     },
-    "hardeningMenuHintsTitle": "NAVÊN MENUYÊ YÊN ADETÎ",
+    "hardeningMenuHintsTitle": "Navên menuyê yên adetî",
     "@hardeningMenuHintsTitle": {
         "description": "Label for hardeningMenuHintsTitle"
     },
-    "hardeningCriticalBadge": "KIRÎTÎK",
+    "hardeningCriticalBadge": "Kirîtîk",
     "@hardeningCriticalBadge": {
         "description": "Label for hardeningCriticalBadge"
     },
@@ -3496,7 +3496,7 @@
     "@hardeningConnectWifiHint": {
         "description": "Label for hardeningConnectWifiHint"
     },
-    "progressLabel": "PÊŞKETIN",
+    "progressLabel": "Pêşketin",
     "@progressLabel": {
         "description": "Label for progressLabel"
     },
@@ -3520,11 +3520,11 @@
     "@hardeningGatewayHintConnected": {
         "description": "Label for hardeningGatewayHintConnected"
     },
-    "whyThisMattersLabel": "EV ÇIMA GIRÎNG E",
+    "whyThisMattersLabel": "Ev çima girîng e",
     "@whyThisMattersLabel": {
         "description": "Label for whyThisMattersLabel"
     },
-    "markAsTodoLabel": "WEK KARÊ MAYÎ NÎŞAN BIKE",
+    "markAsTodoLabel": "Wek karê mayî nîşan bike",
     "@markAsTodoLabel": {
         "description": "Label for markAsTodoLabel"
     },
@@ -3532,7 +3532,7 @@
     "@vpnRecommendation": {
         "description": "Label for vpnRecommendation"
     },
-    "exportLocalDataTitle": "DANEYÊN HERÊMÎ EKSPORT BIKE",
+    "exportLocalDataTitle": "Daneyên herêmî eksport bike",
     "@exportLocalDataTitle": {
         "description": "Label for exportLocalDataTitle"
     },
@@ -3576,7 +3576,7 @@
     "@noIdentifiersToMaskDesc": {
         "description": "Label for noIdentifiersToMaskDesc"
     },
-    "exportingLabel": "TÊ EKSPORTKIRIN…",
+    "exportingLabel": "Tê eksportkirin…",
     "@exportingLabel": {
         "description": "Label for exportingLabel"
     },
@@ -3695,15 +3695,15 @@
     "@dnsLabel": {
         "description": "Label for dnsLabel"
     },
-    "notNowLabel": "NIHA NA",
+    "notNowLabel": "Niha na",
     "@notNowLabel": {
         "description": "Label for notNowLabel"
     },
-    "newNetworkLabel": "+ NÛ",
+    "newNetworkLabel": "+ Nû",
     "@newNetworkLabel": {
         "description": "Label for newNetworkLabel"
     },
-    "goneNetworkLabel": "ÇÛYE",
+    "goneNetworkLabel": "Çûye",
     "@goneNetworkLabel": {
         "description": "Label for goneNetworkLabel"
     },
@@ -3787,35 +3787,35 @@
     "@risksBullet6": {
         "description": "Label for risksBullet6"
     },
-    "shieldIntegrityLabel": "TEVAHIYA QEWLÊN PARASTINÊ",
+    "shieldIntegrityLabel": "Tevahiya qewlên parastinê",
     "@shieldIntegrityLabel": {
         "description": "Label for shieldIntegrityLabel"
     },
-    "activeThreatsLabel": "GEFÊN ÇALAK",
+    "activeThreatsLabel": "Gefên çalak",
     "@activeThreatsLabel": {
         "description": "Label for activeThreatsLabel"
     },
-    "shieldStatusOptimal": "BAŞTERÎN",
+    "shieldStatusOptimal": "Başterîn",
     "@shieldStatusOptimal": {
         "description": "Label for shieldStatusOptimal"
     },
-    "shieldStatusWarning": "HIŞYARÎ",
+    "shieldStatusWarning": "Hişyarî",
     "@shieldStatusWarning": {
         "description": "Label for shieldStatusWarning"
     },
-    "shieldStatusCritical": "KIRÎTÎK",
+    "shieldStatusCritical": "Kirîtîk",
     "@shieldStatusCritical": {
         "description": "Label for shieldStatusCritical"
     },
-    "securityScoreLabel": "XALA EWLEHIYÊ",
+    "securityScoreLabel": "Xala ewlehiyê",
     "@securityScoreLabel": {
         "description": "Label for securityScoreLabel"
     },
-    "systemStatusLabel": "REWŞA PERGALÊ",
+    "systemStatusLabel": "Rewşa pergalê",
     "@systemStatusLabel": {
         "description": "Label for systemStatusLabel"
     },
-    "scanningAllCaps": "TÊ TARANDIN",
+    "scanningAllCaps": "Tê tarandin",
     "@scanningAllCaps": {
         "description": "Label for scanningAllCaps"
     },
@@ -3837,11 +3837,11 @@
         },
         "description": "Label for gatewayWithIpLabel"
     },
-    "trustedBadge": "BAWER",
+    "trustedBadge": "Bawer",
     "@trustedBadge": {
         "description": "Label for trustedBadge"
     },
-    "identifiedBadge": "NASKIRÎ",
+    "identifiedBadge": "Naskirî",
     "@identifiedBadge": {
         "description": "Label for identifiedBadge"
     },
@@ -3854,7 +3854,7 @@
         },
         "description": "Label for authEstablishedLabel"
     },
-    "revokeTrustTooltip": "BAWERIYÊ RAKE",
+    "revokeTrustTooltip": "Baweriyê rake",
     "@revokeTrustTooltip": {
         "description": "Label for revokeTrustTooltip"
     },
@@ -3862,7 +3862,7 @@
     "@apsLabel": {
         "description": "Label for apsLabel"
     },
-    "openLabel": "VEKIRÎ",
+    "openLabel": "Vekirî",
     "@openLabel": {
         "description": "Label for openLabel"
     },
@@ -3874,11 +3874,11 @@
     "@wepLabel": {
         "description": "Label for wepLabel"
     },
-    "publicWifiLabel": "WI-FI GIŞTÎ",
+    "publicWifiLabel": "Wi-Fi giştî",
     "@publicWifiLabel": {
         "description": "Label for publicWifiLabel"
     },
-    "guestNetworkLabel": "TORA MÊVAN",
+    "guestNetworkLabel": "Tora mêvan",
     "@guestNetworkLabel": {
         "description": "Label for guestNetworkLabel"
     },
@@ -4171,23 +4171,23 @@
     "@hardeningStrongPassphraseStep9": {
         "description": "Label for hardeningStrongPassphraseStep9"
     },
-    "severity_critical": "KIRÎTÎK",
+    "severity_critical": "Kirîtîk",
     "@severity_critical": {
         "description": "Label for severity_critical"
     },
-    "severity_high": "BILIND",
+    "severity_high": "Bilind",
     "@severity_high": {
         "description": "Label for severity_high"
     },
-    "severity_medium": "NAVÎN",
+    "severity_medium": "Navîn",
     "@severity_medium": {
         "description": "Label for severity_medium"
     },
-    "severity_low": "NIZIM",
+    "severity_low": "Nizim",
     "@severity_low": {
         "description": "Label for severity_low"
     },
-    "severity_info": "AGAHDARÎ",
+    "severity_info": "Agahdarî",
     "@severity_info": {
         "description": "Label for severity_info"
     },
@@ -4359,7 +4359,7 @@
     "@rule_hardware_vulnerability_rec": {
         "description": "Label for rule_hardware_vulnerability_rec"
     },
-    "noLiveScanAvailable": "TARANDINA ZINDÎ TUNE",
+    "noLiveScanAvailable": "Tarandina zindî tune",
     "@noLiveScanAvailable": {
         "description": "Label for noLiveScanAvailable"
     },
@@ -4380,7 +4380,7 @@
     "@networkLabel": {
         "description": "Label for networkLabel"
     },
-    "noActivityYet": "HÊJ ÇALAKIYEK TUNE",
+    "noActivityYet": "Hêj çalakiyek tune",
     "@noActivityYet": {
         "description": "Label for noActivityYet"
     },
@@ -4388,7 +4388,7 @@
     "@runFirstScanDesc": {
         "description": "Label for runFirstScanDesc"
     },
-    "networkContextTitle": "ÇARÇOVEYA TORÊ",
+    "networkContextTitle": "Çarçoveya torê",
     "@networkContextTitle": {
         "description": "Label for networkContextTitle"
     },
@@ -4498,47 +4498,47 @@
         },
         "description": "Label for signalStability"
     },
-    "metricSignal": "SÎNYAL",
+    "metricSignal": "Sînyal",
     "@metricSignal": {
         "description": "Label for metricSignal"
     },
-    "metricScoreTrend": "TENDANSA XALÊ",
+    "metricScoreTrend": "Tendansa xalê",
     "@metricScoreTrend": {
         "description": "Label for metricScoreTrend"
     },
-    "metricChannels": "KANAL",
+    "metricChannels": "Kanal",
     "@metricChannels": {
         "description": "Label for metricChannels"
     },
-    "metricNewDevices": "CÎHAZÊN NÛ",
+    "metricNewDevices": "Cîhazên nû",
     "@metricNewDevices": {
         "description": "Label for metricNewDevices"
     },
-    "metricThreats": "GEF",
+    "metricThreats": "Gef",
     "@metricThreats": {
         "description": "Label for metricThreats"
     },
-    "metricSpeed": "LEZ",
+    "metricSpeed": "Lez",
     "@metricSpeed": {
         "description": "Label for metricSpeed"
     },
-    "severityCrit": "KIRÎT",
+    "severityCrit": "Kirît",
     "@severityCrit": {
         "description": "Label for severityCrit"
     },
-    "severityHighShort": "BILIND",
+    "severityHighShort": "Bilind",
     "@severityHighShort": {
         "description": "Label for severityHighShort"
     },
-    "severityMedShort": "NAV",
+    "severityMedShort": "Nav",
     "@severityMedShort": {
         "description": "Label for severityMedShort"
     },
-    "severityInfoShort": "AGH",
+    "severityInfoShort": "Agh",
     "@severityInfoShort": {
         "description": "Label for severityInfoShort"
     },
-    "hardenRouterTitle": "ROUTERÊ TUND BIKE",
+    "hardenRouterTitle": "Routerê tund bike",
     "@hardenRouterTitle": {
         "description": "Label for hardenRouterTitle"
     },
@@ -4546,11 +4546,11 @@
     "@hardenRouterSubtitle": {
         "description": "Label for hardenRouterSubtitle"
     },
-    "packetLossLabel": "WINDABÛNA PAKÊTAN",
+    "packetLossLabel": "Windabûna pakêtan",
     "@packetLossLabel": {
         "description": "Label for packetLossLabel"
     },
-    "loadedLatencyLabel": "GECIKÎNA BI BAR",
+    "loadedLatencyLabel": "Gecikîna bi bar",
     "@loadedLatencyLabel": {
         "description": "Label for loadedLatencyLabel"
     },
@@ -4578,7 +4578,7 @@
     "@motShort": {
         "description": "Label for motShort"
     },
-    "wifiShort": "WIFI",
+    "wifiShort": "Wi-Fi",
     "@wifiShort": {
         "description": "Label for wifiShort"
     },
@@ -4594,7 +4594,7 @@
     "@finishReviewTooltip": {
         "description": "Label for finishReviewTooltip"
     },
-    "noDataAtLocation": "LI VÎ CIHÎ DANE TUNE",
+    "noDataAtLocation": "Li vî cihî dane tune",
     "@noDataAtLocation": {
         "description": "Label for noDataAtLocation"
     },
@@ -4602,27 +4602,27 @@
     "@rssiLabel": {
         "description": "Label for rssiLabel"
     },
-    "statusLabel": "REWŞ",
+    "statusLabel": "Rewş",
     "@statusLabel": {
         "description": "Label for statusLabel"
     },
-    "floorLabel": "QAT",
+    "floorLabel": "Qat",
     "@floorLabel": {
         "description": "Label for floorLabel"
     },
-    "positionLabel": "CIH",
+    "positionLabel": "Cih",
     "@positionLabel": {
         "description": "Label for positionLabel"
     },
-    "samplesLabel": "NIMÛNE",
+    "samplesLabel": "Nimûne",
     "@samplesLabel": {
         "description": "Label for samplesLabel"
     },
-    "capturedLabel": "HATIYE GIRTIN",
+    "capturedLabel": "Hatiye girtin",
     "@capturedLabel": {
         "description": "Label for capturedLabel"
     },
-    "heatmapPermissionsTitle": "DESTÛRÊN NEXŞEYA GERMAHIYÊ",
+    "heatmapPermissionsTitle": "Destûrên nexşeya germahiyê",
     "@heatmapPermissionsTitle": {
         "description": "Label for heatmapPermissionsTitle"
     },
@@ -4642,19 +4642,19 @@
     "@resetToAiLabel": {
         "description": "Label for resetToAiLabel"
     },
-    "gatewayCaps": "DERGEH",
+    "gatewayCaps": "Dergeh",
     "@gatewayCaps": {
         "description": "Label for gatewayCaps"
     },
-    "identifiedCaps": "NASKIRÎ",
+    "identifiedCaps": "Naskirî",
     "@identifiedCaps": {
         "description": "Label for identifiedCaps"
     },
-    "unknownMacRestricted": "MAC NENAS (SÎNORDAR)",
+    "unknownMacRestricted": "MAC nenas (sînordar)",
     "@unknownMacRestricted": {
         "description": "Label for unknownMacRestricted"
     },
-    "scanPortsCaps": "PORTAN BITARE",
+    "scanPortsCaps": "Portan bitare",
     "@scanPortsCaps": {
         "description": "Label for scanPortsCaps"
     },
@@ -4662,11 +4662,11 @@
     "@noOpenPortsFound": {
         "description": "Label for noOpenPortsFound"
     },
-    "criticalCaps": "KIRÎTÎK",
+    "criticalCaps": "Kirîtîk",
     "@criticalCaps": {
         "description": "Label for criticalCaps"
     },
-    "wpsActiveCaps": "WPS ÇALAK E",
+    "wpsActiveCaps": "WPS çalak e",
     "@wpsActiveCaps": {
         "description": "Label for wpsActiveCaps"
     },
@@ -4715,7 +4715,7 @@
         },
         "description": "Confirmation after a locked report was unlocked"
     },
-    "understandEnable": "FÊM KIRIM — ÇALAK BIKE",
+    "understandEnable": "Fêm kirim — çalak bike",
     "@understandEnable": {
         "description": "Label for understandEnable"
     },
@@ -4743,15 +4743,15 @@
     "@categoryHealthy": {
         "description": "Label for categoryHealthy"
     },
-    "severityHigh": "BILIND",
+    "severityHigh": "Bilind",
     "@severityHigh": {
         "description": "Label for severityHigh"
     },
-    "severityMed": "NAVÎN",
+    "severityMed": "Navîn",
     "@severityMed": {
         "description": "Label for severityMed"
     },
-    "severityLow": "NIZIM",
+    "severityLow": "Nizim",
     "@severityLow": {
         "description": "Label for severityLow"
     },
@@ -4811,7 +4811,7 @@
     "@mbps": {
         "description": "Label for mbps"
     },
-    "primaryCauseWeakSignalTitle": "SÎNYALA LAWAZ",
+    "primaryCauseWeakSignalTitle": "Sînyala lawaz",
     "@primaryCauseWeakSignalTitle": {
         "description": "Label for primaryCauseWeakSignalTitle"
     },
@@ -4819,7 +4819,7 @@
     "@primaryCauseWeakSignalDesc": {
         "description": "Label for primaryCauseWeakSignalDesc"
     },
-    "primaryCauseCrowdedChannelTitle": "KANALA QELEBALIX",
+    "primaryCauseCrowdedChannelTitle": "Kanala qelebalix",
     "@primaryCauseCrowdedChannelTitle": {
         "description": "Label for primaryCauseCrowdedChannelTitle"
     },
@@ -4827,7 +4827,7 @@
     "@primaryCauseCrowdedChannelDesc": {
         "description": "Label for primaryCauseCrowdedChannelDesc"
     },
-    "primaryCauseBufferbloatTitle": "BUFFERBLOAT",
+    "primaryCauseBufferbloatTitle": "Bufferbloat",
     "@primaryCauseBufferbloatTitle": {
         "description": "Label for primaryCauseBufferbloatTitle"
     },
@@ -4835,7 +4835,7 @@
     "@primaryCauseBufferbloatDesc": {
         "description": "Label for primaryCauseBufferbloatDesc"
     },
-    "primaryCauseIspSlowTitle": "SÎNORA DERBAZIYA ISPÊ",
+    "primaryCauseIspSlowTitle": "Sînora derbaziya ISPê",
     "@primaryCauseIspSlowTitle": {
         "description": "Label for primaryCauseIspSlowTitle"
     },
@@ -4843,7 +4843,7 @@
     "@primaryCauseIspSlowDesc": {
         "description": "Label for primaryCauseIspSlowDesc"
     },
-    "primaryCauseSlowDnsTitle": "DNS YA HÊDÎ",
+    "primaryCauseSlowDnsTitle": "DNS ya hêdî",
     "@primaryCauseSlowDnsTitle": {
         "description": "Label for primaryCauseSlowDnsTitle"
     },
@@ -4851,7 +4851,7 @@
     "@primaryCauseSlowDnsDesc": {
         "description": "Label for primaryCauseSlowDnsDesc"
     },
-    "primaryCauseHealthyTitle": "TOR TENDURIST E",
+    "primaryCauseHealthyTitle": "Tor tendurist e",
     "@primaryCauseHealthyTitle": {
         "description": "Label for primaryCauseHealthyTitle"
     },
@@ -4883,27 +4883,27 @@
     "@whatIsThisHowToFix": {
         "description": "Label for whatIsThisHowToFix"
     },
-    "reviewing": "NIRXANDIN",
+    "reviewing": "Nirxandin",
     "@reviewing": {
         "description": "Label for reviewing"
     },
-    "idle": "BÊKAR",
+    "idle": "Bêkar",
     "@idle": {
         "description": "Label for idle"
     },
-    "surveyComplete": "ANKET QEDIYA",
+    "surveyComplete": "Anket qediya",
     "@surveyComplete": {
         "description": "Label for surveyComplete"
     },
-    "coverage": "KAPSAM",
+    "coverage": "Kapsam",
     "@coverage": {
         "description": "Label for coverage"
     },
-    "blindSpots": "DEVERÊN KOR",
+    "blindSpots": "Deverên kor",
     "@blindSpots": {
         "description": "Label for blindSpots"
     },
-    "saveAndFinish": "TOMAR BIKE Û BIQEDÎNE",
+    "saveAndFinish": "Tomar bike û biqedîne",
     "@saveAndFinish": {
         "description": "Label for saveAndFinish"
     },
@@ -4915,11 +4915,11 @@
     "@diagStopLabel": {
         "description": "Button that aborts a running diagnosis."
     },
-    "diagLastRunTitle": "TEŞHÎSA DAWÎ",
+    "diagLastRunTitle": "Teşhîsa dawî",
     "@diagLastRunTitle": {
         "description": "Header of the card showing the previously stored diagnosis."
     },
-    "diagReportTitle": "TORCAV — RAPORA TEŞHÎSÊ",
+    "diagReportTitle": "Torcav — rapora teşhîsê",
     "@diagReportTitle": {
         "description": "Title line of the shareable diagnosis text."
     },
@@ -5044,7 +5044,7 @@
             }
         }
     },
-    "heatmapPageTitle": "PLANA MALÊ + NEXŞEYA GERMAHIYÊ YA WIFI",
+    "heatmapPageTitle": "Plana malê + nexşeya germahiyê ya Wi-Fi",
     "@heatmapPageTitle": {
         "description": "Label for heatmapPageTitle"
     },
@@ -5064,19 +5064,19 @@
     "@heatmapSamplesShort": {
         "description": "Label for heatmapSamplesShort"
     },
-    "heatmapRestartSurvey": "ANKETÊ JI NÛ VE DEST PÊ BIKE",
+    "heatmapRestartSurvey": "Anketê ji nû ve dest pê bike",
     "@heatmapRestartSurvey": {
         "description": "Label for heatmapRestartSurvey"
     },
-    "heatmapRenameSurvey": "ANKETÊ JI NÛ VE NAV LÊ BIKE",
+    "heatmapRenameSurvey": "Anketê ji nû ve nav lê bike",
     "@heatmapRenameSurvey": {
         "description": "Label for heatmapRenameSurvey"
     },
-    "heatmapShareHeatmap": "NEXŞEYA GERMAHIYÊ PARVE BIKE",
+    "heatmapShareHeatmap": "Nexşeya germahiyê parve bike",
     "@heatmapShareHeatmap": {
         "description": "Label for heatmapShareHeatmap"
     },
-    "heatmapRenameDialogTitle": "ANKETÊ JI NÛ VE NAV LÊ BIKE",
+    "heatmapRenameDialogTitle": "Anketê ji nû ve nav lê bike",
     "@heatmapRenameDialogTitle": {
         "description": "Label for heatmapRenameDialogTitle"
     },
@@ -5092,11 +5092,11 @@
     "@heatmapShareText": {
         "description": "Label for heatmapShareText"
     },
-    "heatmapSamplesLabel": "NIMÛNE",
+    "heatmapSamplesLabel": "Nimûne",
     "@heatmapSamplesLabel": {
         "description": "Label for heatmapSamplesLabel"
     },
-    "heatmapAvgSignalLabel": "SÎNYALA NAVÎN",
+    "heatmapAvgSignalLabel": "Sînyala navîn",
     "@heatmapAvgSignalLabel": {
         "description": "Label for heatmapAvgSignalLabel"
     },
@@ -5120,11 +5120,11 @@
     "@heatmapWalkToBeginBody": {
         "description": "Label for heatmapWalkToBeginBody"
     },
-    "heatmapStartSurvey": "ANKETÊ DEST PÊ BIKE",
+    "heatmapStartSurvey": "Anketê dest pê bike",
     "@heatmapStartSurvey": {
         "description": "Label for heatmapStartSurvey"
     },
-    "heatmapNewSurveyDialogTitle": "ANKETA NÛ",
+    "heatmapNewSurveyDialogTitle": "Anketa nû",
     "@heatmapNewSurveyDialogTitle": {
         "description": "Label for heatmapNewSurveyDialogTitle"
     },
@@ -5145,7 +5145,7 @@
     "@heatmapNewSurveyHint": {
         "description": "Label for heatmapNewSurveyHint"
     },
-    "heatmapSavedSurveysTitle": "ANKETÊN TOMARKIRÎ",
+    "heatmapSavedSurveysTitle": "Anketên tomarkirî",
     "@heatmapSavedSurveysTitle": {
         "description": "Label for heatmapSavedSurveysTitle"
     },
@@ -5197,11 +5197,11 @@
     "@langGerman": {
         "description": "Label for langGerman"
     },
-    "startNowCaps": "DEST PÊ BIKE",
+    "startNowCaps": "Dest pê bike",
     "@startNowCaps": {
         "description": "Label for startNowCaps"
     },
-    "howToFixSection": "ÇAWA TÊ SERERASTKIRIN",
+    "howToFixSection": "Çawa tê sererastkirin",
     "@howToFixSection": {
         "description": "Section title for fix instructions in evidence card"
     },
@@ -5217,19 +5217,19 @@
     "@endSurveyReviewBody": {
         "description": "Body of end survey dialog when reviewing"
     },
-    "discardAction": "JÊ BIBE",
+    "discardAction": "Jê bibe",
     "@discardAction": {
         "description": "Button label to discard a survey"
     },
-    "exitAction": "DERKEVE",
+    "exitAction": "Derkeve",
     "@exitAction": {
         "description": "Button label to exit review"
     },
-    "continueAction": "BERDEWAM",
+    "continueAction": "Berdewam",
     "@continueAction": {
         "description": "Button label to continue with an action"
     },
-    "discardSurveyDialogTitle": "ANKET WERE JÊBIRIN?",
+    "discardSurveyDialogTitle": "Anket were jêbirin?",
     "@discardSurveyDialogTitle": {
         "description": "Title of confirm discard dialog in HUD"
     },
@@ -5245,11 +5245,11 @@
     "@appearanceLabel": {
         "description": "Label for the appearance section in heatmap settings"
     },
-    "clearHistoryAction": "DÎROKÊ PAK BIKE",
+    "clearHistoryAction": "Dîrokê pak bike",
     "@clearHistoryAction": {
         "description": "Button label to clear channel scan history"
     },
-    "dataUsageWarningTitle": "HIŞYARIYA BIKARANÎNA DANEYÊ",
+    "dataUsageWarningTitle": "Hişyariya bikaranîna daneyê",
     "@dataUsageWarningTitle": {
         "description": "Title of data usage warning dialog before speed test"
     },
@@ -5561,7 +5561,7 @@
     "@loadedLatencyPoorBody": {
         "description": "Loaded latency body for poor grade"
     },
-    "bufferbloatGradeLabel": "PILEYA BUFFERBLOAT",
+    "bufferbloatGradeLabel": "Pileya bufferbloat",
     "@bufferbloatGradeLabel": {
         "description": "Label for the bufferbloat grade card"
     },
@@ -5593,7 +5593,7 @@
     "@speedTestDisclaimer": {
         "description": "Disclaimer shown after speed test results"
     },
-    "clearAllHistoryAction": "HEMÛ DÎROKÊ PAK BIKE",
+    "clearAllHistoryAction": "Hemû dîrokê pak bike",
     "@clearAllHistoryAction": {
         "description": "Button label to clear all speed test history"
     },
@@ -5601,7 +5601,7 @@
     "@deleteAllHistoryConfirm": {
         "description": "Confirmation body for deleting all speed test history"
     },
-    "deleteAllAction": "HEMÛYAN JÊ BIBE",
+    "deleteAllAction": "Hemûyan jê bibe",
     "@deleteAllAction": {
         "description": "Confirm button label to delete all items"
     },
@@ -5618,23 +5618,23 @@
     "@noSpecificConcerns": {
         "description": "Shown when a device has no specific trust concerns logged"
     },
-    "whatToDoLabel": "ÇI BÊTE KIRIN",
+    "whatToDoLabel": "Çi bête kirin",
     "@whatToDoLabel": {
         "description": "Section label for remediation steps in host trust sheet"
     },
-    "trustLevelSafe": "EWLE",
+    "trustLevelSafe": "Ewle",
     "@trustLevelSafe": {
         "description": "Trust level label for safe hosts"
     },
-    "trustLevelCaution": "BALKÊŞÎ",
+    "trustLevelCaution": "Balkêşî",
     "@trustLevelCaution": {
         "description": "Trust level label for hosts that need caution"
     },
-    "trustLevelRisky": "RÎSKDAR",
+    "trustLevelRisky": "Rîskdar",
     "@trustLevelRisky": {
         "description": "Trust level label for risky hosts"
     },
-    "wipeAllDialogTitle": "HEMÛ DANEYAN JÊ BIBE",
+    "wipeAllDialogTitle": "Hemû daneyan jê bibe",
     "@wipeAllDialogTitle": {
         "description": "Title of wipe all data confirmation dialog"
     },
@@ -5642,7 +5642,7 @@
     "@wipeAllDialogBody": {
         "description": "Body of wipe all data confirmation dialog"
     },
-    "wipeAllAction": "HEMÛYAN JÊ BIBE",
+    "wipeAllAction": "Hemûyan jê bibe",
     "@wipeAllAction": {
         "description": "Confirm button label for wipe all data dialog"
     },
@@ -5663,11 +5663,11 @@
             }
         }
     },
-    "legendAndNodes": "ÇÎROK Û NOD",
+    "legendAndNodes": "Çîrok û nod",
     "@legendAndNodes": {
         "description": "Section header for the legend panel in topology info sheet"
     },
-    "legendGateway": "DERGEH",
+    "legendGateway": "Dergeh",
     "@legendGateway": {
         "description": "Legend tile label for gateway/router node"
     },
@@ -5675,7 +5675,7 @@
     "@legendGatewayDesc": {
         "description": "Legend tile description for gateway node"
     },
-    "legendAccessPoint": "XALA GIHÎŞTINÊ",
+    "legendAccessPoint": "Xala gihîştinê",
     "@legendAccessPoint": {
         "description": "Legend tile label for access point node"
     },
@@ -5683,7 +5683,7 @@
     "@legendAccessPointDesc": {
         "description": "Legend tile description for access point node"
     },
-    "legendMobile": "MOBÎL",
+    "legendMobile": "Mobîl",
     "@legendMobile": {
         "description": "Legend tile label for mobile device node"
     },
@@ -5691,7 +5691,7 @@
     "@legendMobileDesc": {
         "description": "Legend tile description for mobile device node"
     },
-    "legendIot": "IOT",
+    "legendIot": "IoT",
     "@legendIot": {
         "description": "Legend tile label for IoT device node"
     },
@@ -5699,7 +5699,7 @@
     "@legendIotDesc": {
         "description": "Legend tile description for IoT device node"
     },
-    "legendDevice": "CÎHAZ",
+    "legendDevice": "Cîhaz",
     "@legendDevice": {
         "description": "Legend tile label for generic device node"
     },
@@ -5707,31 +5707,31 @@
     "@legendDeviceDesc": {
         "description": "Legend tile description for generic device node"
     },
-    "surveyStageStandby": "LI BENDÊ",
+    "surveyStageStandby": "Li bendê",
     "@surveyStageStandby": {
         "description": "Survey pilot card label for idle stage"
     },
-    "surveyStageInitializing": "TÊ DEST PÊKIRIN",
+    "surveyStageInitializing": "Tê dest pêkirin",
     "@surveyStageInitializing": {
         "description": "Survey pilot card label for calibration stage"
     },
-    "surveyStageSweepRooms": "ODEYAN BITARE",
+    "surveyStageSweepRooms": "Odeyan bitare",
     "@surveyStageSweepRooms": {
         "description": "Survey pilot card label for coverage sweep stage"
     },
-    "surveyStageWeakZone": "DEVERA LAWAZ",
+    "surveyStageWeakZone": "Devera lawaz",
     "@surveyStageWeakZone": {
         "description": "Survey pilot card label for weak zone review stage"
     },
-    "surveyStageWrapUp": "BIQEDÎNE",
+    "surveyStageWrapUp": "Biqedîne",
     "@surveyStageWrapUp": {
         "description": "Survey pilot card label for wrap up stage"
     },
-    "surveyStageReview": "NIRXANDIN",
+    "surveyStageReview": "Nirxandin",
     "@surveyStageReview": {
         "description": "Survey pilot card label for review stage"
     },
-    "connectionTypesHeader": "CUREYÊN GIRÊDANÊ",
+    "connectionTypesHeader": "Cureyên girêdanê",
     "@connectionTypesHeader": {
         "description": "Section header for connection types in topology info sheet"
     },
@@ -5759,11 +5759,11 @@
     "@connTypePulsingDesc": {
         "description": "Connection type description for pulsing data point"
     },
-    "uploadLabel": "HILDAKIŞÎN",
+    "uploadLabel": "Hildakişîn",
     "@uploadLabel": {
         "description": "Center label on speedometer arc during upload phase"
     },
-    "downloadLabel": "DADANÎN",
+    "downloadLabel": "Dadanîn",
     "@downloadLabel": {
         "description": "Center label on speedometer arc during download phase"
     },
@@ -5792,7 +5792,7 @@
             }
         }
     },
-    "measurementLockedTitle": "PÎVAN GIRTÎ YE",
+    "measurementLockedTitle": "Pîvan girtî ye",
     "@measurementLockedTitle": {
         "description": "Banner title when measurement is locked due to no Wi-Fi"
     },
@@ -5809,7 +5809,7 @@
             }
         }
     },
-    "waitingForSignalTitle": "LI BENDÊ SÎNYALA NÛ YE",
+    "waitingForSignalTitle": "Li bendê sînyala nû ye",
     "@waitingForSignalTitle": {
         "description": "Banner title when RSSI signal is stale"
     },
@@ -5817,7 +5817,7 @@
     "@waitingForSignalBody": {
         "description": "Banner body when RSSI signal is stale"
     },
-    "signalDroppedTitle": "SÎNYAL DAKET",
+    "signalDroppedTitle": "Sînyal daket",
     "@signalDroppedTitle": {
         "description": "Banner title when signal is below threshold"
     },
@@ -5825,7 +5825,7 @@
     "@signalDroppedBody": {
         "description": "Banner body when signal is below threshold"
     },
-    "compassDriftTitle": "GUHERÎNA PUSULAYÊ HAT DÎTIN",
+    "compassDriftTitle": "Guherîna pusulayê hat dîtin",
     "@compassDriftTitle": {
         "description": "Banner title when compass drift is detected"
     },
@@ -5833,7 +5833,7 @@
     "@measurementLockMagnetic": {
         "description": "Banner body for magnetic interference / compass drift"
     },
-    "placeSurveyOriginTitle": "DESTPÊKA ANKETÊ DANE",
+    "placeSurveyOriginTitle": "Destpêka anketê dane",
     "@placeSurveyOriginTitle": {
         "description": "Banner title when AR origin not yet placed"
     },
@@ -5841,7 +5841,7 @@
     "@measurementLockAnchor": {
         "description": "Banner body when AR origin not placed"
     },
-    "trackingLostTitle": "ŞOPANDIN WINDA BÛ",
+    "trackingLostTitle": "Şopandin winda bû",
     "@trackingLostTitle": {
         "description": "Banner title when motion tracking is lost"
     },
@@ -5853,11 +5853,11 @@
     "@readyBannerTapFinish": {
         "description": "Label shown on the ready banner to finish the scan"
     },
-    "ssidChipLock": "GIRTIN",
+    "ssidChipLock": "Girtin",
     "@ssidChipLock": {
         "description": "SSID chip lock state label"
     },
-    "ssidChipHold": "BIGIRE",
+    "ssidChipHold": "Bigire",
     "@ssidChipHold": {
         "description": "SSID chip hold state label"
     },
@@ -5889,7 +5889,7 @@
     "@signalProbeHint": {
         "description": "Hint shown when user taps empty area in signal probe overlay"
     },
-    "wifiSecurityOpen": "VEKIRÎ",
+    "wifiSecurityOpen": "Vekirî",
     "@wifiSecurityOpen": {
         "description": "Security type label for open (unencrypted) Wi-Fi networks"
     },
@@ -5935,31 +5935,31 @@
             }
         }
     },
-    "tapToStart": "JI BO DESTPÊKIRINÊ BITIKÎNE",
+    "tapToStart": "Ji bo destpêkirinê bitikîne",
     "@tapToStart": {
         "description": "Speedometer idle state label prompting to start test"
     },
-    "tapToStop": "JI BO RAWESTANDINÊ BITIKÎNE",
+    "tapToStop": "Ji bo Rawestandinê bitikîne",
     "@tapToStop": {
         "description": "Speedometer running state label prompting to stop test"
     },
-    "liveWifi": "WI-FI ZINDÎ",
+    "liveWifi": "Wi-Fi zindî",
     "@liveWifi": {
         "description": "SSID chip fallback label when no SSID is known"
     },
-    "signalProbeTitle": "PROBA SÎNYALÊ",
+    "signalProbeTitle": "Proba sînyalê",
     "@signalProbeTitle": {
         "description": "Title for the signal probe overlay"
     },
-    "statusOptimal": "BAŞTERÎN",
+    "statusOptimal": "Başterîn",
     "@statusOptimal": {
         "description": "Signal status: optimal"
     },
-    "statusFair": "NAVÎN",
+    "statusFair": "Navîn",
     "@statusFair": {
         "description": "Signal status: fair"
     },
-    "statusCritical": "KIRÎTÎK",
+    "statusCritical": "Kirîtîk",
     "@statusCritical": {
         "description": "Signal status: critical"
     },
@@ -6828,8 +6828,8 @@
     "@securityErrorMessage": {
         "description": "Shown when a SecurityFailure surfaces."
     },
-    "recommendedActionsTitle": "ÇALAKIYÊN TÊNE PÊŞNIYARKIRIN",
-    "ptsLabel": "XAL",
+    "recommendedActionsTitle": "Çalakiyên têne pêşniyarkirin",
+    "ptsLabel": "Xal",
     "hardenRouterTaskTitle": "Routerê Xurt Bike",
     "hardenRouterTaskDesc": "Routera xwe li hember xalên qels ên belavbûyî biparêze.",
     "enableWpa3TaskTitle": "WPA3 Çalak Bike",
@@ -6844,12 +6844,12 @@
     "optimizeChannelTaskDesc": "Derbasî qanaleke WiFi ya kêmtir qelebalix bibe.",
     "lanViewListLabel": "Lîste",
     "lanViewMapLabel": "Nexşe",
-    "speedHubTitle": "LEZ",
+    "speedHubTitle": "Lez",
     "speedHubCompareSection": "Tê dayîn vs tê stendin · Berawirdkirina Wi-Fi/mobîl",
     "speedModeQuickTest": "Testa Bilez",
     "speedModeDiagnose": "Teşhîs",
-    "opsGroupSecurity": "TORA MIN EWLE YE?",
-    "opsGroupSpeed": "LEZA MIN BES E?",
+    "opsGroupSecurity": "Tora min ewle ye?",
+    "opsGroupSpeed": "Leza min bes e?",
     "opsStatusAlerts": "{count} hişyariyên vekirî",
     "@opsStatusAlerts": {
         "description": "Operations row status: number of unread security alerts.",
@@ -6879,9 +6879,9 @@
     "@opsStatusNeverRun": {
         "description": "Operations row status before the tool has ever been used."
     },
-    "opsGroupCoverage": "BERFIREHIYA MIN ÇAWA YE?",
-    "opsGroupReports": "DELÎL LAZIM E",
-    "opsGroupApp": "SEPAN",
+    "opsGroupCoverage": "Berfirehiya min çawa ye?",
+    "opsGroupReports": "Delîl lazim e",
+    "opsGroupApp": "Sepan",
     "@opsGroupApp": {
         "description": "Operations group holding the app-level destinations (profile, settings)."
     },
@@ -6926,8 +6926,8 @@
     "dnsInfoDohDesc": "DoH lêgerînên DNSê yên ku diyar dikin tu kîjan malperan diçî şîfre dike û wan di nav trafîka tora HTTPS ya asayî de vedişêre. Bi vî awayî peydakerê înternetê yan êrîşkarek di torê de nikare lêgerînên te bibîne yan te biçe malperek sexte. Heke 'Gihîştî' nivîsî be, ev tor destûrê dide DoH.",
     "dnsInfoDotTitle": "DNS over TLS (DoT)",
     "dnsInfoDotDesc": "DoT jî lêgerînên DNSê yên te şîfre dike, lê vê yekê li ser kanalek şîfrekirî ya cuda li portê 853 dike. Armanc heman e: parastina nepenîtiya lêgerînên DNSê. Hin tor portê 853 asteng dikin — wê demê tu 'Astengkirî' dibînî û cîhaza te dibe ku vegere DNSa neşîfrekirî.",
-    "dashAdvancedMetrics": "PÎVANÊN PÊŞKETÎ",
-    "dashSectionTools": "AMÛR",
+    "dashAdvancedMetrics": "Pîvanên pêşketî",
+    "dashSectionTools": "Amûr",
     "@dashSectionTools": {
         "description": "Dashboard section holding the actionable cards (tasks, stabilizer, channel advice)."
     },
@@ -6935,7 +6935,7 @@
     "dashSignalLabel": "Sînyal",
     "dashSsidHidden": "Navê torê veşartî ye",
     "dashGrantLocationHint": "Ji bo dîtina navê torê destûra cihê bide",
-    "dashConnDetailTitle": "KITEKITÊN GIRÊDANÊ",
+    "dashConnDetailTitle": "Kitekitên girêdanê",
     "dashConnDetailCopyHint": "Ji bo kopîkirinê li nirxekê bide",
     "dashValueCopied": "{label} hat kopîkirin",
     "dashHeroTopAction": "Gava herî baş a niha",
@@ -6953,7 +6953,7 @@
     "planSpeedVerdictAcceptable": "Hinekî di bin plansaziya te de — bişopîne.",
     "planSpeedVerdictUnder": "Gelekî di bin ya ku tu didî de.",
     "planSpeedReportCta": "Rapora ISS amade bike",
-    "ispEvidenceTitle": "TORCAV — BELGEYA LEZA ÎNTERNETÊ",
+    "ispEvidenceTitle": "Torcav — belgeya leza înternetê",
     "ispEvidenceGeneratedAt": "Hatî çêkirin",
     "ispEvidenceBest": "Pîvandina herî baş",
     "ispEvidenceSamples": "Pîvandin",
@@ -7406,7 +7406,7 @@
     "deviceNicknameDialogTitle": "Navê cîhazê",
     "deviceNicknameHint": "mînak tableta Ayşê",
     "deviceNicknameClear": "Navê rake",
-    "opsGroupGuests": "MÊVANÊN TE HENE?",
+    "opsGroupGuests": "Mêvanên te hene?",
     "opsWifiShareSubtitle": "Mêvan bi skenkirinê girê bidin — bêyî nivîsandina şîfreyê",
     "wifiShareTitle": "Wi-Fi parve bike",
     "wifiShareIntro": "Ji bo tora xwe koda QR çêbikin. Mêvan kameraya telefonê ber bi wê ve digirin û bi yek pêlêkirinê girê didin.",

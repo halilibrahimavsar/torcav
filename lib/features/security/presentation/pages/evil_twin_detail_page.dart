@@ -29,11 +29,7 @@ class EvilTwinDetailPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           l10n.evilTwinDetailTitle,
-          style: GoogleFonts.orbitron(
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.4,
-            fontSize: 14,
-          ),
+          style: GoogleFonts.outfit(fontWeight: FontWeight.w700, fontSize: 14),
         ),
         backgroundColor: Colors.transparent,
       ),
@@ -44,7 +40,7 @@ class EvilTwinDetailPage extends StatelessWidget {
           children: [
             Text(
               flaggedSsid.isEmpty ? context.l10n.networkLabel : flaggedSsid,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.primary,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -108,17 +104,16 @@ class _NoDataPanel extends StatelessWidget {
         children: [
           Text(
             context.l10n.noLiveScanAvailable,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.primary,
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             context.l10n.noLiveScanDesc(ssid),
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.onSurface,
               fontSize: 13,
               height: 1.4,

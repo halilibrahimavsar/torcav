@@ -48,7 +48,7 @@ class LastDiagnosisCard extends StatelessWidget {
               const Spacer(),
               Text(
                 RelativeTime.format(l10n, record.recordedAt),
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -64,7 +64,7 @@ class LastDiagnosisCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   record.primaryCause.title(l10n),
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: theme.colorScheme.onSurface,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

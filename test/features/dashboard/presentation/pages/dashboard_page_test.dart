@@ -126,7 +126,7 @@ void main() {
       // no diagnosis, which the hero treats as healthy).
       expect(find.byType(HealthHeroCard), findsOneWidget);
       expect(find.text('85'), findsWidgets);
-      expect(find.text('NETWORK HEALTHY'), findsOneWidget);
+      expect(find.text('Network healthy'), findsOneWidget);
       // Signal has one home — the connection bar — and it is readable without
       // opening anything.
       expect(find.textContaining('75'), findsWidgets);

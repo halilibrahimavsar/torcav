@@ -29,7 +29,6 @@ class _PulseAnimationState extends State<PulseAnimation>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _scaleAnimation;
-  late final Animation<double> _glowAnimation;
 
   @override
   void initState() {
@@ -38,10 +37,6 @@ class _PulseAnimationState extends State<PulseAnimation>
     _scaleAnimation = Tween<double>(
       begin: widget.minScale,
       end: widget.maxScale,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
-    _glowAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
     if (!widget.isPaused) {
@@ -76,24 +71,7 @@ class _PulseAnimationState extends State<PulseAnimation>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        return Transform.scale(
-          scale: _scaleAnimation.value,
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: widget.color.withValues(
-                    alpha: 0.2 * _glowAnimation.value,
-                  ),
-                  blurRadius: 15 * _glowAnimation.value,
-                  spreadRadius: 2 * _glowAnimation.value,
-                ),
-              ],
-            ),
-            child: child,
-          ),
-        );
+        return Transform.scale(scale: _scaleAnimation.value, child: child);
       },
       child: widget.child,
     );

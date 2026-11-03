@@ -88,7 +88,7 @@ class _ProgressStepsState extends State<ProgressSteps>
               alignment: Alignment.centerRight,
               child: Text(
                 l10n.diagRemainingSeconds(remaining),
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -121,7 +121,7 @@ class _ProgressStepsState extends State<ProgressSteps>
             const SizedBox(width: 10),
             Text(
               '%$pct',
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -151,7 +151,7 @@ class _ProgressStepsState extends State<ProgressSteps>
               icon: const Icon(Icons.stop_rounded, size: 18),
               label: Text(
                 l10n.diagStopLabel,
-                style: GoogleFonts.rajdhani(fontWeight: FontWeight.w700),
+                style: GoogleFonts.outfit(fontWeight: FontWeight.w700),
               ),
               style: TextButton.styleFrom(
                 foregroundColor: theme.colorScheme.error,
@@ -292,7 +292,7 @@ class _StepRow extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color:
                       active
                           ? theme.colorScheme.onSurface
@@ -327,7 +327,7 @@ class _StepRow extends StatelessWidget {
             padding: const EdgeInsets.only(left: 30, top: 2),
             child: Text(
               detail!,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.onSurfaceVariant,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

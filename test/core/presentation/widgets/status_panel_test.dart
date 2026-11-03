@@ -114,7 +114,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('SCAN NOW')); // NeonButton uppercases
+      await tester.tap(find.text('Scan now')); // shown as written
       expect(tapped, 1);
     });
   });

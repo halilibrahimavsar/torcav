@@ -108,7 +108,7 @@ class _InlineId extends StatelessWidget {
               Icon(icon, color: color, size: 11),
               const SizedBox(width: 4),
               Text(
-                label.toUpperCase(),
+                label,
                 style: context.type.label.copyWith(
                   color: color.withValues(alpha: 0.8),
                 ),
@@ -120,7 +120,7 @@ class _InlineId extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurface,
               fontSize: 13,
               fontWeight: FontWeight.bold,
@@ -173,19 +173,18 @@ class _ScoreExplanationSheet extends StatelessWidget {
                 child: Row(
                   children: [
                     NeonText(
-                      context.l10n.securityScoreTitle.toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                      context.l10n.securityScoreTitle,
+                      style: GoogleFonts.outfit(
                         color: scheme.primary,
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        letterSpacing: 2,
                       ),
                       glowRadius: 6,
                     ),
                     const Spacer(),
                     NeonText(
                       '${assessment.score}%',
-                      style: GoogleFonts.orbitron(
+                      style: GoogleFonts.outfit(
                         color: _scoreColor(scheme),
                         fontSize: 22,
                         fontWeight: FontWeight.w900,
@@ -204,7 +203,7 @@ class _ScoreExplanationSheet extends StatelessWidget {
                         ? Center(
                           child: Text(
                             context.l10n.noSecurityFindings,
-                            style: GoogleFonts.rajdhani(
+                            style: GoogleFonts.outfit(
                               color: scheme.onSurfaceVariant,
                               fontSize: 14,
                             ),
@@ -256,7 +255,7 @@ class _ScoreExplanationSheet extends StatelessWidget {
                                         const SizedBox(height: 2),
                                         Text(
                                           recommendation,
-                                          style: GoogleFonts.rajdhani(
+                                          style: GoogleFonts.outfit(
                                             color: scheme.onSurfaceVariant,
                                             fontSize: 12,
                                           ),
@@ -346,7 +345,7 @@ class _ChannelRecommendationCard extends StatelessWidget {
                   ),
                   Text(
                     l10n.switchToChannel(best.channel),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -367,7 +366,7 @@ class _ChannelRecommendationCard extends StatelessWidget {
             const SizedBox(width: 8),
             NeonText(
               l10n.channelShort(best.channel),
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 color: color,
                 fontSize: 14,
                 fontWeight: FontWeight.w900,

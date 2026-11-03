@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-// ── Neon Divider ─────────────────────────────────────────────────────
+// ── Divider ──────────────────────────────────────────────────────────
 
-/// A horizontal divider with neon gradient glow.
+/// A hairline divider. [color] is accepted for source compatibility; the
+/// calm theme draws every rule in the same quiet outline tone.
 class NeonDivider extends StatelessWidget {
   final Color? color;
   final double height;
@@ -11,27 +12,9 @@ class NeonDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
     return Container(
       height: height,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Colors.transparent,
-            effectiveColor.withValues(alpha: 0.5),
-            effectiveColor.withValues(alpha: 0.8),
-            effectiveColor.withValues(alpha: 0.5),
-            Colors.transparent,
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: effectiveColor.withValues(alpha: isDark ? 0.3 : 0.15),
-            blurRadius: isDark ? 8 : 4,
-          ),
-        ],
-      ),
+      color: Theme.of(context).colorScheme.outlineVariant,
     );
   }
 }

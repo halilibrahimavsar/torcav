@@ -73,7 +73,7 @@ class PlacementAdviceCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n.placementTitle.toUpperCase(),
+                      l10n.placementTitle,
                       style: context.type.label.copyWith(
                         color: accent,
                         fontWeight: FontWeight.w800,
@@ -82,7 +82,7 @@ class PlacementAdviceCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     Text(
                       headline,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: scheme.onSurface,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -93,7 +93,7 @@ class PlacementAdviceCard extends StatelessWidget {
                       const SizedBox(height: 5),
                       Text(
                         detail,
-                        style: GoogleFonts.rajdhani(
+                        style: GoogleFonts.outfit(
                           color: scheme.onSurfaceVariant,
                           fontSize: 12.5,
                           height: 1.3,

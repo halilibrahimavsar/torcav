@@ -33,13 +33,13 @@ class SearchFilterBar extends StatelessWidget {
           ),
           child: TextField(
             controller: controller,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 14,
             ),
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context)!.searchSsidBssidVendor,
-              hintStyle: GoogleFonts.rajdhani(
+              hintStyle: GoogleFonts.outfit(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 14,
               ),
@@ -169,19 +169,18 @@ class SearchFilterBar extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   AppLocalizations.of(context)!.sortByTitle,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
                   ),
                 ),
                 const SizedBox(height: 12),
                 for (final sort in ScanSortBy.values)
                   ListTile(
                     title: Text(
-                      _sortLabel(context, sort).toUpperCase(),
-                      style: GoogleFonts.rajdhani(
+                      _sortLabel(context, sort),
+                      style: GoogleFonts.outfit(
                         color:
                             filter.sortBy == sort
                                 ? Theme.of(context).colorScheme.primary
@@ -249,7 +248,7 @@ class _ScanChip extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               label,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: color,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,

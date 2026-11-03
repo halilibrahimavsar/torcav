@@ -271,21 +271,26 @@ void main() {
       expectNoOverflow(tester);
     });
 
-    testWidgets('the divider still takes the space a short label leaves', (
+    testWidgets('a short label still pushes the trailing widget to the end', (
       tester,
     ) async {
-      // Making the label flexible must not collapse the divider everywhere.
+      // Making the label flexible must not pull the trailing control in
+      // next to it: the row still spans the width.
       await pumpAppWidget(
         tester,
-        const NeonSectionHeader(label: 'HIZ', icon: Icons.hub_rounded),
+        const NeonSectionHeader(
+          label: 'Hız',
+          icon: Icons.hub_rounded,
+          trailing: Icon(Icons.expand_more_rounded, key: Key('trailing')),
+        ),
         surfaceSize: const Size(360, 200),
       );
 
-      final divider = tester.getSize(find.byType(NeonDivider));
+      final trailing = tester.getTopRight(find.byKey(const Key('trailing')));
       expect(
-        divider.width,
-        greaterThan(100),
-        reason: 'a short label should leave most of the row to the divider',
+        trailing.dx,
+        greaterThan(300),
+        reason: 'the trailing widget belongs at the end of the row',
       );
     });
   });

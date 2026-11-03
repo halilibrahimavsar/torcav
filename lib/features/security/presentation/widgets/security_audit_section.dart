@@ -196,7 +196,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
             children: [
               Text(
                 l10n.vulnLabSubtitle,
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   color: scheme.onSurfaceVariant,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -207,10 +207,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
               if (networks.isEmpty)
                 Text(
                   l10n.vulnLabNoNetwork,
-                  style: GoogleFonts.rajdhani(
-                    color: scheme.error,
-                    fontSize: 13,
-                  ),
+                  style: GoogleFonts.outfit(color: scheme.error, fontSize: 13),
                   textAlign: TextAlign.center,
                 )
               else
@@ -268,7 +265,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                     totalFindings > 0
                         ? l10n.vulnLabFoundCount(totalFindings)
                         : l10n.vulnLabAllClear,
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       color: totalFindings > 0 ? scheme.error : scheme.tertiary,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -320,7 +317,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                 Expanded(
                   child: Text(
                     l10n.noIssuesDetected,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.tertiary,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -413,7 +410,7 @@ class _VulnerabilityCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             vulnerability.localizedDescription(context),
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurface.withValues(alpha: 0.8),
               fontSize: 13,
               height: 1.4,
@@ -439,7 +436,7 @@ class _VulnerabilityCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     vulnerability.localizedRecommendation(context),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurfaceVariant,
                       fontSize: 12,
                       height: 1.3,

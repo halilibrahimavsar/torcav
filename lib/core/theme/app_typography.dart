@@ -11,10 +11,10 @@ import 'package:google_fonts/google_fonts.dart';
 /// does, and a widget that reaches past them is making a claim it should
 /// justify.
 ///
-/// Two families do the work: Orbitron for anything that labels or titles,
-/// Rajdhani for anything that is read. Orbitron is a display face — wide,
-/// geometric, usually set uppercase with letter-spacing — so it belongs on
-/// short labels and never on a paragraph.
+/// One family does the work (the calm redesign, 2026-11): Outfit, in sentence
+/// case with no added tracking. Hierarchy comes from size and weight, not from
+/// uppercase and letter-spacing. Only [data] — IPs, MACs, raw readings that
+/// line up in a column — keeps a monospace face.
 @immutable
 class AppTypography extends ThemeExtension<AppTypography> {
   const AppTypography({
@@ -29,8 +29,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   });
 
   /// Nothing smaller than this ships. Below ~12 the app's faces stop being
-  /// readable at arm's length — and Orbitron, uppercase and letter-spaced,
-  /// stops being text and becomes texture well before that.
+  /// readable at arm's length.
   static const minimumSize = 12.0;
 
   /// Big numeric statement: a score, a throughput reading.
@@ -39,10 +38,10 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// Page and card titles.
   final TextStyle title;
 
-  /// Uppercase section headers.
+  /// Section headers — sentence case, quieter than [title].
   final TextStyle section;
 
-  /// Short uppercase labels: chips, tags, tab captions.
+  /// Short labels: chips, tags, tab captions.
   final TextStyle label;
 
   /// Default reading size.
@@ -57,28 +56,30 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// Measurements, identifiers, anything that lines up in a column.
   final TextStyle data;
 
-  static TextStyle _orbitron(double size, FontWeight weight, double spacing) =>
-      GoogleFonts.orbitron(
-        fontSize: size,
-        fontWeight: weight,
-        letterSpacing: spacing,
-      );
-
-  static TextStyle _rajdhani(double size, FontWeight weight, double height) =>
-      GoogleFonts.rajdhani(fontSize: size, fontWeight: weight, height: height);
+  static TextStyle _outfit(
+    double size,
+    FontWeight weight, {
+    double? height,
+    double? spacing,
+  }) => GoogleFonts.outfit(
+    fontSize: size,
+    fontWeight: weight,
+    height: height,
+    letterSpacing: spacing,
+  );
 
   /// The scale itself. It does not vary by theme — colour does, size does not
   /// — but it lives as an extension so a widget reaches it the same way it
   /// reaches [SemanticColors], and so a future density setting has somewhere
   /// to go.
   static final standard = AppTypography(
-    hero: _orbitron(28, FontWeight.w900, -0.5),
-    title: _orbitron(16, FontWeight.w700, 1.2),
-    section: _orbitron(13, FontWeight.w700, 1.3),
-    label: _orbitron(12, FontWeight.w700, 1.1),
-    body: _rajdhani(15, FontWeight.w500, 1.4),
-    bodySmall: _rajdhani(13, FontWeight.w500, 1.4),
-    caption: _rajdhani(12, FontWeight.w600, 1.3),
+    hero: _outfit(28, FontWeight.w700, height: 1.15, spacing: -0.3),
+    title: _outfit(17, FontWeight.w600, height: 1.3),
+    section: _outfit(15, FontWeight.w600, height: 1.3),
+    label: _outfit(13, FontWeight.w600, height: 1.3),
+    body: _outfit(15, FontWeight.w400, height: 1.45),
+    bodySmall: _outfit(13, FontWeight.w400, height: 1.4),
+    caption: _outfit(12, FontWeight.w500, height: 1.3),
     data: GoogleFonts.shareTechMono(fontSize: 13),
   );
 

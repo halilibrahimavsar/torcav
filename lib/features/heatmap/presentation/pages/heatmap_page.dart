@@ -155,7 +155,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
                         backgroundColor: colorScheme.surface,
                         title: Text(
                           l10n.endSurveyDialogTitle,
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             color: colorScheme.primary,
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -175,7 +175,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
                             onPressed: () => Navigator.of(context).pop(false),
                             child: Text(
                               l10n.cancel,
-                              style: GoogleFonts.orbitron(
+                              style: GoogleFonts.outfit(
                                 color:
                                     isLight
                                         ? AppColors.textMutedLight
@@ -192,7 +192,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
                               },
                               child: Text(
                                 l10n.save,
-                                style: GoogleFonts.orbitron(
+                                style: GoogleFonts.outfit(
                                   color: theme.colorScheme.primary,
                                   fontSize: 12,
                                 ),
@@ -207,7 +207,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
                               isRecording
                                   ? l10n.discardAction
                                   : l10n.exitAction,
-                              style: GoogleFonts.orbitron(
+                              style: GoogleFonts.outfit(
                                 color: context.semantic.critical,
                                 fontSize: 12,
                               ),
@@ -244,11 +244,10 @@ class _HeatmapViewState extends State<_HeatmapView> {
                         children: [
                           NeonText(
                             copy.pageTitle,
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               color: context.semantic.info,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1.6,
                             ),
                             glowRadius: isLight ? 4 : 8,
                           ),
@@ -459,7 +458,7 @@ class _HeatmapViewState extends State<_HeatmapView> {
               backgroundColor: theme.colorScheme.surface,
               title: Text(
                 copy.renameDialogTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: theme.colorScheme.onSurface,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

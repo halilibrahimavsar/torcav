@@ -30,18 +30,17 @@ class _OnboardingSlide extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: Theme.of(context).colorScheme.onSurface,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 16),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 16,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               height: 1.5,
@@ -131,18 +130,17 @@ class _PermissionsPageState extends State<_PermissionsPage> {
           Text(
             context.l10n.onboardingLocationTitle,
             textAlign: TextAlign.center,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: onSurface,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 16),
           Text(
             context.l10n.onboardingLocationBody,
             textAlign: TextAlign.center,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 15,
               color: onSurfaceVariant,
               height: 1.5,
@@ -159,10 +157,9 @@ class _PermissionsPageState extends State<_PermissionsPage> {
               _granted
                   ? context.l10n.onboardingLocationGranted
                   : context.l10n.onboardingLocationEnable,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1,
               ),
             ),
             style: FilledButton.styleFrom(
@@ -225,18 +222,17 @@ class _NotificationsPageState extends State<_NotificationsPage> {
           Text(
             context.l10n.onboardingNotificationsTitle,
             textAlign: TextAlign.center,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: onSurface,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 16),
           Text(
             context.l10n.onboardingNotificationsBody,
             textAlign: TextAlign.center,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 15,
               color: onSurfaceVariant,
               height: 1.5,
@@ -248,10 +244,9 @@ class _NotificationsPageState extends State<_NotificationsPage> {
             icon: const Icon(Icons.notifications_rounded, size: 18),
             label: Text(
               context.l10n.onboardingNotificationsEnable,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1,
               ),
             ),
             style: FilledButton.styleFrom(
@@ -265,7 +260,7 @@ class _NotificationsPageState extends State<_NotificationsPage> {
           const SizedBox(height: 12),
           Text(
             context.l10n.onboardingNotificationsSkip,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 12,
               color: onSurfaceVariant.withValues(alpha: 0.7),
             ),
@@ -293,11 +288,10 @@ class _TourPage extends StatelessWidget {
         children: [
           Text(
             context.l10n.onboardingTourTitle,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: onSurface,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 24),
@@ -360,7 +354,7 @@ class _TourItem extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).colorScheme.onSurface,
@@ -368,7 +362,7 @@ class _TourItem extends StatelessWidget {
                 ),
                 Text(
                   desc,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     fontSize: 13,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -400,17 +394,16 @@ class _NetworkContextPage extends StatelessWidget {
         children: [
           Text(
             context.l10n.onboardingContextTitle,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               color: theme.colorScheme.onSurface,
-              letterSpacing: 1.6,
             ),
           ),
           const SizedBox(height: 10),
           Text(
             context.l10n.onboardingContextBody,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 14,
               color: theme.colorScheme.onSurfaceVariant,
               height: 1.4,
@@ -512,7 +505,7 @@ class _ContextChoice extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       fontWeight: FontWeight.w700,
                       color: theme.colorScheme.onSurface,
                       fontSize: 15,
@@ -521,7 +514,7 @@ class _ContextChoice extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     body,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: theme.colorScheme.onSurfaceVariant,
                       fontSize: 13,
                       height: 1.35,
@@ -581,18 +574,17 @@ class _DonePageState extends State<_DonePage> {
           Text(
             context.l10n.onboardingDoneTitle,
             textAlign: TextAlign.center,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               color: onSurface,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 12),
           Text(
             context.l10n.onboardingDoneBody,
             textAlign: TextAlign.center,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 14,
               color: onSurfaceVariant,
               height: 1.5,
@@ -604,7 +596,7 @@ class _DonePageState extends State<_DonePage> {
             onChanged: (v) => _update(v, _authorized, _age),
             content: Text.rich(
               TextSpan(
-                style: GoogleFonts.rajdhani(
+                style: GoogleFonts.outfit(
                   fontSize: 13,
                   color: Theme.of(context).colorScheme.onSurface,
                   height: 1.4,
@@ -652,7 +644,7 @@ class _DonePageState extends State<_DonePage> {
             onChanged: (v) => _update(_tos, v, _age),
             content: Text(
               context.l10n.onboardingConfirmPermission,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 color: Theme.of(context).colorScheme.onSurface,
                 height: 1.4,
@@ -665,7 +657,7 @@ class _DonePageState extends State<_DonePage> {
             onChanged: (v) => _update(_tos, _authorized, v),
             content: Text(
               context.l10n.onboardingConfirmAge,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 color: Theme.of(context).colorScheme.onSurface,
                 height: 1.4,
@@ -676,12 +668,11 @@ class _DonePageState extends State<_DonePage> {
           if (!_tos || !_authorized || !_age)
             Text(
               context.l10n.onboardingAcceptAllHint,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 fontSize: 12,
                 color: Theme.of(
                   context,
                 ).colorScheme.error.withValues(alpha: 0.8),
-                letterSpacing: 0.5,
               ),
             ),
         ],

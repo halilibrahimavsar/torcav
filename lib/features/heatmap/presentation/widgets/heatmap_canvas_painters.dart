@@ -483,11 +483,10 @@ class _StaticHeatmapPainter extends CustomPainter {
       canvas,
       'dBm',
       Offset(marginLeft + barW / 2, top - 22),
-      GoogleFonts.orbitron(
+      GoogleFonts.outfit(
         color: theme.colorScheme.primary.withValues(alpha: 0.8),
         fontSize: 12,
         fontWeight: FontWeight.w900,
-        letterSpacing: 2.0,
       ),
       centerX: true,
     );

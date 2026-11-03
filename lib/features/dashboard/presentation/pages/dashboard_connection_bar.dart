@@ -80,7 +80,7 @@ class _ConnectionBar extends StatelessWidget {
                         : statusLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       color: scheme.onSurface,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -214,11 +214,10 @@ class _ConnectionDetailSheet extends StatelessWidget {
               children: [
                 NeonText(
                   l10n.dashConnDetailTitle,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: scheme.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    letterSpacing: 2,
                   ),
                   glowRadius: 6,
                 ),
@@ -326,7 +325,7 @@ class _DetailRow extends StatelessWidget {
             Icon(spec.icon, size: 16, color: spec.color),
             const SizedBox(width: 10),
             Text(
-              spec.label.toUpperCase(),
+              spec.label,
               style: context.type.label.copyWith(
                 color: spec.color.withValues(alpha: 0.8),
               ),
@@ -344,7 +343,7 @@ class _DetailRow extends StatelessWidget {
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         )
-                        : GoogleFonts.rajdhani(
+                        : GoogleFonts.outfit(
                           color: scheme.onSurface,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -441,7 +440,7 @@ class _SignalRingState extends State<_SignalRing>
                           const SizedBox(height: 4),
                           NeonText(
                             pct == null ? '—' : '%$pct',
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               color: widget.color,
                               fontSize: 22,
                               fontWeight: FontWeight.w900,
@@ -463,7 +462,7 @@ class _SignalRingState extends State<_SignalRing>
           widget.caption,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: scheme.onSurface,
             fontSize: 16,
             fontWeight: FontWeight.w700,

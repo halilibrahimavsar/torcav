@@ -34,7 +34,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.text('PAYING VS GETTING'), findsOneWidget);
+    expect(find.text('Paying vs getting'), findsOneWidget);
     expect(find.text('Enter plan speed'), findsOneWidget);
   });
 

@@ -54,11 +54,10 @@ class PrimaryCauseCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   headline,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: palette,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.1,
                   ),
                 ),
               ),
@@ -67,7 +66,7 @@ class PrimaryCauseCard extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             detail,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.onSurface,
               fontSize: 14,
               height: 1.45,

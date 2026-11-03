@@ -61,12 +61,11 @@ class _Body extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      l10n.healthReportTitle.toUpperCase(),
-                      style: GoogleFonts.orbitron(
+                      l10n.healthReportTitle,
+                      style: GoogleFonts.outfit(
                         color: scheme.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
                       ),
                     ),
                   ),
@@ -84,7 +83,7 @@ class _Body extends StatelessWidget {
               else if (report == null)
                 Text(
                   l10n.healthReportEmpty,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: scheme.onSurfaceVariant,
                     fontSize: 13,
                     height: 1.35,
@@ -102,7 +101,7 @@ class _Body extends StatelessWidget {
                       children: [
                         Text(
                           '${report.overallScore}',
-                          style: GoogleFonts.orbitron(
+                          style: GoogleFonts.outfit(
                             color: _scoreColor(report.overallScore, scheme),
                             fontSize: 40,
                             fontWeight: FontWeight.w900,
@@ -112,7 +111,7 @@ class _Body extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           HomeHealthLabels.headline(l10n, report),
-                          style: GoogleFonts.rajdhani(
+                          style: GoogleFonts.outfit(
                             color: scheme.onSurface,
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -162,7 +161,7 @@ class _Body extends StatelessWidget {
                           Expanded(
                             child: Text(
                               text,
-                              style: GoogleFonts.rajdhani(
+                              style: GoogleFonts.outfit(
                                 color: scheme.onSurfaceVariant,
                                 fontSize: 13,
                                 height: 1.3,
@@ -255,7 +254,7 @@ class _Dial extends StatelessWidget {
             children: [
               Text(
                 '$score',
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   color: color,
                   fontSize: 16,
                   fontWeight: FontWeight.w900,

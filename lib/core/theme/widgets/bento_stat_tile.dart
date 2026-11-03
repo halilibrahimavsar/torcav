@@ -26,7 +26,6 @@ class BentoStatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isLight = theme.brightness == Brightness.light;
     final effectiveColor = color ?? theme.colorScheme.primary;
     return NeonCard(
       glowColor: effectiveColor,
@@ -41,11 +40,7 @@ class BentoStatTile extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(
-                  icon,
-                  color: effectiveColor.withValues(alpha: 0.7),
-                  size: 18,
-                ),
+                Icon(icon, color: effectiveColor, size: 18),
                 if (subValue != null)
                   Padding(
                     padding: const EdgeInsets.only(left: 8),
@@ -54,8 +49,7 @@ class BentoStatTile extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.type.caption.copyWith(
-                        color: effectiveColor.withValues(alpha: 0.5),
-                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ),
@@ -65,22 +59,19 @@ class BentoStatTile extends StatelessWidget {
             Text(
               value,
               maxLines: 1,
-              style: GoogleFonts.orbitron(
-                color: effectiveColor,
+              style: GoogleFonts.outfit(
+                color: theme.colorScheme.onSurface,
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
               ),
             ),
             Text(
-              label.toUpperCase(),
+              label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: context.type.caption.copyWith(
-                color:
-                    isLight
-                        ? theme.colorScheme.onSurfaceVariant
-                        : Colors.white70,
-                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.onSurfaceVariant,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],

@@ -206,10 +206,9 @@ class _SpectrumViewState extends State<_SpectrumView> {
           appBar: AppBar(
             title: Text(
               l10n.spectrumOptimizationCaps,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
-                letterSpacing: 2,
               ),
             ),
             backgroundColor: Colors.transparent,
@@ -278,10 +277,9 @@ class _SpectrumViewState extends State<_SpectrumView> {
               indicatorColor: Theme.of(context).colorScheme.primary,
               labelColor: Theme.of(context).colorScheme.primary,
               unselectedLabelColor: onSurface.withValues(alpha: 0.5),
-              labelStyle: GoogleFonts.orbitron(
+              labelStyle: GoogleFonts.outfit(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                letterSpacing: 1,
               ),
               tabs: [
                 Tab(text: l10n.band24Ghz),

@@ -85,14 +85,14 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
           (ctx) => AlertDialog(
             title: Text(
               context.l10n.clearScanHistoryTitle,
-              style: GoogleFonts.orbitron(
+              style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               context.l10n.clearScanHistoryBody,
-              style: GoogleFonts.rajdhani(fontSize: 14),
+              style: GoogleFonts.outfit(fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -324,7 +324,7 @@ class _LanPlatformNotice extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: color,
                 fontSize: 12,
                 height: 1.3,
@@ -378,17 +378,16 @@ class _ScanningIndicator extends StatelessWidget {
           const SizedBox(height: 32),
           Text(
             l10n.activeNodeRecon,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               color: scheme.primary,
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             l10n.interrogatingSubnet,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 14,
             ),
@@ -610,10 +609,10 @@ class _LanSearchBar extends StatelessWidget {
       children: [
         TextField(
           controller: controller,
-          style: GoogleFonts.rajdhani(color: scheme.onSurface, fontSize: 15),
+          style: GoogleFonts.outfit(color: scheme.onSurface, fontSize: 15),
           decoration: InputDecoration(
             hintText: context.l10n.searchLanPlaceholder,
-            hintStyle: GoogleFonts.rajdhani(
+            hintStyle: GoogleFonts.outfit(
               color: scheme.onSurfaceVariant.withValues(alpha: 0.6),
             ),
             prefixIcon: Icon(
@@ -652,7 +651,7 @@ class _LanSearchBar extends StatelessWidget {
         FilterChip(
           label: Text(
             context.l10n.hasVulnerabilitiesLabel,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: vulnOnly ? scheme.onError : scheme.onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),

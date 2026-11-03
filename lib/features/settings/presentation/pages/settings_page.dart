@@ -55,11 +55,10 @@ class _SettingsPageState extends State<SettingsPage> {
       appBar: AppBar(
         title: NeonText(
           l10n.settingsTitle,
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             color: Theme.of(context).colorScheme.primary,
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            letterSpacing: 2,
           ),
           glowRadius: 8,
         ),

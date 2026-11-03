@@ -173,7 +173,7 @@ class _CompassPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: GoogleFonts.orbitron(
+        style: GoogleFonts.outfit(
           color:
               isBold
                   ? theme.colorScheme.onSurface

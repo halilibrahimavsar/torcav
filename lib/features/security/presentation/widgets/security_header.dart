@@ -86,12 +86,11 @@ class SecurityCenterBentoHeader extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    statusLabel.toUpperCase(),
-                                    style: GoogleFonts.orbitron(
+                                    statusLabel,
+                                    style: GoogleFonts.outfit(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w900,
                                       color: activeColor,
-                                      letterSpacing: 2.5,
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                     maxLines: 2,
@@ -124,7 +123,7 @@ class SecurityCenterBentoHeader extends StatelessWidget {
                                     const SizedBox(width: 4),
                                     Text(
                                       context.l10n.outOf100Label,
-                                      style: GoogleFonts.orbitron(
+                                      style: GoogleFonts.outfit(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold,
                                         color: activeColor.withValues(
@@ -368,15 +367,14 @@ class _BottomStat extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            value.toUpperCase(),
+            value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: GoogleFonts.orbitron(
+            style: GoogleFonts.outfit(
               fontSize: 13,
               fontWeight: FontWeight.w900,
               color: color,
-              letterSpacing: 1.5,
             ),
           ),
         ],
@@ -468,7 +466,7 @@ class _AnimatedSecurityScoreState extends State<AnimatedSecurityScore>
       builder: (context, child) {
         return NeonText(
           '${_animation.value}',
-          style: GoogleFonts.orbitron(
+          style: GoogleFonts.outfit(
             fontSize: 42,
             fontWeight: FontWeight.w900,
             color: widget.color,

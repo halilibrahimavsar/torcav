@@ -135,10 +135,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ),
                       child: Text(
                         context.l10n.onboardingStartScanning,
-                        style: GoogleFonts.orbitron(
+                        style: GoogleFonts.outfit(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
                         ),
                       ),
                     )
@@ -162,10 +161,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         children: [
                           Text(
                             context.l10n.onboardingNext,
-                            style: GoogleFonts.orbitron(
+                            style: GoogleFonts.outfit(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              letterSpacing: 1,
                             ),
                           ),
                           const SizedBox(width: 4),

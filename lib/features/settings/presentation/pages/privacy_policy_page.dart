@@ -34,10 +34,9 @@ class PrivacyPolicyPage extends StatelessWidget {
               centerTitle: true,
               title: Text(
                 l10n.privacyTitle,
-                style: GoogleFonts.orbitron(
+                style: GoogleFonts.outfit(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 2.0,
                   color: colorScheme.onSurface,
                 ),
               ),
@@ -187,7 +186,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         _contactEmail,
-                        style: GoogleFonts.rajdhani(
+                        style: GoogleFonts.outfit(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: colorScheme.onSurface,
@@ -241,17 +240,16 @@ class PrivacyPolicyPage extends StatelessWidget {
                 children: [
                   Text(
                     l10n.privacyViewFullGithub,
-                    style: GoogleFonts.orbitron(
+                    style: GoogleFonts.outfit(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: 1.2,
                       color: colorScheme.primary,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     l10n.privacyFullPolicyDesc,
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       fontSize: 12,
                       height: 1.35,
                       color: colorScheme.onSurfaceVariant,
@@ -292,10 +290,9 @@ class PrivacyPolicyPage extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 16),
       child: Text(
         title,
-        style: GoogleFonts.orbitron(
+        style: GoogleFonts.outfit(
           fontSize: 12,
           fontWeight: FontWeight.w900,
-          letterSpacing: 1.5,
           color: Theme.of(context).colorScheme.primary,
         ),
       ),
@@ -352,7 +349,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: colorScheme.onSurface,
@@ -361,7 +358,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   content,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     fontSize: 14,
                     height: 1.45,
                     color: colorScheme.onSurface.withValues(alpha: 0.7),

@@ -33,8 +33,8 @@ void main() {
   testWidgets('names the stored verdict', (tester) async {
     await pumpAppWidget(tester, LastDiagnosisCard(record: _record()));
 
-    expect(find.text('LAST DIAGNOSIS'), findsOneWidget);
-    expect(find.text('CROWDED CHANNEL'), findsOneWidget);
+    expect(find.text('Last diagnosis'), findsOneWidget);
+    expect(find.text('Crowded channel'), findsOneWidget);
   });
 
   testWidgets('restates the measurements the run captured', (tester) async {

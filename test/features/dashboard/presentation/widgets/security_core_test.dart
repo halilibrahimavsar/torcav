@@ -10,16 +10,14 @@ void main() {
     GoogleFonts.config.allowRuntimeFetching = false;
   });
 
-  testWidgets('renders label and subLabel uppercased / verbatim', (
-    tester,
-  ) async {
+  testWidgets('renders label and subLabel verbatim', (tester) async {
     await pumpAppWidget(
       tester,
       const SecurityCore(label: 'secure', subLabel: '95%'),
     );
     await tester.pump(const Duration(milliseconds: 16));
 
-    expect(find.text('SECURE'), findsOneWidget);
+    expect(find.text('secure'), findsOneWidget);
     expect(find.text('95%'), findsOneWidget);
   });
 
@@ -51,7 +49,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 16));
 
-    final labelText = tester.widget<Text>(find.text('CRITICAL'));
+    final labelText = tester.widget<Text>(find.text('critical'));
     expect(labelText.style?.color, red);
   });
 }

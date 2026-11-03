@@ -88,7 +88,7 @@ class _Title extends StatelessWidget {
         const SizedBox(width: 6),
         Expanded(
           child: Text(
-            context.l10n.planSpeedTitle.toUpperCase(),
+            context.l10n.planSpeedTitle,
             style: context.type.label.copyWith(
               fontWeight: FontWeight.bold,
               color: scheme.onSurfaceVariant,
@@ -116,7 +116,7 @@ class _NoPlanRow extends StatelessWidget {
           icon: Icon(Icons.add_rounded, size: 16, color: scheme.primary),
           label: Text(
             context.l10n.planSpeedEnterCta,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.primary,
               fontSize: 13,
               fontWeight: FontWeight.w700,
@@ -170,7 +170,7 @@ class _ComparisonBody extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.planSpeedNoData,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurfaceVariant,
               fontSize: 13,
             ),
@@ -239,7 +239,7 @@ class _ComparisonBody extends StatelessWidget {
             l10n.planSpeedPercentOfPlan(
               (comparison.deliveredRatio * 100).round(),
             ),
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurfaceVariant,
               fontSize: 12,
               fontWeight: FontWeight.w600,
@@ -257,7 +257,7 @@ class _ComparisonBody extends StatelessWidget {
               Expanded(
                 child: Text(
                   _verdictText(context, comparison.verdict),
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: verdictColor,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -279,7 +279,7 @@ class _ComparisonBody extends StatelessWidget {
                 ),
                 label: Text(
                   l10n.planSpeedReportCta,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: scheme.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -359,7 +359,7 @@ class _SpeedValue extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label.toUpperCase(),
+          label,
           style: context.type.label.copyWith(
             fontWeight: FontWeight.bold,
             color: scheme.onSurfaceVariant,
@@ -368,7 +368,7 @@ class _SpeedValue extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           '${mbps.toStringAsFixed(mbps >= 100 ? 0 : 1)} Mbps',
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: color,
             fontSize: 18,
             fontWeight: FontWeight.w800,
@@ -541,18 +541,17 @@ class _PlanSpeedSheetState extends State<_PlanSpeedSheet> {
           ),
           const SizedBox(height: 20),
           Text(
-            l10n.planSpeedTitle.toUpperCase(),
-            style: GoogleFonts.orbitron(
+            l10n.planSpeedTitle,
+            style: GoogleFonts.outfit(
               color: scheme.primary,
               fontSize: 13,
               fontWeight: FontWeight.bold,
-              letterSpacing: 2,
             ),
           ),
           const SizedBox(height: 8),
           Text(
             l10n.planSpeedSheetHint,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: scheme.onSurfaceVariant,
               fontSize: 13,
               height: 1.3,
@@ -563,7 +562,7 @@ class _PlanSpeedSheetState extends State<_PlanSpeedSheet> {
             controller: _controller,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               fontSize: 20,
               fontWeight: FontWeight.w700,
             ),
@@ -584,7 +583,7 @@ class _PlanSpeedSheetState extends State<_PlanSpeedSheet> {
                 onPressed: () => Navigator.pop(context),
                 child: Text(
                   l10n.cancel,
-                  style: GoogleFonts.rajdhani(
+                  style: GoogleFonts.outfit(
                     color: scheme.onSurfaceVariant,
                     fontWeight: FontWeight.w700,
                   ),
@@ -595,7 +594,7 @@ class _PlanSpeedSheetState extends State<_PlanSpeedSheet> {
                 onPressed: _parsed == null ? null : _save,
                 child: Text(
                   l10n.save,
-                  style: GoogleFonts.rajdhani(fontWeight: FontWeight.w700),
+                  style: GoogleFonts.outfit(fontWeight: FontWeight.w700),
                 ),
               ),
             ],

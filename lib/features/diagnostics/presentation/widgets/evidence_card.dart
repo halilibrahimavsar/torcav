@@ -50,11 +50,10 @@ class _EvidenceCardState extends State<EvidenceCard> {
               Expanded(
                 child: Text(
                   _categoryLabel(evidence.category),
-                  style: GoogleFonts.orbitron(
+                  style: GoogleFonts.outfit(
                     color: theme.colorScheme.primary,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.1,
                   ),
                 ),
               ),
@@ -78,7 +77,7 @@ class _EvidenceCardState extends State<EvidenceCard> {
                   evidence.thresholdParams,
                 ) ??
                 evidence.thresholdLabel,
-            style: GoogleFonts.rajdhani(
+            style: GoogleFonts.outfit(
               color: theme.colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
@@ -115,7 +114,7 @@ class _EvidenceCardState extends State<EvidenceCard> {
                       _expanded
                           ? context.l10n.hideDetails
                           : context.l10n.whatIsThisHowToFix,
-                      style: GoogleFonts.rajdhani(
+                      style: GoogleFonts.outfit(
                         color: theme.colorScheme.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -223,7 +222,7 @@ class _Section extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          title.toUpperCase(),
+          title,
           style: context.type.label.copyWith(
             color: theme.colorScheme.primary,
             fontWeight: FontWeight.w700,
@@ -232,7 +231,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           body,
-          style: GoogleFonts.rajdhani(
+          style: GoogleFonts.outfit(
             color: theme.colorScheme.onSurface,
             fontSize: 13,
             height: 1.4,
@@ -311,7 +310,7 @@ class _ActionChip extends StatelessWidget {
           children: [
             Text(
               _label(context, action.labelKey),
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.onSurface,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -460,7 +459,7 @@ class _StepRow extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
                 height: 1.35,
@@ -501,7 +500,7 @@ class _ImprovementBadge extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.rajdhani(
+              style: GoogleFonts.outfit(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
                 height: 1.35,

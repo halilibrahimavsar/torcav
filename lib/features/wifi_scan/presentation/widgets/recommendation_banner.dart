@@ -76,7 +76,7 @@ class RecommendationBanner extends StatelessWidget {
                     AppLocalizations.of(
                       context,
                     )!.recommendationTip(channels, bandName),
-                    style: GoogleFonts.rajdhani(
+                    style: GoogleFonts.outfit(
                       fontSize: 13,
                       color: Theme.of(
                         context,

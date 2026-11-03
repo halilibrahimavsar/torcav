@@ -89,7 +89,7 @@ void main() {
     await tester.pumpWidget(wrap(const ArHudOverlay()));
     await tester.pump();
 
-    expect(find.text('TESTAP'), findsOneWidget);
+    expect(find.text('TestAP'), findsOneWidget);
   });
 
   testWidgets('shows measurement-locked banner when target AP is missing', (
@@ -106,7 +106,7 @@ void main() {
     await tester.pumpWidget(wrap(const ArHudOverlay()));
     await tester.pump();
 
-    expect(find.text('MEASUREMENT LOCKED'), findsOneWidget);
+    expect(find.text('Measurement locked'), findsOneWidget);
   });
 
   testWidgets('renders SurveyPilotCard during scanning', (tester) async {
@@ -121,8 +121,8 @@ void main() {
     await tester.pumpWidget(wrap(const ArHudOverlay()));
     await tester.pump();
 
-    // SurveyPilotCard emits the 'SURVEY COMPLETE' suffix next to the progress %.
-    expect(find.text('SURVEY COMPLETE'), findsOneWidget);
+    // SurveyPilotCard emits the 'Survey complete' suffix next to the progress %.
+    expect(find.text('Survey complete'), findsOneWidget);
   });
 
   testWidgets('hides SurveyPilotCard when the lock banner is visible', (
@@ -139,7 +139,7 @@ void main() {
     await tester.pumpWidget(wrap(const ArHudOverlay()));
     await tester.pump();
 
-    expect(find.text('MEASUREMENT LOCKED'), findsOneWidget);
-    expect(find.text('SURVEY COMPLETE'), findsNothing);
+    expect(find.text('Measurement locked'), findsOneWidget);
+    expect(find.text('Survey complete'), findsNothing);
   });
 }
