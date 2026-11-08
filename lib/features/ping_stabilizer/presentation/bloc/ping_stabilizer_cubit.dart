@@ -13,6 +13,7 @@ import '../../data/datasources/ping_stabilizer_settings_store.dart';
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/jitter_sample.dart';
 import '../../domain/entities/live_stats.dart';
+import '../../domain/entities/stabilization_session.dart';
 import '../../domain/entities/stabilizer_recommendation.dart';
 import '../../domain/repositories/ping_stabilizer_repository.dart';
 import '../../domain/usecases/apply_dns_usecase.dart';
@@ -103,25 +104,81 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
 
     emit(state.copyWith(dnsCandidates: DnsCandidate.defaults));
 
-    // Pre-tunnel baseline so the user sees a "before/after" delta on start.
-    final baseline = await _baseline();
+    // The tunnel is a foreground service and can outlive the isolate that
+    // started it (app swiped from recents). Without this the screen said
+    // "off" over a running tunnel and never showed its live samples.
+    if (await _repository.isTunnelRunning()) {
+      if (isClosed) return;
+      _attachToTunnel(
+        StabilizationSession(
+          id: 'reattached-${DateTime.now().millisecondsSinceEpoch}',
+          startedAt: DateTime.now(),
+        ),
+      );
+      // A baseline measured through the running tunnel would not be a
+      // "before" figure; skip it and only refresh the DNS ranking.
+    } else {
+      await _measureBaseline();
+    }
     if (isClosed) return;
-    baseline.fold(
-      (_) {},
-      (rttMs) => emit(state.copyWith(baselineLatencyMs: rttMs)),
-    );
 
     // Pre-bench candidate DNS resolvers.
     final benched = await _benchmarkDns();
     if (isClosed) return;
     benched.fold((_) {}, (list) {
       final ranked = BenchmarkDnsUseCase.rank(list);
+      // A re-attached tunnel already forwards to some resolver; samples
+      // report which, so don't overwrite it with a guess.
+      final keepActive =
+          state.status == StabilizerStatus.active && state.activeDns != null;
       emit(
         state.copyWith(
           dnsCandidates: ranked,
-          activeDns: ranked.isNotEmpty ? ranked.first : null,
+          activeDns:
+              keepActive
+                  ? state.activeDns
+                  : (ranked.isNotEmpty ? ranked.first : null),
         ),
       );
+    });
+  }
+
+  /// Pre-tunnel baseline so the user sees a "before/after" delta on start.
+  Future<void> _measureBaseline() async {
+    final baseline = await _baseline();
+    if (isClosed) return;
+    baseline.fold(
+      (_) {},
+      (rttMs) => emit(state.copyWith(baselineLatencyMs: rttMs)),
+    );
+  }
+
+  /// Marks the tunnel active and follows its live samples, with the
+  /// silence watchdog armed.
+  void _attachToTunnel(StabilizationSession session) {
+    emit(
+      state.copyWith(
+        status: StabilizerStatus.active,
+        session: session,
+        stats: LiveStats.empty(),
+      ),
+    );
+    _statsSub?.cancel();
+    _statsSub = _observe().listen(_onSample);
+
+    // Watchdog: tunnelStopped event'i gelmezse sample sessizliğinden anla.
+    _lastSampleTime = DateTime.now();
+    _healthCheckTimer?.cancel();
+    _healthCheckTimer = Timer.periodic(_healthCheckInterval, (_) {
+      if (isClosed) return;
+      final silent = DateTime.now().difference(_lastSampleTime);
+      if (silent > _silenceThreshold) {
+        AppLogger.w(
+          'PingStabilizer: native sample timeout '
+          '(${silent.inSeconds}s) — assuming tunnel down',
+        );
+        _onNativeStopped();
+      }
     });
   }
 
@@ -155,30 +212,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
         ),
       ),
       (session) {
-        emit(
-          state.copyWith(
-            status: StabilizerStatus.active,
-            session: session,
-            stats: LiveStats.empty(),
-          ),
-        );
-        _statsSub?.cancel();
-        _statsSub = _observe().listen(_onSample);
-
-        // Watchdog: tunnelStopped event'i gelmezse sample sessizliğinden anla.
-        _lastSampleTime = DateTime.now();
-        _healthCheckTimer?.cancel();
-        _healthCheckTimer = Timer.periodic(_healthCheckInterval, (_) {
-          if (isClosed) return;
-          final silent = DateTime.now().difference(_lastSampleTime);
-          if (silent > _silenceThreshold) {
-            AppLogger.w(
-              'PingStabilizer: native sample timeout '
-              '(${silent.inSeconds}s) — assuming tunnel down',
-            );
-            _onNativeStopped();
-          }
-        });
+        _attachToTunnel(session);
 
         // Push the resolved active DNS down to the native tunnel so its
         // interceptor uses the fastest one immediately.

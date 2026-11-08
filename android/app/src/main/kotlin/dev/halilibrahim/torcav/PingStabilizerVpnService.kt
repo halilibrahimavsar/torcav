@@ -17,7 +17,6 @@ import java.io.FileOutputStream
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
-import java.net.InetSocketAddress
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -340,30 +339,12 @@ class PingStabilizerVpnService : VpnService() {
         }
     }
 
-    private fun probeLatency(): Double {
-        val socket = DatagramSocket().also { protect(it) }
-        socket.soTimeout = 500
-        return try {
-            val target = activeDns.get()
-            val payload = byteArrayOf(0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00,
-                0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 'e'.code.toByte(),
-                'x'.code.toByte(), 'a'.code.toByte(), 'm'.code.toByte(),
-                'p'.code.toByte(), 'l'.code.toByte(), 'e'.code.toByte(),
-                0x03, 'c'.code.toByte(), 'o'.code.toByte(), 'm'.code.toByte(),
-                0x00, 0x00, 0x01, 0x00, 0x01)
-            val pkt = DatagramPacket(payload, payload.size, InetSocketAddress(target, 53))
-            val start = System.nanoTime()
-            socket.send(pkt)
-            val response = ByteArray(512)
-            val reply = DatagramPacket(response, response.size)
-            socket.receive(reply)
-            (System.nanoTime() - start) / 1_000_000.0
-        } catch (_: Exception) {
-            -1.0
-        } finally {
-            try { socket.close() } catch (_: Exception) {}
-        }
-    }
+    private fun probeLatency(): Double =
+        DnsQuery.probe(
+            activeDns.get().hostAddress ?: "1.1.1.1",
+            timeoutMs = 500,
+            id = 0x0000,
+        ) { protect(it) }
 
     private fun tearDown() {
         if (!running.getAndSet(false)) return

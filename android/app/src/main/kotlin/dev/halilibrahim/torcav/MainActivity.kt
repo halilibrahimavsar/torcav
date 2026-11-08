@@ -20,6 +20,7 @@ class MainActivity : FlutterActivity() {
     private val LAUNCH_CHANNEL = "torcav/launch"
 
     private var pingStabilizerHandler: PingStabilizerChannelHandler? = null
+    private var connectivityHandler: ConnectivityChannelHandler? = null
 
     /**
      * In-app route from a launcher shortcut, held until Dart is ready to
@@ -59,6 +60,10 @@ class MainActivity : FlutterActivity() {
 
         CellularChannelHandler(applicationContext)
             .register(flutterEngine.dartExecutor.binaryMessenger)
+
+        connectivityHandler = ConnectivityChannelHandler(applicationContext).also {
+            it.register(flutterEngine.dartExecutor.binaryMessenger)
+        }
 
         EventChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -119,6 +124,17 @@ class MainActivity : FlutterActivity() {
                     MonitoringWorker.cancel(applicationContext)
                     result.success(true)
                 }
+                "status" -> {
+                    result.success(MonitoringWorker.status(applicationContext))
+                }
+                "peekEvents" -> {
+                    result.success(MonitoringWorker.peekEvents(applicationContext))
+                }
+                "ackEvents" -> {
+                    val upToMs = (call.argument<Number>("upToMs") ?: 0L).toLong()
+                    MonitoringWorker.ackEvents(applicationContext, upToMs)
+                    result.success(null)
+                }
                 else -> result.notImplemented()
             }
         }
@@ -138,8 +154,13 @@ class MainActivity : FlutterActivity() {
                     SpeedProbeWorker.cancel(applicationContext)
                     result.success(true)
                 }
-                "drain" -> {
-                    result.success(SpeedProbeWorker.drain(applicationContext))
+                "peek" -> {
+                    result.success(SpeedProbeWorker.peek(applicationContext))
+                }
+                "ack" -> {
+                    val upToMs = (call.argument<Number>("upToMs") ?: 0L).toLong()
+                    SpeedProbeWorker.ack(applicationContext, upToMs)
+                    result.success(null)
                 }
                 else -> result.notImplemented()
             }
@@ -205,13 +226,27 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /**
+     * The current Wi-Fi link's signal. Without location access Android hides
+     * the SSID and BSSID but still reports RSSI, frequency and link speed —
+     * so those come back with `bssid` = null instead of nothing at all.
+     * Callers that need the identity (heatmap, diagnostics) filter on it.
+     */
     @Suppress("DEPRECATION")
     private fun getConnectedSignal(): Map<String, Any?>? {
         val wifiManager =
             applicationContext.getSystemService(WIFI_SERVICE) as WifiManager
         val info = wifiManager.connectionInfo ?: return null
-        val rawBssid = info.bssid ?: return null
-        if (rawBssid.isBlank() || rawBssid == "02:00:00:00:00:00") {
+        val rssi = info.rssi
+        // -127 is WifiInfo.INVALID_RSSI: not associated with any network.
+        if (rssi <= -127 || rssi >= 0) return null
+
+        val bssid = info.bssid
+            ?.takeUnless { it.isBlank() || it == "02:00:00:00:00:00" }
+            ?.uppercase()
+        // A redacted BSSID could also mean "not on Wi-Fi"; only trust the
+        // signal when the OS reports a Wi-Fi network.
+        if (bssid == null && !NetworkLink.hasWifiNetwork(applicationContext)) {
             return null
         }
 
@@ -225,9 +260,9 @@ class MainActivity : FlutterActivity() {
 
         return mapOf(
             "ssid" to normalizedSsid,
-            "bssid" to rawBssid.uppercase(),
-            "rssi" to info.rssi,
-            "frequency" to if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) info.frequency else 0,
+            "bssid" to bssid,
+            "rssi" to rssi,
+            "frequency" to info.frequency,
             "linkSpeedMbps" to info.linkSpeed,
             "timestampMs" to System.currentTimeMillis(),
         )
@@ -235,6 +270,8 @@ class MainActivity : FlutterActivity() {
 
     override fun cleanUpFlutterEngine(flutterEngine: io.flutter.embedding.engine.FlutterEngine) {
         launchChannel = null
+        connectivityHandler?.release()
+        connectivityHandler = null
         PingStabilizerStatsSink.reset()
         super.cleanUpFlutterEngine(flutterEngine)
     }

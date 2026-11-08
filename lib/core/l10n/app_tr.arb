@@ -113,7 +113,7 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "Canlı veri",
+    "livePulse": "Ölçümler",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
@@ -2828,7 +2828,7 @@
     "@backgroundMonitoringLabel": {
         "description": "Label for backgroundMonitoringLabel"
     },
-    "backgroundMonitoringDesc": "Uygulama kapalıyken her 30 dakikada bir sessiz bir Wi-Fi kontrolü yapar. Yeni bir cihaz belirdiğinde, bağlı ağ değiştiğinde veya şifreleme değiştiğinde bildirim alırsınız. Pil etkisi minimumdur.",
+    "backgroundMonitoringDesc": "Uygulama kapalıyken yaklaşık 30 dakikada bir bağlantını kontrol eder: Wi-Fi bağlıyken internet kesilirse veya modemin DNS'i yanıt vermezse bildirim alırsın. Android pil için kontrolleri erteleyebilir.",
     "@backgroundMonitoringDesc": {
         "description": "Label for backgroundMonitoringDesc"
     },
@@ -3229,7 +3229,7 @@
     "@privacyLocationTitle": {
         "description": "Label for privacyLocationTitle"
     },
-    "privacyLocationBody": "Android, Wi-Fi taramasını etkinleştirmek için konum izni gerektirir. Torcav bunu kesinlikle bunun için kullanır — GPS koordinatlarını okumayız ve hareketi izlemeyiz.",
+    "privacyLocationBody": "Android, Wi-Fi taramasını etkinleştirmek için konum izni gerektirir. Torcav bunu kesinlikle bunun için kullanır — GPS koordinatlarını okumayız ve hareketi izlemeyiz. Yalnızca isteğe bağlı erişim noktası takibini açarsan, arka plan kontrolü hangi erişim noktasına bağlı olduğunu görebilsin diye “her zaman” izni istenir.",
     "@privacyLocationBody": {
         "description": "Label for privacyLocationBody"
     },
@@ -3265,7 +3265,7 @@
     "@privacyDnsProbesTitle": {
         "description": "Label for privacyDnsProbesTitle"
     },
-    "privacyDnsProbesBody": "DNS karşılaştırması ve sızıntı tespiti için 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS ve AdGuard sorgulanır. Standart DNS sorgularını görürler (kullanıcı kimliği yok).",
+    "privacyDnsProbesBody": "DNS karşılaştırması ve sızıntı tespiti için 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS ve AdGuard sorgulanır; arka plan kontrolü 1.1.1.1'e yalnızca modemin DNS'i yanıt vermediğinde sorar. google.com ve cloudflare.com gibi bilinen adlar için standart DNS sorguları görürler (kullanıcı kimliği yok).",
     "@privacyDnsProbesBody": {
         "description": "Label for privacyDnsProbesBody"
     },
@@ -3273,7 +3273,7 @@
     "@privacyCaptivePortalTitle": {
         "description": "Label for privacyCaptivePortalTitle"
     },
-    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com, captive portal'ları tespit etmek için düz bir HEAD isteği alır. Bu, Android'in kendisinin çalıştırdığı sorgunun aynısıdır.",
+    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com, captive portal'ları tespit etmek için düz bir istek alır — Android'in kendisinin çalıştırdığı sorgunun aynısı. Arka plan izleme açıksa uygulama, Wi-Fi'ın internete ulaşıp ulaşmadığını görmek için bunu yaklaşık 30 dakikada bir tekrarlar.",
     "@privacyCaptivePortalBody": {
         "description": "Label for privacyCaptivePortalBody"
     },
@@ -6959,7 +6959,7 @@
     "ispEvidenceSamples": "Ölçümler",
     "ispEvidenceDisclaimer": "Not: Ölçümler Torcav uygulamasıyla Wi-Fi üzerinden alınmıştır. Tekil sonuçlar günün saatine ve ev içi koşullara göre değişir; anlamlı olan çok sayıda testin ortalamasıdır.",
     "scheduledSpeedTestLabel": "Zamanlanmış hız ölçümleri",
-    "scheduledSpeedTestDesc": "Günde yaklaşık iki kez, yalnızca Wi-Fi'da indirme hızını ölçer — mobil veride asla çalışmaz (her ölçüm 10 MB). Ödediğin-aldığın trendini kendiliğinden oluşturur.",
+    "scheduledSpeedTestDesc": "Günde yaklaşık iki kez, yalnızca Wi-Fi'da indirme hızını ölçer — mobil veride asla çalışmaz. Hız oturunca durur; hattının hızına göre ölçüm başına birkaç MB ile en fazla 100 MB veri kullanır. Ödediğin-aldığın trendini kendiliğinden oluşturur.",
     "reviewLanDevicesTaskTitle": "Ağındaki cihazları gözden geçir",
     "@reviewLanDevicesTaskTitle": {
         "description": "Task title for the dashboard action list"
@@ -7593,5 +7593,38 @@
     "onboardingPlanSkip": "Bilmiyorum, sonra eklerim",
     "onboardingAgreeTitle": "Son bir adım",
     "onboardingStart": "Başla",
-    "onboardingContinue": "Devam"
+    "onboardingContinue": "Devam",
+    "statusTitleMobile": "Mobil veri kullanıyorsun",
+    "statusBodyMobile": "İnternetin {network} üzerinden geliyor. Wi-Fi'a bağlandığında ev ağının durumunu burada göreceksin.",
+    "statusMobileNetworkFallback": "mobil şebeke",
+    "statusUpdatedAgo": "Güncellendi: {ago}",
+    "bgWatchTitle": "Uygulama kapalıyken",
+    "bgWatchOutages": "{count, plural, =1{1 internet kesintisi} other{{count} internet kesintisi}}",
+    "bgWatchDnsFailures": "{count, plural, =1{1 DNS sorunu} other{{count} DNS sorunu}}",
+    "bgWatchWeakSignal": "{count, plural, =1{1 kez zayıf sinyal} other{{count} kez zayıf sinyal}}",
+    "bgWatchAccessPoints": "{count, plural, =1{1 yabancı erişim noktası} other{{count} yabancı erişim noktası}}",
+    "bgWatchSheetTitle": "Arka plan kontrolü — son 24 saat",
+    "bgWatchCheckNote": "Kontroller Android'in izin verdiği aralıklarla (yaklaşık 30 dk) yapılır; saatler kontrol anlarıdır, sorunun tam başlangıcı değil.",
+    "bgFindingInternetDown": "Wi-Fi bağlıydı ama internet yoktu",
+    "bgFindingInternetRestored": "İnternet geri geldi (sorun ilk {since} kontrolünde görüldü)",
+    "bgFindingDnsFailure": "Modemin DNS'i yanıt vermedi",
+    "bgFindingDnsRestored": "DNS yeniden yanıt veriyor (sorun ilk {since} kontrolünde görüldü)",
+    "bgFindingWeakSignal": "Wi-Fi sinyali zayıfladı ({rssi} dBm)",
+    "bgFindingUnfamiliarAp": "Telefon bu ağda daha önce görülmemiş bir erişim noktasına bağlandı",
+    "bgFindingEnvShift": "Çevredeki ağ sayısı {from} iken {to} oldu",
+    "monitorNoInternetTitle": "Wi-Fi'da internet yok",
+    "monitorNoInternetBody": "Telefonun Wi-Fi'a bağlı ama internete ulaşamıyor. Modemi yeniden başlatmak çoğu zaman işe yarar; ayrıntılar Torcav'da.",
+    "monitorDnsFailureTitle": "Modemin DNS'i yanıt vermiyor",
+    "monitorDnsFailureBody": "İnternete ulaşılıyor ama site adları çözülemiyor. Çözüm adımları için Torcav'ı aç.",
+    "bgLastCheck": "Son kontrol: {ago}",
+    "bgNeverRan": "Henüz kontrol yapılmadı",
+    "bgStartFailed": "Arka plan izleme başlatılamadı.",
+    "apWatchTitle": "Erişim noktası takibi",
+    "apWatchOn": "Açık — ağına tanımadığı bir erişim noktası katılırsa haber verir.",
+    "apWatchOff": "Konum izninin “Her zaman izin ver” olması gerekir; yoksa Android erişim noktalarını arka plan kontrolünden gizler.",
+    "apWatchGrant": "İzin ver",
+    "apWatchDisclosureTitle": "Arka planda konum",
+    "apWatchDisclosureDesc": "Android, arka planda hangi Wi-Fi erişim noktasına bağlı olduğunu yalnızca konuma her zaman izin verilirse gösterir. Torcav bunu sadece tanımadığı bir erişim noktasını fark etmek için kullanır; konumun kaydedilmez ve cihazdan çıkmaz.",
+    "apWatchSettingsHint": "Açılan ekranda “Her zaman izin ver”i seç.",
+    "signalGraphScanNote": "Diğer ağların sinyali yalnızca Wi-Fi taramasıyla okunabilir; Android buna 2 dakikada 4 kez izin verir, grafik de bu hızda ilerler."
 }

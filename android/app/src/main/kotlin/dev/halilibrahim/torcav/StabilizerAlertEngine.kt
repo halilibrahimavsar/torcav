@@ -9,10 +9,7 @@ import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import java.net.DatagramPacket
 import java.net.DatagramSocket
-import java.net.InetAddress
-import java.net.InetSocketAddress
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
@@ -317,31 +314,8 @@ class StabilizerAlertEngine(
      * DNS RTT probe through a protected socket (bypasses the TUN so each
      * candidate is measured directly). Returns -1 on timeout/failure.
      */
-    private fun probeDns(ip: String): Double {
-        val socket = DatagramSocket()
-        return try {
-            protector(socket)
-            socket.soTimeout = BENCH_TIMEOUT_MS
-            val payload = byteArrayOf(
-                0x24, 0x7C, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                0x07, 'e'.code.toByte(), 'x'.code.toByte(), 'a'.code.toByte(),
-                'm'.code.toByte(), 'p'.code.toByte(), 'l'.code.toByte(), 'e'.code.toByte(),
-                0x03, 'c'.code.toByte(), 'o'.code.toByte(), 'm'.code.toByte(),
-                0x00, 0x00, 0x01, 0x00, 0x01,
-            )
-            val target = InetAddress.getByName(ip)
-            val pkt = DatagramPacket(payload, payload.size, InetSocketAddress(target, 53))
-            val start = System.nanoTime()
-            socket.send(pkt)
-            val resp = ByteArray(512)
-            socket.receive(DatagramPacket(resp, resp.size))
-            (System.nanoTime() - start) / 1_000_000.0
-        } catch (_: Exception) {
-            -1.0
-        } finally {
-            try { socket.close() } catch (_: Exception) {}
-        }
-    }
+    private fun probeDns(ip: String): Double =
+        DnsQuery.probe(ip, timeoutMs = BENCH_TIMEOUT_MS, id = 0x247C) { protector(it) }
 
     // ── Notification plumbing ───────────────────────────────────────────
 

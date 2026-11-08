@@ -9,7 +9,12 @@ abstract class ScheduledSpeedProbe {
   /// Cancels the periodic probe.
   Future<bool> stop();
 
-  /// Returns results collected since the last drain and clears the native
-  /// queue. Call on app start; the caller persists them into history.
-  Future<List<SpeedTestResult>> drain();
+  /// Results the background worker collected and nobody has imported yet,
+  /// oldest first. Reading does not remove them — call [acknowledge] once
+  /// they are safely stored, so a failed database write loses nothing.
+  Future<List<SpeedTestResult>> pending();
+
+  /// Removes queued results recorded at or before [upTo]. Results the
+  /// worker queued after [pending] was read stay for the next import.
+  Future<void> acknowledge(DateTime upTo);
 }

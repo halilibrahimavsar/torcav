@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get_it/get_it.dart';
+import 'package:torcav/core/l10n/locale_cubit.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/errors/failures.dart';
 import 'package:torcav/features/monitoring/domain/repositories/topology_repository.dart';
@@ -30,8 +33,14 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
   double? lastPushedJitterThreshold;
   bool? lastPushedAutoSwitch;
 
+  /// Simulates a tunnel left running by a previous isolate.
+  bool tunnelRunning = false;
+
   @override
   Future<Either<Failure, bool>> isVpnPrepared() async => const Right(true);
+
+  @override
+  Future<bool> isTunnelRunning() async => tunnelRunning;
 
   @override
   Future<Either<Failure, bool>> requestVpnPermission() async =>
@@ -90,6 +99,8 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
 }
 
 class _FakeTopology extends Mock implements TopologyRepository {}
+
+class _MockLocaleCubit extends Mock implements LocaleCubit {}
 
 class _InMemorySettings extends Fake implements PingStabilizerSettingsStore {
   bool _autoDns = false;
@@ -252,6 +263,47 @@ void main() {
       await cubit.startStabilizer();
       expect(repo.startCount, 1);
       expect(cubit.state.status, StabilizerStatus.active);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('bootstrap re-attaches to a tunnel that outlived the app', () async {
+      // Samples feed the recommendation cards, which are worded in the
+      // in-app language.
+      final locale = _MockLocaleCubit();
+      when(() => locale.state).thenReturn(const Locale('en'));
+      GetIt.I.registerSingleton<LocaleCubit>(locale);
+      addTearDown(() => GetIt.I.unregister<LocaleCubit>());
+
+      final repo = _FakeRepo()..tunnelRunning = true;
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+
+      // Shown as running without being started again.
+      expect(cubit.state.status, StabilizerStatus.active);
+      expect(repo.startCount, 0);
+
+      // And the live samples reach the screen.
+      repo._samplesCtrl.add(
+        JitterSample(
+          ts: DateTime.now(),
+          latencyMs: 42,
+          jitterMs: 3,
+          lossPct: 0,
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.stats.samples, isNotEmpty);
+
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('bootstrap leaves an idle tunnel idle', () async {
+      final repo = _FakeRepo();
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      expect(cubit.state.status, StabilizerStatus.idle);
       await cubit.close();
       await repo.dispose();
     });

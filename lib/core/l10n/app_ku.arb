@@ -113,7 +113,7 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "Nebza zindî",
+    "livePulse": "Pîvandin",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
@@ -2828,7 +2828,7 @@
     "@backgroundMonitoringLabel": {
         "description": "Label for backgroundMonitoringLabel"
     },
-    "backgroundMonitoringDesc": "Her 30 xulekan carekê kontrolek Wi-Fi ya bêdeng bimeşîne, tewra sepan girtî be jî. Heke cîhazek nû derkeve, tora girêdayî biguhere, an şîfrekirin biguhere hûn ê agahdariyek bistînin. Tesîra bataryayê hindik e. Piştgiriya iOS sînordar e (nûvekirina ji hêla pergalê ve tê kontrolkirin).",
+    "backgroundMonitoringDesc": "Dema ku sepan girtî ye, nêzîkî her 30 deqîqeyan girêdana te kontrol dike: heke Wi-Fi înternetê winda bike an DNS ya modemê bersiv nede, tu agahdariyekê distînî. Android dikare kontrolan ji bo pîlê dereng bixe.",
     "@backgroundMonitoringDesc": {
         "description": "Label for backgroundMonitoringDesc"
     },
@@ -3229,7 +3229,7 @@
     "@privacyLocationTitle": {
         "description": "Label for privacyLocationTitle"
     },
-    "privacyLocationBody": "Android ji bo çalakkirina tarandina Wi-Fi destûra cih hewce dike. Torcav wê tenê ji bo vê armancê bikar tîne — em koordînatên GPS naxwînin û tevgerê naşopînin.",
+    "privacyLocationBody": "Android ji bo çalakkirina tarandina Wi-Fi destûra cih hewce dike. Torcav wê tenê ji bo vê armancê bikar tîne — em koordînatên GPS naxwînin û tevgerê naşopînin. Tenê heke tu şopandina xala gihîştinê ya vebijarkî vekî, destûra “her dem” tê xwestin da ku kontrola paşxanê bibîne tu bi kîjan xala gihîştinê ve girêdayî yî.",
     "@privacyLocationBody": {
         "description": "Label for privacyLocationBody"
     },
@@ -3265,7 +3265,7 @@
     "@privacyDnsProbesTitle": {
         "description": "Label for privacyDnsProbesTitle"
     },
-    "privacyDnsProbesBody": "1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS û AdGuard ji bo pîvana DNS û tespîtkirina derketinê têne pirsîn. Ew pirsên DNS yên standard dibînin (ti nasnavên bikarhêner).",
+    "privacyDnsProbesBody": "1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS û AdGuard ji bo pîvana DNS û tespîtkirina derketinê têne pirsîn; kontrola paşxanê tenê dema ku DNS ya modema te bersiv nede ji 1.1.1.1 dipirse. Ew pirsên DNS yên standard ji bo navên naskirî yên wekî google.com û cloudflare.com dibînin (ti nasnavên bikarhêner).",
     "@privacyDnsProbesBody": {
         "description": "Label for privacyDnsProbesBody"
     },
@@ -3273,7 +3273,7 @@
     "@privacyCaptivePortalTitle": {
         "description": "Label for privacyCaptivePortalTitle"
     },
-    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com daxwazek HEAD a sade distîne da ku portalên girtî bibîne. Ev heman prob e ku Android bi xwe dimeşîne.",
+    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com daxwazeke sade distîne da ku portalên girtî bibîne — heman prob e ku Android bi xwe dimeşîne. Dema ku şopandina paşxanê vekirî be, sepan wê nêzîkî her 30 deqîqeyan dubare dike da ku bibîne ka Wi-Fi digihîje înternetê an na.",
     "@privacyCaptivePortalBody": {
         "description": "Label for privacyCaptivePortalBody"
     },
@@ -6959,7 +6959,7 @@
     "ispEvidenceSamples": "Pîvandin",
     "ispEvidenceDisclaimer": "Nîşe: Bi sepana Torcav li ser Wi-Fi hatiye pîvandin. Encamên yekane li gorî dema rojê û şert û mercên malê diguherin; ya watedar navîna gelek testan e.",
     "scheduledSpeedTestLabel": "Pîvandinên lezê yên plansazkirî",
-    "scheduledSpeedTestDesc": "Rojê nêzî du caran leza daxistinê dipîve, tenê li ser Wi-Fi û qet li ser daneyên mobîl na (her pîvandin 10 MB). Trenda ya-tu-didî-ya-tu-digirî bixweber ava dike.",
+    "scheduledSpeedTestDesc": "Rojê nêzî du caran leza daxistinê dipîve, tenê li ser Wi-Fi û qet li ser daneyên mobîl na. Dema ku lez aram bibe disekine; li gorî xeta te her pîvandin çend MB heta herî zêde 100 MB bi kar tîne. Trenda ya-tu-didî-ya-tu-digirî bixweber ava dike.",
     "reviewLanDevicesTaskTitle": "Amûrên li ser tora xwe binirxîne",
     "@reviewLanDevicesTaskTitle": {
         "description": "Task title for the dashboard action list"
@@ -7593,5 +7593,38 @@
     "onboardingPlanSkip": "Nizanim, ez ê paşê lê zêde bikim",
     "onboardingAgreeTitle": "Gava dawî",
     "onboardingStart": "Dest pê bike",
-    "onboardingContinue": "Berdewam"
+    "onboardingContinue": "Berdewam",
+    "statusTitleMobile": "Tu daneyên mobîl bi kar tînî",
+    "statusBodyMobile": "Înterneta te bi rêya {network} tê. Dema ku tu bi Wi-Fi ve girê bidî, rewşa tora malê li vir xuya dibe.",
+    "statusMobileNetworkFallback": "tora mobîl",
+    "statusUpdatedAgo": "Nûkirin: {ago}",
+    "bgWatchTitle": "Dema ku sepan girtî bû",
+    "bgWatchOutages": "{count, plural, =1{1 qutbûna înternetê} other{{count} qutbûnên înternetê}}",
+    "bgWatchDnsFailures": "{count, plural, =1{1 pirsgirêka DNS} other{{count} pirsgirêkên DNS}}",
+    "bgWatchWeakSignal": "{count, plural, =1{carekê sînyala qels} other{{count} caran sînyala qels}}",
+    "bgWatchAccessPoints": "{count, plural, =1{1 xala gihîştinê ya nenas} other{{count} xalên gihîştinê yên nenas}}",
+    "bgWatchSheetTitle": "Kontrola paşxanê — 24 demjimêrên dawî",
+    "bgWatchCheckNote": "Kontrol dema ku Android destûr dide tên kirin (nêzîkî her 30 deq); dem demên kontrolê ne, ne destpêka rast a pirsgirêkê.",
+    "bgFindingInternetDown": "Wi-Fi girêdayî bû lê înternet tune bû",
+    "bgFindingInternetRestored": "Înternet vegeriya (pirsgirêk cara yekem di kontrola {since} de hat dîtin)",
+    "bgFindingDnsFailure": "DNS ya modemê bersiv neda",
+    "bgFindingDnsRestored": "DNS dîsa bersiv dide (pirsgirêk cara yekem di kontrola {since} de hat dîtin)",
+    "bgFindingWeakSignal": "Sînyala Wi-Fi qels bû ({rssi} dBm)",
+    "bgFindingUnfamiliarAp": "Telefon bi xaleke gihîştinê ya ku berê li ser vê torê nehatibû dîtin ve girê da",
+    "bgFindingEnvShift": "Torên nêzîk ji {from} bûn {to}",
+    "monitorNoInternetTitle": "Li ser Wi-Fi înternet tune",
+    "monitorNoInternetBody": "Telefona te bi Wi-Fi ve girêdayî ye lê nagihîje înternetê. Ji nû ve destpêkirina modemê bi gelemperî alîkar e; hûrgilî di Torcav de ne.",
+    "monitorDnsFailureTitle": "DNS ya modema te bersiv nade",
+    "monitorDnsFailureBody": "Înternet tê gihîştin, lê navên malperan nayên çareserkirin. Ji bo gavên çareseriyê Torcav veke.",
+    "bgLastCheck": "Kontrola dawî: {ago}",
+    "bgNeverRan": "Hêj tu kontrol nehatiye kirin",
+    "bgStartFailed": "Şopandina paşxanê nehat destpêkirin.",
+    "apWatchTitle": "Şopandina xala gihîştinê",
+    "apWatchOn": "Vekirî — heke xaleke gihîştinê ya nenas tevlî tora te bibe, agahdar dike.",
+    "apWatchOff": "Pêdivî bi destûra cih a “Her dem destûr bide” heye; bêyî wê Android xalên gihîştinê ji kontrolên paşxanê vedişêre.",
+    "apWatchGrant": "Destûr bide",
+    "apWatchDisclosureTitle": "Cih di paşxanê de",
+    "apWatchDisclosureDesc": "Android tenê dema ku destûra cih her dem were dayîn, di paşxanê de nîşan dide ku tu bi kîjan xala gihîştinê ya Wi-Fi ve girêdayî yî. Torcav vê tenê ji bo ferqkirina xaleke gihîştinê ya nenas bi kar tîne; cihê te nayê tomarkirin û qet ji cîhazê dernakeve.",
+    "apWatchSettingsHint": "Li ser ekrana din “Her dem destûr bide” hilbijêre.",
+    "signalGraphScanNote": "Sînyala torên din tenê bi şopandina Wi-Fi tê xwendin; Android vê di 2 deqîqeyan de 4 caran destûr dide, grafîk jî bi vê lezê diçe."
 }

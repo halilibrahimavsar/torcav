@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+
+import 'package:flutter/foundation.dart';
 
 import 'package:injectable/injectable.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -25,6 +28,73 @@ class AndroidWifiDataSource implements WifiDataSource {
     this._settingsStore,
     this._wifiScan,
   );
+
+  /// How long a requested scan may take before we stop waiting and read the
+  /// cache instead. A dual-band scan takes 2–4 s; 6 GHz and DFS channels can
+  /// stretch that, so leave headroom.
+  static const freshScanTimeout = Duration(seconds: 8);
+
+  /// Requests a scan and waits until Android has delivered its results.
+  ///
+  /// `startScan()` only queues a scan: reading right after it returns the
+  /// *previous* scan, which is how the app used to show stale networks while
+  /// calling them fresh. This waits for results newer than what was cached
+  /// before the request. Returns false when the OS refused or throttled the
+  /// scan, or nothing new arrived within [timeout] — the caller then reads
+  /// the cache and labels it as such.
+  @visibleForTesting
+  static Future<bool> requestFreshScan(
+    WiFiScan wifiScan, {
+    Duration timeout = freshScanTimeout,
+  }) async {
+    try {
+      if (await wifiScan.canStartScan() != CanStartScan.yes) return false;
+    } catch (_) {
+      return false;
+    }
+
+    // The plugin replays the cached list to every new listener, so "an
+    // event arrived" proves nothing; "an access point was seen after the
+    // newest cached sighting" does.
+    int? cachedNewest;
+    try {
+      cachedNewest = _newestSighting(await wifiScan.getScannedResults());
+    } catch (_) {
+      cachedNewest = null;
+    }
+
+    final fresh = Completer<bool>();
+    StreamSubscription<List<WiFiAccessPoint>>? sub;
+    try {
+      sub = wifiScan.onScannedResultsAvailable.listen(
+        (results) {
+          final newest = _newestSighting(results);
+          final isNew =
+              newest != null && (cachedNewest == null || newest > cachedNewest);
+          if (isNew && !fresh.isCompleted) fresh.complete(true);
+        },
+        onError: (Object _) {
+          if (!fresh.isCompleted) fresh.complete(false);
+        },
+      );
+      if (!await wifiScan.startScan()) return false;
+      return await fresh.future.timeout(timeout, onTimeout: () => false);
+    } catch (_) {
+      return false;
+    } finally {
+      await sub?.cancel();
+    }
+  }
+
+  /// Newest "last seen" time (µs since boot) in a result list.
+  static int? _newestSighting(List<WiFiAccessPoint> results) {
+    int? newest;
+    for (final ap in results) {
+      final ts = ap.timestamp;
+      if (ts != null && (newest == null || ts > newest)) newest = ts;
+    }
+    return newest;
+  }
 
   @override
   Future<List<WifiNetwork>> scanNetworks({ScanRequest? request}) async {
@@ -56,26 +126,12 @@ class AndroidWifiDataSource implements WifiDataSource {
     var anyPassTriggeredFreshScan = false;
 
     for (var pass = 0; pass < passCount; pass++) {
-      // Try to trigger a fresh scan, but if throttled, fall back to
-      // cached results. Android 9+ limits foreground scans to ~4 per
-      // 2 minutes, so this is expected behaviour.
-      var triggeredFreshScan = false;
-      try {
-        final canStartScan = await _wifiScan.canStartScan();
-        if (canStartScan == CanStartScan.yes) {
-          triggeredFreshScan = await _wifiScan.startScan();
-        }
-      } catch (_) {
-        // Swallow — we'll use cached results.
-      }
-
-      if (triggeredFreshScan) anyPassTriggeredFreshScan = true;
-
+      // Try to trigger a fresh scan and wait for it; if the OS throttles or
+      // refuses it, fall back to the cached results (and say so). Android
+      // 9+ limits foreground scans to ~4 per 2 minutes.
+      final triggeredFreshScan = await requestFreshScan(_wifiScan);
       if (triggeredFreshScan) {
-        // Give the radio time to gather results.
-        await Future<void>.delayed(
-          Duration(milliseconds: request.passIntervalMs.clamp(150, 1500)),
-        );
+        anyPassTriggeredFreshScan = true;
       } else if (pass > 0) {
         // No point in more passes if we can't trigger new scans.
         break;

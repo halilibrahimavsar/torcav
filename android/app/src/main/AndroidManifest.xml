@@ -13,7 +13,17 @@
         tools:targetApi="tiramisu" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Optional layer of background monitoring: which access point the
+         phone is on (unfamiliar-node / environment-shift alerts). Android
+         10+ hides scan results and the BSSID from background work without
+         it. Requested only from Settings, after a disclosure dialog; the
+         location-free checks (internet, DNS, signal) work without it.
+         Play Console requires a background-location declaration for this
+         entry; removing this one line turns the layer off gracefully. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Connectivity callback and background connection checks. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />

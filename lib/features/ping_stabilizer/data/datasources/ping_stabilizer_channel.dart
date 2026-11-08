@@ -23,6 +23,19 @@ class PingStabilizerChannel {
       StreamController.broadcast();
   final StreamController<void> _stoppedCtrl = StreamController.broadcast();
 
+  /// Whether the native tunnel is up right now — it can outlive the Dart
+  /// isolate that started it (foreground service, app swiped away).
+  Future<bool> isRunning() async {
+    try {
+      final ok = await _method.invokeMethod<bool>('isRunning');
+      return ok ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
   Future<bool> isPrepared() async {
     try {
       final ok = await _method.invokeMethod<bool>('isPrepared');

@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/l10n/locale_cubit.dart';
 import 'package:torcav/features/monitoring/data/services/background_monitor_impl.dart';
+import 'package:torcav/features/monitoring/domain/entities/background_finding.dart';
 
 /// The Dart half of "Torcav keeps watching when the app is closed": it hands
 /// WorkManager the tick interval and the notification wording up front,
@@ -74,6 +75,10 @@ void main() {
         'bssidChangedBody',
         'envChangedTitle',
         'envChangedBody',
+        'noInternetTitle',
+        'noInternetBody',
+        'dnsFailureTitle',
+        'dnsFailureBody',
       ]),
     );
     for (final entry in strings.entries) {
@@ -156,4 +161,61 @@ void main() {
       expect(calls, isEmpty);
     },
   );
+
+  test('status reports the last run and the access-point layer', () async {
+    stubChannel(
+      reply: {'lastRunAtMs': 1700000000000, 'accessPointWatch': true},
+    );
+
+    final status = await BackgroundMonitorImpl.forPlatform(() => true).status();
+
+    expect(
+      status.lastRunAt,
+      DateTime.fromMillisecondsSinceEpoch(1700000000000),
+    );
+    expect(status.accessPointWatch, isTrue);
+  });
+
+  test('a worker that never ran has no last run', () async {
+    stubChannel(reply: {'lastRunAtMs': null, 'accessPointWatch': false});
+
+    final status = await BackgroundMonitorImpl.forPlatform(() => true).status();
+
+    expect(status.lastRunAt, isNull);
+    expect(status.accessPointWatch, isFalse);
+  });
+
+  test('findings are parsed and unknown kinds skipped', () {
+    final findings = BackgroundMonitorImpl.parseFindings(
+      '[{"kind":"internetDown","atMs":1000},'
+      '{"kind":"internetRestored","atMs":5000,"sinceMs":1000},'
+      '{"kind":"somethingNew","atMs":6000},'
+      '{"kind":"weakSignal","atMs":7000,"rssi":-80}]',
+    );
+
+    expect(findings.map((f) => f.kind), [
+      BackgroundFindingKind.internetDown,
+      BackgroundFindingKind.internetRestored,
+      BackgroundFindingKind.weakSignal,
+    ]);
+    expect(findings[1].since, DateTime.fromMillisecondsSinceEpoch(1000));
+    expect(findings[2].rssi, -80);
+  });
+
+  test('a malformed log yields nothing instead of throwing', () {
+    expect(BackgroundMonitorImpl.parseFindings('{oops'), isEmpty);
+    expect(BackgroundMonitorImpl.parseFindings('{"a":1}'), isEmpty);
+    expect(BackgroundMonitorImpl.parseFindings(null), isEmpty);
+  });
+
+  test('acknowledging sends the cut-off in milliseconds', () async {
+    stubChannel();
+
+    await BackgroundMonitorImpl.forPlatform(
+      () => true,
+    ).acknowledgeFindings(DateTime.fromMillisecondsSinceEpoch(4242));
+
+    expect(calls.single.method, 'ackEvents');
+    expect((calls.single.arguments as Map)['upToMs'], 4242);
+  });
 }

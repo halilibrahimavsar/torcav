@@ -89,7 +89,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get securityAlertsTooltip => 'Güvenlik uyarılarını görüntüle';
 
   @override
-  String get livePulse => 'Canlı veri';
+  String get livePulse => 'Ölçümler';
 
   @override
   String get liveLabel => 'Canlı';
@@ -2196,7 +2196,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backgroundMonitoringDesc =>
-      'Uygulama kapalıyken her 30 dakikada bir sessiz bir Wi-Fi kontrolü yapar. Yeni bir cihaz belirdiğinde, bağlı ağ değiştiğinde veya şifreleme değiştiğinde bildirim alırsınız. Pil etkisi minimumdur.';
+      'Uygulama kapalıyken yaklaşık 30 dakikada bir bağlantını kontrol eder: Wi-Fi bağlıyken internet kesilirse veya modemin DNS\'i yanıt vermezse bildirim alırsın. Android pil için kontrolleri erteleyebilir.';
 
   @override
   String get portScanTimeoutLabel => 'Port tarama zaman aşımı';
@@ -2524,7 +2524,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyLocationBody =>
-      'Android, Wi-Fi taramasını etkinleştirmek için konum izni gerektirir. Torcav bunu kesinlikle bunun için kullanır — GPS koordinatlarını okumayız ve hareketi izlemeyiz.';
+      'Android, Wi-Fi taramasını etkinleştirmek için konum izni gerektirir. Torcav bunu kesinlikle bunun için kullanır — GPS koordinatlarını okumayız ve hareketi izlemeyiz. Yalnızca isteğe bağlı erişim noktası takibini açarsan, arka plan kontrolü hangi erişim noktasına bağlı olduğunu görebilsin diye “her zaman” izni istenir.';
 
   @override
   String get privacySensorsTitle => 'Sensörler ve Isı Haritası';
@@ -2555,14 +2555,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyDnsProbesBody =>
-      'DNS karşılaştırması ve sızıntı tespiti için 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS ve AdGuard sorgulanır. Standart DNS sorgularını görürler (kullanıcı kimliği yok).';
+      'DNS karşılaştırması ve sızıntı tespiti için 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS ve AdGuard sorgulanır; arka plan kontrolü 1.1.1.1\'e yalnızca modemin DNS\'i yanıt vermediğinde sorar. google.com ve cloudflare.com gibi bilinen adlar için standart DNS sorguları görürler (kullanıcı kimliği yok).';
 
   @override
   String get privacyCaptivePortalTitle => 'Captive portal sorgusu';
 
   @override
   String get privacyCaptivePortalBody =>
-      'connectivitycheck.gstatic.com, captive portal\'ları tespit etmek için düz bir HEAD isteği alır. Bu, Android\'in kendisinin çalıştırdığı sorgunun aynısıdır.';
+      'connectivitycheck.gstatic.com, captive portal\'ları tespit etmek için düz bir istek alır — Android\'in kendisinin çalıştırdığı sorgunun aynısı. Arka plan izleme açıksa uygulama, Wi-Fi\'ın internete ulaşıp ulaşmadığını görmek için bunu yaklaşık 30 dakikada bir tekrarlar.';
 
   @override
   String get privacyBreachCheckTitle =>
@@ -5572,7 +5572,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scheduledSpeedTestDesc =>
-      'Günde yaklaşık iki kez, yalnızca Wi-Fi\'da indirme hızını ölçer — mobil veride asla çalışmaz (her ölçüm 10 MB). Ödediğin-aldığın trendini kendiliğinden oluşturur.';
+      'Günde yaklaşık iki kez, yalnızca Wi-Fi\'da indirme hızını ölçer — mobil veride asla çalışmaz. Hız oturunca durur; hattının hızına göre ölçüm başına birkaç MB ile en fazla 100 MB veri kullanır. Ödediğin-aldığın trendini kendiliğinden oluşturur.';
 
   @override
   String get reviewLanDevicesTaskTitle => 'Ağındaki cihazları gözden geçir';
@@ -6383,4 +6383,157 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingContinue => 'Devam';
+
+  @override
+  String get statusTitleMobile => 'Mobil veri kullanıyorsun';
+
+  @override
+  String statusBodyMobile(String network) {
+    return 'İnternetin $network üzerinden geliyor. Wi-Fi\'a bağlandığında ev ağının durumunu burada göreceksin.';
+  }
+
+  @override
+  String get statusMobileNetworkFallback => 'mobil şebeke';
+
+  @override
+  String statusUpdatedAgo(String ago) {
+    return 'Güncellendi: $ago';
+  }
+
+  @override
+  String get bgWatchTitle => 'Uygulama kapalıyken';
+
+  @override
+  String bgWatchOutages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count internet kesintisi',
+      one: '1 internet kesintisi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchDnsFailures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count DNS sorunu',
+      one: '1 DNS sorunu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchWeakSignal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kez zayıf sinyal',
+      one: '1 kez zayıf sinyal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchAccessPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yabancı erişim noktası',
+      one: '1 yabancı erişim noktası',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bgWatchSheetTitle => 'Arka plan kontrolü — son 24 saat';
+
+  @override
+  String get bgWatchCheckNote =>
+      'Kontroller Android\'in izin verdiği aralıklarla (yaklaşık 30 dk) yapılır; saatler kontrol anlarıdır, sorunun tam başlangıcı değil.';
+
+  @override
+  String get bgFindingInternetDown => 'Wi-Fi bağlıydı ama internet yoktu';
+
+  @override
+  String bgFindingInternetRestored(String since) {
+    return 'İnternet geri geldi (sorun ilk $since kontrolünde görüldü)';
+  }
+
+  @override
+  String get bgFindingDnsFailure => 'Modemin DNS\'i yanıt vermedi';
+
+  @override
+  String bgFindingDnsRestored(String since) {
+    return 'DNS yeniden yanıt veriyor (sorun ilk $since kontrolünde görüldü)';
+  }
+
+  @override
+  String bgFindingWeakSignal(int rssi) {
+    return 'Wi-Fi sinyali zayıfladı ($rssi dBm)';
+  }
+
+  @override
+  String get bgFindingUnfamiliarAp =>
+      'Telefon bu ağda daha önce görülmemiş bir erişim noktasına bağlandı';
+
+  @override
+  String bgFindingEnvShift(int from, int to) {
+    return 'Çevredeki ağ sayısı $from iken $to oldu';
+  }
+
+  @override
+  String get monitorNoInternetTitle => 'Wi-Fi\'da internet yok';
+
+  @override
+  String get monitorNoInternetBody =>
+      'Telefonun Wi-Fi\'a bağlı ama internete ulaşamıyor. Modemi yeniden başlatmak çoğu zaman işe yarar; ayrıntılar Torcav\'da.';
+
+  @override
+  String get monitorDnsFailureTitle => 'Modemin DNS\'i yanıt vermiyor';
+
+  @override
+  String get monitorDnsFailureBody =>
+      'İnternete ulaşılıyor ama site adları çözülemiyor. Çözüm adımları için Torcav\'ı aç.';
+
+  @override
+  String bgLastCheck(String ago) {
+    return 'Son kontrol: $ago';
+  }
+
+  @override
+  String get bgNeverRan => 'Henüz kontrol yapılmadı';
+
+  @override
+  String get bgStartFailed => 'Arka plan izleme başlatılamadı.';
+
+  @override
+  String get apWatchTitle => 'Erişim noktası takibi';
+
+  @override
+  String get apWatchOn =>
+      'Açık — ağına tanımadığı bir erişim noktası katılırsa haber verir.';
+
+  @override
+  String get apWatchOff =>
+      'Konum izninin “Her zaman izin ver” olması gerekir; yoksa Android erişim noktalarını arka plan kontrolünden gizler.';
+
+  @override
+  String get apWatchGrant => 'İzin ver';
+
+  @override
+  String get apWatchDisclosureTitle => 'Arka planda konum';
+
+  @override
+  String get apWatchDisclosureDesc =>
+      'Android, arka planda hangi Wi-Fi erişim noktasına bağlı olduğunu yalnızca konuma her zaman izin verilirse gösterir. Torcav bunu sadece tanımadığı bir erişim noktasını fark etmek için kullanır; konumun kaydedilmez ve cihazdan çıkmaz.';
+
+  @override
+  String get apWatchSettingsHint => 'Açılan ekranda “Her zaman izin ver”i seç.';
+
+  @override
+  String get signalGraphScanNote =>
+      'Diğer ağların sinyali yalnızca Wi-Fi taramasıyla okunabilir; Android buna 2 dakikada 4 kez izin verir, grafik de bu hızda ilerler.';
 }

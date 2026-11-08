@@ -107,9 +107,22 @@ cd android && ./gradlew :app:testDebugUnitTest   # native JVM testleri
   (`semantic_colors_contrast_test`) yeni tonu da denetler.
 - Native katman (`android/app/src/main/kotlin/dev/halilibrahim/torcav/`):
   `PingStabilizerVpnService` + `StabilizerAlertEngine` (uyarı kuralları native
-  çalışır), `MonitoringWorker` (WorkManager arka plan tarama),
-  `SpeedProbeWorker` (arka plan hız örneklemesi; yalnız UNMETERED ağda),
-  `CellularChannelHandler` (operatör/nesil/sinyal).
+  çalışır), `MonitoringWorker` (WorkManager arka plan kontrolü — iki katman:
+  konumsuz internet/DNS/sinyal kontrolü (`ConnectivityRules`) her zaman;
+  erişim noktası takibi (`MonitorRules`) yalnız "her zaman" konum izniyle,
+  çünkü Android 10+ arka planda tarama sonucunu ve BSSID'yi gizler),
+  `SpeedProbeWorker` (arka plan hız örneklemesi; yalnız UNMETERED ağda, hız
+  oturunca durur, en fazla 100 MB — `SpeedProbeEstimator`),
+  `CellularChannelHandler` (operatör/nesil/sinyal; API 29+ `requestCellInfoUpdate`),
+  `ConnectivityChannelHandler` (ağ değişimi olayları). Worker'lar sonuçları
+  prefs kuyruğuna yazar; uygulama açılışta VE her ön plana dönüşte içeri alır
+  (`ScheduledProbeImporter`, `BackgroundFindingsImporter`).
+- Canlılık: Durum ekranı yalnız görünürken (`TickerMode` + yaşam döngüsü)
+  sinyali 3 sn'de bir telsizden okur, `LiveScanService` ile 60 sn'de bir
+  tarar (Android: 2 dk'da 4 tarama) ve ağ değişiminde yeniler. Tarama
+  sonucu `startScan` sonrası taze sonuç gelene kadar beklenir; önbellekten
+  gelen sonuç yeni snapshot olarak saklanmaz. Native DNS sorguları tek
+  yerden (`DnsQuery.CANARY` = cloudflare.com) gider.
 
 ### Değişmez kurallar
 

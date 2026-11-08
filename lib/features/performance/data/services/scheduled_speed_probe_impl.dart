@@ -43,34 +43,58 @@ class ScheduledSpeedProbeImpl implements ScheduledSpeedProbe {
   }
 
   @override
-  Future<List<SpeedTestResult>> drain() async {
+  Future<List<SpeedTestResult>> pending() async {
     if (!Platform.isAndroid) return const [];
     try {
-      final raw = await _channel.invokeMethod<String>('drain');
-      if (raw == null || raw.isEmpty) return const [];
-      final decoded = jsonDecode(raw);
-      if (decoded is! List) return const [];
-      return [
-        for (final entry in decoded)
-          if (entry is Map)
-            SpeedTestResult(
-              recordedAt: DateTime.fromMillisecondsSinceEpoch(
-                (entry['recordedAtMs'] as num?)?.toInt() ?? 0,
-              ),
-              latencyMs: (entry['latencyMs'] as num?)?.toDouble() ?? 0,
-              jitterMs: 0,
-              downloadMbps: (entry['downloadMbps'] as num?)?.toDouble() ?? 0,
-              // The probe has no upload leg — 0 marks "not measured" and
-              // consumers (evidence text, bento) skip zero uploads.
-              uploadMbps: 0,
-            ),
-      ];
+      final raw = await _channel.invokeMethod<String>('peek');
+      return parseQueue(raw);
     } on PlatformException {
       return const [];
     } on MissingPluginException {
       return const [];
+    }
+  }
+
+  @override
+  Future<void> acknowledge(DateTime upTo) async {
+    if (!Platform.isAndroid) return;
+    try {
+      await _channel.invokeMethod<void>('ack', {
+        'upToMs': upTo.millisecondsSinceEpoch,
+      });
+    } on PlatformException {
+      // Left queued; the next import sees them again and skips the ones
+      // already in history (see ScheduledProbeImporter).
+    } on MissingPluginException {
+      // No native side.
+    }
+  }
+
+  /// Parses the worker's JSON queue. Malformed input yields no results
+  /// rather than an exception: this runs at boot and on every resume.
+  static List<SpeedTestResult> parseQueue(String? raw) {
+    if (raw == null || raw.isEmpty) return const [];
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
     } on FormatException {
       return const [];
     }
+    if (decoded is! List) return const [];
+    return [
+      for (final entry in decoded)
+        if (entry is Map && entry['recordedAtMs'] is num)
+          SpeedTestResult(
+            recordedAt: DateTime.fromMillisecondsSinceEpoch(
+              (entry['recordedAtMs'] as num).toInt(),
+            ),
+            latencyMs: (entry['latencyMs'] as num?)?.toDouble() ?? 0,
+            jitterMs: 0,
+            downloadMbps: (entry['downloadMbps'] as num?)?.toDouble() ?? 0,
+            // The probe has no upload leg — 0 marks "not measured" and
+            // consumers (evidence text, bento) skip zero uploads.
+            uploadMbps: 0,
+          ),
+    ];
   }
 }

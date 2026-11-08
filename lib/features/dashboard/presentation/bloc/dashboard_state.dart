@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 import '../../../../core/errors/failures.dart';
+import '../../../cellular/domain/entities/cellular_status.dart';
+import '../../../monitoring/domain/entities/background_finding.dart';
 import '../../../diagnostics/domain/entities/diagnosis_result.dart';
 import '../../../diagnostics/domain/entities/network_health_score.dart';
 import '../../../performance/domain/entities/speed_test_result.dart';
@@ -65,6 +67,19 @@ class DashboardSuccess extends DashboardState {
   final NetworkHealthScore? networkHealthScore;
   final DiagnosisResult? diagnosis;
 
+  /// When the Wi-Fi scan behind the verdict was taken; null when there is
+  /// none. Shown on the hero so old data never passes for live.
+  final DateTime? scannedAt;
+
+  /// When [connectedRssi] was last read from the radio.
+  final DateTime? signalAt;
+
+  /// The mobile link, read when the phone is not on Wi-Fi.
+  final CellularStatus? mobile;
+
+  /// What the background check logged in the last day, oldest first.
+  final List<BackgroundFinding> backgroundFindings;
+
   const DashboardSuccess({
     required this.ssid,
     required this.ip,
@@ -91,7 +106,63 @@ class DashboardSuccess extends DashboardState {
     this.lastSpeedTest,
     this.networkHealthScore,
     this.diagnosis,
+    this.scannedAt,
+    this.signalAt,
+    this.mobile,
+    this.backgroundFindings = const [],
   });
+
+  /// True when the phone is on mobile data instead of Wi-Fi.
+  bool get onMobileData => !isConnected && (mobile?.mobileDataActive ?? false);
+
+  /// The newest reading behind what the screen shows.
+  DateTime? get dataAsOf {
+    final a = scannedAt;
+    final b = signalAt;
+    if (a == null) return b;
+    if (b == null) return a;
+    return a.isAfter(b) ? a : b;
+  }
+
+  /// A fresh radio reading between full reloads: only the signal moves.
+  DashboardSuccess withLiveSignal({
+    required int rssi,
+    required int qualityPct,
+    required List<int> rssiHistory,
+    required DateTime at,
+  }) {
+    return DashboardSuccess(
+      ssid: ssid,
+      ip: ip,
+      gateway: gateway,
+      isConnected: isConnected,
+      needsLocationForSsid: needsLocationForSsid,
+      networkCount: networkCount,
+      securityScore: securityScore,
+      signalQualityPct: qualityPct,
+      threatCount: threatCount,
+      newDeviceCount: newDeviceCount,
+      bestChannel: bestChannel,
+      currentChannel: currentChannel,
+      channelRatings: channelRatings,
+      worstAssessment: worstAssessment,
+      connectedAssessment: connectedAssessment,
+      connectedRssi: rssi,
+      connectedContext: connectedContext,
+      connectedBssid: connectedBssid,
+      scoreHistory: scoreHistory,
+      rssiHistory: rssiHistory,
+      recentEvents: recentEvents,
+      recentSnapshots: recentSnapshots,
+      lastSpeedTest: lastSpeedTest,
+      networkHealthScore: networkHealthScore,
+      diagnosis: diagnosis,
+      scannedAt: scannedAt,
+      signalAt: at,
+      mobile: mobile,
+      backgroundFindings: backgroundFindings,
+    );
+  }
 
   @override
   List<Object?> get props => [
@@ -120,6 +191,10 @@ class DashboardSuccess extends DashboardState {
     lastSpeedTest,
     networkHealthScore,
     diagnosis,
+    scannedAt,
+    signalAt,
+    mobile,
+    backgroundFindings,
   ];
 }
 

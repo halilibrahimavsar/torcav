@@ -113,7 +113,7 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "Live pulse",
+    "livePulse": "Measurements",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
@@ -2828,7 +2828,7 @@
     "@backgroundMonitoringLabel": {
         "description": "Label for backgroundMonitoringLabel"
     },
-    "backgroundMonitoringDesc": "Run a quiet Wi-Fi check every 30 minutes while the app is closed. You'll get a notification if a new device appears, the connected network swaps, or encryption changes. Battery impact is minimal. iOS support is limited (system-controlled refresh).",
+    "backgroundMonitoringDesc": "While the app is closed, checks your connection about every 30 minutes: you get a notification if Wi-Fi loses the internet or the modem's DNS stops answering. Android may delay checks to save battery.",
     "@backgroundMonitoringDesc": {
         "description": "Label for backgroundMonitoringDesc"
     },
@@ -3229,7 +3229,7 @@
     "@privacyLocationTitle": {
         "description": "Label for privacyLocationTitle"
     },
-    "privacyLocationBody": "Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement.",
+    "privacyLocationBody": "Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement. Only if you turn on the optional access-point watch does it ask for “all the time”, so the background check can see which access point you are on.",
     "@privacyLocationBody": {
         "description": "Label for privacyLocationBody"
     },
@@ -3265,7 +3265,7 @@
     "@privacyDnsProbesTitle": {
         "description": "Label for privacyDnsProbesTitle"
     },
-    "privacyDnsProbesBody": "1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are queried for DNS benchmark and leak detection. They see standard DNS queries (no user identifiers).",
+    "privacyDnsProbesBody": "1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are queried for DNS benchmark and leak detection; the background check asks 1.1.1.1 only when your modem's DNS does not answer. They see standard DNS queries for well-known names such as google.com and cloudflare.com (no user identifiers).",
     "@privacyDnsProbesBody": {
         "description": "Label for privacyDnsProbesBody"
     },
@@ -3273,7 +3273,7 @@
     "@privacyCaptivePortalTitle": {
         "description": "Label for privacyCaptivePortalTitle"
     },
-    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com receives a plain HEAD request to detect captive portals. This is the same probe Android itself runs.",
+    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com receives a plain request to detect captive portals — the same probe Android itself runs. With background monitoring on, the app repeats it about every 30 minutes to see whether your Wi-Fi reaches the internet.",
     "@privacyCaptivePortalBody": {
         "description": "Label for privacyCaptivePortalBody"
     },
@@ -7063,7 +7063,7 @@
     "@scheduledSpeedTestLabel": {
         "description": "Settings toggle for the background speed probe."
     },
-    "scheduledSpeedTestDesc": "Measures download speed about twice a day, only on Wi-Fi and never on mobile data (10 MB per run). Builds the paying-vs-getting trend automatically.",
+    "scheduledSpeedTestDesc": "Measures download speed about twice a day, only on Wi-Fi and never on mobile data. It stops once the speed settles, using from a few MB up to 100 MB per run depending on your line. Builds the paying-vs-getting trend automatically.",
     "@scheduledSpeedTestDesc": {
         "description": "Subtitle explaining the background speed probe's behavior and cost."
     },
@@ -7789,5 +7789,118 @@
     "onboardingPlanSkip": "I don't know — I'll add it later",
     "onboardingAgreeTitle": "One last step",
     "onboardingStart": "Start",
-    "onboardingContinue": "Continue"
+    "onboardingContinue": "Continue",
+    "statusTitleMobile": "You're on mobile data",
+    "statusBodyMobile": "Your internet comes through {network}. Connect to Wi-Fi to see your home network here.",
+    "@statusBodyMobile": {
+        "placeholders": {
+            "network": {
+                "type": "String"
+            }
+        }
+    },
+    "statusMobileNetworkFallback": "the mobile network",
+    "statusUpdatedAgo": "Updated {ago}",
+    "@statusUpdatedAgo": {
+        "placeholders": {
+            "ago": {
+                "type": "String"
+            }
+        }
+    },
+    "bgWatchTitle": "While the app was closed",
+    "bgWatchOutages": "{count, plural, =1{1 internet outage} other{{count} internet outages}}",
+    "@bgWatchOutages": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bgWatchDnsFailures": "{count, plural, =1{1 DNS failure} other{{count} DNS failures}}",
+    "@bgWatchDnsFailures": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bgWatchWeakSignal": "{count, plural, =1{weak signal once} other{weak signal {count} times}}",
+    "@bgWatchWeakSignal": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bgWatchAccessPoints": "{count, plural, =1{1 unfamiliar access point} other{{count} unfamiliar access points}}",
+    "@bgWatchAccessPoints": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bgWatchSheetTitle": "Background check — last 24 hours",
+    "bgWatchCheckNote": "Checks run when Android allows (about every 30 min); times are check times, not exact start times.",
+    "bgFindingInternetDown": "Wi-Fi was connected but had no internet",
+    "bgFindingInternetRestored": "Internet back (problem first seen at the {since} check)",
+    "@bgFindingInternetRestored": {
+        "placeholders": {
+            "since": {
+                "type": "String"
+            }
+        }
+    },
+    "bgFindingDnsFailure": "The modem's DNS did not answer",
+    "bgFindingDnsRestored": "DNS answering again (problem first seen at the {since} check)",
+    "@bgFindingDnsRestored": {
+        "placeholders": {
+            "since": {
+                "type": "String"
+            }
+        }
+    },
+    "bgFindingWeakSignal": "Wi-Fi signal got weak ({rssi} dBm)",
+    "@bgFindingWeakSignal": {
+        "placeholders": {
+            "rssi": {
+                "type": "int"
+            }
+        }
+    },
+    "bgFindingUnfamiliarAp": "The phone joined an access point not seen on this network before",
+    "bgFindingEnvShift": "Nearby networks went from {from} to {to}",
+    "@bgFindingEnvShift": {
+        "placeholders": {
+            "from": {
+                "type": "int"
+            },
+            "to": {
+                "type": "int"
+            }
+        }
+    },
+    "monitorNoInternetTitle": "Wi-Fi has no internet",
+    "monitorNoInternetBody": "Your phone is on Wi-Fi but cannot reach the internet. Restarting the modem usually helps; details are in Torcav.",
+    "monitorDnsFailureTitle": "Your modem's DNS is not answering",
+    "monitorDnsFailureBody": "The internet is reachable, but site names cannot be looked up. Open Torcav for the steps to fix it.",
+    "bgLastCheck": "Last check: {ago}",
+    "@bgLastCheck": {
+        "placeholders": {
+            "ago": {
+                "type": "String"
+            }
+        }
+    },
+    "bgNeverRan": "No check has run yet",
+    "bgStartFailed": "Background monitoring could not be started.",
+    "apWatchTitle": "Access-point watch",
+    "apWatchOn": "On — tells you if an unfamiliar access point joins your network.",
+    "apWatchOff": "Needs location set to “Allow all the time”; without it Android hides access points from background checks.",
+    "apWatchGrant": "Allow",
+    "apWatchDisclosureTitle": "Location in the background",
+    "apWatchDisclosureDesc": "Android only reveals which Wi-Fi access point you're on in the background if location is allowed all the time. Torcav uses it only to notice an unfamiliar access point; your location is not recorded and never leaves the device.",
+    "apWatchSettingsHint": "Choose “Allow all the time” on the next screen.",
+    "signalGraphScanNote": "Other networks can only be read by a Wi-Fi scan, which Android allows 4 times per 2 minutes; the chart moves at that pace."
 }

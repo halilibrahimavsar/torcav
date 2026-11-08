@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/network/network_context_type.dart';
+import 'package:torcav/features/cellular/domain/entities/cellular_status.dart';
 import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_evidence.dart';
@@ -160,6 +161,62 @@ void main() {
       ),
     );
     expect(find.text(l10n.statusHealthScore(72)), findsOneWidget);
+  });
+
+  testWidgets('on mobile data: names the operator, offers nothing to fix', (
+    tester,
+  ) async {
+    await pumpAppWidget(
+      tester,
+      StatusHeroCard(
+        summary: builder.build(
+          isConnected: false,
+          mobile: const CellularStatus(
+            operatorName: 'Turkcell',
+            generation: '4G',
+            level: 3,
+            mobileDataActive: true,
+          ),
+        ),
+        onFix: (_) => fail('nothing to fix on mobile'),
+        onSpeedTest: () {},
+      ),
+    );
+
+    expect(find.text(l10n.statusTitleMobile), findsOneWidget);
+    expect(find.text(l10n.statusBodyMobile('Turkcell · 4G')), findsOneWidget);
+    expect(find.text(l10n.statusTitleDisconnected), findsNothing);
+    expect(find.text(l10n.statusFixCta), findsNothing);
+  });
+
+  testWidgets('says how old the readings behind the verdict are', (
+    tester,
+  ) async {
+    await pumpAppWidget(
+      tester,
+      StatusHeroCard(
+        summary: builder.build(isConnected: true),
+        onFix: (_) {},
+        onSpeedTest: () {},
+        asOf: DateTime.now().subtract(const Duration(minutes: 12)),
+      ),
+    );
+    expect(
+      find.text(l10n.statusUpdatedAgo(l10n.timeAgoMinutes(12))),
+      findsOneWidget,
+    );
+  });
+
+  test('a reading under a minute old is "just now"', () {
+    final now = DateTime(2026, 11, 9, 12);
+    expect(
+      StatusHeroCard.agoText(
+        l10n,
+        now.subtract(const Duration(seconds: 5)),
+        now: now,
+      ),
+      l10n.justNow,
+    );
   });
 
   for (final locale in AppLocalizations.supportedLocales) {

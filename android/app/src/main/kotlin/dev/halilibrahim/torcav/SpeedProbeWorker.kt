@@ -14,6 +14,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -24,13 +25,15 @@ import java.util.concurrent.atomic.AtomicLong
  * Guardrails, in keeping with the app's conservative posture:
  *  - UNMETERED networks only — never burns mobile data quota;
  *  - requires battery-not-low;
- *  - bounded download: parallel streams for up to [MEASURE_MS] after a
- *    short warm-up, capped at [BYTE_BUDGET] in total;
+ *  - stops as soon as the speed has settled, at most [MAX_MS] and never
+ *    past [BYTE_BUDGET] — see [SpeedProbeEstimator] for why that keeps the
+ *    result accurate while spending a fraction of a fixed-length test;
  *  - no upload leg and no notification: this worker only collects evidence.
  *
- * Results are queued as JSON in SharedPreferences; the app drains the queue
- * into the encrypted history DB on next launch (the worker process has no
- * access to the SQLCipher key, and must not).
+ * Results are queued as JSON in SharedPreferences; the app imports them
+ * into the encrypted history DB on launch and on every return to the
+ * foreground (the worker process has no access to the SQLCipher key, and
+ * must not).
  */
 class SpeedProbeWorker(
     appContext: Context,
@@ -47,7 +50,7 @@ class SpeedProbeWorker(
         /** Bound the queue so an unopened app doesn't grow prefs forever. */
         private const val MAX_QUEUE = 48
 
-        /** Per-request size; streams re-request until time or budget runs out. */
+        /** Per-request size; streams re-request until the run ends. */
         private const val CHUNK_BYTES = 25_000_000
         private const val DOWNLOAD_URL =
             "https://speed.cloudflare.com/__down?bytes=$CHUNK_BYTES"
@@ -55,20 +58,29 @@ class SpeedProbeWorker(
         /** Same shape as the foreground test so both land on one trend line. */
         private const val STREAMS = 4
 
-        /**
-         * Bytes before this point are discarded: they cover TLS handshakes
-         * and TCP slow start, which made the old single 10 MB fetch report
-         * a fraction of the real speed on fast links.
-         */
-        private const val WARMUP_MS = 1_000L
-        private const val MEASURE_MS = 6_000L
+        /** Throughput is sampled per bucket; see [SpeedProbeEstimator]. */
+        private const val BUCKET_MS = 200L
 
-        /** Hard cap on data per run, warm-up included. */
-        private const val BYTE_BUDGET = 150_000_000L
+        /** Never stop before this, however steady the first buckets look. */
+        private const val MIN_MS = 2_000L
+
+        /** Hard stop when the speed never settles (busy Wi-Fi). */
+        private const val MAX_MS = 6_000L
+
+        /**
+         * Hard cap on data per run. A gigabit line reaches it in under a
+         * second — still four usable buckets — while typical home lines
+         * settle long before it (≈ 30 MB at 100 Mbps).
+         */
+        private const val BYTE_BUDGET = 100_000_000L
+
         private const val LATENCY_URL = "https://speed.cloudflare.com/__down?bytes=0"
 
         /** Twice a day is plenty for a trend; don't allow tighter loops. */
         private const val MIN_INTERVAL_MS = 6L * 60L * 60_000L
+
+        /** Guards the prefs queue: the worker appends while the app imports. */
+        private val queueLock = Any()
 
         fun schedule(context: Context, intervalMs: Long) {
             val interval = intervalMs.coerceAtLeast(MIN_INTERVAL_MS)
@@ -90,12 +102,29 @@ class SpeedProbeWorker(
             WorkManager.getInstance(context).cancelUniqueWork(UNIQUE_PERIODIC)
         }
 
-        /** Returns the queued results as a JSON array string and clears the queue. */
-        fun drain(context: Context): String {
+        /** The queued results as a JSON array string; the queue is kept. */
+        fun peek(context: Context): String = synchronized(queueLock) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString(KEY_QUEUE, "[]") ?: "[]"
+        }
+
+        /**
+         * Drops queued results recorded at or before [upToMs] — called once
+         * the app has stored them. Later results stay for the next import.
+         */
+        fun ack(context: Context, upToMs: Long) = synchronized(queueLock) {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            val queued = prefs.getString(KEY_QUEUE, "[]") ?: "[]"
-            prefs.edit().remove(KEY_QUEUE).apply()
-            return queued
+            val array = try {
+                JSONArray(prefs.getString(KEY_QUEUE, "[]") ?: "[]")
+            } catch (_: Exception) {
+                JSONArray()
+            }
+            val kept = JSONArray()
+            for (i in 0 until array.length()) {
+                val entry = array.optJSONObject(i) ?: continue
+                if (entry.optLong("recordedAtMs", 0L) > upToMs) kept.put(entry)
+            }
+            prefs.edit().putString(KEY_QUEUE, kept.toString()).commit()
         }
     }
 
@@ -134,28 +163,24 @@ class SpeedProbeWorker(
 
     private fun measureDownload(): Double {
         val total = AtomicLong(0)
-        val measured = AtomicLong(0)
-        val start = System.nanoTime()
-        val warmupEnd = start + WARMUP_MS * 1_000_000
-        val deadline = warmupEnd + MEASURE_MS * 1_000_000
+        val stop = AtomicBoolean(false)
 
         val workers = List(STREAMS) {
             Thread {
                 val buffer = ByteArray(64 * 1024)
                 try {
-                    while (System.nanoTime() < deadline && total.get() < BYTE_BUDGET) {
+                    while (!stop.get()) {
                         val conn = URL(DOWNLOAD_URL).openConnection() as HttpURLConnection
                         conn.connectTimeout = 10_000
                         conn.readTimeout = 10_000
                         try {
                             conn.inputStream.use { input ->
-                                while (true) {
+                                while (!stop.get()) {
                                     val read = input.read(buffer)
                                     if (read < 0) break
-                                    total.addAndGet(read.toLong())
-                                    val now = System.nanoTime()
-                                    if (now >= warmupEnd) measured.addAndGet(read.toLong())
-                                    if (now >= deadline || total.get() >= BYTE_BUDGET) return@use
+                                    if (total.addAndGet(read.toLong()) >= BYTE_BUDGET) {
+                                        stop.set(true)
+                                    }
                                 }
                             }
                         } finally {
@@ -167,19 +192,49 @@ class SpeedProbeWorker(
                 }
             }.apply { start() }
         }
-        workers.forEach { it.join() }
 
-        // Measure against the time actually spent after warm-up: the budget
-        // can end the run early on very fast links.
-        val end = minOf(System.nanoTime(), deadline)
-        val seconds = (end - warmupEnd) / 1_000_000_000.0
-        val bytes = measured.get()
-        return if (seconds <= 0.2 || bytes <= 0) 0.0 else (bytes * 8) / (seconds * 1_000_000)
+        // Sample throughput per bucket on this thread and decide when the
+        // measurement has seen enough.
+        val samples = mutableListOf<Double>()
+        val start = System.nanoTime()
+        var lastBytes = 0L
+        var lastAt = start
+        try {
+            while (!stop.get()) {
+                Thread.sleep(BUCKET_MS)
+                val now = System.nanoTime()
+                val bytes = total.get()
+                samples.add(SpeedProbeEstimator.mbps(bytes - lastBytes, (now - lastAt) / 1_000_000))
+                lastBytes = bytes
+                lastAt = now
+
+                val elapsedMs = (now - start) / 1_000_000
+                val settled = elapsedMs >= MIN_MS &&
+                    SpeedProbeEstimator.isStable(samples.drop(1))
+                if (settled || elapsedMs >= MAX_MS || workers.none { it.isAlive }) {
+                    stop.set(true)
+                }
+            }
+        } catch (_: InterruptedException) {
+            stop.set(true)
+        }
+        // The budget can end the run between two samples; count that tail.
+        val tailMs = (System.nanoTime() - lastAt) / 1_000_000
+        if (tailMs >= BUCKET_MS / 2) {
+            samples.add(SpeedProbeEstimator.mbps(total.get() - lastBytes, tailMs))
+        }
+        workers.forEach { it.join(2_000) }
+
+        return SpeedProbeEstimator.estimate(samples)
     }
 
-    private fun enqueueResult(latencyMs: Double, downloadMbps: Double) {
+    private fun enqueueResult(latencyMs: Double, downloadMbps: Double) = synchronized(queueLock) {
         val prefs = applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val array = JSONArray(prefs.getString(KEY_QUEUE, "[]") ?: "[]")
+        val array = try {
+            JSONArray(prefs.getString(KEY_QUEUE, "[]") ?: "[]")
+        } catch (_: Exception) {
+            JSONArray()
+        }
         array.put(
             JSONObject().apply {
                 put("recordedAtMs", System.currentTimeMillis())
@@ -196,6 +251,6 @@ class SpeedProbeWorker(
         } else {
             array
         }
-        prefs.edit().putString(KEY_QUEUE, trimmed.toString()).apply()
+        prefs.edit().putString(KEY_QUEUE, trimmed.toString()).commit()
     }
 }

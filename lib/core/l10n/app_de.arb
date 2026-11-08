@@ -113,7 +113,7 @@
     "@securityAlertsTooltip": {
         "description": "Dashboard tooltip."
     },
-    "livePulse": "Live-Puls",
+    "livePulse": "Messwerte",
     "@livePulse": {
         "description": "Dashboard live indicator."
     },
@@ -2828,7 +2828,7 @@
     "@backgroundMonitoringLabel": {
         "description": "Label for backgroundMonitoringLabel"
     },
-    "backgroundMonitoringDesc": "Alle 30 Minuten ein leiser Wi-Fi-Check, auch bei geschlossener App. Sie werden benachrichtigt, wenn ein neues Gerät auftaucht, das verbundene Netzwerk wechselt oder sich die Verschlüsselung ändert. Minimale Akkubelastung. iOS-Unterstützung ist begrenzt (systemgesteuerte Aktualisierung).",
+    "backgroundMonitoringDesc": "Prüft bei geschlossener App etwa alle 30 Minuten deine Verbindung: Du bekommst eine Benachrichtigung, wenn das WLAN das Internet verliert oder der DNS des Routers nicht mehr antwortet. Android kann Prüfungen zum Akkusparen verzögern.",
     "@backgroundMonitoringDesc": {
         "description": "Label for backgroundMonitoringDesc"
     },
@@ -3229,7 +3229,7 @@
     "@privacyLocationTitle": {
         "description": "Label for privacyLocationTitle"
     },
-    "privacyLocationBody": "Android verlangt die Standortberechtigung für Wi-Fi-Scans. Torcav nutzt sie ausschließlich dafür — wir lesen keine GPS-Koordinaten und tracken keine Bewegung.",
+    "privacyLocationBody": "Android verlangt die Standortberechtigung für Wi-Fi-Scans. Torcav nutzt sie ausschließlich dafür — wir lesen keine GPS-Koordinaten und tracken keine Bewegung. Nur wenn du die optionale Zugangspunkt-Überwachung einschaltest, wird „immer“ angefragt, damit die Hintergrundprüfung sieht, mit welchem Zugangspunkt du verbunden bist.",
     "@privacyLocationBody": {
         "description": "Label for privacyLocationBody"
     },
@@ -3265,7 +3265,7 @@
     "@privacyDnsProbesTitle": {
         "description": "Label for privacyDnsProbesTitle"
     },
-    "privacyDnsProbesBody": "1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS und AdGuard werden für DNS-Benchmark und Leak-Erkennung abgefragt. Sie sehen Standard-DNS-Anfragen (keine Nutzerkennungen).",
+    "privacyDnsProbesBody": "1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS und AdGuard werden für DNS-Benchmark und Leak-Erkennung abgefragt; die Hintergrundprüfung fragt 1.1.1.1 nur, wenn der DNS deines Routers nicht antwortet. Sie sehen Standard-DNS-Anfragen für bekannte Namen wie google.com und cloudflare.com (keine Nutzerkennungen).",
     "@privacyDnsProbesBody": {
         "description": "Label for privacyDnsProbesBody"
     },
@@ -3273,7 +3273,7 @@
     "@privacyCaptivePortalTitle": {
         "description": "Label for privacyCaptivePortalTitle"
     },
-    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com erhält eine einfache HEAD-Anfrage zur Captive-Portal-Erkennung. Dieselbe Probe führt Android selbst aus.",
+    "privacyCaptivePortalBody": "connectivitycheck.gstatic.com erhält eine einfache Anfrage zur Captive-Portal-Erkennung – dieselbe Probe führt Android selbst aus. Mit eingeschalteter Hintergrundüberwachung wiederholt die App sie etwa alle 30 Minuten, um zu sehen, ob dein WLAN das Internet erreicht.",
     "@privacyCaptivePortalBody": {
         "description": "Label for privacyCaptivePortalBody"
     },
@@ -6959,7 +6959,7 @@
     "ispEvidenceSamples": "Messungen",
     "ispEvidenceDisclaimer": "Hinweis: Gemessen über WLAN mit der Torcav-App. Einzelergebnisse variieren je nach Tageszeit und Bedingungen; aussagekräftig ist der Durchschnitt mehrerer Tests.",
     "scheduledSpeedTestLabel": "Geplante Geschwindigkeitsmessungen",
-    "scheduledSpeedTestDesc": "Misst die Download-Geschwindigkeit etwa zweimal täglich, nur über WLAN und nie über mobile Daten (10 MB pro Messung). Baut den Bezahlt-vs-Geliefert-Trend automatisch auf.",
+    "scheduledSpeedTestDesc": "Misst die Download-Geschwindigkeit etwa zweimal täglich, nur über WLAN und nie über mobile Daten. Die Messung endet, sobald sich die Geschwindigkeit eingependelt hat, und verbraucht je nach Anschluss einige MB bis höchstens 100 MB. Baut den Bezahlt-vs-Geliefert-Trend automatisch auf.",
     "reviewLanDevicesTaskTitle": "Geräte im Netzwerk prüfen",
     "@reviewLanDevicesTaskTitle": {
         "description": "Task title for the dashboard action list"
@@ -7593,5 +7593,38 @@
     "onboardingPlanSkip": "Weiß ich nicht – später",
     "onboardingAgreeTitle": "Ein letzter Schritt",
     "onboardingStart": "Los geht's",
-    "onboardingContinue": "Weiter"
+    "onboardingContinue": "Weiter",
+    "statusTitleMobile": "Du nutzt mobile Daten",
+    "statusBodyMobile": "Dein Internet läuft über {network}. Verbinde dich mit einem WLAN, um hier dein Heimnetz zu sehen.",
+    "statusMobileNetworkFallback": "das Mobilfunknetz",
+    "statusUpdatedAgo": "Aktualisiert: {ago}",
+    "bgWatchTitle": "Während die App geschlossen war",
+    "bgWatchOutages": "{count, plural, =1{1 Internetausfall} other{{count} Internetausfälle}}",
+    "bgWatchDnsFailures": "{count, plural, =1{1 DNS-Störung} other{{count} DNS-Störungen}}",
+    "bgWatchWeakSignal": "{count, plural, =1{einmal schwaches Signal} other{{count}-mal schwaches Signal}}",
+    "bgWatchAccessPoints": "{count, plural, =1{1 unbekannter Zugangspunkt} other{{count} unbekannte Zugangspunkte}}",
+    "bgWatchSheetTitle": "Hintergrundprüfung – letzte 24 Stunden",
+    "bgWatchCheckNote": "Geprüft wird, wann Android es zulässt (etwa alle 30 Min.); die Zeiten sind Prüfzeitpunkte, nicht der genaue Beginn.",
+    "bgFindingInternetDown": "WLAN verbunden, aber kein Internet",
+    "bgFindingInternetRestored": "Internet wieder da (Problem zuerst bei der Prüfung um {since} gesehen)",
+    "bgFindingDnsFailure": "Der DNS des Routers antwortete nicht",
+    "bgFindingDnsRestored": "DNS antwortet wieder (Problem zuerst bei der Prüfung um {since} gesehen)",
+    "bgFindingWeakSignal": "WLAN-Signal wurde schwach ({rssi} dBm)",
+    "bgFindingUnfamiliarAp": "Das Telefon hat sich mit einem bisher unbekannten Zugangspunkt dieses Netzes verbunden",
+    "bgFindingEnvShift": "Netze in der Nähe: von {from} auf {to}",
+    "monitorNoInternetTitle": "WLAN ohne Internet",
+    "monitorNoInternetBody": "Dein Telefon ist im WLAN, erreicht aber das Internet nicht. Ein Neustart des Routers hilft meist; Details in Torcav.",
+    "monitorDnsFailureTitle": "Der DNS deines Routers antwortet nicht",
+    "monitorDnsFailureBody": "Das Internet ist erreichbar, aber Namen werden nicht aufgelöst. Öffne Torcav für die Lösungsschritte.",
+    "bgLastCheck": "Letzte Prüfung: {ago}",
+    "bgNeverRan": "Noch keine Prüfung gelaufen",
+    "bgStartFailed": "Hintergrundüberwachung konnte nicht gestartet werden.",
+    "apWatchTitle": "Zugangspunkt-Überwachung",
+    "apWatchOn": "An – meldet, wenn ein unbekannter Zugangspunkt deinem Netz beitritt.",
+    "apWatchOff": "Benötigt Standort „Immer zulassen“; sonst verbirgt Android Zugangspunkte vor Hintergrundprüfungen.",
+    "apWatchGrant": "Zulassen",
+    "apWatchDisclosureTitle": "Standort im Hintergrund",
+    "apWatchDisclosureDesc": "Android zeigt im Hintergrund nur dann, mit welchem WLAN-Zugangspunkt du verbunden bist, wenn der Standort immer erlaubt ist. Torcav nutzt das nur, um unbekannte Zugangspunkte zu bemerken; dein Standort wird nicht gespeichert und verlässt das Gerät nie.",
+    "apWatchSettingsHint": "Wähle auf dem nächsten Bildschirm „Immer zulassen“.",
+    "signalGraphScanNote": "Andere Netze lassen sich nur per WLAN-Scan lesen – Android erlaubt das viermal in 2 Minuten, so schnell bewegt sich die Kurve."
 }

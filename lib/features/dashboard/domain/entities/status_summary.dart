@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../cellular/domain/entities/cellular_status.dart';
 import '../../../diagnostics/domain/entities/diagnosis_evidence.dart';
 import '../../../diagnostics/domain/entities/root_cause_category.dart';
 import '../../../security/domain/entities/security_assessment.dart';
@@ -96,6 +97,10 @@ class StatusSummary extends Equatable {
   final SpeedReading speed;
   final SecurityReading security;
 
+  /// The mobile link, when the phone is online over mobile data instead of
+  /// Wi-Fi. [signal] then describes the mobile signal.
+  final CellularStatus? mobile;
+
   const StatusSummary({
     required this.isConnected,
     required this.overall,
@@ -105,10 +110,14 @@ class StatusSummary extends Equatable {
     required this.security,
     this.causeEvidence,
     this.otherIssues = const [],
+    this.mobile,
   });
+
+  bool get onMobileData => !isConnected && (mobile?.mobileDataActive ?? false);
 
   @override
   List<Object?> get props => [
+    mobile,
     isConnected,
     overall,
     cause,

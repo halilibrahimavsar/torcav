@@ -26,6 +26,15 @@ class PingStabilizerRepositoryImpl implements PingStabilizerRepository {
   }
 
   @override
+  Future<bool> isTunnelRunning() async {
+    try {
+      return await _channel.isRunning();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
   Future<Either<Failure, bool>> requestVpnPermission() async {
     try {
       return Right(await _channel.requestPermission());

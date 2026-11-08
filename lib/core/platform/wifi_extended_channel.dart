@@ -54,21 +54,28 @@ class WifiExtendedChannel {
   }
 
   /// Returns the currently connected Wi-Fi signal sample when available.
-  static Future<ConnectedSignal?> getConnectedSignal() async {
+  /// The current Wi-Fi link's signal, or null when not on Wi-Fi.
+  ///
+  /// Android hides the SSID/BSSID without location access but still reports
+  /// the signal. By default a reading without a BSSID is dropped, because
+  /// callers such as the heatmap track one access point; pass
+  /// [requireIdentity] = false to get the signal anyway (BSSID then empty).
+  static Future<ConnectedSignal?> getConnectedSignal({
+    bool requireIdentity = true,
+  }) async {
     try {
       final raw = await _channel.invokeMethod<Map<Object?, Object?>>(
         'getConnectedSignal',
       );
       if (raw == null) return null;
 
-      final bssid = (raw['bssid'] as String?)?.toUpperCase();
+      final bssid = (raw['bssid'] as String?)?.toUpperCase() ?? '';
       final ssid = (raw['ssid'] as String?) ?? '';
       final rssi = raw['rssi'] as int?;
       final frequency = raw['frequency'] as int? ?? 0;
       final linkSpeedMbps = raw['linkSpeedMbps'] as int? ?? 0;
       final timestampMs = raw['timestampMs'] as int?;
-      if (bssid == null ||
-          bssid.isEmpty ||
+      if ((requireIdentity && bssid.isEmpty) ||
           rssi == null ||
           timestampMs == null) {
         return null;

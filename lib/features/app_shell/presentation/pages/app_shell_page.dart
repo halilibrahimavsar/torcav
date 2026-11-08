@@ -10,6 +10,8 @@ import 'package:torcav/core/storage/app_database.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 
 import '../../../dashboard/presentation/pages/dashboard_page.dart';
+import '../../../monitoring/domain/services/background_findings_importer.dart';
+import '../../../performance/domain/services/scheduled_probe_importer.dart';
 import '../../../network_scan/presentation/pages/lan_discovery_page.dart';
 import '../../../wifi_scan/presentation/pages/wifi_scan_page.dart';
 import 'operations_hub_page.dart';
@@ -32,6 +34,7 @@ class AppShellPage extends StatefulWidget {
 class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   final _index = RestorableInt(0);
   final PageController _pageController = PageController();
+  AppLifecycleListener? _lifecycle;
 
   @override
   String get restorationId => 'app_shell';
@@ -44,6 +47,10 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   @override
   void initState() {
     super.initState();
+    // Workers keep measuring while the app sits in the background; import
+    // their results whenever it comes back, not only at a cold start —
+    // Android may keep the process alive for days.
+    _lifecycle = AppLifecycleListener(onResume: _importBackgroundResults);
     // If the database had to be auto-healed on boot, surface a one-time
     // notice to the user. The flag is set by [AppDatabase._open].
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -66,6 +73,15 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
     }
   }
 
+  void _importBackgroundResults() {
+    if (getIt.isRegistered<ScheduledProbeImporter>()) {
+      getIt<ScheduledProbeImporter>().importPending();
+    }
+    if (getIt.isRegistered<BackgroundFindingsImporter>()) {
+      getIt<BackgroundFindingsImporter>().importPending();
+    }
+  }
+
   Future<void> _showHealNoticeIfAny() async {
     if (HiveStorageService.isEphemeral) {
       context.showWarning(AppLocalizations.of(context)!.storageEphemeralNotice);
@@ -81,6 +97,7 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
 
   @override
   void dispose() {
+    _lifecycle?.dispose();
     if (getIt.isRegistered<LaunchRoutes>()) getIt<LaunchRoutes>().detach();
     _pageController.dispose();
     _index.dispose();

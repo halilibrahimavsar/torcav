@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/l10n/relative_time.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/semantic_colors.dart';
 import '../../../diagnostics/domain/entities/root_cause_category.dart';
@@ -21,6 +23,7 @@ class StatusHeroCard extends StatefulWidget {
     required this.onFix,
     required this.onSpeedTest,
     this.healthScore,
+    this.asOf,
   });
 
   final StatusSummary summary;
@@ -33,6 +36,17 @@ class StatusHeroCard extends StatefulWidget {
 
   /// Shown only in the expert view.
   final int? healthScore;
+
+  /// When the newest reading behind the verdict was taken. Shown so a
+  /// verdict built on old data can never pass for a live one.
+  final DateTime? asOf;
+
+  /// "just now" under a minute, otherwise "12 min ago" and so on.
+  static String agoText(AppLocalizations l10n, DateTime at, {DateTime? now}) {
+    final elapsed = (now ?? DateTime.now()).difference(at);
+    if (elapsed.inSeconds < 60) return l10n.justNow;
+    return RelativeTime.format(l10n, at, now: now);
+  }
 
   @override
   State<StatusHeroCard> createState() => _StatusHeroCardState();
@@ -49,14 +63,32 @@ class _StatusHeroCardState extends State<StatusHeroCard> {
     final tone = s.overall.tone;
     final toneColor = context.semantic.of(tone);
     final healthy = s.isConnected && s.cause == RootCauseCategory.healthy;
+    final mobile = s.onMobileData ? s.mobile : null;
 
-    final title =
-        s.isConnected
-            ? s.cause.statusTitle(l10n)
-            : l10n.statusTitleDisconnected;
-    final cause =
-        s.isConnected ? s.cause.statusCause(l10n) : l10n.statusBodyDisconnected;
+    final String title;
+    final String cause;
+    final IconData icon;
+    if (s.isConnected) {
+      title = s.cause.statusTitle(l10n);
+      cause = s.cause.statusCause(l10n);
+      icon = s.overall.icon;
+    } else if (mobile != null) {
+      final network = [
+        if (mobile.operatorName != null) mobile.operatorName!,
+        if (mobile.generation != null) mobile.generation!,
+      ].join(' · ');
+      title = l10n.statusTitleMobile;
+      cause = l10n.statusBodyMobile(
+        network.isEmpty ? l10n.statusMobileNetworkFallback : network,
+      );
+      icon = Icons.signal_cellular_alt_rounded;
+    } else {
+      title = l10n.statusTitleDisconnected;
+      cause = l10n.statusBodyDisconnected;
+      icon = Icons.wifi_off_rounded;
+    }
     final evidence = s.causeEvidence?.metricText(l10n);
+    final asOf = widget.asOf;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
@@ -77,11 +109,7 @@ class _StatusHeroCardState extends State<StatusHeroCard> {
                   color: context.semantic.fillOf(tone),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  s.isConnected ? s.overall.icon : Icons.wifi_off_rounded,
-                  color: toneColor,
-                  size: 28,
-                ),
+                child: Icon(icon, color: toneColor, size: 28),
               ),
               const Spacer(),
               _LevelChip(level: s.overall),
@@ -108,6 +136,16 @@ class _StatusHeroCardState extends State<StatusHeroCard> {
             const SizedBox(height: 6),
             Text(
               l10n.statusMeasured(evidence),
+              style: context.type.bodySmall.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+          if (asOf != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.statusUpdatedAgo(StatusHeroCard.agoText(l10n, asOf)),
+              key: const ValueKey('status-updated-ago'),
               style: context.type.bodySmall.copyWith(
                 color: scheme.onSurfaceVariant,
               ),

@@ -75,14 +75,7 @@ void main() {
       () => securityRepo.saveSecurityEvent(any()),
     ).thenAnswer((_) async => right<Failure, void>(null));
 
-    bloc = MonitoringBloc(
-      repo,
-      engine,
-      sessionStore,
-      historyRepo,
-      getHistory,
-      securityRepo,
-    );
+    bloc = MonitoringBloc(repo, engine, sessionStore, historyRepo, getHistory);
   });
 
   tearDown(() {

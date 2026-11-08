@@ -6,6 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:torcav/core/errors/failures.dart';
+import 'package:torcav/core/network/connectivity_watcher.dart';
+import 'package:torcav/features/cellular/data/services/connection_snapshot_service.dart';
+import 'package:torcav/features/cellular/domain/entities/cellular_status.dart';
+import 'package:torcav/features/monitoring/data/datasources/background_watch_log.dart';
+import 'package:torcav/features/monitoring/domain/entities/background_finding.dart';
+import 'package:torcav/features/monitoring/domain/services/background_findings_importer.dart';
+import 'package:torcav/features/performance/domain/services/scheduled_probe_importer.dart';
+import 'package:torcav/features/wifi_scan/domain/services/live_scan_service.dart';
 import 'package:torcav/features/dashboard/data/datasources/score_history_local_data_source.dart';
 import 'package:torcav/features/dashboard/presentation/bloc/dashboard_cubit.dart';
 import 'package:torcav/features/dashboard/presentation/bloc/dashboard_state.dart';
@@ -56,6 +64,19 @@ class _MockDiagnoseUseCase extends Mock implements DiagnoseUseCase {}
 class _MockHealthScoreUseCase extends Mock
     implements GetNetworkHealthScoreUseCase {}
 
+class _MockLiveScan extends Mock implements LiveScanService {}
+
+class _MockConnectivity extends Mock implements ConnectivityWatcher {}
+
+class _MockLinks extends Mock implements ConnectionSnapshotService {}
+
+class _MockProbeImporter extends Mock implements ScheduledProbeImporter {}
+
+class _MockFindingsImporter extends Mock
+    implements BackgroundFindingsImporter {}
+
+class _MockWatchLog extends Mock implements BackgroundWatchLog {}
+
 void main() {
   late _MockNetworkInfo networkInfo;
   late _MockScanSessionStore scanStore;
@@ -69,8 +90,16 @@ void main() {
   late _MockDiagnoseUseCase diagnoseUseCase;
   late _MockHealthScoreUseCase healthScoreUseCase;
   late StreamController<ScanSnapshot> snapshotsController;
+  late _MockLiveScan liveScan;
+  late _MockConnectivity connectivity;
+  late _MockLinks links;
+  late _MockProbeImporter probeImporter;
+  late _MockFindingsImporter findingsImporter;
+  late _MockWatchLog watchLog;
+  late StreamController<LinkState> linkController;
 
   setUpAll(() {
+    registerFallbackValue(DateTime(2026));
     registerFallbackValue(buildWifiNetwork());
     registerFallbackValue(<WifiNetwork>[]);
     registerFallbackValue(NetworkContextType.unknown);
@@ -115,6 +144,26 @@ void main() {
     diagnoseUseCase = _MockDiagnoseUseCase();
     healthScoreUseCase = _MockHealthScoreUseCase();
     snapshotsController = StreamController<ScanSnapshot>.broadcast();
+    liveScan = _MockLiveScan();
+    connectivity = _MockConnectivity();
+    links = _MockLinks();
+    probeImporter = _MockProbeImporter();
+    findingsImporter = _MockFindingsImporter();
+    watchLog = _MockWatchLog();
+    linkController = StreamController<LinkState>.broadcast();
+
+    when(
+      () => liveScan.refresh(force: any(named: 'force')),
+    ).thenAnswer((_) async => LiveScanOutcome.skipped);
+    when(() => connectivity.changes).thenAnswer((_) => linkController.stream);
+    when(
+      () => links.cellular(),
+    ).thenAnswer((_) async => CellularStatus.unavailable);
+    when(() => probeImporter.imported).thenAnswer((_) => const Stream.empty());
+    when(
+      () => findingsImporter.imported,
+    ).thenAnswer((_) => const Stream.empty());
+    when(() => watchLog.since(any())).thenReturn(const []);
 
     // ---- Default stubs (each test overrides only what matters) ---------
     when(() => networkInfo.getWifiName()).thenAnswer((_) async => '"Lab AP"');
@@ -143,9 +192,7 @@ void main() {
       () => ratingEngine.calculateRatings(any()),
     ).thenReturn(const <ChannelRating>[]);
 
-    when(
-      () => signalService.getConnectedSignal(),
-    ).thenAnswer((_) async => null);
+    when(() => signalService.getLinkSignal()).thenAnswer((_) async => null);
 
     when(
       () => securityRepository.getSecurityEvents(),
@@ -189,6 +236,7 @@ void main() {
 
   tearDown(() async {
     await snapshotsController.close();
+    await linkController.close();
   });
 
   DashboardCubit buildCubit() => DashboardCubit(
@@ -203,6 +251,12 @@ void main() {
     speedRepository,
     diagnoseUseCase,
     healthScoreUseCase,
+    liveScan,
+    connectivity,
+    links,
+    probeImporter,
+    findingsImporter,
+    watchLog,
   );
 
   group('DashboardCubit.load() — empty network state', () {
@@ -377,14 +431,14 @@ void main() {
 
         var rssi = -40;
         when(
-          () => signalService.getConnectedSignal(),
+          () => signalService.getLinkSignal(),
         ).thenAnswer((_) async => buildConnectedSignal(rssi: rssi));
 
         final cubit = buildCubit();
         for (var i = 0; i < 25; i++) {
           rssi = -40 - i;
           when(
-            () => signalService.getConnectedSignal(),
+            () => signalService.getLinkSignal(),
           ).thenAnswer((_) async => buildConnectedSignal(rssi: rssi));
           await cubit.load();
         }
@@ -402,7 +456,7 @@ void main() {
       setUp: () {
         when(() => scanStore.latest).thenReturn(snapshot);
         when(() => scanStore.all).thenReturn([snapshot]);
-        when(() => signalService.getConnectedSignal()).thenAnswer(
+        when(() => signalService.getLinkSignal()).thenAnswer(
           (_) => Future<ConnectedSignal?>.error(StateError('platform down')),
         );
       },
@@ -537,5 +591,181 @@ void main() {
         expect(state.ssid, 'Quoted SSID');
       },
     );
+  });
+
+  group('DashboardCubit — live while visible', () {
+    final snapshot = buildScanSnapshot(networks: [buildWifiNetwork()]);
+
+    setUp(() {
+      when(() => scanStore.latest).thenReturn(snapshot);
+      when(() => scanStore.all).thenReturn([snapshot]);
+    });
+
+    test('becoming visible asks for a scan; hiding stops the loops', () async {
+      final cubit = buildCubit();
+      cubit.setActive(true);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      verify(() => liveScan.refresh()).called(1);
+      expect(linkController.hasListener, isTrue);
+
+      cubit.setActive(false);
+      expect(linkController.hasListener, isFalse);
+      expect(cubit.isActive, isFalse);
+      await cubit.close();
+    });
+
+    test('a signal poll moves only the signal, newest reading wins', () async {
+      when(
+        () => signalService.getLinkSignal(),
+      ).thenAnswer((_) async => buildConnectedSignal(rssi: -50));
+      final cubit = buildCubit();
+      await cubit.load();
+      final loadsBefore = verify(() => networkInfo.getWifiName()).callCount;
+
+      when(
+        () => signalService.getLinkSignal(),
+      ).thenAnswer((_) async => buildConnectedSignal());
+      await cubit.pollSignal();
+
+      final state = cubit.state as DashboardSuccess;
+      expect(state.connectedRssi, -55);
+      expect(state.rssiHistory.last, -55);
+      expect(state.signalAt, isNotNull);
+      // Same band (strong): no full reload.
+      verifyNever(() => networkInfo.getWifiName());
+      expect(loadsBefore, 1);
+      await cubit.close();
+    });
+
+    test('a signal crossing into another band re-runs the verdict', () async {
+      when(
+        () => signalService.getLinkSignal(),
+      ).thenAnswer((_) async => buildConnectedSignal(rssi: -50));
+      final cubit = buildCubit();
+      await cubit.load();
+      clearInteractions(networkInfo);
+
+      when(
+        () => signalService.getLinkSignal(),
+      ).thenAnswer((_) async => buildConnectedSignal(rssi: -80));
+      await cubit.pollSignal();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      verify(() => networkInfo.getWifiName()).called(1);
+      final state = cubit.state as DashboardSuccess;
+      expect(state.connectedRssi, -80);
+      await cubit.close();
+    });
+
+    test('the diagnosis judges the live signal, not the scan\'s', () async {
+      when(
+        () => signalService.getLinkSignal(),
+      ).thenAnswer((_) async => buildConnectedSignal(rssi: -82));
+      final cubit = buildCubit();
+      await cubit.load();
+
+      final inputs =
+          verify(() => diagnoseUseCase(captureAny())).captured.last
+              as DiagnosisInputs;
+      expect(inputs.connectedNetwork?.signalStrength, -82);
+      await cubit.close();
+    });
+
+    test('a network change forces a fresh scan after it settles', () async {
+      final cubit = buildCubit();
+      cubit.setActive(true);
+      linkController.add(
+        const LinkState(transport: LinkTransport.wifi, validated: true),
+      );
+      await Future<void>.delayed(Duration.zero);
+      linkController.add(
+        const LinkState(transport: LinkTransport.cellular, validated: true),
+      );
+      await Future<void>.delayed(
+        DashboardCubit.linkSettleDelay + const Duration(milliseconds: 100),
+      );
+      verify(() => liveScan.refresh(force: true)).called(1);
+      await cubit.close();
+    });
+
+    test('recheck scans even inside the automatic interval', () async {
+      final cubit = buildCubit();
+      await cubit.recheck();
+      verify(() => liveScan.refresh(force: true)).called(1);
+      expect(cubit.state, isA<DashboardSuccess>());
+      await cubit.close();
+    });
+
+    test('a burst of triggers costs at most two loads', () async {
+      final cubit = buildCubit();
+      await Future.wait([cubit.load(), cubit.load(), cubit.load()]);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      verify(() => networkInfo.getWifiName()).called(2);
+      await cubit.close();
+    });
+
+    test('the score history gets one entry per scan, not per reload', () async {
+      final cubit = buildCubit();
+      await cubit.load();
+      await cubit.load();
+      verify(() => scoreStore.saveScore(any())).called(1);
+      await cubit.close();
+    });
+
+    test('the scan time is reported so old data never looks live', () async {
+      final cubit = buildCubit();
+      await cubit.load();
+      final state = cubit.state as DashboardSuccess;
+      expect(state.scannedAt, snapshot.timestamp);
+      expect(state.dataAsOf, snapshot.timestamp);
+      await cubit.close();
+    });
+  });
+
+  group('DashboardCubit — off Wi-Fi and background findings', () {
+    test('on mobile data the mobile link is read', () async {
+      when(() => networkInfo.getWifiName()).thenAnswer((_) async => null);
+      when(() => networkInfo.getWifiIP()).thenAnswer((_) async => null);
+      when(() => networkInfo.getWifiGatewayIP()).thenAnswer((_) async => null);
+      when(() => links.cellular()).thenAnswer(
+        (_) async => const CellularStatus(
+          operatorName: 'Turkcell',
+          generation: '4G',
+          level: 3,
+          mobileDataActive: true,
+        ),
+      );
+
+      final cubit = buildCubit();
+      await cubit.load();
+
+      final state = cubit.state as DashboardSuccess;
+      expect(state.isConnected, isFalse);
+      expect(state.onMobileData, isTrue);
+      expect(state.mobile?.operatorName, 'Turkcell');
+      await cubit.close();
+    });
+
+    test('on Wi-Fi the mobile link is not read', () async {
+      final cubit = buildCubit();
+      await cubit.load();
+      verifyNever(() => links.cellular());
+      await cubit.close();
+    });
+
+    test('the last day of background findings reaches the state', () async {
+      final finding = BackgroundFinding(
+        kind: BackgroundFindingKind.internetDown,
+        at: DateTime.now().subtract(const Duration(hours: 2)),
+      );
+      when(() => watchLog.since(any())).thenReturn([finding]);
+
+      final cubit = buildCubit();
+      await cubit.load();
+
+      final state = cubit.state as DashboardSuccess;
+      expect(state.backgroundFindings, [finding]);
+      await cubit.close();
+    });
   });
 }

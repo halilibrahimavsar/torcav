@@ -8,7 +8,8 @@ import 'package:torcav/core/services/data_retention_service.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/features/app_shell/presentation/pages/onboarding_page.dart';
 import 'package:torcav/features/monitoring/domain/services/background_monitor.dart';
-import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
+import 'package:torcav/features/monitoring/domain/services/background_findings_importer.dart';
+import 'package:torcav/features/performance/domain/services/scheduled_probe_importer.dart';
 import 'package:torcav/features/performance/domain/services/scheduled_speed_probe.dart';
 import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/features/wifi_scan/domain/services/scan_session_store.dart';
@@ -50,7 +51,7 @@ class _SplashPageState extends State<SplashPage> {
       store.restore().whenComplete(_taskFinished),
       retentionService.enforceRetention().whenComplete(_taskFinished),
       _resumeBackgroundMonitoring().whenComplete(_taskFinished),
-      _drainScheduledSpeedProbe().whenComplete(_taskFinished),
+      _importBackgroundResults().whenComplete(_taskFinished),
     ]);
 
     // Minimum visual duration — just enough to avoid a white-flash on fast devices
@@ -90,24 +91,22 @@ class _SplashPageState extends State<SplashPage> {
     return 0;
   }
 
-  /// Moves background speed-probe results collected while the app was
-  /// closed into the encrypted history DB, and heals the probe schedule
-  /// (same reasoning as [_resumeBackgroundMonitoring]).
-  Future<int> _drainScheduledSpeedProbe() async {
+  /// Imports what the background workers collected while the app was
+  /// closed — speed-probe results into the encrypted history, connection
+  /// findings into the watch log — and heals the probe schedule (same
+  /// reasoning as [_resumeBackgroundMonitoring]). The app shell repeats the
+  /// import on every return to the foreground.
+  Future<int> _importBackgroundResults() async {
     try {
-      final probe = getIt<ScheduledSpeedProbe>();
-      final results = await probe.drain();
-      if (results.isNotEmpty) {
-        final history = getIt<SpeedTestHistoryRepository>();
-        for (final result in results) {
-          await history.save(result);
-        }
-      }
+      await Future.wait([
+        getIt<ScheduledProbeImporter>().importPending(),
+        getIt<BackgroundFindingsImporter>().importPending(),
+      ]);
       if (getIt<AppSettingsStore>().value.scheduledSpeedTestEnabled) {
-        await probe.start();
+        await getIt<ScheduledSpeedProbe>().start();
       }
     } catch (_) {
-      // Best-effort: probe drain must never block app boot.
+      // Best-effort: imports must never block app boot.
     }
     return 0;
   }

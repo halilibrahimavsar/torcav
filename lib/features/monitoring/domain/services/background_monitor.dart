@@ -1,3 +1,5 @@
+import '../entities/background_finding.dart';
+
 /// Abstract front-end for the platform-native background monitoring
 /// scheduler. Android enqueues a WorkManager periodic worker via
 /// [MethodChannel('torcav/background_monitor')] (Doze-aware, persists
@@ -13,4 +15,14 @@ abstract class BackgroundMonitor {
   /// Stop the platform service. Idempotent — safe to call when nothing
   /// is running.
   Future<bool> stop();
+
+  /// When the check last ran and which layers it can use.
+  Future<BackgroundMonitorStatus> status();
+
+  /// Findings the worker logged and the app has not imported yet, oldest
+  /// first. Reading keeps them; call [acknowledgeFindings] once stored.
+  Future<List<BackgroundFinding>> pendingFindings();
+
+  /// Drops logged findings up to and including [upTo].
+  Future<void> acknowledgeFindings(DateTime upTo);
 }

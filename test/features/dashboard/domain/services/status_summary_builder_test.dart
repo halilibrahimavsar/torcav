@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:torcav/features/cellular/domain/entities/cellular_status.dart';
 import 'package:torcav/core/network/network_context_type.dart';
 import 'package:torcav/features/dashboard/domain/entities/status_summary.dart';
 import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
@@ -46,6 +47,53 @@ SecurityAssessment _assessment(SecurityStatus status) => SecurityAssessment(
 
 void main() {
   const builder = StatusSummaryBuilder();
+
+  group('on mobile data', () {
+    test('the verdict is about the mobile signal, not "no connection"', () {
+      final s = builder.build(
+        isConnected: false,
+        mobile: const CellularStatus(
+          operatorName: 'Turkcell',
+          generation: '4G',
+          dbm: -95,
+          level: 3,
+          mobileDataActive: true,
+        ),
+      );
+      expect(s.onMobileData, isTrue);
+      expect(s.overall, StatusLevel.good);
+      expect(s.signal.level, StatusLevel.good);
+      expect(s.signal.rssi, -95);
+    });
+
+    test('a weak mobile signal is a problem', () {
+      final s = builder.build(
+        isConnected: false,
+        mobile: const CellularStatus(level: 1, mobileDataActive: true),
+      );
+      expect(s.overall, StatusLevel.problem);
+    });
+
+    test('an unread mobile signal stays unknown rather than guessed', () {
+      final s = builder.build(
+        isConnected: false,
+        mobile: const CellularStatus(
+          mobileDataActive: true,
+          permissionMissing: true,
+        ),
+      );
+      expect(s.overall, StatusLevel.unknown);
+    });
+
+    test('a SIM that is not carrying data is still "not connected"', () {
+      final s = builder.build(
+        isConnected: false,
+        mobile: const CellularStatus(level: 4),
+      );
+      expect(s.onMobileData, isFalse);
+      expect(s.overall, StatusLevel.problem);
+    });
+  });
 
   group('overall verdict', () {
     test('not connected is a problem whatever else is known', () {

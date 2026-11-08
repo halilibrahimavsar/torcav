@@ -89,7 +89,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get securityAlertsTooltip => 'Hişyariyên ewlehiyê bibîne';
 
   @override
-  String get livePulse => 'Nebza zindî';
+  String get livePulse => 'Pîvandin';
 
   @override
   String get liveLabel => 'Zindî';
@@ -2196,7 +2196,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get backgroundMonitoringDesc =>
-      'Her 30 xulekan carekê kontrolek Wi-Fi ya bêdeng bimeşîne, tewra sepan girtî be jî. Heke cîhazek nû derkeve, tora girêdayî biguhere, an şîfrekirin biguhere hûn ê agahdariyek bistînin. Tesîra bataryayê hindik e. Piştgiriya iOS sînordar e (nûvekirina ji hêla pergalê ve tê kontrolkirin).';
+      'Dema ku sepan girtî ye, nêzîkî her 30 deqîqeyan girêdana te kontrol dike: heke Wi-Fi înternetê winda bike an DNS ya modemê bersiv nede, tu agahdariyekê distînî. Android dikare kontrolan ji bo pîlê dereng bixe.';
 
   @override
   String get portScanTimeoutLabel => 'Dema Rawestandinê ya Tarandina Portê';
@@ -2524,7 +2524,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyLocationBody =>
-      'Android ji bo çalakkirina tarandina Wi-Fi destûra cih hewce dike. Torcav wê tenê ji bo vê armancê bikar tîne — em koordînatên GPS naxwînin û tevgerê naşopînin.';
+      'Android ji bo çalakkirina tarandina Wi-Fi destûra cih hewce dike. Torcav wê tenê ji bo vê armancê bikar tîne — em koordînatên GPS naxwînin û tevgerê naşopînin. Tenê heke tu şopandina xala gihîştinê ya vebijarkî vekî, destûra “her dem” tê xwestin da ku kontrola paşxanê bibîne tu bi kîjan xala gihîştinê ve girêdayî yî.';
 
   @override
   String get privacySensorsTitle => 'Senzor û Nexşeya Germahiyê';
@@ -2555,14 +2555,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyDnsProbesBody =>
-      '1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS û AdGuard ji bo pîvana DNS û tespîtkirina derketinê têne pirsîn. Ew pirsên DNS yên standard dibînin (ti nasnavên bikarhêner).';
+      '1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS û AdGuard ji bo pîvana DNS û tespîtkirina derketinê têne pirsîn; kontrola paşxanê tenê dema ku DNS ya modema te bersiv nede ji 1.1.1.1 dipirse. Ew pirsên DNS yên standard ji bo navên naskirî yên wekî google.com û cloudflare.com dibînin (ti nasnavên bikarhêner).';
 
   @override
   String get privacyCaptivePortalTitle => 'Proba portala girtî';
 
   @override
   String get privacyCaptivePortalBody =>
-      'connectivitycheck.gstatic.com daxwazek HEAD a sade distîne da ku portalên girtî bibîne. Ev heman prob e ku Android bi xwe dimeşîne.';
+      'connectivitycheck.gstatic.com daxwazeke sade distîne da ku portalên girtî bibîne — heman prob e ku Android bi xwe dimeşîne. Dema ku şopandina paşxanê vekirî be, sepan wê nêzîkî her 30 deqîqeyan dubare dike da ku bibîne ka Wi-Fi digihîje înternetê an na.';
 
   @override
   String get privacyBreachCheckTitle =>
@@ -5568,7 +5568,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get scheduledSpeedTestDesc =>
-      'Rojê nêzî du caran leza daxistinê dipîve, tenê li ser Wi-Fi û qet li ser daneyên mobîl na (her pîvandin 10 MB). Trenda ya-tu-didî-ya-tu-digirî bixweber ava dike.';
+      'Rojê nêzî du caran leza daxistinê dipîve, tenê li ser Wi-Fi û qet li ser daneyên mobîl na. Dema ku lez aram bibe disekine; li gorî xeta te her pîvandin çend MB heta herî zêde 100 MB bi kar tîne. Trenda ya-tu-didî-ya-tu-digirî bixweber ava dike.';
 
   @override
   String get reviewLanDevicesTaskTitle => 'Amûrên li ser tora xwe binirxîne';
@@ -6378,4 +6378,158 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get onboardingContinue => 'Berdewam';
+
+  @override
+  String get statusTitleMobile => 'Tu daneyên mobîl bi kar tînî';
+
+  @override
+  String statusBodyMobile(String network) {
+    return 'Înterneta te bi rêya $network tê. Dema ku tu bi Wi-Fi ve girê bidî, rewşa tora malê li vir xuya dibe.';
+  }
+
+  @override
+  String get statusMobileNetworkFallback => 'tora mobîl';
+
+  @override
+  String statusUpdatedAgo(String ago) {
+    return 'Nûkirin: $ago';
+  }
+
+  @override
+  String get bgWatchTitle => 'Dema ku sepan girtî bû';
+
+  @override
+  String bgWatchOutages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count qutbûnên înternetê',
+      one: '1 qutbûna înternetê',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchDnsFailures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pirsgirêkên DNS',
+      one: '1 pirsgirêka DNS',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchWeakSignal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count caran sînyala qels',
+      one: 'carekê sînyala qels',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchAccessPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count xalên gihîştinê yên nenas',
+      one: '1 xala gihîştinê ya nenas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bgWatchSheetTitle => 'Kontrola paşxanê — 24 demjimêrên dawî';
+
+  @override
+  String get bgWatchCheckNote =>
+      'Kontrol dema ku Android destûr dide tên kirin (nêzîkî her 30 deq); dem demên kontrolê ne, ne destpêka rast a pirsgirêkê.';
+
+  @override
+  String get bgFindingInternetDown => 'Wi-Fi girêdayî bû lê înternet tune bû';
+
+  @override
+  String bgFindingInternetRestored(String since) {
+    return 'Înternet vegeriya (pirsgirêk cara yekem di kontrola $since de hat dîtin)';
+  }
+
+  @override
+  String get bgFindingDnsFailure => 'DNS ya modemê bersiv neda';
+
+  @override
+  String bgFindingDnsRestored(String since) {
+    return 'DNS dîsa bersiv dide (pirsgirêk cara yekem di kontrola $since de hat dîtin)';
+  }
+
+  @override
+  String bgFindingWeakSignal(int rssi) {
+    return 'Sînyala Wi-Fi qels bû ($rssi dBm)';
+  }
+
+  @override
+  String get bgFindingUnfamiliarAp =>
+      'Telefon bi xaleke gihîştinê ya ku berê li ser vê torê nehatibû dîtin ve girê da';
+
+  @override
+  String bgFindingEnvShift(int from, int to) {
+    return 'Torên nêzîk ji $from bûn $to';
+  }
+
+  @override
+  String get monitorNoInternetTitle => 'Li ser Wi-Fi înternet tune';
+
+  @override
+  String get monitorNoInternetBody =>
+      'Telefona te bi Wi-Fi ve girêdayî ye lê nagihîje înternetê. Ji nû ve destpêkirina modemê bi gelemperî alîkar e; hûrgilî di Torcav de ne.';
+
+  @override
+  String get monitorDnsFailureTitle => 'DNS ya modema te bersiv nade';
+
+  @override
+  String get monitorDnsFailureBody =>
+      'Înternet tê gihîştin, lê navên malperan nayên çareserkirin. Ji bo gavên çareseriyê Torcav veke.';
+
+  @override
+  String bgLastCheck(String ago) {
+    return 'Kontrola dawî: $ago';
+  }
+
+  @override
+  String get bgNeverRan => 'Hêj tu kontrol nehatiye kirin';
+
+  @override
+  String get bgStartFailed => 'Şopandina paşxanê nehat destpêkirin.';
+
+  @override
+  String get apWatchTitle => 'Şopandina xala gihîştinê';
+
+  @override
+  String get apWatchOn =>
+      'Vekirî — heke xaleke gihîştinê ya nenas tevlî tora te bibe, agahdar dike.';
+
+  @override
+  String get apWatchOff =>
+      'Pêdivî bi destûra cih a “Her dem destûr bide” heye; bêyî wê Android xalên gihîştinê ji kontrolên paşxanê vedişêre.';
+
+  @override
+  String get apWatchGrant => 'Destûr bide';
+
+  @override
+  String get apWatchDisclosureTitle => 'Cih di paşxanê de';
+
+  @override
+  String get apWatchDisclosureDesc =>
+      'Android tenê dema ku destûra cih her dem were dayîn, di paşxanê de nîşan dide ku tu bi kîjan xala gihîştinê ya Wi-Fi ve girêdayî yî. Torcav vê tenê ji bo ferqkirina xaleke gihîştinê ya nenas bi kar tîne; cihê te nayê tomarkirin û qet ji cîhazê dernakeve.';
+
+  @override
+  String get apWatchSettingsHint =>
+      'Li ser ekrana din “Her dem destûr bide” hilbijêre.';
+
+  @override
+  String get signalGraphScanNote =>
+      'Sînyala torên din tenê bi şopandina Wi-Fi tê xwendin; Android vê di 2 deqîqeyan de 4 caran destûr dide, grafîk jî bi vê lezê diçe.';
 }

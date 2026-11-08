@@ -243,13 +243,15 @@ class DnsDataSource {
   }
 
   /// RFC 8484 DoH query (JSON variant) against Cloudflare. A network that
-  /// strips or blocks DoH causes this to fail.
+  /// strips or blocks DoH causes this to fail. Asks for cloudflare.com, a
+  /// canary on the privacy list (it used to ask for example.com, which was
+  /// on neither that list nor the in-app policy).
   Future<bool> _probeDoh() async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 3);
     try {
       final request = await client.getUrl(
         Uri.parse(
-          'https://cloudflare-dns.com/dns-query?name=example.com&type=A',
+          'https://cloudflare-dns.com/dns-query?name=cloudflare.com&type=A',
         ),
       );
       request.headers.set(HttpHeaders.acceptHeader, 'application/dns-json');

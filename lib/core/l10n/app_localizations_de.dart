@@ -89,7 +89,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get securityAlertsTooltip => 'Sicherheitswarnungen anzeigen';
 
   @override
-  String get livePulse => 'Live-Puls';
+  String get livePulse => 'Messwerte';
 
   @override
   String get liveLabel => 'Live';
@@ -2202,7 +2202,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backgroundMonitoringDesc =>
-      'Alle 30 Minuten ein leiser Wi-Fi-Check, auch bei geschlossener App. Sie werden benachrichtigt, wenn ein neues Gerät auftaucht, das verbundene Netzwerk wechselt oder sich die Verschlüsselung ändert. Minimale Akkubelastung. iOS-Unterstützung ist begrenzt (systemgesteuerte Aktualisierung).';
+      'Prüft bei geschlossener App etwa alle 30 Minuten deine Verbindung: Du bekommst eine Benachrichtigung, wenn das WLAN das Internet verliert oder der DNS des Routers nicht mehr antwortet. Android kann Prüfungen zum Akkusparen verzögern.';
 
   @override
   String get portScanTimeoutLabel => 'Port-Scan-Timeout';
@@ -2531,7 +2531,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyLocationBody =>
-      'Android verlangt die Standortberechtigung für Wi-Fi-Scans. Torcav nutzt sie ausschließlich dafür — wir lesen keine GPS-Koordinaten und tracken keine Bewegung.';
+      'Android verlangt die Standortberechtigung für Wi-Fi-Scans. Torcav nutzt sie ausschließlich dafür — wir lesen keine GPS-Koordinaten und tracken keine Bewegung. Nur wenn du die optionale Zugangspunkt-Überwachung einschaltest, wird „immer“ angefragt, damit die Hintergrundprüfung sieht, mit welchem Zugangspunkt du verbunden bist.';
 
   @override
   String get privacySensorsTitle => 'Sensoren & Heatmap';
@@ -2562,14 +2562,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyDnsProbesBody =>
-      '1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS und AdGuard werden für DNS-Benchmark und Leak-Erkennung abgefragt. Sie sehen Standard-DNS-Anfragen (keine Nutzerkennungen).';
+      '1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS und AdGuard werden für DNS-Benchmark und Leak-Erkennung abgefragt; die Hintergrundprüfung fragt 1.1.1.1 nur, wenn der DNS deines Routers nicht antwortet. Sie sehen Standard-DNS-Anfragen für bekannte Namen wie google.com und cloudflare.com (keine Nutzerkennungen).';
 
   @override
   String get privacyCaptivePortalTitle => 'Captive-Portal-Probe';
 
   @override
   String get privacyCaptivePortalBody =>
-      'connectivitycheck.gstatic.com erhält eine einfache HEAD-Anfrage zur Captive-Portal-Erkennung. Dieselbe Probe führt Android selbst aus.';
+      'connectivitycheck.gstatic.com erhält eine einfache Anfrage zur Captive-Portal-Erkennung – dieselbe Probe führt Android selbst aus. Mit eingeschalteter Hintergrundüberwachung wiederholt die App sie etwa alle 30 Minuten, um zu sehen, ob dein WLAN das Internet erreicht.';
 
   @override
   String get privacyBreachCheckTitle =>
@@ -5576,7 +5576,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scheduledSpeedTestDesc =>
-      'Misst die Download-Geschwindigkeit etwa zweimal täglich, nur über WLAN und nie über mobile Daten (10 MB pro Messung). Baut den Bezahlt-vs-Geliefert-Trend automatisch auf.';
+      'Misst die Download-Geschwindigkeit etwa zweimal täglich, nur über WLAN und nie über mobile Daten. Die Messung endet, sobald sich die Geschwindigkeit eingependelt hat, und verbraucht je nach Anschluss einige MB bis höchstens 100 MB. Baut den Bezahlt-vs-Geliefert-Trend automatisch auf.';
 
   @override
   String get reviewLanDevicesTaskTitle => 'Geräte im Netzwerk prüfen';
@@ -6398,4 +6398,159 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingContinue => 'Weiter';
+
+  @override
+  String get statusTitleMobile => 'Du nutzt mobile Daten';
+
+  @override
+  String statusBodyMobile(String network) {
+    return 'Dein Internet läuft über $network. Verbinde dich mit einem WLAN, um hier dein Heimnetz zu sehen.';
+  }
+
+  @override
+  String get statusMobileNetworkFallback => 'das Mobilfunknetz';
+
+  @override
+  String statusUpdatedAgo(String ago) {
+    return 'Aktualisiert: $ago';
+  }
+
+  @override
+  String get bgWatchTitle => 'Während die App geschlossen war';
+
+  @override
+  String bgWatchOutages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Internetausfälle',
+      one: '1 Internetausfall',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchDnsFailures(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count DNS-Störungen',
+      one: '1 DNS-Störung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchWeakSignal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-mal schwaches Signal',
+      one: 'einmal schwaches Signal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bgWatchAccessPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unbekannte Zugangspunkte',
+      one: '1 unbekannter Zugangspunkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bgWatchSheetTitle => 'Hintergrundprüfung – letzte 24 Stunden';
+
+  @override
+  String get bgWatchCheckNote =>
+      'Geprüft wird, wann Android es zulässt (etwa alle 30 Min.); die Zeiten sind Prüfzeitpunkte, nicht der genaue Beginn.';
+
+  @override
+  String get bgFindingInternetDown => 'WLAN verbunden, aber kein Internet';
+
+  @override
+  String bgFindingInternetRestored(String since) {
+    return 'Internet wieder da (Problem zuerst bei der Prüfung um $since gesehen)';
+  }
+
+  @override
+  String get bgFindingDnsFailure => 'Der DNS des Routers antwortete nicht';
+
+  @override
+  String bgFindingDnsRestored(String since) {
+    return 'DNS antwortet wieder (Problem zuerst bei der Prüfung um $since gesehen)';
+  }
+
+  @override
+  String bgFindingWeakSignal(int rssi) {
+    return 'WLAN-Signal wurde schwach ($rssi dBm)';
+  }
+
+  @override
+  String get bgFindingUnfamiliarAp =>
+      'Das Telefon hat sich mit einem bisher unbekannten Zugangspunkt dieses Netzes verbunden';
+
+  @override
+  String bgFindingEnvShift(int from, int to) {
+    return 'Netze in der Nähe: von $from auf $to';
+  }
+
+  @override
+  String get monitorNoInternetTitle => 'WLAN ohne Internet';
+
+  @override
+  String get monitorNoInternetBody =>
+      'Dein Telefon ist im WLAN, erreicht aber das Internet nicht. Ein Neustart des Routers hilft meist; Details in Torcav.';
+
+  @override
+  String get monitorDnsFailureTitle => 'Der DNS deines Routers antwortet nicht';
+
+  @override
+  String get monitorDnsFailureBody =>
+      'Das Internet ist erreichbar, aber Namen werden nicht aufgelöst. Öffne Torcav für die Lösungsschritte.';
+
+  @override
+  String bgLastCheck(String ago) {
+    return 'Letzte Prüfung: $ago';
+  }
+
+  @override
+  String get bgNeverRan => 'Noch keine Prüfung gelaufen';
+
+  @override
+  String get bgStartFailed =>
+      'Hintergrundüberwachung konnte nicht gestartet werden.';
+
+  @override
+  String get apWatchTitle => 'Zugangspunkt-Überwachung';
+
+  @override
+  String get apWatchOn =>
+      'An – meldet, wenn ein unbekannter Zugangspunkt deinem Netz beitritt.';
+
+  @override
+  String get apWatchOff =>
+      'Benötigt Standort „Immer zulassen“; sonst verbirgt Android Zugangspunkte vor Hintergrundprüfungen.';
+
+  @override
+  String get apWatchGrant => 'Zulassen';
+
+  @override
+  String get apWatchDisclosureTitle => 'Standort im Hintergrund';
+
+  @override
+  String get apWatchDisclosureDesc =>
+      'Android zeigt im Hintergrund nur dann, mit welchem WLAN-Zugangspunkt du verbunden bist, wenn der Standort immer erlaubt ist. Torcav nutzt das nur, um unbekannte Zugangspunkte zu bemerken; dein Standort wird nicht gespeichert und verlässt das Gerät nie.';
+
+  @override
+  String get apWatchSettingsHint =>
+      'Wähle auf dem nächsten Bildschirm „Immer zulassen“.';
+
+  @override
+  String get signalGraphScanNote =>
+      'Andere Netze lassen sich nur per WLAN-Scan lesen – Android erlaubt das viermal in 2 Minuten, so schnell bewegt sich die Kurve.';
 }

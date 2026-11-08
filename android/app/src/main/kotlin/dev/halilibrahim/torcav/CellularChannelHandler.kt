@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.telephony.CellInfo
 import android.telephony.CellInfoCdma
 import android.telephony.CellInfoGsm
@@ -20,6 +22,7 @@ import androidx.core.content.ContextCompat
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Read-only cellular visibility for the Wi-Fi vs mobile comparison card.
@@ -34,6 +37,12 @@ import io.flutter.plugin.common.MethodChannel
  *  - "mobile data in use" + OS bandwidth estimate from
  *    [ConnectivityManager.getNetworkCapabilities] — no permission required.
  *
+ * Since targetSdk 29 `getAllCellInfo` only returns the modem's cached
+ * cells — possibly minutes old — so on API 29+ each read first asks for a
+ * fresh update ([TelephonyManager.requestCellInfoUpdate]) and falls back to
+ * the cache when it does not arrive in [FRESH_TIMEOUT_MS] (the OS
+ * rate-limits it).
+ *
  * Everything is a one-shot snapshot; the Dart side polls on demand. No
  * cell identity (CID/TAC) ever crosses the channel — signal + generation
  * only, in keeping with the privacy-first posture.
@@ -46,7 +55,11 @@ class CellularChannelHandler(private val context: Context) :
 
         /** dBm values Android reports when the modem has no reading. */
         private const val UNAVAILABLE_DBM = Int.MAX_VALUE
+
+        private const val FRESH_TIMEOUT_MS = 2_500L
     }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     fun register(messenger: BinaryMessenger) {
         MethodChannel(messenger, CHANNEL).setMethodCallHandler(this)
@@ -54,18 +67,60 @@ class CellularChannelHandler(private val context: Context) :
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
-            "getStatus" -> {
-                try {
-                    result.success(readStatus())
-                } catch (e: Exception) {
-                    result.error("CELLULAR_ERROR", e.message, null)
-                }
-            }
+            "getStatus" -> readStatusFresh(result)
             else -> result.notImplemented()
         }
     }
 
-    private fun readStatus(): Map<String, Any?> {
+    /** Answers [result] exactly once, on the main thread. */
+    @SuppressLint("MissingPermission") // hasLocation() checked below
+    private fun readStatusFresh(result: MethodChannel.Result) {
+        val answered = AtomicBoolean(false)
+        fun finish(cells: List<CellInfo>?) {
+            if (!answered.compareAndSet(false, true)) return
+            mainHandler.post {
+                try {
+                    result.success(readStatus(cells))
+                } catch (e: Exception) {
+                    result.error("CELLULAR_ERROR", e.message, null)
+                }
+            }
+        }
+
+        val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && hasLocation()) {
+            try {
+                tm.requestCellInfoUpdate(
+                    ContextCompat.getMainExecutor(context),
+                    object : TelephonyManager.CellInfoCallback() {
+                        override fun onCellInfo(cellInfo: MutableList<CellInfo>) {
+                            finish(cellInfo)
+                        }
+
+                        override fun onError(errorCode: Int, detail: Throwable?) {
+                            finish(null)
+                        }
+                    },
+                )
+                mainHandler.postDelayed({ finish(null) }, FRESH_TIMEOUT_MS)
+                return
+            } catch (_: Exception) {
+                // SecurityException / no telephony: fall through to the cache.
+            }
+        }
+        finish(null)
+    }
+
+    private fun hasLocation(): Boolean = ContextCompat.checkSelfPermission(
+        context,
+        Manifest.permission.ACCESS_FINE_LOCATION,
+    ) == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * [freshCells] are the cells a fresh update delivered; null reads the
+     * modem's cache instead.
+     */
+    private fun readStatus(freshCells: List<CellInfo>?): Map<String, Any?> {
         val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
@@ -85,16 +140,13 @@ class CellularChannelHandler(private val context: Context) :
             // Connectivity snapshot is best-effort.
         }
 
-        val hasLocation = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.ACCESS_FINE_LOCATION,
-        ) == PackageManager.PERMISSION_GRANTED
+        val hasLocation = hasLocation()
 
         var generation: String? = null
         var dbm: Int? = null
         var level: Int? = null
         if (hasLocation) {
-            val best = pickRegisteredCell(tm)
+            val best = pickRegisteredCell(freshCells ?: cachedCells(tm))
             if (best != null) {
                 generation = generationOf(best)
                 signalOf(best)?.let { signal ->
@@ -121,18 +173,18 @@ class CellularChannelHandler(private val context: Context) :
      * The serving cell, preferring the newest radio when several are
      * registered (5G NSA setups report both an LTE anchor and an NR cell).
      */
-    @SuppressLint("MissingPermission")
-    private fun pickRegisteredCell(tm: TelephonyManager): CellInfo? {
-        val cells: List<CellInfo> = try {
-            tm.allCellInfo ?: emptyList()
-        } catch (_: SecurityException) {
-            emptyList()
-        } catch (_: Exception) {
-            emptyList()
-        }
-        return cells
+    private fun pickRegisteredCell(cells: List<CellInfo>): CellInfo? =
+        cells
             .filter { it.isRegistered }
             .minByOrNull { rankOf(it) }
+
+    @SuppressLint("MissingPermission")
+    private fun cachedCells(tm: TelephonyManager): List<CellInfo> = try {
+        tm.allCellInfo ?: emptyList()
+    } catch (_: SecurityException) {
+        emptyList()
+    } catch (_: Exception) {
+        emptyList()
     }
 
     /** Lower rank = newer radio = preferred for display. */

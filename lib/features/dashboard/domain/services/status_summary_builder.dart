@@ -1,3 +1,4 @@
+import '../../../cellular/domain/entities/cellular_status.dart';
 import '../../../diagnostics/domain/entities/diagnosis_evidence.dart';
 import '../../../diagnostics/domain/entities/diagnosis_result.dart';
 import '../../../diagnostics/domain/entities/root_cause_category.dart';
@@ -35,10 +36,26 @@ class StatusSummaryBuilder {
     double? planMbps,
     SecurityAssessment? connectedAssessment,
     int unreadAlerts = 0,
+    CellularStatus? mobile,
   }) {
     final signal = _signal(rssi, signalQualityPct);
     final speed = _speed(lastSpeedTest, planMbps);
     final security = _security(connectedAssessment, unreadAlerts);
+
+    // Online over mobile data: the operator network is the one in use, so
+    // the verdict is about its signal — not "no connection".
+    if (!isConnected && mobile != null && mobile.mobileDataActive) {
+      final mobileSignal = _cellSignal(mobile);
+      return StatusSummary(
+        isConnected: false,
+        mobile: mobile,
+        overall: mobileSignal.level,
+        cause: RootCauseCategory.healthy,
+        signal: mobileSignal,
+        speed: speed,
+        security: const SecurityReading(level: StatusLevel.unknown),
+      );
+    }
 
     if (!isConnected) {
       return StatusSummary(
@@ -130,6 +147,19 @@ class StatusSummaryBuilder {
       return SignalReading(level: level, qualityPct: qualityPct);
     }
     return const SignalReading(level: StatusLevel.unknown);
+  }
+
+  /// Android's own 0–4 bucket: 3–4 good, 2 fair, 0–1 weak. Unknown when
+  /// the radio was not read (no location permission, no SIM).
+  static SignalReading _cellSignal(CellularStatus mobile) {
+    final bars = mobile.level;
+    final level = switch (bars) {
+      null => StatusLevel.unknown,
+      >= 3 => StatusLevel.good,
+      2 => StatusLevel.attention,
+      _ => StatusLevel.problem,
+    };
+    return SignalReading(level: level, rssi: mobile.dbm);
   }
 
   static SpeedReading _speed(SpeedTestResult? last, double? planMbps) {

@@ -88,6 +88,16 @@ class _SignalGraphContentState extends State<_SignalGraphContent>
             Expanded(child: _SignalChart()),
             const SizedBox(height: 20),
             _buildStats(context),
+            const SizedBox(height: 12),
+            // The connected network moves every second; others only as
+            // often as Android lets an app scan. Say so instead of letting
+            // a flat line look like a frozen screen.
+            Text(
+              context.l10n.signalGraphScanNote,
+              style: context.type.caption.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ],
         ),
       ),

@@ -8,10 +8,6 @@ import android.os.Looper
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import java.net.DatagramPacket
-import java.net.DatagramSocket
-import java.net.InetAddress
-import java.net.InetSocketAddress
 
 /**
  * MethodChannel + EventChannel handler for the Ping Stabilizer feature.
@@ -41,6 +37,12 @@ class PingStabilizerChannelHandler(
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
+            "isRunning" -> {
+                // Lets a freshly started Dart isolate re-attach to a tunnel
+                // that outlived the previous one (app swiped from recents
+                // while the foreground service kept running).
+                result.success(PingStabilizerVpnService.isRunning())
+            }
             "isPrepared" -> {
                 val intent = VpnService.prepare(context)
                 result.success(intent == null)
@@ -125,36 +127,11 @@ class PingStabilizerChannelHandler(
     }
 
     /**
-     * Synchronous DNS RTT probe — sends a tiny `A example.com` query to the
-     * candidate resolver and times the response. Returns -1 on failure.
+     * Synchronous DNS RTT probe of one candidate resolver; -1 on failure.
      *
      * Runs in the app process, which the tunnel excludes via
      * `addDisallowedApplication`, so each candidate is measured directly
      * even while the stabilizer is up.
      */
-    private fun probeDns(ip: String): Double {
-        val socket = DatagramSocket()
-        socket.soTimeout = 800
-        return try {
-            val payload = byteArrayOf(
-                0x12, 0x34, 0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                0x07, 'e'.code.toByte(), 'x'.code.toByte(), 'a'.code.toByte(),
-                'm'.code.toByte(), 'p'.code.toByte(), 'l'.code.toByte(),
-                'e'.code.toByte(),
-                0x03, 'c'.code.toByte(), 'o'.code.toByte(), 'm'.code.toByte(),
-                0x00, 0x00, 0x01, 0x00, 0x01,
-            )
-            val target = InetAddress.getByName(ip)
-            val pkt = DatagramPacket(payload, payload.size, InetSocketAddress(target, 53))
-            val start = System.nanoTime()
-            socket.send(pkt)
-            val resp = ByteArray(512)
-            socket.receive(DatagramPacket(resp, resp.size))
-            (System.nanoTime() - start) / 1_000_000.0
-        } catch (_: Exception) {
-            -1.0
-        } finally {
-            try { socket.close() } catch (_: Exception) {}
-        }
-    }
+    private fun probeDns(ip: String): Double = DnsQuery.probe(ip, timeoutMs = 800)
 }

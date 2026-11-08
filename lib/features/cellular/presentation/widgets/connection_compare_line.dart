@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../bloc/connection_compare_cubit.dart';
@@ -11,20 +10,11 @@ import '../bloc/connection_compare_cubit.dart';
 /// Says nothing unless both radios were actually read: a phone without a SIM
 /// (or without the permission to read it) would otherwise be told that Wi-Fi
 /// "looks stronger" than a mobile link that was never measured.
+///
+/// Reads the [ConnectionCompareCubit] provided above it, so the screen's
+/// "check again" can refresh it together with everything else.
 class ConnectionCompareLine extends StatelessWidget {
   const ConnectionCompareLine({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => getIt<ConnectionCompareCubit>()..refresh(),
-      child: const _LineBody(),
-    );
-  }
-}
-
-class _LineBody extends StatelessWidget {
-  const _LineBody();
 
   @override
   Widget build(BuildContext context) {

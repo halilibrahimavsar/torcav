@@ -11,6 +11,10 @@ import '../entities/stabilization_session.dart';
 abstract class PingStabilizerRepository {
   Future<Either<Failure, bool>> isVpnPrepared();
 
+  /// Whether the native tunnel is running now, whoever started it. False
+  /// when it cannot be determined.
+  Future<bool> isTunnelRunning();
+
   /// Triggers the system VPN consent dialog. Resolves once the user grants
   /// (or denies) permission.
   Future<Either<Failure, bool>> requestVpnPermission();

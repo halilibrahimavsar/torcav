@@ -255,7 +255,7 @@ abstract class AppLocalizations {
   /// Dashboard live indicator.
   ///
   /// In en, this message translates to:
-  /// **'Live pulse'**
+  /// **'Measurements'**
   String get livePulse;
 
   /// Live indicator label
@@ -3939,7 +3939,7 @@ abstract class AppLocalizations {
   /// Label for backgroundMonitoringDesc
   ///
   /// In en, this message translates to:
-  /// **'Run a quiet Wi-Fi check every 30 minutes while the app is closed. You\'ll get a notification if a new device appears, the connected network swaps, or encryption changes. Battery impact is minimal. iOS support is limited (system-controlled refresh).'**
+  /// **'While the app is closed, checks your connection about every 30 minutes: you get a notification if Wi-Fi loses the internet or the modem\'s DNS stops answering. Android may delay checks to save battery.'**
   String get backgroundMonitoringDesc;
 
   /// Label for portScanTimeoutLabel
@@ -4503,7 +4503,7 @@ abstract class AppLocalizations {
   /// Label for privacyLocationBody
   ///
   /// In en, this message translates to:
-  /// **'Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement.'**
+  /// **'Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement. Only if you turn on the optional access-point watch does it ask for “all the time”, so the background check can see which access point you are on.'**
   String get privacyLocationBody;
 
   /// Label for privacySensorsTitle
@@ -4557,7 +4557,7 @@ abstract class AppLocalizations {
   /// Label for privacyDnsProbesBody
   ///
   /// In en, this message translates to:
-  /// **'1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are queried for DNS benchmark and leak detection. They see standard DNS queries (no user identifiers).'**
+  /// **'1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are queried for DNS benchmark and leak detection; the background check asks 1.1.1.1 only when your modem\'s DNS does not answer. They see standard DNS queries for well-known names such as google.com and cloudflare.com (no user identifiers).'**
   String get privacyDnsProbesBody;
 
   /// Label for privacyCaptivePortalTitle
@@ -4569,7 +4569,7 @@ abstract class AppLocalizations {
   /// Label for privacyCaptivePortalBody
   ///
   /// In en, this message translates to:
-  /// **'connectivitycheck.gstatic.com receives a plain HEAD request to detect captive portals. This is the same probe Android itself runs.'**
+  /// **'connectivitycheck.gstatic.com receives a plain request to detect captive portals — the same probe Android itself runs. With background monitoring on, the app repeats it about every 30 minutes to see whether your Wi-Fi reaches the internet.'**
   String get privacyCaptivePortalBody;
 
   /// Privacy policy card title for the HIBP breach check endpoint
@@ -9596,7 +9596,7 @@ abstract class AppLocalizations {
   /// Subtitle explaining the background speed probe's behavior and cost.
   ///
   /// In en, this message translates to:
-  /// **'Measures download speed about twice a day, only on Wi-Fi and never on mobile data (10 MB per run). Builds the paying-vs-getting trend automatically.'**
+  /// **'Measures download speed about twice a day, only on Wi-Fi and never on mobile data. It stops once the speed settles, using from a few MB up to 100 MB per run depending on your line. Builds the paying-vs-getting trend automatically.'**
   String get scheduledSpeedTestDesc;
 
   /// Task title for the dashboard action list
@@ -10894,6 +10894,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get onboardingContinue;
+
+  /// No description provided for @statusTitleMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on mobile data'**
+  String get statusTitleMobile;
+
+  /// No description provided for @statusBodyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your internet comes through {network}. Connect to Wi-Fi to see your home network here.'**
+  String statusBodyMobile(String network);
+
+  /// No description provided for @statusMobileNetworkFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'the mobile network'**
+  String get statusMobileNetworkFallback;
+
+  /// No description provided for @statusUpdatedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {ago}'**
+  String statusUpdatedAgo(String ago);
+
+  /// No description provided for @bgWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'While the app was closed'**
+  String get bgWatchTitle;
+
+  /// No description provided for @bgWatchOutages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 internet outage} other{{count} internet outages}}'**
+  String bgWatchOutages(int count);
+
+  /// No description provided for @bgWatchDnsFailures.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 DNS failure} other{{count} DNS failures}}'**
+  String bgWatchDnsFailures(int count);
+
+  /// No description provided for @bgWatchWeakSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{weak signal once} other{weak signal {count} times}}'**
+  String bgWatchWeakSignal(int count);
+
+  /// No description provided for @bgWatchAccessPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unfamiliar access point} other{{count} unfamiliar access points}}'**
+  String bgWatchAccessPoints(int count);
+
+  /// No description provided for @bgWatchSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Background check — last 24 hours'**
+  String get bgWatchSheetTitle;
+
+  /// No description provided for @bgWatchCheckNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks run when Android allows (about every 30 min); times are check times, not exact start times.'**
+  String get bgWatchCheckNote;
+
+  /// No description provided for @bgFindingInternetDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi was connected but had no internet'**
+  String get bgFindingInternetDown;
+
+  /// No description provided for @bgFindingInternetRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet back (problem first seen at the {since} check)'**
+  String bgFindingInternetRestored(String since);
+
+  /// No description provided for @bgFindingDnsFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The modem\'s DNS did not answer'**
+  String get bgFindingDnsFailure;
+
+  /// No description provided for @bgFindingDnsRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS answering again (problem first seen at the {since} check)'**
+  String bgFindingDnsRestored(String since);
+
+  /// No description provided for @bgFindingWeakSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi signal got weak ({rssi} dBm)'**
+  String bgFindingWeakSignal(int rssi);
+
+  /// No description provided for @bgFindingUnfamiliarAp.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone joined an access point not seen on this network before'**
+  String get bgFindingUnfamiliarAp;
+
+  /// No description provided for @bgFindingEnvShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby networks went from {from} to {to}'**
+  String bgFindingEnvShift(int from, int to);
+
+  /// No description provided for @monitorNoInternetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi has no internet'**
+  String get monitorNoInternetTitle;
+
+  /// No description provided for @monitorNoInternetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone is on Wi-Fi but cannot reach the internet. Restarting the modem usually helps; details are in Torcav.'**
+  String get monitorNoInternetBody;
+
+  /// No description provided for @monitorDnsFailureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your modem\'s DNS is not answering'**
+  String get monitorDnsFailureTitle;
+
+  /// No description provided for @monitorDnsFailureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The internet is reachable, but site names cannot be looked up. Open Torcav for the steps to fix it.'**
+  String get monitorDnsFailureBody;
+
+  /// No description provided for @bgLastCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Last check: {ago}'**
+  String bgLastCheck(String ago);
+
+  /// No description provided for @bgNeverRan.
+  ///
+  /// In en, this message translates to:
+  /// **'No check has run yet'**
+  String get bgNeverRan;
+
+  /// No description provided for @bgStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Background monitoring could not be started.'**
+  String get bgStartFailed;
+
+  /// No description provided for @apWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Access-point watch'**
+  String get apWatchTitle;
+
+  /// No description provided for @apWatchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On — tells you if an unfamiliar access point joins your network.'**
+  String get apWatchOn;
+
+  /// No description provided for @apWatchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs location set to “Allow all the time”; without it Android hides access points from background checks.'**
+  String get apWatchOff;
+
+  /// No description provided for @apWatchGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get apWatchGrant;
+
+  /// No description provided for @apWatchDisclosureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location in the background'**
+  String get apWatchDisclosureTitle;
+
+  /// No description provided for @apWatchDisclosureDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Android only reveals which Wi-Fi access point you\'re on in the background if location is allowed all the time. Torcav uses it only to notice an unfamiliar access point; your location is not recorded and never leaves the device.'**
+  String get apWatchDisclosureDesc;
+
+  /// No description provided for @apWatchSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose “Allow all the time” on the next screen.'**
+  String get apWatchSettingsHint;
+
+  /// No description provided for @signalGraphScanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Other networks can only be read by a Wi-Fi scan, which Android allows 4 times per 2 minutes; the chart moves at that pace.'**
+  String get signalGraphScanNote;
 }
 
 class _AppLocalizationsDelegate

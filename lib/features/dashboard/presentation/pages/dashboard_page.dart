@@ -31,7 +31,9 @@ import '../widgets/status_tiles.dart';
 import '../widgets/live_metrics_bento.dart';
 import '../widgets/gamification_tasks_card.dart';
 import '../../domain/services/status_summary_builder.dart';
+import '../../../cellular/presentation/bloc/connection_compare_cubit.dart';
 import '../../../cellular/presentation/widgets/connection_compare_line.dart';
+import '../widgets/background_watch_line.dart';
 import '../../../diagnostics/presentation/pages/fix_guide_page.dart';
 import '../../../../core/settings/app_settings.dart';
 import '../../../../core/settings/app_settings_store.dart';
@@ -66,16 +68,21 @@ class DashboardPage extends StatelessWidget {
         BlocProvider<NotificationBloc>(
           create: (_) => getIt<NotificationBloc>()..add(LoadNotifications()),
         ),
+        BlocProvider<ConnectionCompareCubit>(
+          create: (_) => getIt<ConnectionCompareCubit>()..refresh(),
+        ),
       ],
-      child: StreamBuilder<AppSettings>(
-        stream: settingsStore.changes,
-        initialData: settingsStore.value,
-        builder: (context, settingsSnapshot) {
-          final settings = settingsSnapshot.data ?? const AppSettings();
-          return BlocBuilder<DashboardCubit, DashboardState>(
-            builder: (context, state) => _buildPage(context, state, settings),
-          );
-        },
+      child: _LiveWhileVisible(
+        child: StreamBuilder<AppSettings>(
+          stream: settingsStore.changes,
+          initialData: settingsStore.value,
+          builder: (context, settingsSnapshot) {
+            final settings = settingsSnapshot.data ?? const AppSettings();
+            return BlocBuilder<DashboardCubit, DashboardState>(
+              builder: (context, state) => _buildPage(context, state, settings),
+            );
+          },
+        ),
       ),
     );
   }
@@ -116,7 +123,7 @@ class DashboardPage extends StatelessWidget {
       body: RefreshIndicator(
         color: scheme.primary,
         backgroundColor: scheme.surface,
-        onRefresh: () => context.read<DashboardCubit>().load(),
+        onRefresh: () => _recheck(context),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.fromLTRB(20, 8, 20, TabScrollInset.of(context)),
@@ -159,6 +166,7 @@ class DashboardPage extends StatelessWidget {
       planMbps: settings.planDownloadMbps,
       connectedAssessment: state.connectedAssessment,
       unreadAlerts: state.threatCount,
+      mobile: state.mobile,
     );
 
     return [
@@ -167,6 +175,7 @@ class DashboardPage extends StatelessWidget {
         child: StatusHeroCard(
           summary: summary,
           healthScore: expert ? state.networkHealthScore?.totalScore : null,
+          asOf: state.dataAsOf,
           onFix: (category) => _openFixGuide(context, state, category),
           onSpeedTest: () => _openSpeedTest(context),
         ),
@@ -182,10 +191,11 @@ class DashboardPage extends StatelessWidget {
           onTapSecurity: () => onNavigate('security'),
         ),
       ),
+      BackgroundWatchLine(findings: state.backgroundFindings),
       if (state.isConnected) const ConnectionCompareLine(),
       const SizedBox(height: 14),
       OutlinedButton.icon(
-        onPressed: () => context.read<DashboardCubit>().load(),
+        onPressed: () => _recheck(context),
         icon: const Icon(Icons.refresh_rounded),
         label: Text(l10n.statusRecheck),
       ),
@@ -211,7 +221,7 @@ class DashboardPage extends StatelessWidget {
               state.connectedBssid != null
                   ? (state.connectedContext ?? NetworkContextType.unknown)
                   : null,
-          onRefresh: () => context.read<DashboardCubit>().load(),
+          onRefresh: () => _recheck(context),
           onTapContext: () => _showContextOverrideSheet(context, state),
           onShowDetails: () => _showConnectionDetails(context, state),
           onGrantLocation: () => _grantLocationPermission(context),
@@ -297,6 +307,12 @@ class DashboardPage extends StatelessWidget {
         ),
       ],
     ];
+  }
+
+  /// "Check again": a fresh scan and a full re-read, plus the mobile side.
+  Future<void> _recheck(BuildContext context) {
+    unawaited(context.read<ConnectionCompareCubit>().refresh());
+    return context.read<DashboardCubit>().recheck();
   }
 
   /// Opens the step-by-step guide for [category], then re-reads the status
@@ -408,6 +424,64 @@ class DashboardPage extends StatelessWidget {
     if (!context.mounted) return;
     unawaited(context.read<DashboardCubit>().load());
   }
+}
+
+// ── Live updates while visible ───────────────────────────────────────
+
+/// Keeps [DashboardCubit]'s live loops (signal, scans, network changes)
+/// running only while the Status tab is on screen and the app is in the
+/// foreground.
+///
+/// The tab shell and the navigator mute tickers of hidden pages
+/// ([TickerMode]); that same signal says "not visible" here, so a covered
+/// or backgrounded Status screen costs no radio reads or scans.
+class _LiveWhileVisible extends StatefulWidget {
+  const _LiveWhileVisible({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_LiveWhileVisible> createState() => _LiveWhileVisibleState();
+}
+
+class _LiveWhileVisibleState extends State<_LiveWhileVisible> {
+  late final AppLifecycleListener _lifecycle;
+  bool _resumed = true;
+  bool _onScreen = true;
+
+  @override
+  void initState() {
+    super.initState();
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _resumed = lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    _lifecycle = AppLifecycleListener(
+      onStateChange: (state) {
+        _resumed = state == AppLifecycleState.resumed;
+        _sync();
+      },
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _onScreen = TickerMode.valuesOf(context).enabled;
+    _sync();
+  }
+
+  void _sync() {
+    if (!mounted) return;
+    context.read<DashboardCubit>().setActive(_resumed && _onScreen);
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 // ── Connection bar above the hero ────────────────────────────────────

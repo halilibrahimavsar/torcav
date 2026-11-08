@@ -37,5 +37,8 @@ class ConnectionSnapshotService {
     }
   }
 
-  Future<ConnectedSignal?> wifi() => WifiExtendedChannel.getConnectedSignal();
+  /// Signal only — which access point it is does not matter here, so this
+  /// works without location access too.
+  Future<ConnectedSignal?> wifi() =>
+      WifiExtendedChannel.getConnectedSignal(requireIdentity: false);
 }

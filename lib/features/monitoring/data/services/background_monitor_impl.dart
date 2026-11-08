@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -7,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/l10n/locale_cubit.dart';
+import '../../domain/entities/background_finding.dart';
 import '../../domain/services/background_monitor.dart';
 
 /// Platform-channel-backed [BackgroundMonitor]. Android schedules a
@@ -63,11 +65,83 @@ class BackgroundMonitorImpl implements BackgroundMonitor {
     }
   }
 
+  @override
+  Future<BackgroundMonitorStatus> status() async {
+    if (!_isSupportedPlatform()) return BackgroundMonitorStatus.unknown;
+    try {
+      final raw = await _channel.invokeMethod<Map<Object?, Object?>>('status');
+      if (raw == null) return BackgroundMonitorStatus.unknown;
+      final lastRunMs = raw['lastRunAtMs'];
+      return BackgroundMonitorStatus(
+        lastRunAt:
+            lastRunMs is num
+                ? DateTime.fromMillisecondsSinceEpoch(lastRunMs.toInt())
+                : null,
+        accessPointWatch: raw['accessPointWatch'] == true,
+      );
+    } on PlatformException {
+      return BackgroundMonitorStatus.unknown;
+    } on MissingPluginException {
+      return BackgroundMonitorStatus.unknown;
+    }
+  }
+
+  @override
+  Future<List<BackgroundFinding>> pendingFindings() async {
+    if (!_isSupportedPlatform()) return const [];
+    try {
+      final raw = await _channel.invokeMethod<String>('peekEvents');
+      return parseFindings(raw);
+    } on PlatformException {
+      return const [];
+    } on MissingPluginException {
+      return const [];
+    }
+  }
+
+  @override
+  Future<void> acknowledgeFindings(DateTime upTo) async {
+    if (!_isSupportedPlatform()) return;
+    try {
+      await _channel.invokeMethod<void>('ackEvents', {
+        'upToMs': upTo.millisecondsSinceEpoch,
+      });
+    } on PlatformException {
+      // Left queued; the importer skips duplicates next time.
+    } on MissingPluginException {
+      // No native side.
+    }
+  }
+
+  /// Parses the worker's JSON log; malformed input yields nothing.
+  @visibleForTesting
+  static List<BackgroundFinding> parseFindings(String? raw) {
+    if (raw == null || raw.isEmpty) return const [];
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } on FormatException {
+      return const [];
+    }
+    if (decoded is! List) return const [];
+    final findings = <BackgroundFinding>[];
+    for (final entry in decoded) {
+      if (entry is! Map) continue;
+      final finding = BackgroundFinding.fromJson(entry);
+      if (finding != null) findings.add(finding);
+    }
+    return findings;
+  }
+
   Map<String, String> _notificationStrings() {
     final l10n = lookupAppLocalizations(getIt<LocaleCubit>().state);
     return {
       'channelName': l10n.monitorChannelName,
       'channelDesc': l10n.monitorChannelDesc,
+      'noInternetTitle': l10n.monitorNoInternetTitle,
+      'noInternetBody': l10n.monitorNoInternetBody,
+      'dnsFailureTitle': l10n.monitorDnsFailureTitle,
+      'dnsFailureBody': l10n.monitorDnsFailureBody,
       'bssidChangedTitle': l10n.monitorBssidChangedTitle,
       'bssidChangedBody': l10n.monitorBssidChangedBody,
       'envChangedTitle': l10n.monitorEnvironmentChangedTitle,
