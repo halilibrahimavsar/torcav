@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -117,7 +118,7 @@ class _GroupRow extends StatelessWidget {
               child: Text(
                 group.ssid,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: onSurface.withValues(alpha: 0.9),
@@ -174,8 +175,7 @@ class _BandChip extends StatelessWidget {
     final band = bandFromFrequency(radio.frequency);
     final color = bandAccentColor(band);
     final label = bandShortLabel(band);
-    final ratingText =
-        rating != null ? ' · ${rating!.rating.toStringAsFixed(1)}' : '';
+    final ratingText = rating != null ? ' · ${rating!.rating.fixed(1)}' : '';
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),

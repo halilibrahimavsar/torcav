@@ -6,10 +6,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/errors/failures.dart';
 import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_field.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
-import 'package:torcav/features/performance/presentation/widgets/speedometer_arc.dart';
+import 'package:torcav/features/performance/presentation/widgets/speed_stage/speed_dial.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_result.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/nat_type.dart';
@@ -22,9 +22,9 @@ import 'package:torcav/features/security/domain/entities/security_event.dart';
 import 'package:torcav/features/security/presentation/bloc/security_bloc.dart'
     hide SecurityEvent;
 import 'package:torcav/features/security/presentation/widgets/security_header.dart';
-import 'package:torcav/features/security/presentation/widgets/security_status_radar.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/channel_rating.dart';
 
+import '../helpers/status_field.dart';
 import '../helpers/widget_pump.dart';
 
 class _MockCallHealthCubit extends MockCubit<CallHealthState>
@@ -50,21 +50,17 @@ void main() {
             return SingleChildScrollView(
               child: Column(
                 children: [
-                  StatusHeroCard(
-                    summary: const StatusSummaryBuilder().build(
-                      isConnected: true,
+                  statusFieldFor(
+                    const StatusSummaryBuilder().build(isConnected: true),
+                  ),
+                  const SizedBox(height: 12),
+                  const SpeedDial(
+                    progress: SpeedTestProgress(
+                      phase: SpeedTestPhase.download,
+                      downloadMbps: 75.0,
+                      uploadMbps: 25.0,
                     ),
-                    onFix: (_) {},
-                    onSpeedTest: () {},
                   ),
-                  const SizedBox(height: 12),
-                  const SpeedometerArc(
-                    download: 75.0,
-                    upload: 25.0,
-                    phase: SpeedTestPhase.download,
-                  ),
-                  const SizedBox(height: 12),
-                  const SecurityStatusRadar(score: 89.0),
                 ],
               ),
             );
@@ -79,7 +75,7 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 900));
 
-          expect(find.byType(StatusHeroCard), findsOneWidget);
+          expect(find.byType(StatusField), findsOneWidget);
           expect(tester.takeException(), isNull);
 
           // 2. Switch to Light Mode
@@ -92,7 +88,7 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 900));
 
-          expect(find.byType(StatusHeroCard), findsOneWidget);
+          expect(find.byType(StatusField), findsOneWidget);
           expect(tester.takeException(), isNull);
 
           // 3. Switch back to Dark Mode
@@ -152,7 +148,7 @@ void main() {
                 rssiHistory: const [-60, -58, -55, -53, -50],
                 scoreHistory: const [75, 80, 82, 85, 89],
                 channelRatings: channelRatings,
-                newDeviceCount: 5,
+                newNetworkCount: 5,
                 recentEvents: recentEvents,
                 lastDownloadMbps: 154.6,
                 lastUploadMbps: 48.2,
@@ -221,7 +217,7 @@ void main() {
       if (err is FlutterError) {
         debugPrint('DEBUG DEEP ERROR:\n${err.toStringDeep()}');
       }
-      expect(find.textContaining('Scanning'), findsWidgets);
+      expect(find.text('Checking…'), findsOneWidget);
       expect(err, isNull);
 
       // 3. Loaded State with secure evaluation
@@ -245,8 +241,8 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 1000));
-      expect(find.text('94'), findsOneWidget);
-      expect(find.text('Shield active'), findsOneWidget);
+      expect(find.text('Your network looks protected'), findsOneWidget);
+      expect(find.text('Security score 94/100 · no alerts'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -324,7 +320,10 @@ void main() {
         // 4. Failure State
         when(() => callHealthCubit.state).thenReturn(
           const CallHealthFailure(
-            NetworkFailure('STUN server unreachable (timeout)'),
+            NetworkFailure(
+              'STUN server unreachable (timeout)',
+              messageKey: 'failureCallHealth',
+            ),
           ),
         );
         await pumpAppWidget(
@@ -333,7 +332,12 @@ void main() {
           surfaceSize: const Size(360, 780),
         );
         await tester.pump(const Duration(milliseconds: 100));
-        expect(find.text('STUN server unreachable (timeout)'), findsOneWidget);
+        // The localized sentence, never the raw English detail.
+        expect(
+          find.textContaining('call quality test could not finish'),
+          findsOneWidget,
+        );
+        expect(find.text('STUN server unreachable (timeout)'), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );
@@ -346,34 +350,45 @@ void main() {
         // Phase 1: Idle
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(),
+          const SpeedDial(
+            progress: SpeedTestProgress(phase: SpeedTestPhase.idle),
+          ),
           surfaceSize: compact,
         );
         await tester.pump(const Duration(milliseconds: 100));
-        expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
+        expect(find.text('0.0'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Phase 2: Download active
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(download: 182.5, phase: SpeedTestPhase.download),
+          const SpeedDial(
+            progress: SpeedTestProgress(
+              phase: SpeedTestPhase.download,
+              downloadMbps: 182.5,
+            ),
+          ),
           surfaceSize: compact,
         );
-        await tester.pump(const Duration(milliseconds: 900));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 2));
         expect(find.text('182.5'), findsWidgets);
         expect(tester.takeException(), isNull);
 
         // Phase 3: Upload active
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
-            download: 182.5,
-            upload: 64.2,
-            phase: SpeedTestPhase.upload,
+          const SpeedDial(
+            progress: SpeedTestProgress(
+              phase: SpeedTestPhase.upload,
+              downloadMbps: 182.5,
+              uploadMbps: 64.2,
+            ),
           ),
           surfaceSize: compact,
         );
-        await tester.pump(const Duration(milliseconds: 900));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 2));
         final centerUl = find.byWidgetPredicate(
           (w) =>
               w is Text && w.data == '64.2' && (w.style?.fontSize ?? 0) >= 40,
@@ -384,15 +399,19 @@ void main() {
         // Phase 4: Done
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
-            download: 182.5,
-            upload: 64.2,
-            phase: SpeedTestPhase.done,
+          const SpeedDial(
+            progress: SpeedTestProgress(
+              phase: SpeedTestPhase.done,
+              downloadMbps: 182.5,
+              uploadMbps: 64.2,
+            ),
           ),
           surfaceSize: compact,
         );
-        await tester.pump(const Duration(milliseconds: 900));
-        expect(find.text('DL'), findsNothing);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 2));
+        // The result stays labelled with what it measured.
+        expect(find.text('Download'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

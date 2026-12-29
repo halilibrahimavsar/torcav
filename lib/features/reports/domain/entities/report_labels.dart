@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../../wifi_scan/domain/entities/wifi_network.dart';
+
 class ReportLabels extends Equatable {
   const ReportLabels({
     required this.reportTitle,
@@ -13,6 +15,10 @@ class ReportLabels extends Equatable {
     required this.securityHeader,
     required this.channelHeader,
     required this.hiddenLabel,
+    required this.disclaimerTitle,
+    required this.disclaimerBody,
+    required this.openSecurity,
+    required this.androidScan,
   });
 
   final String reportTitle;
@@ -26,6 +32,18 @@ class ReportLabels extends Equatable {
   final String securityHeader;
   final String channelHeader;
   final String hiddenLabel;
+  final String disclaimerTitle;
+  final String disclaimerBody;
+
+  /// An unencrypted network's "security", as a person reads it.
+  final String openSecurity;
+  final String androidScan;
+
+  String securityName(SecurityType type) =>
+      type == SecurityType.open ? openSecurity : type.name.toUpperCase();
+
+  String scanSource(String backend) =>
+      backend.toUpperCase().contains('ANDROID') ? androidScan : backend;
 
   @override
   List<Object?> get props => [
@@ -40,5 +58,9 @@ class ReportLabels extends Equatable {
     securityHeader,
     channelHeader,
     hiddenLabel,
+    disclaimerTitle,
+    disclaimerBody,
+    openSecurity,
+    androidScan,
   ];
 }

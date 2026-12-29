@@ -12,14 +12,41 @@ object TunPackets {
     const val PROTO_TCP = 6
     const val PROTO_UDP = 17
 
+    const val PROTO_ICMP6 = 58
+
     private const val IP_HEADER_LEN = 20
+    private const val IP6_HEADER_LEN = 40
     private const val TCP_FLAG_FIN = 0x01
     private const val TCP_FLAG_SYN = 0x02
     private const val TCP_FLAG_RST = 0x04
     private const val TCP_FLAG_ACK = 0x10
 
+    const val TCP_FIN = TCP_FLAG_FIN
+    const val TCP_SYN = TCP_FLAG_SYN
+    const val TCP_RST = TCP_FLAG_RST
+    const val TCP_PSH = 0x08
+    const val TCP_ACK = TCP_FLAG_ACK
+
     /** What the interceptor should do with a packet read off the TUN. */
-    enum class Kind { DNS_QUERY, TCP, UDP_OTHER, OTHER }
+    enum class Kind { DNS_QUERY, DNS_TCP, TCP, UDP_OTHER, OTHER }
+
+    /** The fields of an IPv4/TCP segment the DNS-over-TCP bridge needs. */
+    class TcpSegment(
+        val srcIp: ByteArray,
+        val dstIp: ByteArray,
+        val srcPort: Int,
+        val dstPort: Int,
+        val seq: Long,
+        val ack: Long,
+        val flags: Int,
+        val window: Int,
+        /** MSS option of a SYN, or null. */
+        val mss: Int?,
+        val payloadOffset: Int,
+        val payloadLength: Int,
+    ) {
+        fun has(flag: Int) = flags and flag != 0
+    }
 
     fun ihl(buf: ByteArray): Int = (buf[0].toInt() and 0x0F) * 4
 
@@ -33,7 +60,11 @@ object TunPackets {
                 if (len < ihl + 8) return Kind.OTHER
                 if (u16(buf, ihl + 2) == 53) Kind.DNS_QUERY else Kind.UDP_OTHER
             }
-            PROTO_TCP -> if (len < ihl + 20) Kind.OTHER else Kind.TCP
+            PROTO_TCP -> when {
+                len < ihl + 20 -> Kind.OTHER
+                u16(buf, ihl + 2) == 53 -> Kind.DNS_TCP
+                else -> Kind.TCP
+            }
             else -> Kind.OTHER
         }
     }
@@ -68,6 +99,84 @@ object TunPackets {
         val sum = transportChecksum(out, PROTO_UDP, udpLen)
         // RFC 768: a computed zero is sent as all ones.
         put16(out, u + 6, if (sum == 0) 0xFFFF else sum)
+        return out
+    }
+
+    /** Parses an IPv4/TCP segment, or null when it is malformed. */
+    fun parseTcp(buf: ByteArray, len: Int): TcpSegment? {
+        if (classify(buf, len).let { it != Kind.TCP && it != Kind.DNS_TCP }) return null
+        val ihl = ihl(buf)
+        val totalLen = minOf(len, u16(buf, 2))
+        val dataOffset = ((buf[ihl + 12].toInt() ushr 4) and 0x0F) * 4
+        if (dataOffset < 20 || ihl + dataOffset > totalLen) return null
+        val flags = buf[ihl + 13].toInt() and 0xFF
+        var mss: Int? = null
+        if (flags and TCP_FLAG_SYN != 0) {
+            var o = ihl + 20
+            val end = ihl + dataOffset
+            while (o < end) {
+                val kind = buf[o].toInt() and 0xFF
+                if (kind == 0) break
+                if (kind == 1) { o++; continue }
+                if (o + 1 >= end) break
+                val optLen = buf[o + 1].toInt() and 0xFF
+                if (optLen < 2 || o + optLen > end) break
+                if (kind == 2 && optLen == 4) mss = u16(buf, o + 2)
+                o += optLen
+            }
+        }
+        return TcpSegment(
+            srcIp = buf.copyOfRange(12, 16),
+            dstIp = buf.copyOfRange(16, 20),
+            srcPort = u16(buf, ihl),
+            dstPort = u16(buf, ihl + 2),
+            seq = u32(buf, ihl + 4),
+            ack = u32(buf, ihl + 8),
+            flags = flags,
+            window = u16(buf, ihl + 14),
+            mss = mss,
+            payloadOffset = ihl + dataOffset,
+            payloadLength = totalLen - ihl - dataOffset,
+        )
+    }
+
+    /**
+     * Builds an IPv4/TCP segment from [src]:[srcPort] to [dst]:[dstPort].
+     * [mss] adds an MSS option (SYN-ACKs only).
+     */
+    fun tcpPacket(
+        src: ByteArray,
+        dst: ByteArray,
+        srcPort: Int,
+        dstPort: Int,
+        seq: Long,
+        ack: Long,
+        flags: Int,
+        window: Int,
+        mss: Int? = null,
+        payload: ByteArray = ByteArray(0),
+        payloadOffset: Int = 0,
+        payloadLength: Int = payload.size - payloadOffset,
+    ): ByteArray {
+        val tcpHeader = if (mss != null) 24 else 20
+        val tcpLen = tcpHeader + payloadLength
+        val out = ByteArray(IP_HEADER_LEN + tcpLen)
+        writeIpHeader(out, out.size, PROTO_TCP, src, dst)
+        val t = IP_HEADER_LEN
+        put16(out, t, srcPort)
+        put16(out, t + 2, dstPort)
+        put32(out, t + 4, seq and 0xFFFFFFFFL)
+        put32(out, t + 8, ack and 0xFFFFFFFFL)
+        out[t + 12] = ((tcpHeader / 4) shl 4).toByte()
+        out[t + 13] = flags.toByte()
+        put16(out, t + 14, window)
+        if (mss != null) {
+            out[t + 20] = 2
+            out[t + 21] = 4
+            put16(out, t + 22, mss)
+        }
+        System.arraycopy(payload, payloadOffset, out, t + tcpHeader, payloadLength)
+        put16(out, t + 16, transportChecksum(out, PROTO_TCP, tcpLen))
         return out
     }
 
@@ -122,16 +231,51 @@ object TunPackets {
         return out
     }
 
+    /**
+     * ICMPv6 port-unreachable for any IPv6 packet of a paused app, so its
+     * connection fails at once instead of hanging. Null when no answer may
+     * be sent: malformed, multicast, or itself an ICMPv6 error (RFC 4443).
+     */
+    fun icmp6Unreachable(pkt: ByteArray, len: Int): ByteArray? {
+        if (len < IP6_HEADER_LEN || (pkt[0].toInt() ushr 4) and 0x0F != 6) return null
+        if (pkt[24].toInt() and 0xFF == 0xFF) return null
+        val isIcmpError = pkt[6].toInt() and 0xFF == PROTO_ICMP6 &&
+            len > IP6_HEADER_LEN && pkt[IP6_HEADER_LEN].toInt() and 0x80 == 0
+        if (isIcmpError) return null
+        // The whole answer must fit the IPv6 minimum MTU.
+        val quoted = minOf(len, 1280 - IP6_HEADER_LEN - 8)
+        val icmpLen = 8 + quoted
+        val out = ByteArray(IP6_HEADER_LEN + icmpLen)
+        out[0] = 0x60
+        put16(out, 4, icmpLen)
+        out[6] = PROTO_ICMP6.toByte()
+        out[7] = 64
+        System.arraycopy(pkt, 24, out, 8, 16)
+        System.arraycopy(pkt, 8, out, 24, 16)
+        val i = IP6_HEADER_LEN
+        out[i] = 1
+        out[i + 1] = 4
+        System.arraycopy(pkt, 0, out, i + 8, quoted)
+        var pseudo = icmpLen.toLong() + PROTO_ICMP6
+        for (off in 8 until 40 step 2) pseudo += u16(out, off)
+        put16(out, i + 2, checksum(out, i, icmpLen, pseudo))
+        return out
+    }
+
     // ── Header plumbing ─────────────────────────────────────────────────
 
-    private fun writeIpHeader(out: ByteArray, total: Int, proto: Int, original: ByteArray) {
+    /** Header answering [original]: its destination becomes our source. */
+    private fun writeIpHeader(out: ByteArray, total: Int, proto: Int, original: ByteArray) =
+        writeIpHeader(out, total, proto, original.copyOfRange(16, 20), original.copyOfRange(12, 16))
+
+    private fun writeIpHeader(out: ByteArray, total: Int, proto: Int, src: ByteArray, dst: ByteArray) {
         out[0] = 0x45
         put16(out, 2, total)
         out[6] = 0x40 // Don't Fragment
         out[8] = 64
         out[9] = proto.toByte()
-        System.arraycopy(original, 16, out, 12, 4)
-        System.arraycopy(original, 12, out, 16, 4)
+        System.arraycopy(src, 0, out, 12, 4)
+        System.arraycopy(dst, 0, out, 16, 4)
         put16(out, 10, checksum(out, 0, IP_HEADER_LEN, 0L))
     }
 
@@ -160,7 +304,7 @@ object TunPackets {
     fun u16(b: ByteArray, off: Int): Int =
         ((b[off].toInt() and 0xFF) shl 8) or (b[off + 1].toInt() and 0xFF)
 
-    private fun u32(b: ByteArray, off: Int): Long =
+    fun u32(b: ByteArray, off: Int): Long =
         (u16(b, off).toLong() shl 16) or u16(b, off + 2).toLong()
 
     private fun put16(b: ByteArray, off: Int, v: Int) {

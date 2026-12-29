@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 
-/// Discrete RSSI quality tiers used by the AR HUD and any guidance copy.
+/// Discrete RSSI quality tiers used by the map and any guidance copy.
 ///
 /// Thresholds (dBm):
 ///   excellent ≥ -50
@@ -21,22 +21,6 @@ SignalTier signalTierFor(int? rssi) {
   if (rssi >= -70) return SignalTier.fair;
   if (rssi >= -80) return SignalTier.weak;
   return SignalTier.poor;
-}
-
-/// Short human-readable label for a tier.
-String signalTierLabel(SignalTier tier) {
-  switch (tier) {
-    case SignalTier.excellent:
-      return 'Excellent';
-    case SignalTier.good:
-      return 'Good';
-    case SignalTier.fair:
-      return 'Fair';
-    case SignalTier.weak:
-      return 'Weak';
-    case SignalTier.poor:
-      return 'Poor';
-  }
 }
 
 /// Tier → accent color. Supports both dark (neon) and light (ink) themes.
@@ -59,14 +43,21 @@ Color signalTierColor(
   }
 }
 
-/// Smooth gradient version used for gauges/spheres.
-/// Now theme-aware to ensure visibility against light/dark backgrounds.
-Color signalGradientColor(int rssi, [Brightness brightness = Brightness.dark]) {
-  final normalized = ((rssi + 90) / 55).clamp(0.0, 1.0);
-  final isLight = brightness == Brightness.light;
-
-  final lowColor = isLight ? AppColors.inkRed : const Color(0xFFFF3B30);
-  final highColor = isLight ? AppColors.inkGreen : const Color(0xFF00E676);
-
-  return Color.lerp(lowColor, highColor, normalized)!;
+/// The map's colour for a reading, on one fixed scale: the same strength has
+/// the same colour in every home. (Stretching the scale to each walk painted
+/// the weakest corner red even where every corner was excellent.)
+Color signalGradientColor(int rssi) {
+  const stops = [
+    (-80, Color(0xFFE5484D)),
+    (-68, Color(0xFFF5A623)),
+    (-55, Color(0xFF2EA66F)),
+  ];
+  if (rssi <= stops.first.$1) return stops.first.$2;
+  for (var i = 1; i < stops.length; i++) {
+    final (upper, color) = stops[i];
+    if (rssi > upper) continue;
+    final (lower, from) = stops[i - 1];
+    return Color.lerp(from, color, (rssi - lower) / (upper - lower))!;
+  }
+  return stops.last.$2;
 }

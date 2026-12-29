@@ -1,3 +1,5 @@
+import 'package:torcav/core/errors/failures.dart';
+import 'package:dartz/dartz.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -19,10 +21,12 @@ void main() {
   late MockNetworkScanRepository mockRepository;
   late MockNewDeviceDetector mockDetector;
   late MockAppSettingsStore mockSettingsStore;
+  late AppSettings settings;
 
   setUpAll(() {
     registerFallbackValue(NetworkScanProfile.fast);
     registerFallbackValue(PortScanMethod.auto);
+    registerFallbackValue(const AppSettings());
   });
 
   setUp(() {
@@ -30,8 +34,16 @@ void main() {
     mockDetector = MockNewDeviceDetector();
     mockSettingsStore = MockAppSettingsStore();
 
-    // Default mock setup
-    when(() => mockSettingsStore.value).thenReturn(const AppSettings());
+    // A real-ish store: consent is persisted through update().
+    settings = const AppSettings();
+    when(() => mockSettingsStore.value).thenAnswer((_) => settings);
+    when(() => mockSettingsStore.update(any())).thenAnswer((inv) {
+      settings = inv.positionalArguments.first as AppSettings;
+    });
+
+    when(
+      () => mockDetector.review(any(), subnet: any(named: 'subnet')),
+    ).thenAnswer((_) async => []);
 
     bloc = NetworkScanBloc(mockRepository, mockDetector, mockSettingsStore);
   });
@@ -67,9 +79,7 @@ void main() {
     blocTest<NetworkScanBloc, NetworkScanState>(
       'allows deepScan when strictSafetyMode is OFF',
       build: () {
-        when(
-          () => mockSettingsStore.value,
-        ).thenReturn(const AppSettings(strictSafetyMode: false));
+        settings = const AppSettings(strictSafetyMode: false);
         when(
           () => mockRepository.scanWithProfile(
             any(),
@@ -93,6 +103,87 @@ void main() {
                 .having((s) => s.devices, 'devices', isEmpty)
                 .having((s) => s.hosts, 'hosts', isEmpty),
           ],
+    );
+  });
+
+  group('a refused scan', () {
+    blocTest<NetworkScanBloc, NetworkScanState>(
+      'keeps saying why instead of showing an empty network',
+      build: () {
+        settings = const AppSettings(lanScanConsentGiven: true);
+        when(
+          () => mockRepository.scanWithProfile(
+            any(),
+            profile: any(named: 'profile'),
+            method: any(named: 'method'),
+          ),
+        ).thenAnswer(
+          (_) => Stream.value(
+            const Left(
+              ScanFailure(
+                'No Wi-Fi or cable network.',
+                messageKey: 'failureScanNeedsLocalNetwork',
+              ),
+            ),
+          ),
+        );
+        return bloc;
+      },
+      act: (bloc) => bloc.add(const StartNetworkScan(target: '192.168.1.0/24')),
+      expect:
+          () => [
+            isA<NetworkScanLoading>(),
+            const NetworkScanError(
+              'No Wi-Fi or cable network.',
+              messageKey: 'failureScanNeedsLocalNetwork',
+            ),
+          ],
+    );
+  });
+
+  group('consent', () {
+    blocTest<NetworkScanBloc, NetworkScanState>(
+      'accepting runs the scan that asked for consent',
+      build: () {
+        when(
+          () => mockRepository.scanWithProfile(
+            any(),
+            profile: any(named: 'profile'),
+            method: any(named: 'method'),
+          ),
+        ).thenAnswer((_) => const Stream.empty());
+        return bloc;
+      },
+      act: (bloc) async {
+        bloc.add(const StartNetworkScan(target: '192.168.1.0/24'));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const AcknowledgeLegalRisk(true));
+      },
+      expect:
+          () => [
+            NetworkScanConsentRequired(),
+            NetworkScanInitial(),
+            isA<NetworkScanLoading>(),
+            isA<NetworkScanLoaded>(),
+          ],
+      verify: (_) => expect(settings.lanScanConsentGiven, isTrue),
+    );
+
+    blocTest<NetworkScanBloc, NetworkScanState>(
+      'consent given once is not asked for again',
+      build: () {
+        settings = const AppSettings(lanScanConsentGiven: true);
+        when(
+          () => mockRepository.scanWithProfile(
+            any(),
+            profile: any(named: 'profile'),
+            method: any(named: 'method'),
+          ),
+        ).thenAnswer((_) => const Stream.empty());
+        return bloc;
+      },
+      act: (bloc) => bloc.add(const StartNetworkScan(target: '192.168.1.0/24')),
+      expect: () => [isA<NetworkScanLoading>(), isA<NetworkScanLoaded>()],
     );
   });
 }

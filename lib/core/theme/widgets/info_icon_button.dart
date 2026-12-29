@@ -92,7 +92,7 @@ class _InfoSheet extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                     color: color,
@@ -104,7 +104,7 @@ class _InfoSheet extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             body,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 15,
               color: Theme.of(
                 context,

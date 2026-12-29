@@ -14,11 +14,6 @@
 -keep class dev.halilibrahim.torcav.StabilizerAlertEngine { *; }
 -keep class dev.halilibrahim.torcav.StabilizerConfig { *; }
 
-# Keep ARCore + Filament native bridges (sceneview wraps them).
--keep class com.google.ar.** { *; }
--keep class io.github.sceneview.** { *; }
--keep class com.google.android.filament.** { *; }
-
 # Keep ONNX Runtime entry points.
 -keep class ai.onnxruntime.** { *; }
 -keep class * implements ai.onnxruntime.OnnxRuntime { *; }

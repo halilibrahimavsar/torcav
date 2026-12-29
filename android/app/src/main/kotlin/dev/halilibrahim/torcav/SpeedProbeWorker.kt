@@ -102,6 +102,12 @@ class SpeedProbeWorker(
             WorkManager.getInstance(context).cancelUniqueWork(UNIQUE_PERIODIC)
         }
 
+        /** Drops every queued result ("delete all my data"). */
+        fun wipeData(context: Context) = synchronized(queueLock) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().remove(KEY_QUEUE).commit()
+        }
+
         /** The queued results as a JSON array string; the queue is kept. */
         fun peek(context: Context): String = synchronized(queueLock) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -129,6 +135,9 @@ class SpeedProbeWorker(
     }
 
     override fun doWork(): Result {
+        // Up to 100 MB in the middle of someone's match is the lag they
+        // started the session against.
+        if (PlaySessionService.isRunning()) return Result.success()
         try {
             val latencyMs = measureLatency()
             val downloadMbps = measureDownload()
@@ -240,6 +249,7 @@ class SpeedProbeWorker(
                 put("recordedAtMs", System.currentTimeMillis())
                 put("latencyMs", latencyMs)
                 put("downloadMbps", downloadMbps)
+                NetworkSignature.current(applicationContext)?.let { put("network", it) }
             },
         )
         val trimmed = if (array.length() > MAX_QUEUE) {

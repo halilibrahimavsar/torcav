@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import '../../domain/services/csv_cell.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pdf/pdf.dart';
@@ -84,7 +85,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
       final buffer = StringBuffer();
       buffer.writeln('<!doctype html>');
       buffer.writeln('<html><head><meta charset="utf-8">');
-      buffer.writeln('<title>${labels.reportTitle}</title>');
+      buffer.writeln('<title>${_text(labels.reportTitle)}</title>');
       buffer.writeln('<style>');
       buffer.writeln(
         'body{font-family:Arial,Helvetica,sans-serif;background:#0d1117;color:#fff;padding:20px;}',
@@ -97,11 +98,11 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
         'th,td{border-bottom:1px solid #2b3d56;padding:8px;text-align:left;}',
       );
       buffer.writeln('</style></head><body>');
-      buffer.writeln('<h1>${labels.reportTitle}</h1>');
+      buffer.writeln('<h1>${_text(labels.reportTitle)}</h1>');
       buffer.writeln(
         '<div class="card"><strong>${labels.timeLabel}:</strong> ${snapshot.timestamp.toIso8601String()}<br>'
-        '<strong>${labels.backendLabel}:</strong> ${snapshot.backendUsed}<br>'
-        '<strong>${labels.interfaceLabel}:</strong> ${snapshot.interfaceName}</div>',
+        '<strong>${labels.backendLabel}:</strong> ${_text(labels.scanSource(snapshot.backendUsed))}<br>'
+        '<strong>${labels.interfaceLabel}:</strong> ${_text(snapshot.interfaceName)}</div>',
       );
       buffer.writeln(
         '<div class="card"><h2>${labels.networksTitle}</h2><table>',
@@ -114,8 +115,8 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
       for (final network in snapshot.networks) {
         final ssid = network.ssid.isEmpty ? labels.hiddenLabel : network.ssid;
         buffer.writeln(
-          '<tr><td>$ssid</td><td>${network.bssid}</td><td>${network.avgSignalDbm}</td>'
-          '<td>${network.security.name.toUpperCase()}</td><td>${network.channel}</td></tr>',
+          '<tr><td>${_text(ssid)}</td><td>${_text(network.bssid)}</td><td>${network.avgSignalDbm}</td>'
+          '<td>${_text(labels.securityName(network.security))}</td><td>${network.channel}</td></tr>',
         );
       }
       buffer.writeln('</table></div>');
@@ -133,9 +134,13 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
   ) async {
     try {
       // Bundled, so exporting works offline and contacts no font CDN.
-      // Outfit has no italic cut; the regular face stands in for it.
-      final base = pw.Font.ttf(await BundledFonts.load('Outfit-Regular.ttf'));
-      final bold = pw.Font.ttf(await BundledFonts.load('Outfit-Bold.ttf'));
+      // No italic cut is bundled; the regular face stands in for it.
+      final base = pw.Font.ttf(
+        await BundledFonts.load('SchibstedGrotesk-Regular.ttf'),
+      );
+      final bold = pw.Font.ttf(
+        await BundledFonts.load('SchibstedGrotesk-Bold.ttf'),
+      );
       final document = pw.Document(
         theme: pw.ThemeData.withFont(base: base, bold: bold, italic: base),
       );
@@ -149,7 +154,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
                     pw.Text(
-                      'TORCAV — Wi-Fi Scan Report',
+                      'TORCAV — ${labels.reportTitle}',
                       style: pw.TextStyle(
                         fontSize: 22,
                         fontWeight: pw.FontWeight.bold,
@@ -166,7 +171,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
                         crossAxisAlignment: pw.CrossAxisAlignment.start,
                         children: [
                           pw.Text(
-                            'Yasal Uyarı / Legal Disclaimer',
+                            labels.disclaimerTitle,
                             style: pw.TextStyle(
                               fontSize: 13,
                               fontWeight: pw.FontWeight.bold,
@@ -174,18 +179,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
                           ),
                           pw.SizedBox(height: 10),
                           pw.Text(
-                            'Bu rapor yalnızca kullanıcının yetkili olduğu ağ üzerinde yapılan '
-                            'gözlem ve keşif sonuçlarıdır. Üçüncü tarafların cihaz bilgileri '
-                            'görünüyorsa, rapor paylaşmadan önce KVKK/GDPR açık rıza '
-                            'gereksinimleri değerlendirilmelidir.',
-                            style: const pw.TextStyle(fontSize: 10),
-                          ),
-                          pw.SizedBox(height: 8),
-                          pw.Text(
-                            'This report contains results from authorized observation and discovery of '
-                            'networks the user is authorized to access. If third-party device information '
-                            'is visible, GDPR/KVKK explicit consent requirements must be '
-                            'evaluated before sharing this report.',
+                            labels.disclaimerBody,
                             style: const pw.TextStyle(fontSize: 10),
                           ),
                         ],
@@ -193,7 +187,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
                     ),
                     pw.Spacer(),
                     pw.Text(
-                      'Generated: ${snapshot.timestamp.toIso8601String()}',
+                      '${labels.timeLabel}: ${snapshot.timestamp.toIso8601String()}',
                       style: const pw.TextStyle(
                         fontSize: 9,
                         color: PdfColors.grey600,
@@ -220,7 +214,9 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
                 pw.Text(
                   '${labels.timeLabel}: ${snapshot.timestamp.toIso8601String()}',
                 ),
-                pw.Text('${labels.backendLabel}: ${snapshot.backendUsed}'),
+                pw.Text(
+                  '${labels.backendLabel}: ${labels.scanSource(snapshot.backendUsed)}',
+                ),
                 pw.Text('${labels.interfaceLabel}: ${snapshot.interfaceName}'),
                 pw.SizedBox(height: 12),
                 pw.TableHelper.fromTextArray(
@@ -240,7 +236,7 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
                                   : network.ssid,
                               network.bssid,
                               '${network.avgSignalDbm}',
-                              network.security.name.toUpperCase(),
+                              labels.securityName(network.security),
                               '${network.channel}',
                             ],
                           )
@@ -269,16 +265,14 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
       for (final network in snapshot.networks) {
         buffer.writeln(
           [
-            _csvEscape(
-              network.ssid.isEmpty ? labels.hiddenLabel : network.ssid,
-            ),
+            csvCell(network.ssid.isEmpty ? labels.hiddenLabel : network.ssid),
             network.bssid,
             network.avgSignalDbm,
             network.signalStdDev.toStringAsFixed(1),
             network.channel,
             network.frequency,
             network.security.name.toUpperCase(),
-            _csvEscape(network.vendor),
+            csvCell(network.vendor),
             network.isHidden,
           ].join(','),
         );
@@ -289,10 +283,6 @@ class ReportExportRepositoryImpl implements ReportExportRepository {
     }
   }
 
-  String _csvEscape(String value) {
-    if (value.contains(',') || value.contains('"') || value.contains('\n')) {
-      return '"${value.replaceAll('"', '""')}"';
-    }
-    return value;
-  }
+  static String _text(String value) =>
+      const HtmlEscape(HtmlEscapeMode.element).convert(value);
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:torcav/features/diagnostics/domain/services/latest_check.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnostic_findings.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_record.dart';
@@ -45,7 +46,9 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'walks through running steps and lands on ready',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
       const finalInputs = DiagnosisInputs(
         connectedNetwork: null,
@@ -55,7 +58,11 @@ void main() {
         dnsBenchmark: null,
         context: NetworkContextType.unknown,
       );
-      when(() => repo.collectInputs()).thenAnswer(
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer(
         (_) => Stream<DiagnosticsProgress>.fromIterable([
           const DiagnosticsProgress(
             step: DiagnosticsStep.signal,
@@ -85,9 +92,15 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'transitions to failure when repository throws',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
-      when(() => repo.collectInputs()).thenAnswer(
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer(
         (_) => Stream<DiagnosticsProgress>.error(StateError('network down')),
       );
     },
@@ -100,7 +113,9 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'reset returns the bloc to idle',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     seed:
         () => const DiagnosticsState(
           status: DiagnosticsStatus.failure,
@@ -112,9 +127,15 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'surfaces step findings and the live speed sample while running',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
-      when(() => repo.collectInputs()).thenAnswer(
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer(
         (_) => Stream<DiagnosticsProgress>.fromIterable([
           const DiagnosticsProgress(
             step: DiagnosticsStep.channel,
@@ -151,12 +172,18 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'stopping a run cancels the stream and returns to idle',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
       // Never completes on its own — only the stop event ends this run.
       final controller = StreamController<DiagnosticsProgress>();
       addTearDown(controller.close);
-      when(() => repo.collectInputs()).thenAnswer((_) => controller.stream);
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer((_) => controller.stream);
     },
     act: (bloc) async {
       bloc.add(const DiagnosticsStarted());
@@ -173,7 +200,9 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'persists the finished run so it survives leaving the page',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
       const finalInputs = DiagnosisInputs(
         connectedNetwork: null,
@@ -183,7 +212,11 @@ void main() {
         dnsBenchmark: null,
         context: NetworkContextType.unknown,
       );
-      when(() => repo.collectInputs()).thenAnswer(
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer(
         (_) => Stream<DiagnosticsProgress>.fromIterable([
           const DiagnosticsProgress(
             step: DiagnosticsStep.finalize,
@@ -209,7 +242,9 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'a storage failure still leaves the verdict on screen',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
       when(() => history.save(any())).thenThrow(StateError('disk full'));
       const finalInputs = DiagnosisInputs(
@@ -220,7 +255,11 @@ void main() {
         dnsBenchmark: null,
         context: NetworkContextType.unknown,
       );
-      when(() => repo.collectInputs()).thenAnswer(
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer(
         (_) => Stream<DiagnosticsProgress>.fromIterable([
           const DiagnosticsProgress(
             step: DiagnosticsStep.finalize,
@@ -240,7 +279,9 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'loads the previous run when the page opens',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
       when(() => history.latest()).thenAnswer(
         (_) async => DiagnosisRecord(
@@ -265,7 +306,9 @@ void main() {
 
   blocTest<DiagnosticsBloc, DiagnosticsState>(
     'stopping a run keeps the previously stored one',
-    build: () => DiagnosticsBloc(repo, diagnose, explainer, history),
+    build:
+        () =>
+            DiagnosticsBloc(repo, diagnose, explainer, history, LatestCheck()),
     setUp: () {
       when(() => history.latest()).thenAnswer(
         (_) async => DiagnosisRecord(
@@ -277,7 +320,11 @@ void main() {
       );
       final controller = StreamController<DiagnosticsProgress>();
       addTearDown(controller.close);
-      when(() => repo.collectInputs()).thenAnswer((_) => controller.stream);
+      when(
+        () => repo.collectInputs(
+          reuseSpeedTestWithin: any(named: 'reuseSpeedTestWithin'),
+        ),
+      ).thenAnswer((_) => controller.stream);
     },
     act: (bloc) async {
       bloc.add(const DiagnosticsHistoryRequested());

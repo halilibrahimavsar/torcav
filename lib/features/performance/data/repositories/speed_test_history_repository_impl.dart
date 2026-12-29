@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:injectable/injectable.dart';
 
+import '../../../../core/network/network_context_type.dart';
 import '../../../../core/storage/app_database.dart';
+import '../../domain/entities/measured_on.dart';
 import '../../domain/entities/speed_test_result.dart';
 import '../../domain/repositories/speed_test_history_repository.dart';
 
@@ -29,6 +31,7 @@ class SpeedTestHistoryRepositoryImpl implements SpeedTestHistoryRepository {
       'upload_mbps': result.uploadMbps,
       'packet_loss': result.packetLoss,
       'loaded_latency_ms': result.loadedLatencyMs,
+      ..._contextRow(result.measuredOn),
     });
     _changes.add(null);
   }
@@ -67,5 +70,33 @@ class SpeedTestHistoryRepositoryImpl implements SpeedTestHistoryRepository {
     uploadMbps: (row['upload_mbps'] as num).toDouble(),
     packetLoss: (row['packet_loss'] as num?)?.toDouble() ?? 0.0,
     loadedLatencyMs: (row['loaded_latency_ms'] as num?)?.toDouble() ?? 0.0,
+    measuredOn: MeasuredOn(
+      link: MeasuredLink.fromKey(row['link'] as String?),
+      ssid: row['ssid'] as String?,
+      bssid: row['bssid'] as String?,
+      rssi: row['rssi'] as int?,
+      linkSpeedMbps: row['link_speed_mbps'] as int?,
+      context: _contextFromKey(row['network_context'] as String?),
+      carrier: row['carrier'] as String?,
+      generation: row['generation'] as String?,
+    ),
   );
+
+  static Map<String, Object?> _contextRow(MeasuredOn on) => {
+    'link': on.link == MeasuredLink.unknown ? null : on.link.key,
+    'ssid': on.ssid,
+    'bssid': on.bssid,
+    'rssi': on.rssi,
+    'link_speed_mbps': on.linkSpeedMbps,
+    'network_context': on.context?.name,
+    'carrier': on.carrier,
+    'generation': on.generation,
+  };
+
+  static NetworkContextType? _contextFromKey(String? key) {
+    for (final value in NetworkContextType.values) {
+      if (value.name == key) return value;
+    }
+    return null;
+  }
 }

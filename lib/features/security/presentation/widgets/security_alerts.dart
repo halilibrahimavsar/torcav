@@ -75,7 +75,7 @@ class EvilTwinAlertBanner extends StatelessWidget {
                           Expanded(
                             child: NeonText(
                               l10n.evilTwinAlertTitle,
-                              style: GoogleFonts.outfit(
+                              style: GoogleFonts.schibstedGrotesk(
                                 color: errorColor,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w900,
@@ -94,7 +94,7 @@ class EvilTwinAlertBanner extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         l10n.evilTwinAlertBody,
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -164,7 +164,7 @@ class WpsWarningCard extends StatelessWidget {
                         Expanded(
                           child: NeonText(
                             l10n.wpsWarningTitle,
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.schibstedGrotesk(
                               color: warnColor,
                               fontSize: 13,
                               fontWeight: FontWeight.w900,
@@ -182,7 +182,7 @@ class WpsWarningCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       l10n.wpsWarningBody,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: warnColor.withValues(alpha: 0.9),
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

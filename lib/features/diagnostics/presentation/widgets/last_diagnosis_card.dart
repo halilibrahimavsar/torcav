@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
@@ -48,7 +49,7 @@ class LastDiagnosisCard extends StatelessWidget {
               const Spacer(),
               Text(
                 RelativeTime.format(l10n, record.recordedAt),
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -64,7 +65,7 @@ class LastDiagnosisCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   record.primaryCause.title(l10n),
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: theme.colorScheme.onSurface,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -93,10 +94,10 @@ class LastDiagnosisCard extends StatelessWidget {
   List<String> _metrics(AppLocalizations l10n) {
     final out = <String>[];
     if (record.downloadMbps != null) {
-      out.add('↓ ${record.downloadMbps!.toStringAsFixed(1)} ${l10n.mbps}');
+      out.add('↓ ${record.downloadMbps!.fixed(1)} ${l10n.mbps}');
     }
     if (record.uploadMbps != null && record.uploadMbps! > 0) {
-      out.add('↑ ${record.uploadMbps!.toStringAsFixed(1)} ${l10n.mbps}');
+      out.add('↑ ${record.uploadMbps!.fixed(1)} ${l10n.mbps}');
     }
     if (record.rssi != null) out.add(l10n.diagFindingSignal(record.rssi!));
     if (record.channel != null && record.neighbourCount != null) {

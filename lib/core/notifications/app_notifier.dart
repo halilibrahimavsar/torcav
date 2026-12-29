@@ -90,7 +90,15 @@ class AppNotifier {
       SnackBar(
         backgroundColor: background,
         duration: duration ?? severity.defaultDuration(),
-        action: action,
+        // The theme's action colour is picked for its own ground, not this one.
+        action:
+            action == null
+                ? null
+                : SnackBarAction(
+                  label: action.label,
+                  textColor: foreground,
+                  onPressed: action.onPressed,
+                ),
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -114,11 +122,11 @@ class AppNotifier {
   static void warning(String message) =>
       show(message, severity: NotificationSeverity.warning);
 
-  static void success(String message) =>
-      show(message, severity: NotificationSeverity.success);
+  static void success(String message, {SnackBarAction? action}) =>
+      show(message, severity: NotificationSeverity.success, action: action);
 
-  static void info(String message) =>
-      show(message, severity: NotificationSeverity.info);
+  static void info(String message, {Duration? duration}) =>
+      show(message, severity: NotificationSeverity.info, duration: duration);
 
   // Throttling cache boyutunu sınırlı tut — _dedupeWindow dolmuş kayıtları
   // her show çağrısında temizle. Uzun ömürlü app session'larda

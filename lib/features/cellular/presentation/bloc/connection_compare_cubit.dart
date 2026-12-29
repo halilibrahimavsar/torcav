@@ -35,9 +35,8 @@ class ConnectionCompareState extends Equatable {
   ConnectionVerdict get verdict {
     final w = wifiLevel;
     final c = cellular.hasSignalInfo ? cellular.level : null;
-    if (w == null && c == null) return ConnectionVerdict.unknown;
-    if (w == null) return ConnectionVerdict.cellular;
-    if (c == null) return ConnectionVerdict.wifi;
+    // A link that was not read has not lost the comparison.
+    if (w == null || c == null) return ConnectionVerdict.unknown;
     if (w <= 1 && c <= 1) return ConnectionVerdict.bothWeak;
     if (w > c) return ConnectionVerdict.wifi;
     if (c > w) return ConnectionVerdict.cellular;

@@ -80,7 +80,7 @@ class _MiniStatChip extends StatelessWidget {
             children: [
               NeonText(
                 value,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: color,
                   fontSize: 22,
                   fontWeight: FontWeight.w900,

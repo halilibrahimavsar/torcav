@@ -13,22 +13,14 @@ class _StaticHeatmapPainter extends CustomPainter {
   final List<HeatmapPoint> points;
   final _Viewport viewport;
   final bool showPath;
-  final int minRssi;
-  final int maxRssi;
   final bool isMiniMap;
-  final double coverageScore;
-  final SparseRegion? sparseRegion;
 
   _StaticHeatmapPainter({
     required this.theme,
     required this.points,
     required this.viewport,
     required this.showPath,
-    required this.minRssi,
-    required this.maxRssi,
     required this.isMiniMap,
-    required this.coverageScore,
-    this.sparseRegion,
   });
 
   @override
@@ -51,59 +43,6 @@ class _StaticHeatmapPainter extends CustomPainter {
 
     if (!isMiniMap) {
       _drawScaleBar(canvas, size);
-      if (points.isNotEmpty) {
-        _drawRssiLegend(canvas, size);
-      }
-    }
-
-    if (coverageScore < 0.35) {
-      _drawSparseTint(canvas, size);
-    }
-  }
-
-  void _drawSparseTint(Canvas canvas, Size size) {
-    // Subtle darkening overlay when coverage is critically low (<35%)
-    // This visually signals that the data is "under-baked"
-    final paint =
-        Paint()
-          ..color = theme.colorScheme.surface.withValues(alpha: 0.25)
-          ..style = PaintingStyle.fill;
-
-    final region = sparseRegion;
-    if (region == null) {
-      // Global vignette if no specific sparse region
-      canvas.drawRect(Offset.zero & size, paint);
-    } else {
-      // Targeted tint for the sparse quadrant
-      final halfW = size.width / 2;
-      final halfH = size.height / 2;
-      final Rect tintRect;
-      switch (region) {
-        case SparseRegion.leftWing:
-          tintRect = Rect.fromLTWH(0, 0, halfW, size.height);
-          break;
-        case SparseRegion.rightWing:
-          tintRect = Rect.fromLTWH(halfW, 0, halfW, size.height);
-          break;
-        case SparseRegion.topWing:
-          tintRect = Rect.fromLTWH(0, 0, size.width, halfH);
-          break;
-        case SparseRegion.bottomWing:
-          tintRect = Rect.fromLTWH(0, halfH, size.width, halfH);
-          break;
-      }
-      canvas.drawRect(
-        tintRect,
-        Paint()
-          ..shader = ui.Gradient.linear(
-            tintRect.center,
-            tintRect.bottomCenter, // Dummy start/end
-            [
-              theme.colorScheme.surface.withValues(alpha: 0.45),
-              Colors.transparent,
-            ],
-          ),
-      );
     }
   }
 
@@ -123,7 +62,7 @@ class _StaticHeatmapPainter extends CustomPainter {
     final signalColors = <Color>[];
     for (final point in points) {
       centres.add(viewport.worldToCanvas(Offset(point.floorX, point.floorY)));
-      signalColors.add(_signalColor(point.rssi));
+      signalColors.add(signalGradientColor(point.rssi));
     }
 
     // Thermal Bloom: We layer semi-transparent disks with different blur radii
@@ -137,7 +76,7 @@ class _StaticHeatmapPainter extends CustomPainter {
         centre,
         heatmapRadius * 0.45,
         Paint()
-          ..color = signalColor.withValues(alpha: 0.28)
+          ..color = signalColor.withValues(alpha: 0.4)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
       );
 
@@ -150,7 +89,7 @@ class _StaticHeatmapPainter extends CustomPainter {
             centre,
             heatmapRadius,
             [
-              signalColor.withValues(alpha: 0.22),
+              signalColor.withValues(alpha: 0.32),
               signalColor.withValues(alpha: 0),
             ],
             const [0.2, 1],
@@ -384,147 +323,13 @@ class _StaticHeatmapPainter extends CustomPainter {
     _drawText(
       canvas,
       '$barMeters m',
-      Offset((left + right) / 2, bottom - 12),
+      Offset((left + right) / 2, bottom - 24),
       AppTypography.standard.caption.copyWith(
         color: theme.colorScheme.onSurface.withValues(alpha: 0.75),
         fontWeight: FontWeight.w600,
       ),
       centerX: true,
     );
-  }
-
-  // -------------------------------------------------------------------------
-  // RSSI Legend — glassmorphic analytic style
-  // -------------------------------------------------------------------------
-
-  void _drawRssiLegend(Canvas canvas, Size size) {
-    const barW = 8.0;
-    const barH = 100.0;
-    const marginLeft = 16.0;
-    const padding = 12.0;
-
-    final top = (size.height - barH) / 2;
-
-    // Glass Background Plate
-    final plateRect = Rect.fromLTWH(
-      marginLeft - padding,
-      top - padding - 20, // room for dBm title
-      barW + padding + 35, // room for labels
-      barH + (padding * 2) + 20,
-    );
-
-    final isLight = theme.brightness == Brightness.light;
-    final platePaint =
-        Paint()
-          ..color = theme.colorScheme.surface.withValues(
-            alpha: isLight ? 0.75 : 0.45,
-          )
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, isLight ? 1 : 3);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(plateRect, const Radius.circular(12)),
-      platePaint,
-    );
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(plateRect, const Radius.circular(12)),
-      Paint()
-        ..color = theme.colorScheme.onSurface.withValues(alpha: 0.08)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.5,
-    );
-
-    // Color Bar
-    final rect = Rect.fromLTWH(marginLeft, top, barW, barH);
-    final gradPaint =
-        Paint()
-          ..shader = ui.Gradient.linear(
-            rect.topCenter,
-            rect.bottomCenter,
-            [
-              _signalColor(maxRssi),
-              _signalColor((minRssi + maxRssi) ~/ 2),
-              _signalColor(minRssi),
-            ],
-            [0, 0.5, 1],
-          );
-
-    canvas.save();
-    canvas.clipRRect(RRect.fromRectAndRadius(rect, const Radius.circular(4)));
-    canvas.drawRect(rect, gradPaint);
-    canvas.restore();
-
-    // Bar outline
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(rect, const Radius.circular(4)),
-      Paint()
-        ..color = theme.colorScheme.onSurface.withValues(alpha: 0.15)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8,
-    );
-
-    final labelStyle = AppTypography.standard.caption.copyWith(
-      color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
-      fontWeight: FontWeight.w500,
-    );
-
-    const tickX = marginLeft + barW + 8;
-    _drawText(canvas, '$maxRssi', Offset(tickX, top - 1), labelStyle);
-    _drawText(
-      canvas,
-      '${(minRssi + maxRssi) ~/ 2}',
-      Offset(tickX, top + barH / 2 - 5),
-      labelStyle.copyWith(
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-      ),
-    );
-    _drawText(canvas, '$minRssi', Offset(tickX, top + barH - 10), labelStyle);
-
-    _drawText(
-      canvas,
-      'dBm',
-      Offset(marginLeft + barW / 2, top - 22),
-      GoogleFonts.outfit(
-        color: theme.colorScheme.primary.withValues(alpha: 0.8),
-        fontSize: 12,
-        fontWeight: FontWeight.w900,
-      ),
-      centerX: true,
-    );
-  }
-
-  // -------------------------------------------------------------------------
-  // Signal color (adaptive range)
-  // -------------------------------------------------------------------------
-
-  Color _signalColor(int rssi) {
-    if (rssi == 0) return Colors.transparent;
-
-    final range = (maxRssi - minRssi).abs();
-    final normalized =
-        range == 0 ? 0.5 : ((rssi - minRssi) / range).clamp(0.0, 1.0);
-
-    final isLight = theme.brightness == Brightness.light;
-    final stops =
-        isLight
-            ? const [
-              AppColors.inkRed,
-              AppColors.inkOrange,
-              AppColors.inkYellow,
-              Color(0xFF7CB342), // Deeper ink lime
-              AppColors.inkGreen,
-            ]
-            : const [
-              AppColors.neonRed,
-              AppColors.neonOrange,
-              AppColors.neonYellow,
-              Color(0xFF7DFF60), // Neon Lime
-              AppColors.neonGreen,
-            ];
-
-    final scaled = normalized * (stops.length - 1);
-    final index = scaled.floor().clamp(0, stops.length - 2);
-    final fraction = scaled - index;
-    return Color.lerp(stops[index], stops[index + 1], fraction)!;
   }
 
   // -------------------------------------------------------------------------
@@ -555,185 +360,34 @@ class _StaticHeatmapPainter extends CustomPainter {
       old.points != points ||
       old.viewport != viewport ||
       old.showPath != showPath ||
-      old.minRssi != minRssi ||
-      old.maxRssi != maxRssi ||
-      old.isMiniMap != isMiniMap ||
-      old.coverageScore != coverageScore ||
-      old.sparseRegion != sparseRegion;
+      old.isMiniMap != isMiniMap;
 }
 
 // ---------------------------------------------------------------------------
 // Dynamic painter — lightweight position indicator only
 // ---------------------------------------------------------------------------
 
+/// You are here. No arrow: the map is drawn from where the walk began, not
+/// from north, so a compass heading would point the wrong way on it.
 class _PositionPainter extends CustomPainter {
-  final ThemeData theme;
-  final Offset position;
-  final double heading;
-  final _Viewport viewport;
-
   const _PositionPainter({
     required this.theme,
     required this.position,
-    required this.heading,
     required this.viewport,
   });
+
+  final ThemeData theme;
+  final Offset position;
+  final _Viewport viewport;
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = viewport.worldToCanvas(position);
-
-    // Outer glow
-    canvas.drawCircle(
-      center,
-      14,
-      Paint()
-        ..color = theme.colorScheme.primary.withValues(alpha: 0.25)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 12),
-    );
-
-    // Dynamic scan pulse marker
-    canvas.drawCircle(
-      center,
-      6.0,
-      Paint()..color = theme.colorScheme.primary.withValues(alpha: 0.95),
-    );
-
-    // Directional cone (Premium HUD style)
-    // heading is in geographic degrees (0° = North). The viewport flips Y
-    // so north = canvas -Y direction. canvas.rotate(0) points to +X (east).
-    // Therefore: canvasAngle = (heading - 90) * π/180
-    final headingRad = (heading - 90.0) * math.pi / 180.0;
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(headingRad);
-    final conePath =
-        Path()
-          ..moveTo(0, 0)
-          ..lineTo(-25, -60)
-          ..quadraticBezierTo(0, -75, 25, -60)
-          ..close();
-    canvas.drawPath(
-      conePath,
-      Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, const Offset(0, -70), [
-          theme.colorScheme.primary.withValues(alpha: 0.4),
-          theme.colorScheme.primary.withValues(alpha: 0.05),
-        ])
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
-    );
-
-    // Directional pointer (Center arrow)
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, -10)
-        ..lineTo(6, 4)
-        ..lineTo(0, 1)
-        ..lineTo(-6, 4)
-        ..close(),
-      Paint()
-        ..color = theme.colorScheme.primary
-        ..style = PaintingStyle.fill,
-    );
-    canvas.restore();
+    canvas.drawCircle(center, 9, Paint()..color = theme.colorScheme.surface);
+    canvas.drawCircle(center, 6, Paint()..color = theme.colorScheme.primary);
   }
 
   @override
   bool shouldRepaint(_PositionPainter old) =>
-      old.position != position ||
-      old.heading != heading ||
-      old.viewport != viewport;
-}
-
-// ---------------------------------------------------------------------------
-// Viewport — Y-axis flipped so north (high Y) = top of screen
-// ---------------------------------------------------------------------------
-
-class _HudOverlay extends StatelessWidget {
-  const _HudOverlay({required this.theme});
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _HudPainter(theme: theme),
-      child: const SizedBox.expand(),
-    );
-  }
-}
-
-class _HudPainter extends CustomPainter {
-  const _HudPainter({required this.theme});
-  final ThemeData theme;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    _drawVignette(canvas, size);
-    _drawCornerBrackets(canvas, size);
-  }
-
-  void _drawVignette(Canvas canvas, Size size) {
-    final isLight = theme.brightness == Brightness.light;
-    final rect = Offset.zero & size;
-    final paint =
-        Paint()
-          ..shader = ui.Gradient.radial(
-            rect.center,
-            size.longestSide * 0.8,
-            [
-              Colors.transparent,
-              theme.colorScheme.surface.withValues(alpha: isLight ? 0.1 : 0.2),
-              theme.colorScheme.surface.withValues(alpha: isLight ? 0.3 : 0.5),
-            ],
-            [0.4, 0.85, 1.0],
-          );
-    canvas.drawRect(rect, paint);
-  }
-
-  void _drawCornerBrackets(Canvas canvas, Size size) {
-    final paint =
-        Paint()
-          ..color = theme.colorScheme.primary.withValues(alpha: 0.22)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2;
-
-    const margin = 12.0;
-    const len = 20.0;
-
-    // TL
-    canvas.drawPath(
-      Path()
-        ..moveTo(margin, margin + len)
-        ..lineTo(margin, margin)
-        ..lineTo(margin + len, margin),
-      paint,
-    );
-    // TR
-    canvas.drawPath(
-      Path()
-        ..moveTo(size.width - margin - len, margin)
-        ..lineTo(size.width - margin, margin)
-        ..lineTo(size.width - margin, margin + len),
-      paint,
-    );
-    // BL
-    canvas.drawPath(
-      Path()
-        ..moveTo(margin, size.height - margin - len)
-        ..lineTo(margin, size.height - margin)
-        ..lineTo(margin + len, size.height - margin),
-      paint,
-    );
-    // BR
-    canvas.drawPath(
-      Path()
-        ..moveTo(size.width - margin - len, size.height - margin)
-        ..lineTo(size.width - margin, size.height - margin)
-        ..lineTo(size.width - margin, size.height - margin - len),
-      paint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_HudPainter oldDelegate) => false;
+      old.position != position || old.viewport != viewport;
 }

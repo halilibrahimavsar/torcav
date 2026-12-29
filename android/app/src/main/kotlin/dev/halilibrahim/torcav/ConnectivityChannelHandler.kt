@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
+import io.flutter.plugin.common.MethodChannel
 
 /**
  * Streams default-network changes to Dart so open screens refresh when the
@@ -22,6 +23,7 @@ class ConnectivityChannelHandler(private val context: Context) : EventChannel.St
 
     companion object {
         const val CHANNEL = "torcav/connectivity"
+        const val LOCAL_LINK_CHANNEL = "torcav/local_link"
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -33,6 +35,13 @@ class ConnectivityChannelHandler(private val context: Context) : EventChannel.St
 
     fun register(messenger: BinaryMessenger) {
         EventChannel(messenger, CHANNEL).setStreamHandler(this)
+        MethodChannel(messenger, LOCAL_LINK_CHANNEL).setMethodCallHandler { call, result ->
+            if (call.method == "ipv4") {
+                result.success(NetworkSignature.localIpv4(context))
+            } else {
+                result.notImplemented()
+            }
+        }
     }
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
@@ -46,9 +55,11 @@ class ConnectivityChannelHandler(private val context: Context) : EventChannel.St
             }
 
             override fun onLost(network: Network) {
-                // Another network may already have taken over; ask instead
-                // of assuming "none".
-                publish(NetworkLink.current(context))
+                // A default-network callback reports a hand-over through the
+                // new network's capabilities; onLost means nothing replaced
+                // it. Asking the system here can still return the network
+                // being torn down, which hid airplane mode.
+                publish(NetworkLink.NONE)
             }
         }
         try {

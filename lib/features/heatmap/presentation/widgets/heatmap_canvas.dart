@@ -2,13 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 
 import 'package:torcav/features/heatmap/domain/entities/heatmap_point.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
-import 'package:torcav/features/heatmap/domain/services/survey_guidance_service.dart';
-import 'heatmap_compass.dart';
+import 'package:torcav/features/heatmap/domain/services/signal_tier.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 
@@ -22,12 +20,6 @@ class HeatmapCanvas extends StatefulWidget {
   final bool showPath;
   final int? activeFloor;
   final Offset? currentPosition;
-  final double? currentHeading;
-
-  /// Optional RSSI bounds for adaptive color scaling.
-  /// When null, derived from actual session points.
-  final int? minRssi;
-  final int? maxRssi;
 
   /// Show the fit-to-view reset button (bottom-left corner).
   final bool showControls;
@@ -38,20 +30,13 @@ class HeatmapCanvas extends StatefulWidget {
     this.showPath = false,
     this.activeFloor,
     this.currentPosition,
-    this.currentHeading,
-    this.minRssi,
-    this.maxRssi,
     this.showControls = true,
     this.isMiniMap = false,
-    this.coverageScore = 1.0,
-    this.sparseRegion,
     this.padding = EdgeInsets.zero,
     super.key,
   });
 
   final bool isMiniMap;
-  final double coverageScore;
-  final SparseRegion? sparseRegion;
   final EdgeInsets padding;
 
   @override
@@ -87,20 +72,6 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
             : widget.session.points
                 .where((p) => p.floor == widget.activeFloor)
                 .toList();
-
-    // Adaptive RSSI range
-    final int effectiveMinRssi;
-    final int effectiveMaxRssi;
-    if (widget.minRssi != null && widget.maxRssi != null) {
-      effectiveMinRssi = widget.minRssi!;
-      effectiveMaxRssi = widget.maxRssi!;
-    } else if (points.isNotEmpty) {
-      effectiveMinRssi = points.map((p) => p.rssi).reduce(math.min);
-      effectiveMaxRssi = points.map((p) => p.rssi).reduce(math.max);
-    } else {
-      effectiveMinRssi = -90;
-      effectiveMaxRssi = -35;
-    }
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -174,11 +145,7 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
                                 points: points,
                                 viewport: viewport,
                                 showPath: widget.showPath,
-                                minRssi: effectiveMinRssi,
-                                maxRssi: effectiveMaxRssi,
                                 isMiniMap: widget.isMiniMap,
-                                coverageScore: widget.coverageScore,
-                                sparseRegion: widget.sparseRegion,
                               ),
                               child: const SizedBox.expand(),
                             ),
@@ -193,7 +160,6 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
                                 painter: _PositionPainter(
                                   theme: Theme.of(context),
                                   position: widget.currentPosition!,
-                                  heading: widget.currentHeading ?? 0.0,
                                   viewport: viewport,
                                 ),
                                 child: const SizedBox.expand(),
@@ -206,25 +172,24 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
                 ),
               ),
 
-              // Fit-to-view button — bottom-left
+              // The way back, once there is something to come back from.
               if (widget.showControls)
                 Positioned(
-                  left: 14,
-                  bottom: 14,
-                  child: _FitButton(onTap: _resetZoom),
+                  left: 12,
+                  bottom: 12,
+                  child: ValueListenableBuilder<Matrix4>(
+                    valueListenable: _transformationController,
+                    builder:
+                        (context, matrix, _) =>
+                            matrix.isIdentity()
+                                ? const SizedBox.shrink()
+                                : IconButton.filledTonal(
+                                  icon: const Icon(Icons.fit_screen_rounded),
+                                  tooltip: context.l10n.mapFitTooltip,
+                                  onPressed: _resetZoom,
+                                ),
+                  ),
                 ),
-
-              // Premium Rotating Compass — top-right
-              if (widget.showControls && !widget.isMiniMap)
-                const Positioned(
-                  top: 14,
-                  right: 14,
-                  child: HeatmapCompass(size: 64),
-                ),
-
-              // HUD Overlay (Vignette & Framing)
-              if (!widget.isMiniMap)
-                IgnorePointer(child: _HudOverlay(theme: Theme.of(context))),
             ],
           ),
         );
@@ -232,40 +197,3 @@ class _HeatmapCanvasState extends State<HeatmapCanvas> {
     );
   }
 }
-
-// ---------------------------------------------------------------------------
-// Fit-to-view control
-// ---------------------------------------------------------------------------
-
-class _FitButton extends StatelessWidget {
-  const _FitButton({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 34,
-        height: 34,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.85),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
-          ),
-        ),
-        child: Icon(
-          Icons.fit_screen_rounded,
-          color: Theme.of(context).colorScheme.primary,
-          size: 18,
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Static painter — heavy content, isolated behind RepaintBoundary
-// ---------------------------------------------------------------------------

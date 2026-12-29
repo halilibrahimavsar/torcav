@@ -20,10 +20,8 @@ class TopologyViewData {
 
   static Map<String, Offset> calculatePositions(
     NetworkTopology topology,
-    Size size, {
-    String searchQuery = '',
-    TopologyNodeVisualKind? filterType,
-  }) {
+    Size size,
+  ) {
     final positions = <String, Offset>{};
     final center = Offset(size.width / 2, size.height / 2);
     final nodes = topology.nodes;
@@ -58,43 +56,45 @@ class TopologyViewData {
 
     // If there is no center node, just put everyone in one big circle
     if (centerNode == null) {
-      final radius = math.min(size.width, size.height) * 0.40;
-      for (int i = 0; i < nodes.length; i++) {
-        final angle = (i * 2 * math.pi) / nodes.length;
-        positions[nodes[i].id] = Offset(
-          center.dx + radius * math.cos(angle),
-          center.dy + radius * math.sin(angle),
-        );
-      }
+      _placeRing(positions, nodes, center, _reach(size));
       return positions;
     }
 
-    // Position inner ring
-    if (innerRing.isNotEmpty) {
-      final innerRadius = math.min(size.width, size.height) * 0.20;
-      for (int i = 0; i < innerRing.length; i++) {
-        final angle = (i * 2 * math.pi) / innerRing.length;
-        positions[innerRing[i].id] = Offset(
-          center.dx + innerRadius * math.cos(angle),
-          center.dy + innerRadius * math.sin(angle),
-        );
-      }
-    }
-
-    // Position outer ring
-    if (outerRing.isNotEmpty) {
-      final outerRadius = math.min(size.width, size.height) * 0.42;
-      for (int i = 0; i < outerRing.length; i++) {
-        // Offset angle slightly based on inner ring to distribute visually
-        final angle = (i * 2 * math.pi) / outerRing.length;
-        positions[outerRing[i].id] = Offset(
-          center.dx + outerRadius * math.cos(angle),
-          center.dy + outerRadius * math.sin(angle),
-        );
-      }
-    }
+    final reach = _reach(size);
+    // Half a step off, so a router and a phone never line up behind each
+    // other.
+    _placeRing(
+      positions,
+      innerRing,
+      center,
+      reach * 0.62,
+      start: math.pi / math.max(1, outerRing.length),
+    );
+    _placeRing(positions, outerRing, center, reach);
 
     return positions;
+  }
+
+  /// How far the outer ring may go and still leave room for a node and its
+  /// name. An ellipse: a phone screen is much taller than it is wide.
+  static Offset _reach(Size size) => Offset(
+    math.max(60, size.width / 2 - 56),
+    math.max(60, size.height / 2 - 72),
+  );
+
+  static void _placeRing(
+    Map<String, Offset> positions,
+    List<TopologyNode> ring,
+    Offset center,
+    Offset reach, {
+    double start = 0,
+  }) {
+    for (final (i, node) in ring.indexed) {
+      final angle = start - math.pi / 2 + i * 2 * math.pi / ring.length;
+      positions[node.id] =
+          center +
+          Offset(reach.dx * math.cos(angle), reach.dy * math.sin(angle));
+    }
   }
 
   static TopologyNodeVisualKind visualKindFor(TopologyNode node) {
@@ -110,22 +110,6 @@ class TopologyViewData {
     };
   }
 
-  static Color nodeColor(TopologyNode node, ColorScheme colorScheme) {
-    return switch (visualKindFor(node)) {
-      TopologyNodeVisualKind.currentDevice =>
-        colorScheme.tertiary, // Neon Green
-      TopologyNodeVisualKind.gateway => colorScheme.primary, // Neon Cyan
-      TopologyNodeVisualKind.router => colorScheme.primary,
-      TopologyNodeVisualKind.accessPoint => colorScheme.tertiary,
-      TopologyNodeVisualKind.mobile => const Color(0xFFFF0060), // Cyber Red
-      TopologyNodeVisualKind.iot => const Color(0xFFB5179E), // Cyber Pink
-      TopologyNodeVisualKind.device => colorScheme.secondary, // Neon Purple
-      TopologyNodeVisualKind.unknown => colorScheme.onSurface.withValues(
-        alpha: 0.5,
-      ),
-    };
-  }
-
   static double nodeRadius(TopologyNode node) {
     final kind = visualKindFor(node);
     if (kind == TopologyNodeVisualKind.currentDevice ||
@@ -137,7 +121,7 @@ class TopologyViewData {
 
   static IconData materialIcon(TopologyNode node) {
     return switch (visualKindFor(node)) {
-      TopologyNodeVisualKind.currentDevice => Icons.computer,
+      TopologyNodeVisualKind.currentDevice => Icons.smartphone,
       TopologyNodeVisualKind.gateway => Icons.router,
       TopologyNodeVisualKind.router => Icons.router_outlined,
       TopologyNodeVisualKind.accessPoint => Icons.settings_input_antenna,

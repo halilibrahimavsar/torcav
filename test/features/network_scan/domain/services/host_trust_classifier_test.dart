@@ -13,6 +13,7 @@ void main() {
     List<LanExposureFinding> findings = const [],
     bool isSuspicious = false,
     bool isGateway = false,
+    bool portsChecked = true,
   }) {
     return HostScanResult(
       ip: '192.168.1.10',
@@ -27,6 +28,7 @@ void main() {
       deviceType: 'Laptop',
       isGateway: isGateway,
       isSuspicious: isSuspicious,
+      portsChecked: portsChecked,
     );
   }
 
@@ -76,6 +78,12 @@ void main() {
   test('gateway with no findings carries the "your router" headline', () {
     final result = classifier.classify(host(isGateway: true));
     expect(result.level, HostTrustLevel.safe);
-    expect(result.headline.toLowerCase(), contains('router'));
+    expect(result.headline, HostTrustHeadline.routerClean);
+  });
+
+  test('a device whose ports were never probed gets no "safe"', () {
+    final result = classifier.classify(host(portsChecked: false));
+    expect(result.level, HostTrustLevel.unchecked);
+    expect(result.headline, HostTrustHeadline.portsUnchecked);
   });
 }

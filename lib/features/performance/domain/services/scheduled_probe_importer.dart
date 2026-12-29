@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 
 import '../entities/speed_test_result.dart';
 import '../repositories/speed_test_history_repository.dart';
+import 'home_network_registry.dart';
 import 'scheduled_speed_probe.dart';
 
 /// Moves speed measurements the background worker took while the app was
@@ -15,10 +16,11 @@ import 'scheduled_speed_probe.dart';
 /// screen) reload when something arrived.
 @lazySingleton
 class ScheduledProbeImporter {
-  ScheduledProbeImporter(this._probe, this._history);
+  ScheduledProbeImporter(this._probe, this._history, this._networks);
 
   final ScheduledSpeedProbe _probe;
   final SpeedTestHistoryRepository _history;
+  final HomeNetworkRegistry _networks;
   final StreamController<int> _imported = StreamController<int>.broadcast();
   Future<int>? _inFlight;
 
@@ -46,13 +48,18 @@ class ScheduledProbeImporter {
       final known = {for (final r in recent) _key(r)};
 
       var stored = 0;
-      for (final result in pending) {
-        if (known.contains(_key(result))) continue;
-        await _history.save(result);
+      for (final item in pending) {
+        if (known.contains(_key(item.result))) continue;
+        // The probe runs on any unmetered network — a friend's, the office's.
+        // It counts for the home line only when its fingerprint is one the
+        // app has seen there.
+        await _history.save(
+          item.result.withMeasuredOn(_networks.lookup(item.network)),
+        );
         stored++;
       }
       final newest = pending
-          .map((r) => r.recordedAt)
+          .map((item) => item.result.recordedAt)
           .reduce((a, b) => a.isAfter(b) ? a : b);
       await _probe.acknowledge(newest);
       if (stored > 0 && !_imported.isClosed) _imported.add(stored);

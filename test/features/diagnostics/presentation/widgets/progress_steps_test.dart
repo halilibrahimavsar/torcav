@@ -149,4 +149,39 @@ void main() {
 
     expect(find.text('CH11 · 7 neighbours'), findsOneWidget);
   });
+
+  testWidgets('stop comes before the list, so it needs no scroll', (
+    tester,
+  ) async {
+    var stopped = 0;
+    await pumpAppWidget(tester, _steps(onStop: () => stopped++));
+
+    final stop = find.byIcon(Icons.stop_rounded);
+    expect(
+      tester.getCenter(stop).dy,
+      lessThan(tester.getCenter(find.byType(RotationTransition).first).dy),
+    );
+    await tester.tap(stop);
+    expect(stopped, 1);
+  });
+
+  testWidgets('with reduced motion nothing spins', (tester) async {
+    await pumpAppWidget(
+      tester,
+      Builder(
+        builder:
+            (context) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: true),
+              child: _steps(),
+            ),
+      ),
+    );
+    final turns =
+        tester
+            .widget<RotationTransition>(find.byType(RotationTransition).first)
+            .turns;
+    final before = turns.value;
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(turns.value, before);
+  });
 }

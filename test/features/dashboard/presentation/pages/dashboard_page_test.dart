@@ -1,17 +1,21 @@
+import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/errors/failures.dart';
+import 'package:torcav/core/theme/neon_widgets.dart';
 import 'package:torcav/features/dashboard/presentation/bloc/dashboard_cubit.dart';
 import 'package:torcav/features/dashboard/presentation/bloc/dashboard_state.dart';
 import 'package:torcav/features/dashboard/presentation/pages/dashboard_page.dart';
-import 'package:torcav/core/di/injection.dart';
-import 'package:torcav/core/settings/app_settings_store.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_skeleton.dart';
 import 'package:torcav/features/cellular/presentation/bloc/connection_compare_cubit.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/status_tiles.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/activity_timeline.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_field.dart';
+import 'package:torcav/features/diagnostics/presentation/bloc/diagnostics_bloc.dart';
+import 'package:torcav/features/diagnostics/presentation/bloc/diagnostics_event.dart';
+import 'package:torcav/features/diagnostics/presentation/bloc/diagnostics_state.dart';
+import 'package:torcav/features/performance/domain/entities/measured_on.dart';
+import 'package:torcav/features/performance/domain/services/measurement_context_service.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_cubit.dart';
 import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilizer_state.dart';
@@ -33,17 +37,24 @@ class _MockPingStabilizerCubit extends MockCubit<PingStabilizerState>
 class _MockConnectionCompareCubit extends MockCubit<ConnectionCompareState>
     implements ConnectionCompareCubit {}
 
+class _MockDiagnosticsBloc extends MockBloc<DiagnosticsEvent, DiagnosticsState>
+    implements DiagnosticsBloc {}
+
+class _MockLine extends Mock implements MeasurementContextService {}
+
 class _FakeNotificationEvent extends Fake implements NotificationEvent {}
 
 void main() {
   setUpAll(() {
     registerFallbackValue(_FakeNotificationEvent());
+    registerFallbackValue(const DiagnosticsStarted());
   });
 
   late _MockDashboardCubit dashboardCubit;
   late _MockNotificationBloc notificationBloc;
   late _MockPingStabilizerCubit pingStabilizerCubit;
   late _MockConnectionCompareCubit compareCubit;
+  late _MockDiagnosticsBloc diagnosticsBloc;
 
   setUp(() async {
     await setupHarness();
@@ -55,7 +66,21 @@ void main() {
     when(() => compareCubit.refresh()).thenAnswer((_) async {});
     when(() => compareCubit.state).thenReturn(const ConnectionCompareState());
 
+    diagnosticsBloc = _MockDiagnosticsBloc();
+    whenListen(
+      diagnosticsBloc,
+      const Stream<DiagnosticsState>.empty(),
+      initialState: const DiagnosticsState(),
+    );
+    when(() => diagnosticsBloc.isClosed).thenReturn(false);
+    // Measuring first asks which link it would run over.
+    final line = _MockLine();
+    when(
+      line.current,
+    ).thenAnswer((_) async => const MeasuredOn(link: MeasuredLink.wifi));
+
     when(() => dashboardCubit.load()).thenAnswer((_) async {});
+    when(() => dashboardCubit.reload()).thenAnswer((_) async {});
     when(
       () => notificationBloc.state,
     ).thenReturn(const NotificationLoaded(notifications: [], unreadCount: 0));
@@ -68,11 +93,13 @@ void main() {
     replaceSingleton<NotificationBloc>(notificationBloc);
     replaceSingleton<PingStabilizerCubit>(pingStabilizerCubit);
     replaceSingleton<ConnectionCompareCubit>(compareCubit);
+    replaceSingleton<DiagnosticsBloc>(diagnosticsBloc);
+    replaceSingleton<MeasurementContextService>(line);
   });
 
   tearDown(tearDownHarness);
 
-  testWidgets('Loading state shows scanning spinner', (tester) async {
+  testWidgets('Loading state shows the status outline', (tester) async {
     when(() => dashboardCubit.state).thenReturn(const DashboardLoading());
 
     await pumpAppWidget(
@@ -83,7 +110,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 800));
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(CircularProgressIndicator), findsWidgets);
+    expect(find.byType(StatusSkeleton), findsOneWidget);
   });
 
   testWidgets('Failure state shows error message', (tester) async {
@@ -98,10 +125,19 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 800));
 
-    expect(find.text('boom'), findsOneWidget);
+    // In the reader's language, never the raw message.
+    expect(find.text('boom'), findsNothing);
+    expect(find.byType(NeonErrorCard), findsOneWidget);
   });
 
-  const success = DashboardSuccess(
+  final success = DashboardSuccess(
+    lastSpeedTest: SpeedTestResult(
+      recordedAt: DateTime(2026, 11, 3),
+      latencyMs: 20,
+      jitterMs: 2,
+      downloadMbps: 90,
+      uploadMbps: 20,
+    ),
     ssid: 'Lab AP',
     ip: '192.168.1.10',
     gateway: '192.168.1.1',
@@ -110,12 +146,12 @@ void main() {
     securityScore: 85,
     signalQualityPct: 75,
     threatCount: 1,
-    newDeviceCount: 0,
-    channelRatings: [],
-    scoreHistory: [60, 70, 80, 85],
-    rssiHistory: [-55, -50],
-    recentEvents: [],
-    recentSnapshots: [],
+    newNetworkCount: 0,
+    channelRatings: const [],
+    scoreHistory: const [60, 70, 80, 85],
+    rssiHistory: const [-55, -50],
+    recentEvents: const [],
+    recentSnapshots: const [],
   );
 
   Future<void> pumpSuccess(WidgetTester tester) async {
@@ -131,51 +167,51 @@ void main() {
     await tester.pump(const Duration(milliseconds: 800));
   }
 
-  testWidgets('Success state answers with a verdict, tiles and one action', (
+  testWidgets('answers with a verdict, a path, one action and three rows', (
     tester,
   ) async {
     await pumpSuccess(tester);
 
     expect(tester.takeException(), isNull);
-    // No diagnosis in the state reads as healthy, in words — not a score.
-    expect(find.byType(StatusHeroCard), findsOneWidget);
-    expect(find.text('All good'), findsOneWidget);
-    expect(find.text('Run a speed test'), findsOneWidget);
-    expect(find.text('85'), findsNothing);
-    expect(find.byType(StatusTiles), findsOneWidget);
-    expect(find.text('Check again'), findsOneWidget);
-    // The network's name lives in the header.
+    expect(find.byType(StatusField), findsOneWidget);
+    expect(find.text('Your connection is good'), findsOneWidget);
+    expect(find.byKey(const ValueKey('status-action')), findsOneWidget);
+    for (final row in ['speed', 'signal', 'security']) {
+      expect(find.byKey(ValueKey('status-row-$row')), findsOneWidget);
+    }
     expect(find.text('Lab AP'), findsOneWidget);
-    // Expert depth stays out of the first screen.
+    // A verdict in words, not a score, and no depth on the first screen.
+    expect(find.text('85'), findsNothing);
     expect(find.byType(ExpansionTile), findsNothing);
     expect(find.byType(LiveMetricsBento), findsNothing);
   });
 
-  testWidgets('the expert view adds the depth sections below the answer', (
+  testWidgets('the check runs on this screen, not on another page', (
     tester,
   ) async {
-    final store = getIt<AppSettingsStore>();
-    store.update(store.value.copyWith(isProMode: true));
-    addTearDown(() => store.update(store.value.copyWith(isProMode: false)));
-
     await pumpSuccess(tester);
+    await tester.tap(find.byKey(const ValueKey('status-action')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    verify(() => diagnosticsBloc.add(const DiagnosticsStarted())).called(1);
+    expect(find.byType(DashboardPage), findsOneWidget);
+  });
 
-    expect(tester.takeException(), isNull);
-    expect(find.byType(StatusHeroCard), findsOneWidget);
-    expect(find.text('Expert details'), findsOneWidget);
-    expect(find.byType(ExpansionTile), findsNWidgets(3));
-    expect(find.byType(LiveMetricsBento), findsNothing);
-    expect(find.byType(ActivityTimeline), findsNothing);
-
-    // Each section opens on its own: taking the first does not unfold the
-    // history below it.
-    await tester.ensureVisible(find.byType(ExpansionTile).first);
-    await tester.tap(find.byType(ExpansionTile).first);
-    await tester.pump(const Duration(milliseconds: 600));
-    await tester.pump(const Duration(milliseconds: 600));
-
-    expect(tester.takeException(), isNull);
-    expect(find.byType(LiveMetricsBento), findsOneWidget);
-    expect(find.byType(ActivityTimeline), findsNothing);
+  testWidgets('a finished check is shown only after the screen re-read', (
+    tester,
+  ) async {
+    whenListen(
+      diagnosticsBloc,
+      Stream.fromIterable(const [
+        DiagnosticsState(status: DiagnosticsStatus.running),
+        DiagnosticsState(status: DiagnosticsStatus.ready),
+      ]),
+      initialState: const DiagnosticsState(),
+    );
+    await pumpSuccess(tester);
+    verifyInOrder([
+      () => dashboardCubit.reload(),
+      () => diagnosticsBloc.add(const DiagnosticsReset()),
+    ]);
   });
 }

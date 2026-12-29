@@ -78,6 +78,8 @@ class BackgroundMonitorImpl implements BackgroundMonitor {
                 ? DateTime.fromMillisecondsSinceEpoch(lastRunMs.toInt())
                 : null,
         accessPointWatch: raw['accessPointWatch'] == true,
+        accessPointWatchAvailable: raw['accessPointWatchAvailable'] == true,
+        batteryRestricted: raw['batteryRestricted'] == true,
       );
     } on PlatformException {
       return BackgroundMonitorStatus.unknown;

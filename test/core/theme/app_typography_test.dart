@@ -137,10 +137,10 @@ void main() {
 
   group('the app speaks in a fixed set of faces', () {
     test('no screen widget reaches for a face outside the set', () {
-      // The calm redesign (2026-11) is one reading face (Outfit) plus one
+      // The app is one reading face (Schibsted Grotesk) plus one
       // monospace for raw identifiers. Orbitron and Rajdhani are gone; a
       // third face arriving by copy-paste is how the set once grew to seven.
-      const allowed = {'outfit', 'shareTechMono'};
+      const allowed = {'schibstedGrotesk', 'shareTechMono'};
       final used = <String, Set<String>>{};
       final call = RegExp(r'GoogleFonts\.(\w+)\(');
 

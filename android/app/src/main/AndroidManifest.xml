@@ -13,20 +13,22 @@
         tools:targetApi="tiramisu" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <!-- Optional layer of background monitoring: which access point the
-         phone is on (unfamiliar-node / environment-shift alerts). Android
-         10+ hides scan results and the BSSID from background work without
-         it. Requested only from Settings, after a disclosure dialog; the
-         location-free checks (internet, DNS, signal) work without it.
-         Play Console requires a background-location declaration for this
-         entry; removing this one line turns the layer off gracefully. -->
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Not declared: ACCESS_BACKGROUND_LOCATION. Play accepts it only for an
+         app that is unusable without it. The access-point layer of background
+         monitoring (unfamiliar-node / environment-shift alerts) needs it on
+         Android 10+, so that layer stays off and hidden; the location-free
+         checks (internet, DNS, signal) are unaffected. Declaring it again
+         brings the layer back (MonitoringWorker.accessPointWatchAvailable),
+         and then the privacy texts must mention it. -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Connectivity callback and background connection checks. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Measure mobile data beside Wi-Fi before a play session (requestNetwork)
+         and hold the Wi-Fi lock during one. Neither asks the user anything. -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.CAMERA" />
 
     <!-- FOREGROUND_SERVICE backs the Ping Stabilizer VPN (specialUse type
          below). Background monitoring itself runs through WorkManager and
@@ -35,18 +37,13 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Requested in-app (with a disclosure dialog) only when the user
-         enables background monitoring or the ping stabilizer: OEM battery
-         managers (MIUI, One UI, …) otherwise kill scheduled work and the
-         VPN's alert engine — the core, user-visible function of both
-         features. This is the Play-policy "core functionality adversely
-         affected" exemption case. -->
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Not declared: REQUEST_IGNORE_BATTERY_OPTIMIZATIONS. Play allows the
+         direct exemption prompt only for a few app types and this is not one
+         of them. Settings opens the phone's own battery page instead. -->
 
     <!-- Ping Stabilizer (opt-in, default OFF). Establishes an on-device
          VPN tunnel to perform DNS-routing + jitter monitoring. No traffic
          leaves the device beyond the user's normal upstream. -->
-    <uses-permission android:name="android.permission.BIND_VPN_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <!-- Remove unused sensitive permissions injected by plugins.
@@ -61,22 +58,24 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
     <uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove" />
     <uses-permission android:name="android.permission.SEND_SMS" tools:node="remove" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" tools:node="remove" />
 
-    <uses-feature android:name="android.hardware.camera.ar" android:required="false"/>
-
+    <!-- "Your data stays on this phone": no cloud backup and no copy to a new
+         phone. The database key lives in this phone's Keystore anyway, so a
+         restored copy could not be opened. -->
     <application
-        android:label="torcav"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="Torcav"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon"
         android:enableOnBackInvokedCallback="true">
-        <!-- ARCore availability: "optional" lets devices without ARCore install
-             the app; Dart falls back to the Sobel wall detector. -->
-        <meta-data android:name="com.google.ar.core" android:value="optional"/>
         <meta-data
             android:name="io.flutter.embedding.android.EnableImpeller"
             android:value="false" />
@@ -113,6 +112,37 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!-- Live ping floating over the game. Own task, so it never drags
+             Torcav's screens along. -->
+        <activity
+            android:name=".PingHudActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="dev.halilibrahim.torcav.hud"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|density|uiMode"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
+        <!-- Game and call session: Wi-Fi kept awake, other apps paused on
+             request. The VPN is local and only refuses the paused apps. -->
+        <service
+            android:name=".PlaySessionService"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="local_play_session_pause_other_apps" />
+            <meta-data
+                android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+                android:value="false" />
+        </service>
+
         <!-- Background monitoring runs via WorkManager (MonitoringWorker);
              no service declaration needed. -->
 
@@ -129,6 +159,12 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="local_ping_stabilizer_tunnel" />
+            <!-- "Always-on VPN" + "Block connections without VPN" would cut
+                 all traffic: the tunnel routes only its virtual DNS address,
+                 so lockdown blocks everything else (2026-12 test, K3). -->
+            <meta-data
+                android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
+                android:value="false" />
         </service>
     </application>
     <!-- Required to query activities that can process text, see:
@@ -137,6 +173,14 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- The app picker of a play session, and what it pauses. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+        <package android:name="com.android.providers.downloads"/>
+        <package android:name="com.google.android.gms"/>
+        <package android:name="com.google.android.gsf"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

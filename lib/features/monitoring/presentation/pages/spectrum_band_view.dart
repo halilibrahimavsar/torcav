@@ -34,9 +34,6 @@ class _BandView extends StatefulWidget {
 }
 
 class _BandViewState extends State<_BandView> {
-  final GlobalKey _connectedTileKey = GlobalKey();
-  bool _didAutoScroll = false;
-
   /// Returns the channel the user's own router is broadcasting on within this
   /// band. Two cases produce a hit:
   ///
@@ -94,7 +91,7 @@ class _BandViewState extends State<_BandView> {
 
     if (ratings.isEmpty) {
       return ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(24),
         children: [
           const AboutSpectrumPanel(),
           const SizedBox(height: 24),
@@ -110,7 +107,7 @@ class _BandViewState extends State<_BandView> {
                 const SizedBox(height: 12),
                 Text(
                   emptyHint,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: onSurface.withValues(alpha: 0.58),
                     fontSize: 16,
                   ),
@@ -125,11 +122,41 @@ class _BandViewState extends State<_BandView> {
     // Region allowlist controls (a) which channels we recommend and (b)
     // how individual channel tiles are styled.
     final allow = RegionAllowlist.forRegion(region);
-    final allowedRatings =
-        ratings.where((r) => allow.isAllowed(r.channel, r.frequency)).toList();
-    // Recommend from allowed-only; if region disallows everything we have,
-    // fall back to the global best to avoid an empty card.
-    final best = (allowedRatings.isNotEmpty ? allowedRatings : ratings).first;
+    // The recommendation leaves the user's own radios out of the crowd and
+    // only names channels worth switching to; the tiles below show all.
+    final mine =
+        networks
+            .where(
+              (n) => n.bssid.toLowerCase() == connectedBssid?.toLowerCase(),
+            )
+            .firstOrNull;
+    final neutral =
+        mine == null
+            ? ratings
+            : ChannelRatingEngine()
+                .calculateRatings(
+                  ChannelRatingEngine.neighboursOf(
+                    networks,
+                    bssid: mine.bssid,
+                    ssid: mine.ssid,
+                  ),
+                )
+                .where(
+                  (r) =>
+                      bandFromFrequency(r.frequency) ==
+                      bandFromFrequency(ratings.first.frequency),
+                )
+                .toList();
+    final candidates =
+        neutral
+            .where(
+              (r) =>
+                  allow.isAllowed(r.channel, r.frequency) &&
+                  ChannelRatingEngine.isRecommendable(r.channel, r.frequency),
+            )
+            .toList()
+          ..sort((a, b) => b.rating.compareTo(a.rating));
+    final best = candidates.isNotEmpty ? candidates.first : ratings.first;
     final bandChannels = ratings.map((r) => r.channel).toSet();
     final historicalBest =
         historicalAverages.entries
@@ -140,25 +167,15 @@ class _BandViewState extends State<_BandView> {
         historicalBest.isNotEmpty ? historicalBest.first : null;
     final connectedHit = _findConnectedHit();
     final connectedRating = connectedHit?.rating;
+    final neutralCurrent =
+        connectedRating == null
+            ? null
+            : neutral
+                    .where((r) => r.frequency == connectedRating.frequency)
+                    .firstOrNull ??
+                connectedRating;
     final isSiblingHit = connectedHit?.isSibling ?? false;
     final is6Ghz = bandFromFrequency(ratings.first.frequency) == WifiBand.ghz6;
-
-    // First-paint auto-scroll: bring the user's connected channel tile into
-    // view so they don't have to hunt for it in a long list.
-    if (!_didAutoScroll && connectedRating != null) {
-      _didAutoScroll = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final ctx = _connectedTileKey.currentContext;
-        if (ctx != null && mounted) {
-          Scrollable.ensureVisible(
-            ctx,
-            duration: const Duration(milliseconds: 600),
-            curve: Curves.easeOutCubic,
-            alignment: 0.3,
-          );
-        }
-      });
-    }
 
     // Networks belonging to *this* band (filtered by frequency, mirroring
     // the band-split rule used for the rating list).
@@ -177,397 +194,246 @@ class _BandViewState extends State<_BandView> {
             }();
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(
+        24,
+        20,
+        24,
+        32 + MediaQuery.viewPaddingOf(context).bottom,
+      ),
       children: [
-        const AboutSpectrumPanel(),
-        if (connectedRating != null) ...[
+        if (connectedRating != null)
           _CurrentChannelBanner(
-            current: connectedRating,
+            current: neutralCurrent!,
             recommended: best,
-            accentColor: accentColor,
             isSibling: isSiblingHit,
             bandLabel: bandLabel,
+          )
+        else
+          _RecommendationCard(
+            rating: best,
+            previousRating: previousRatings[best.channel],
           ),
-          const SizedBox(height: 16),
-        ],
-        if (is6Ghz) ...[
-          _InfoChip(
-            icon: Icons.bolt_rounded,
-            label: l10n.afcInfoTitle,
-            color: accentColor,
-            sheetTitle: l10n.afcInfoTitle,
-            sheetBody: l10n.afcInfoBody,
-          ),
-          const SizedBox(height: 16),
-        ],
-        // ── Network Overlap (classic spectrum analyzer) ──
-        Row(
-          children: [
-            Icon(Icons.show_chart_rounded, color: accentColor, size: 18),
-            const SizedBox(width: 8),
-            Text(
-              l10n.spectrumOverlapTitle,
-              style: GoogleFonts.outfit(
-                color: accentColor,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            InfoIconButton(
-              title: l10n.spectrumOverlapInfoTitle,
-              body: l10n.spectrumOverlapInfoBody,
-              color: accentColor,
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        SpectrumOverlapChart(
-          networks: bandNetworks,
-          accentColor: accentColor,
-          connectedBssid: connectedBssid,
-        ),
-        const SizedBox(height: 20),
-        // ── Channel Spectrum bar chart with header + info ──
-        Row(
-          children: [
-            Icon(Icons.equalizer_rounded, color: accentColor, size: 18),
-            const SizedBox(width: 8),
-            Text(
-              l10n.bandSpectrumTitle,
-              style: GoogleFonts.outfit(
-                color: accentColor,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            InfoIconButton(
-              title: l10n.bandSpectrumInfoTitle,
-              body: l10n.bandSpectrumInfoBody,
-              color: accentColor,
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        ChannelSpectralChart(ratings: ratings, accentColor: accentColor),
-        const SizedBox(height: 24),
-        if (consistentlyBest != null &&
-            consistentlyBest.key != best.channel) ...[
-          _HistoricalBestCard(
-            channel: consistentlyBest.key,
-            avgRating: consistentlyBest.value,
-            accentColor: accentColor,
-          ),
-          const SizedBox(height: 16),
-        ],
-        _RecommendationCard(
-          rating: best,
-          accentColor: accentColor,
-          previousRating: previousRatings[best.channel],
-        ),
         if (best.isDfs) ...[
           const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: context.semantic.warning.withValues(alpha: 0.08),
-              border: Border.all(
-                color: context.semantic.warning.withValues(alpha: 0.35),
-              ),
-            ),
-            child: Text(
-              l10n.dfsCacWarning,
-              style: GoogleFonts.outfit(
-                fontSize: 12,
-                height: 1.4,
-                color: onSurface.withValues(alpha: 0.85),
-              ),
+          Text(
+            l10n.dfsCacWarning,
+            style: context.type.bodySmall.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],
         const SizedBox(height: 16),
         RouterAdminGuideCard(networkInfo: getIt<NetworkInfo>()),
-        // ── Cross-band router groups (dual-band detection) ──
-        Builder(
-          builder: (ctx) {
-            final groups = groupDualBandRouters(networks);
-            if (groups.isEmpty) return const SizedBox.shrink();
-            return RouterGroupsCard(
-              groups: groups,
-              ratingFor: (radio) {
-                final r = allRatings.firstWhere(
-                  (cr) =>
-                      cr.channel == radio.channel &&
-                      (cr.frequency - radio.frequency).abs() <= 5,
-                  orElse:
-                      () => const ChannelRating(
-                        channel: -1,
-                        frequency: 0,
-                        rating: 0,
-                        networkCount: 0,
-                        quality: ChannelQuality.fair,
-                      ),
-                );
-                final key = switch (bandFromFrequency(radio.frequency)) {
-                  WifiBand.ghz24 => '2.4',
-                  WifiBand.ghz5 => '5',
-                  WifiBand.ghz6 => '6',
-                };
-                return {key: r.channel < 0 ? null : r};
-              },
-              onJumpToBand: (idx) {
-                DefaultTabController.of(ctx).animateTo(idx);
-              },
-            );
-          },
+        PlainHeading(
+          l10n.spectrumOverlapTitle,
+          info: InfoIconButton(
+            title: l10n.spectrumOverlapInfoTitle,
+            body: l10n.spectrumOverlapInfoBody,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.bandChannels(bandLabel),
-                style: GoogleFonts.outfit(
-                  color: onSurface.withValues(alpha: 0.82),
-                  fontSize: 13,
+        SpectrumOverlapChart(
+          networks: bandNetworks,
+          accentColor: accentColor,
+          connectedBssid: connectedBssid,
+        ),
+        const SizedBox(height: 16),
+        PlainFold(
+          title: l10n.channelsMore,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PlainHeading(
+                l10n.bandSpectrumTitle,
+                info: InfoIconButton(
+                  title: l10n.bandSpectrumInfoTitle,
+                  body: l10n.bandSpectrumInfoBody,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
-            ),
-            _DensityTrendChip(
-              ratings: ratings,
-              previousRatings: previousRatings,
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        ...ratings.map((r) {
-          final isConnected =
-              connectedRating != null &&
-              r.channel == connectedRating.channel &&
-              r.frequency == connectedRating.frequency;
-          return _ChannelTile(
-            key: isConnected ? _connectedTileKey : null,
-            rating: r,
-            accentColor: accentColor,
-            isConnected: isConnected,
-            isSibling: isConnected && isSiblingHit,
-            isAllowedInRegion: allow.isAllowed(r.channel, r.frequency),
-            networksOnChannel:
-                bandNetworks
-                    .where(
-                      (n) =>
-                          n.channel == r.channel &&
-                          (n.frequency - r.frequency).abs() <= 5,
-                    )
-                    .toList()
-                  ..sort(
-                    (a, b) => b.signalStrength.compareTo(a.signalStrength),
-                  ),
-            allNetworks: networks,
-            allRatings: allRatings,
-          );
-        }),
-        _ChannelBondingSection(
-          ratings: ratings,
-          networks: networks,
-          accentColor: accentColor,
+              ChannelSpectralChart(ratings: ratings, accentColor: accentColor),
+              const SizedBox(height: 16),
+              if (consistentlyBest != null &&
+                  consistentlyBest.key != best.channel)
+                _HistoricalBestCard(
+                  channel: consistentlyBest.key,
+                  avgRating: consistentlyBest.value,
+                ),
+              if (is6Ghz)
+                _InfoChip(
+                  icon: Icons.bolt_rounded,
+                  label: l10n.afcInfoTitle,
+                  color: accentColor,
+                  sheetTitle: l10n.afcInfoTitle,
+                  sheetBody: l10n.afcInfoBody,
+                ),
+              // ── Cross-band router groups (dual-band detection) ──
+              Builder(
+                builder: (ctx) {
+                  final groups = groupDualBandRouters(networks);
+                  if (groups.isEmpty) return const SizedBox.shrink();
+                  return RouterGroupsCard(
+                    groups: groups,
+                    ratingFor: (radio) {
+                      final r = allRatings.firstWhere(
+                        (cr) =>
+                            cr.channel == radio.channel &&
+                            (cr.frequency - radio.frequency).abs() <= 5,
+                        orElse:
+                            () => const ChannelRating(
+                              channel: -1,
+                              frequency: 0,
+                              rating: 0,
+                              networkCount: 0,
+                              quality: ChannelQuality.fair,
+                            ),
+                      );
+                      final key = switch (bandFromFrequency(radio.frequency)) {
+                        WifiBand.ghz24 => '2.4',
+                        WifiBand.ghz5 => '5',
+                        WifiBand.ghz6 => '6',
+                      };
+                      return {key: r.channel < 0 ? null : r};
+                    },
+                    onJumpToBand: (idx) {
+                      DefaultTabController.of(ctx).animateTo(idx);
+                    },
+                  );
+                },
+              ),
+              PlainHeading(l10n.bandChannels(bandLabel)),
+              _DensityTrendChip(
+                ratings: ratings,
+                previousRatings: previousRatings,
+              ),
+              const SizedBox(height: 8),
+              ...ratings.map((r) {
+                final isConnected =
+                    connectedRating != null &&
+                    r.channel == connectedRating.channel &&
+                    r.frequency == connectedRating.frequency;
+                return _ChannelTile(
+                  rating: r,
+                  accentColor: accentColor,
+                  isConnected: isConnected,
+                  isSibling: isConnected && isSiblingHit,
+                  isAllowedInRegion: allow.isAllowed(r.channel, r.frequency),
+                  networksOnChannel:
+                      bandNetworks
+                          .where(
+                            (n) =>
+                                n.channel == r.channel &&
+                                (n.frequency - r.frequency).abs() <= 5,
+                          )
+                          .toList()
+                        ..sort(
+                          (a, b) =>
+                              b.signalStrength.compareTo(a.signalStrength),
+                        ),
+                  allNetworks: networks,
+                  allRatings: allRatings,
+                );
+              }),
+              _ChannelBondingSection(
+                ratings: ratings,
+                networks: networks,
+                accentColor: accentColor,
+              ),
+              const SizedBox(height: 16),
+              const AboutSpectrumPanel(),
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
+/// The channel that has been quietest over the recorded weeks.
 class _HistoricalBestCard extends StatelessWidget {
+  const _HistoricalBestCard({required this.channel, required this.avgRating});
+
   final int channel;
   final double avgRating;
-  final Color accentColor;
-
-  const _HistoricalBestCard({
-    required this.channel,
-    required this.avgRating,
-    required this.accentColor,
-  });
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: accentColor.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.history, color: accentColor),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        l10n.consistentlyBestChannel,
-                        style: context.type.caption.copyWith(
-                          color: accentColor.withValues(alpha: 0.7),
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    InfoIconButton(
-                      title: l10n.consistentChannelInfoTitle,
-                      body: l10n.consistentChannelInfoBody,
-                      color: accentColor,
-                    ),
-                  ],
-                ),
-                Text(
-                  l10n.channelLabel(channel),
-                  style: GoogleFonts.outfit(
-                    fontSize: 18,
-                    color: onSurface,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                l10n.avgScore,
-                style: GoogleFonts.outfit(
-                  fontSize: 12,
-                  color: onSurface.withValues(alpha: 0.7),
-                ),
-              ),
-              Text(
-                avgRating.toStringAsFixed(1),
-                style: GoogleFonts.outfit(
-                  fontSize: 18,
-                  color: accentColor,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ],
+    return PlainRow(
+      title: l10n.consistentlyBestChannel,
+      value: l10n.channelLabel(channel),
+      subtitle: '${l10n.avgScore}: ${avgRating.fixed(1)}/10',
+      trailing: InfoIconButton(
+        title: l10n.consistentChannelInfoTitle,
+        body: l10n.consistentChannelInfoBody,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
       ),
     );
   }
 }
 
+/// Shown when the phone is not on this band: which channel would be the
+/// quietest here.
 class _RecommendationCard extends StatelessWidget {
-  final ChannelRating rating;
-  final Color accentColor;
-  final double? previousRating;
+  const _RecommendationCard({required this.rating, this.previousRating});
 
-  const _RecommendationCard({
-    required this.rating,
-    required this.accentColor,
-    this.previousRating,
-  });
+  final ChannelRating rating;
+  final double? previousRating;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        gradient: LinearGradient(
-          colors: [
-            accentColor.withValues(alpha: 0.15),
-            accentColor.withValues(alpha: 0.05),
-          ],
+    final before = previousRating;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _ChannelVerdict(
+          title: l10n.channelQuietest(rating.channel),
+          body:
+              '${rating.rating.fixed(1)}/10 · '
+              '${_qualityString(l10n, rating.quality)}',
         ),
-        border: Border.all(color: accentColor.withValues(alpha: 0.4)),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: accentColor.withValues(alpha: 0.2),
-            ),
-            child: Center(
-              child: Text(
-                '${rating.channel}',
-                style: GoogleFonts.outfit(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: accentColor,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        l10n.recommendedChannel,
-                        style: context.type.caption.copyWith(
-                          color: accentColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    InfoIconButton(
-                      title: l10n.recommendationInfoTitle,
-                      body: l10n.recommendationInfoBody,
-                      color: accentColor,
-                    ),
-                  ],
-                ),
-                Text(
-                  l10n.channelInfo(rating.channel, rating.frequency),
-                  style: GoogleFonts.outfit(
-                    color: onSurface,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${rating.rating.toStringAsFixed(1)}/10 · ${_qualityString(l10n, rating.quality)}',
-                  style: GoogleFonts.outfit(
-                    color: onSurface.withValues(alpha: 0.7),
-                    fontSize: 14,
-                  ),
-                ),
-                if (previousRating != null) ...[
-                  const SizedBox(height: 4),
-                  _DeltaLine(
-                    delta: rating.rating - previousRating!,
-                    color: accentColor,
-                  ),
-                ],
-              ],
-            ),
-          ),
-          Icon(Icons.star_rounded, color: accentColor, size: 28),
+        if (before != null) ...[
+          const SizedBox(height: 4),
+          _DeltaLine(delta: rating.rating - before),
         ],
-      ),
+      ],
+    );
+  }
+}
+
+class _ChannelVerdict extends StatelessWidget {
+  const _ChannelVerdict({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: context.type.hero.copyWith(color: scheme.onSurface),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          body,
+          style: context.type.body.copyWith(color: scheme.onSurfaceVariant),
+        ),
+      ],
     );
   }
 }
 
 class _DeltaLine extends StatelessWidget {
   final double delta;
-  final Color color;
-  const _DeltaLine({required this.delta, required this.color});
+  const _DeltaLine({required this.delta});
 
   @override
   Widget build(BuildContext context) {
@@ -577,7 +443,7 @@ class _DeltaLine extends StatelessWidget {
     if (abs < 0.3) {
       return Text(
         l10n.scanComparisonStable,
-        style: GoogleFonts.outfit(
+        style: GoogleFonts.schibstedGrotesk(
           fontSize: 12,
           color: onSurface.withValues(alpha: 0.55),
           fontStyle: FontStyle.italic,
@@ -585,7 +451,7 @@ class _DeltaLine extends StatelessWidget {
       );
     }
     final improved = delta > 0;
-    final fmt = '${improved ? '+' : '−'}${abs.toStringAsFixed(1)}';
+    final fmt = '${improved ? '+' : '−'}${abs.fixed(1)}';
     final text =
         improved
             ? l10n.scanComparisonImproved(fmt)
@@ -604,7 +470,7 @@ class _DeltaLine extends StatelessWidget {
         Flexible(
           child: Text(
             text,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: context.semantic.of(

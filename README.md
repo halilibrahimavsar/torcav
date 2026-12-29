@@ -56,7 +56,7 @@ lib/
 | 4 | **ai** | On-device ONNX cihaz sınıflandırıcısı (15 kategori). | Beta | [lib/features/ai/README.md](lib/features/ai/README.md) |
 | 5 | **dashboard** | Günlük özet ekran: skor, kanal önerisi, SecurityCore animasyonu, bildirim sheet'i. | Olgun | [lib/features/dashboard/README.md](lib/features/dashboard/README.md) |
 | 6 | **monitoring** | Canlı RSSI grafiği, kanal spektrumu, network topology graph, ping. | Olgun | [lib/features/monitoring/README.md](lib/features/monitoring/README.md) |
-| 7 | **heatmap** | AR + IMU + barometer tabanlı Wi-Fi sinyal haritası. | Beta / deneysel | [lib/features/heatmap/README.md](lib/features/heatmap/README.md) |
+| 7 | **heatmap** | Hareket sensörleriyle yürüyerek çıkarılan Wi-Fi sinyal haritası (kamera yok). | Beta / deneysel | [lib/features/heatmap/README.md](lib/features/heatmap/README.md) |
 | 8 | **performance** | Cloudflare endpoint'li HTTP speed test (latency, jitter, loaded latency, up/down). | Olgun | [lib/features/performance/README.md](lib/features/performance/README.md) |
 | 9 | **reports** | JSON / CSV / HTML / PDF export + paylaşım. | Olgun (kapsam dar) | [lib/features/reports/README.md](lib/features/reports/README.md) |
 | 10 | **app_shell** | Onboarding + 3 tab + Operations/Profile hub + drawer. | Olgun | [lib/features/app_shell/README.md](lib/features/app_shell/README.md) |
@@ -132,8 +132,8 @@ flutter run
 
 ### İzinler
 
-- Android: `ACCESS_FINE_LOCATION` (Wi-Fi tarama zorunluluğu), `CAMERA` (heatmap), `INTERNET`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`.
-- iOS: `NSLocationWhenInUseUsageDescription`, `NSCameraUsageDescription`, `NSLocalNetworkUsageDescription`, `NSBonjourServices`.
+- Android: `ACCESS_FINE_LOCATION` (Wi-Fi tarama zorunluluğu), `INTERNET`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`.
+- iOS: `NSLocationWhenInUseUsageDescription`, `NSLocalNetworkUsageDescription`, `NSBonjourServices`.
 
 ### Asset'ler
 

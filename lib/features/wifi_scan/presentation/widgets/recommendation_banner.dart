@@ -52,7 +52,7 @@ class RecommendationBanner extends StatelessWidget {
     }
 
     final bandName = switch (best.band) {
-      WifiBand.ghz24 => '2.4 GHz',
+      WifiBand.ghz24 => AppLocalizations.of(context)!.band24Ghz,
       WifiBand.ghz5 => '5 GHz',
       WifiBand.ghz6 => '6 GHz',
     };
@@ -76,7 +76,7 @@ class RecommendationBanner extends StatelessWidget {
                     AppLocalizations.of(
                       context,
                     )!.recommendationTip(channels, bandName),
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 13,
                       color: Theme.of(
                         context,

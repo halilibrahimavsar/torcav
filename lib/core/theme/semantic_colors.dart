@@ -56,14 +56,16 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
   /// takes its colour from the scheme.
   final List<Color> categorical;
 
-  /// Dark theme — the calm palette (2026-11). Each tone keeps 4.5:1 on the
-  /// dark ground, the card surface and the raised surface.
+  /// Dark theme. Each tone keeps 4.5:1 on the dark ground, the card surface
+  /// and the raised surface, and sits on the same hue as its
+  /// `StateFieldPalette` ground. [info] is plain ink: a fact with no verdict
+  /// attached gets no colour.
   static const dark = SemanticColors(
-    good: Color(0xFF4CC38A),
-    warning: Color(0xFFF0A23B),
-    critical: Color(0xFFFF7B7B),
-    info: Color(0xFF8AA6FF),
-    neutral: Color(0xFF8D96A3),
+    good: Color(0xFF5CCBB4),
+    warning: Color(0xFFFFC24D),
+    critical: Color(0xFFFF8A6E),
+    info: Color(0xFFEEF4F2),
+    neutral: Color(0xFFA3B1AD),
     categorical: [
       Color(0xFF8AA6FF), // blue
       Color(0xFF4CC38A), // green
@@ -74,14 +76,13 @@ class SemanticColors extends ThemeExtension<SemanticColors> {
     ],
   );
 
-  /// Light theme — the calm palette (2026-11). Each tone keeps 4.5:1 on white
-  /// cards and on the light ground.
+  /// Light theme. Each tone keeps 4.5:1 on white and on the soft panels.
   static const light = SemanticColors(
-    good: Color(0xFF12703A),
-    warning: Color(0xFFA84B05),
-    critical: Color(0xFFC0262D),
-    info: Color(0xFF2453D6),
-    neutral: Color(0xFF5F6775),
+    good: Color(0xFF00594F),
+    warning: Color(0xFF7A5600),
+    critical: Color(0xFFB3321A),
+    info: Color(0xFF14201E),
+    neutral: Color(0xFF53605D),
     categorical: [
       Color(0xFF2453D6), // blue
       Color(0xFF12703A), // green

@@ -162,6 +162,10 @@ class HiveStorageService {
     }
   }
 
+  /// The keys that start with [prefix].
+  List<String> keysWithPrefix(String prefix) =>
+      box.keys.whereType<String>().where((k) => k.startsWith(prefix)).toList();
+
   /// Deletes a key from the default box.
   Future<void> delete(String key) async {
     await box.delete(key);

@@ -23,16 +23,6 @@ void main() {
     });
   });
 
-  group('signalTierLabel', () {
-    test('returns the documented label for each tier', () {
-      expect(signalTierLabel(SignalTier.excellent), 'Excellent');
-      expect(signalTierLabel(SignalTier.good), 'Good');
-      expect(signalTierLabel(SignalTier.fair), 'Fair');
-      expect(signalTierLabel(SignalTier.weak), 'Weak');
-      expect(signalTierLabel(SignalTier.poor), 'Poor');
-    });
-  });
-
   group('signalTierColor', () {
     test('returns the neon palette for dark brightness (default)', () {
       expect(signalTierColor(SignalTier.excellent), AppColors.neonGreen);
@@ -53,29 +43,17 @@ void main() {
   });
 
   group('signalGradientColor', () {
-    test('clamps rssi below -90 to the low-end colour', () {
-      final dark = signalGradientColor(-120);
-      // Lower end colour: const Color(0xFFFF3B30) in dark theme.
-      expect(dark.toARGB32(), const Color(0xFFFF3B30).toARGB32());
+    test('a dead spot and a good one keep their colour on every walk', () {
+      expect(signalGradientColor(-120), signalGradientColor(-80));
+      expect(signalGradientColor(-55), signalGradientColor(-30));
+      expect(signalGradientColor(-55), isNot(signalGradientColor(-80)));
     });
 
-    test('clamps rssi above -35 to the high-end colour', () {
-      final dark = signalGradientColor(0);
-      expect(dark.toARGB32(), const Color(0xFF00E676).toARGB32());
-    });
-
-    test('interpolates roughly mid-range for rssi around -62', () {
-      // ((-62) + 90) / 55 ≈ 0.51
-      final mid = signalGradientColor(-62);
-      const low = Color(0xFFFF3B30);
-      const high = Color(0xFF00E676);
-      expect(mid.toARGB32(), isNot(low.toARGB32()));
-      expect(mid.toARGB32(), isNot(high.toARGB32()));
-    });
-
-    test('honors brightness override', () {
-      final light = signalGradientColor(-120, Brightness.light);
-      expect(light.toARGB32(), AppColors.inkRed.toARGB32());
+    test('blends in between', () {
+      final middle = signalGradientColor(-68);
+      expect(signalGradientColor(-60), isNot(middle));
+      expect(signalGradientColor(-60), isNot(signalGradientColor(-55)));
+      expect(signalGradientColor(-75), isNot(signalGradientColor(-80)));
     });
   });
 }

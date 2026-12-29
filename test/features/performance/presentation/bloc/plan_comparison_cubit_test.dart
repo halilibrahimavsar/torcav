@@ -1,7 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:torcav/core/network/network_context_type.dart';
+import 'package:torcav/features/performance/domain/entities/measured_on.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
+import 'package:torcav/features/performance/domain/services/home_line_samples.dart';
+import 'package:torcav/features/security/data/stores/network_context_override_store.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
 import 'package:torcav/features/performance/domain/services/isp_evidence_composer.dart';
 import 'package:torcav/features/performance/domain/usecases/compare_plan_speed_usecase.dart';
@@ -52,7 +56,15 @@ SpeedTestResult _result(double downloadMbps) => SpeedTestResult(
   jitterMs: 3,
   downloadMbps: downloadMbps,
   uploadMbps: 10,
+  measuredOn: const MeasuredOn(link: MeasuredLink.wifi, ssid: 'Home'),
 );
+
+class _FakeOverrides extends Fake implements NetworkContextOverrideStore {
+  final Map<String, NetworkContextType> byBssid = {};
+
+  @override
+  Future<NetworkContextType?> get(String bssid) async => byBssid[bssid];
+}
 
 void main() {
   late _FakeHistory history;
@@ -62,11 +74,13 @@ void main() {
   setUp(() {
     history = _FakeHistory();
     settings = _FakeSettingsStore();
+    final samples = HomeLineSamples(history, _FakeOverrides());
     cubit = PlanComparisonCubit(
-      ComparePlanSpeedUseCase(history, settings),
+      ComparePlanSpeedUseCase(samples, settings),
       settings,
       history,
       const IspEvidenceComposer(),
+      samples,
     );
   });
 

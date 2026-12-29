@@ -118,7 +118,7 @@ void main() {
       expect(deviceNodes.first.id, 'device_192.168.1.42');
     });
 
-    test('connects LAN devices to the gateway with wired edges', () {
+    test('connects LAN devices to the gateway without claiming a cable', () {
       final topology = builder.build(
         wifiNetworks: const [],
         lanDevices: [buildNetworkDevice(ip: '192.168.1.42')],
@@ -128,10 +128,11 @@ void main() {
         connectedBssid: null,
       );
 
-      final wiredEdges = topology.edges.where((e) => e.type == EdgeType.wired);
-      expect(wiredEdges, hasLength(1));
-      expect(wiredEdges.first.sourceId, '192.168.1.1');
-      expect(wiredEdges.first.targetId, 'device_192.168.1.42');
+      final edge = topology.edges.singleWhere(
+        (e) => e.targetId == 'device_192.168.1.42',
+      );
+      expect(edge.sourceId, '192.168.1.1');
+      expect(edge.type, EdgeType.unknown);
     });
 
     test('uses hostname as label when present, otherwise IP', () {

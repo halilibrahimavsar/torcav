@@ -186,6 +186,61 @@ class ChannelRatingEngine {
     if (score >= 3.0) return ChannelQuality.fair;
     return ChannelQuality.congested;
   }
+
+  /// Channels worth sending someone to: they do not overlap each other, need
+  /// no radar check (DFS) and are allowed in every region the app knows.
+  /// 6 GHz lists the preferred scanning channels of the lower band.
+  static bool isRecommendable(int channel, int frequency) {
+    if (frequency < 3000) return const {1, 6, 11}.contains(channel);
+    if (frequency < 5925) return const {36, 40, 44, 48}.contains(channel);
+    return const {5, 21, 37, 53, 69, 85}.contains(channel);
+  }
+
+  /// How much better another channel has to score before changing is worth
+  /// the trouble.
+  static const recommendMargin = 1.0;
+
+  /// [networks] without the radios of the user's own network. Changing the
+  /// channel moves those along, so they are not interference.
+  static List<WifiNetwork> neighboursOf(
+    List<WifiNetwork> networks, {
+    String? bssid,
+    String? ssid,
+  }) => [
+    for (final n in networks)
+      if (n.bssid.toLowerCase() != bssid?.toLowerCase() &&
+          (ssid == null || ssid.isEmpty || n.ssid != ssid))
+        n,
+  ];
+
+  /// The quietest channel on [connected]'s band, when changing to it is
+  /// clearly worth it; null when the current one is fine. [ratings] should
+  /// come from [neighboursOf].
+  static ChannelRating? clearlyBetter(
+    List<ChannelRating> ratings,
+    WifiNetwork connected,
+  ) {
+    int band(int frequency) =>
+        frequency < 3000
+            ? 2
+            : frequency < 5925
+            ? 5
+            : 6;
+    ChannelRating? current;
+    ChannelRating? best;
+    for (final r in ratings) {
+      if (band(r.frequency) != band(connected.frequency)) continue;
+      if (r.frequency == connected.frequency) current = r;
+      if (!isRecommendable(r.channel, r.frequency)) continue;
+      if (best == null || r.rating > best.rating) best = r;
+    }
+    if (best == null || best.channel == connected.channel) return null;
+    if (best.rating <= 7.0) return null;
+    if (current != null && best.rating - current.rating < recommendMargin) {
+      return null;
+    }
+    return best;
+  }
 }
 
 class _ChannelKey {

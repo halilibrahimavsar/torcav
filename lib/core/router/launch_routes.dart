@@ -12,7 +12,9 @@ import 'routes.dart';
 class LaunchRoutes {
   static const _channel = MethodChannel('torcav/launch');
 
-  static const diagnose = '${AppRoutes.speedHub}?mode=diagnose';
+  /// Not [AppRoutes.oneTapNow]: another app must not be able to make this
+  /// phone move a few hundred megabytes. The user presses the button.
+  static const diagnose = AppRoutes.oneTap;
   static const devices = '${AppRoutes.discovery}?view=lan';
 
   static const allowed = {

@@ -1,8 +1,12 @@
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../motion/layer_page_transitions.dart';
 import 'app_typography.dart';
 import 'semantic_colors.dart';
+import 'state_field_palette.dart';
 
 // ── Glow Tiers ────────────────────────────────────────────────────────
 /// Kept for source compatibility. The calm design paints no glow; nothing in
@@ -12,11 +16,11 @@ enum GlowTier { low, med, high }
 // ── Color Tokens ─────────────────────────────────────────────────────
 /// The app palette.
 ///
-/// The *names* predate the calm redesign (2026-11) and still say neon/ink;
-/// the *values* are the calm palette from the approved mockup. Renaming would
-/// touch every painter at once, so the names stay until each screen is moved
-/// onto [ColorScheme] / [SemanticColors] — and `isLight ? ink* : neon*` call
-/// sites already resolve to the right calm colour per theme in the meantime.
+/// The *names* predate two redesigns and still say neon/ink; the *values* are
+/// the "colour means state" palette (2026-12-29). There is no brand accent:
+/// buttons, links and selection are the text's own ink ([ColorScheme.primary]),
+/// so the only colour on a screen is a verdict. These hues are for charts,
+/// signal tiers and the signal map, where several things must be told apart.
 ///
 /// Dark-theme hues (`neon*`) are tuned for the dark surfaces, light-theme
 /// hues (`ink*`) for white and the light ground; neither set is legible on the
@@ -25,65 +29,65 @@ class AppColors {
   const AppColors._();
 
   // ── Dark-theme hues ──
-  static const Color neonCyan = Color(0xFF8AA6FF); // brand accent (dark)
-  static const Color neonGreen = Color(0xFF4CC38A);
+  static const Color neonCyan = Color(0xFF86C5DA);
+  static const Color neonGreen = Color(0xFF5CCBB4);
   static const Color neonMagenta = Color(0xFFE58AD6);
   static const Color neonPurple = Color(0xFFC39BFF);
   static const Color neonOrange = Color(0xFFF0A23B);
-  static const Color neonRed = Color(0xFFFF7B7B);
-  static const Color neonYellow = Color(0xFFF0C43B);
+  static const Color neonRed = Color(0xFFFF8A6E);
+  static const Color neonYellow = Color(0xFFFFC24D);
   static const Color neonBlue = Color(0xFF66C2E6);
 
   // ── Light-theme hues ──
-  static const Color inkCyan = Color(0xFF2453D6); // brand accent (light)
+  static const Color inkCyan = Color(0xFF1A6780);
   static const Color inkPurple = Color(0xFF6D3FC0);
-  static const Color inkGreen = Color(0xFF12703A);
-  static const Color inkRed = Color(0xFFC0262D);
+  static const Color inkGreen = Color(0xFF00594F);
+  static const Color inkRed = Color(0xFFB3321A);
   static const Color inkBlue = Color(0xFF1F4FB8);
   static const Color inkOrange = Color(0xFFA84B05);
-  static const Color inkYellow = Color(0xFF8A6A00);
+  static const Color inkYellow = Color(0xFF7A5600);
 
-  /// The light-theme brand accent.
-  static Color get ink => inkCyan;
+  /// The light theme's ink: text, buttons, selection.
+  static Color get ink => textPrimaryLight;
 
   // ── Dark surfaces ──
   /// Page ground (dark).
-  static const Color deepBlack = Color(0xFF0E1116);
+  static const Color deepBlack = Color(0xFF0F1615);
 
   /// Cards (dark).
-  static const Color darkSurface = Color(0xFF171B22);
+  static const Color darkSurface = Color(0xFF151D1C);
 
   /// Raised / nested surfaces (dark).
-  static const Color darkSurfaceLight = Color(0xFF1F242D);
+  static const Color darkSurfaceLight = Color(0xFF1C2625);
 
   static const Color glassWhite = Color(0x0DFFFFFF);
   static const Color glassWhiteBorder = Color(0x1AFFFFFF);
 
   // ── Dark text ──
-  static const Color textPrimary = Color(0xFFF2F4F7);
-  static const Color textSecondary = Color(0xFFB6BDC8);
-  static const Color textMuted = Color(0xFF8D96A3);
+  static const Color textPrimary = Color(0xFFEEF4F2);
+  static const Color textSecondary = Color(0xFFA3B1AD);
+  static const Color textMuted = Color(0xFF8E9C98);
 
   // ── Light surfaces ──
   /// Page ground (light).
-  static const Color lightBg = Color(0xFFF4F5F7);
+  static const Color lightBg = Color(0xFFFFFFFF);
 
   /// Cards (light).
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceSecondary = Color(0xFFEEF0F3);
-  static const Color lightSurfaceTertiary = Color(0xFFE2E5EA);
+  static const Color lightSurfaceSecondary = Color(0xFFEFF2F0);
+  static const Color lightSurfaceTertiary = Color(0xFFDDE3E0);
   static const Color softWhite = Color(0xFFFFFFFF);
 
   /// Hairline borders and dividers (light).
-  static const Color lightGlassBorder = Color(0xFFE2E5EA);
+  static const Color lightGlassBorder = Color(0xFFDDE3E0);
 
   /// Hairline borders and dividers (dark).
-  static const Color darkHairline = Color(0xFF2A303A);
+  static const Color darkHairline = Color(0xFF2B3634);
 
   // ── Light text ──
-  static const Color textPrimaryLight = Color(0xFF111827);
-  static const Color textSecondaryLight = Color(0xFF4B5563);
-  static const Color textMutedLight = Color(0xFF5F6775);
+  static const Color textPrimaryLight = Color(0xFF14201E);
+  static const Color textSecondaryLight = Color(0xFF53605D);
+  static const Color textMutedLight = Color(0xFF5F6C69);
 
   // ── Glow tiers (unused by the calm theme; kept for compatibility) ──
   static final Map<GlowTier, List<BoxShadow> Function(Color)> glowTiers = {
@@ -179,105 +183,123 @@ class AppTheme {
 
   static const ColorScheme _darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: AppColors.neonCyan,
-    onPrimary: AppColors.deepBlack,
-    primaryContainer: Color(0xFF1C2748),
-    onPrimaryContainer: Color(0xFFC9D6FF),
-    secondary: Color(0xFFA9B4C8),
+    primary: AppColors.textPrimary,
+    onPrimary: AppColors.textPrimaryLight,
+    primaryContainer: AppColors.darkSurfaceLight,
+    onPrimaryContainer: AppColors.textPrimary,
+    secondary: AppColors.textSecondary,
     onSecondary: AppColors.deepBlack,
-    secondaryContainer: Color(0xFF262C36),
-    onSecondaryContainer: Color(0xFFDCE2EC),
-    tertiary: Color(0xFF5EC8BA),
+    secondaryContainer: AppColors.darkHairline,
+    onSecondaryContainer: AppColors.textPrimary,
+    tertiary: AppColors.neonGreen,
     onTertiary: AppColors.deepBlack,
-    tertiaryContainer: Color(0xFF12302D),
-    onTertiaryContainer: Color(0xFFB8EDE6),
+    tertiaryContainer: Color(0xFF003F38),
+    onTertiaryContainer: Color(0xFFD9FFF7),
     error: AppColors.neonRed,
-    onError: AppColors.deepBlack,
-    errorContainer: Color(0xFF3A1619),
-    onErrorContainer: Color(0xFFFFC9C9),
+    onError: Color(0xFF250600),
+    errorContainer: Color(0xFF4A1206),
+    onErrorContainer: Color(0xFFFFC9BB),
     surface: AppColors.darkSurface,
     onSurface: AppColors.textPrimary,
     onSurfaceVariant: AppColors.textSecondary,
     surfaceContainerLowest: AppColors.deepBlack,
-    surfaceContainerLow: Color(0xFF14181E),
-    surfaceContainer: Color(0xFF1B2028),
-    surfaceContainerHigh: Color(0xFF222832),
+    surfaceContainerLow: Color(0xFF131B1A),
+    surfaceContainer: AppColors.darkSurfaceLight,
+    surfaceContainerHigh: Color(0xFF232E2C),
     surfaceContainerHighest: AppColors.darkHairline,
     surfaceTint: Colors.transparent,
     outline: AppColors.textMuted,
     outlineVariant: AppColors.darkHairline,
-    inverseSurface: Color(0xFFE5E7EB),
+    inverseSurface: AppColors.textPrimary,
     onInverseSurface: AppColors.textPrimaryLight,
-    inversePrimary: AppColors.inkCyan,
+    inversePrimary: AppColors.textPrimaryLight,
     shadow: Colors.black,
     scrim: Colors.black,
   );
 
   static const ColorScheme _lightScheme = ColorScheme(
     brightness: Brightness.light,
-    primary: AppColors.inkCyan,
+    primary: AppColors.textPrimaryLight,
     onPrimary: AppColors.softWhite,
-    primaryContainer: Color(0xFFE8EEFF),
-    onPrimaryContainer: Color(0xFF1A3FA8),
-    secondary: Color(0xFF4F5D75),
+    primaryContainer: AppColors.lightSurfaceSecondary,
+    onPrimaryContainer: AppColors.textPrimaryLight,
+    secondary: AppColors.textSecondaryLight,
     onSecondary: AppColors.softWhite,
-    secondaryContainer: Color(0xFFE7EAF0),
-    onSecondaryContainer: Color(0xFF2B3445),
-    tertiary: Color(0xFF0F766E),
+    secondaryContainer: Color(0xFFE4E9E6),
+    onSecondaryContainer: AppColors.textPrimaryLight,
+    tertiary: AppColors.inkGreen,
     onTertiary: AppColors.softWhite,
-    tertiaryContainer: Color(0xFFDDF3F0),
-    onTertiaryContainer: Color(0xFF0B4F4A),
+    tertiaryContainer: Color(0xFFD5E8E4),
+    onTertiaryContainer: Color(0xFF00473F),
     error: AppColors.inkRed,
     onError: AppColors.softWhite,
-    errorContainer: Color(0xFFFCEBEC),
-    onErrorContainer: Color(0xFF8E1B20),
+    errorContainer: Color(0xFFFFE3DB),
+    onErrorContainer: Color(0xFF6B1A0A),
     surface: AppColors.lightSurface,
     onSurface: AppColors.textPrimaryLight,
     onSurfaceVariant: AppColors.textSecondaryLight,
     surfaceContainerLowest: AppColors.lightSurface,
-    surfaceContainerLow: Color(0xFFFAFBFC),
-    surfaceContainer: Color(0xFFF1F3F6),
-    surfaceContainerHigh: Color(0xFFEBEEF2),
-    surfaceContainerHighest: Color(0xFFE3E7EC),
+    surfaceContainerLow: Color(0xFFF7F9F8),
+    surfaceContainer: AppColors.lightSurfaceSecondary,
+    surfaceContainerHigh: Color(0xFFE8ECEA),
+    surfaceContainerHighest: AppColors.lightSurfaceTertiary,
     surfaceTint: Colors.transparent,
-    outline: Color(0xFF6B7280),
+    outline: AppColors.textMutedLight,
     outlineVariant: AppColors.lightGlassBorder,
-    inverseSurface: Color(0xFF1F2937),
-    onInverseSurface: AppColors.textPrimary,
-    inversePrimary: AppColors.neonCyan,
+    inverseSurface: AppColors.textPrimaryLight,
+    onInverseSurface: AppColors.softWhite,
+    inversePrimary: AppColors.softWhite,
     shadow: Colors.black,
     scrim: Colors.black,
   );
 
-  static ThemeData get darkTheme => _build(_darkScheme, SemanticColors.dark);
+  static ThemeData get darkTheme =>
+      _build(_darkScheme, SemanticColors.dark, StateFieldPalette.dark);
 
-  static ThemeData get lightTheme => _build(_lightScheme, SemanticColors.light);
+  static ThemeData get lightTheme =>
+      _build(_lightScheme, SemanticColors.light, StateFieldPalette.light);
 
   /// Page ground behind every scaffold (scaffolds stay transparent so the
   /// shell can paint one ground for the whole app).
   static Color groundOf(Brightness brightness) =>
       brightness == Brightness.dark ? AppColors.deepBlack : AppColors.lightBg;
 
-  static ThemeData _build(ColorScheme scheme, SemanticColors semantic) {
+  static ThemeData _build(
+    ColorScheme scheme,
+    SemanticColors semantic,
+    StateFieldPalette fields,
+  ) {
     final text = _textTheme(scheme);
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
     );
-    const buttonMinSize = Size(64, 52);
-    final buttonText = GoogleFonts.outfit(
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
+    const buttonMinSize = Size(64, 56);
+    final buttonText = GoogleFonts.schibstedGrotesk(
+      fontSize: 17,
+      fontWeight: FontWeight.w700,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       brightness: scheme.brightness,
-      extensions: [semantic, AppTypography.standard],
+      extensions: [semantic, fields, AppTypography.standard],
       scaffoldBackgroundColor: Colors.transparent,
       canvasColor: scheme.surface,
       textTheme: text,
-      fontFamily: GoogleFonts.outfit().fontFamily,
+      fontFamily: GoogleFonts.schibstedGrotesk().fontFamily,
+      // Pages are layers laid on top of each other, with an interactive
+      // predictive back. iOS keeps its native edge-swipe transition.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: LayerPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.linux: LayerPageTransitionsBuilder(),
+          TargetPlatform.windows: LayerPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: LayerPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
@@ -285,10 +307,21 @@ class AppTheme {
         scrolledUnderElevation: 0,
         foregroundColor: scheme.onSurface,
         centerTitle: false,
-        titleTextStyle: GoogleFonts.outfit(
+        // Its own ground is transparent, which an app bar reads as black and
+        // answers with white status icons — invisible on the light theme.
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness:
+              scheme.brightness == Brightness.dark
+                  ? Brightness.light
+                  : Brightness.dark,
+          statusBarBrightness: scheme.brightness,
+        ),
+        titleTextStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onSurface,
           fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.2,
         ),
         iconTheme: IconThemeData(color: scheme.onSurface),
         actionsIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
@@ -315,12 +348,13 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppRadius.xl),
           side: BorderSide(color: scheme.outlineVariant),
         ),
-        titleTextStyle: GoogleFonts.outfit(
+        titleTextStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onSurface,
-          fontSize: 20,
-          fontWeight: FontWeight.w600,
+          fontSize: 22,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.3,
         ),
-        contentTextStyle: GoogleFonts.outfit(
+        contentTextStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onSurfaceVariant,
           fontSize: 15,
           height: 1.45,
@@ -338,7 +372,7 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: scheme.inverseSurface,
-        contentTextStyle: GoogleFonts.outfit(
+        contentTextStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onInverseSurface,
           fontSize: 15,
         ),
@@ -350,7 +384,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 72,
-        indicatorColor: scheme.primaryContainer,
+        indicatorColor: Colors.transparent,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
@@ -360,7 +394,7 @@ class AppTheme {
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
-          return GoogleFonts.outfit(
+          return GoogleFonts.schibstedGrotesk(
             color: selected ? scheme.primary : scheme.onSurfaceVariant,
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
@@ -382,8 +416,10 @@ class AppTheme {
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: scheme.primary, width: 1.5),
         ),
-        labelStyle: GoogleFonts.outfit(color: scheme.onSurfaceVariant),
-        hintStyle: GoogleFonts.outfit(color: scheme.outline),
+        labelStyle: GoogleFonts.schibstedGrotesk(
+          color: scheme.onSurfaceVariant,
+        ),
+        hintStyle: GoogleFonts.schibstedGrotesk(color: scheme.outline),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -414,7 +450,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: scheme.primary,
-          textStyle: GoogleFonts.outfit(
+          textStyle: GoogleFonts.schibstedGrotesk(
             fontWeight: FontWeight.w600,
             fontSize: 15,
           ),
@@ -453,11 +489,11 @@ class AppTheme {
         labelColor: scheme.primary,
         unselectedLabelColor: scheme.onSurfaceVariant,
         dividerColor: scheme.outlineVariant,
-        labelStyle: GoogleFonts.outfit(
+        labelStyle: GoogleFonts.schibstedGrotesk(
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
-        unselectedLabelStyle: GoogleFonts.outfit(
+        unselectedLabelStyle: GoogleFonts.schibstedGrotesk(
           fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
@@ -467,7 +503,7 @@ class AppTheme {
         selectedColor: scheme.primaryContainer,
         side: BorderSide.none,
         shape: const StadiumBorder(),
-        labelStyle: GoogleFonts.outfit(
+        labelStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onSurface,
           fontSize: 13,
           fontWeight: FontWeight.w600,
@@ -475,12 +511,12 @@ class AppTheme {
       ),
       listTileTheme: ListTileThemeData(
         iconColor: scheme.onSurfaceVariant,
-        titleTextStyle: GoogleFonts.outfit(
+        titleTextStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onSurface,
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
-        subtitleTextStyle: GoogleFonts.outfit(
+        subtitleTextStyle: GoogleFonts.schibstedGrotesk(
           color: scheme.onSurfaceVariant,
           fontSize: 13,
           height: 1.35,
@@ -494,7 +530,7 @@ class AppTheme {
   }
 
   // ─────────────────────────────────────────────────────────────────
-  //  Text Theme — one family (Outfit), sentence case, no tracking
+  //  Text Theme — one family (Schibsted Grotesk), sentence case
   // ─────────────────────────────────────────────────────────────────
   static TextTheme _textTheme(ColorScheme scheme) {
     final primaryText = scheme.onSurface;
@@ -502,61 +538,61 @@ class AppTheme {
     final mutedText = scheme.outline;
 
     return TextTheme(
-      headlineLarge: GoogleFonts.outfit(
+      headlineLarge: GoogleFonts.schibstedGrotesk(
         fontSize: 30,
         fontWeight: FontWeight.w700,
         color: primaryText,
         letterSpacing: -0.3,
         height: 1.15,
       ),
-      headlineMedium: GoogleFonts.outfit(
+      headlineMedium: GoogleFonts.schibstedGrotesk(
         fontSize: 24,
         fontWeight: FontWeight.w700,
         color: primaryText,
         height: 1.2,
       ),
-      headlineSmall: GoogleFonts.outfit(
+      headlineSmall: GoogleFonts.schibstedGrotesk(
         fontSize: 20,
         fontWeight: FontWeight.w600,
         color: primaryText,
       ),
-      titleLarge: GoogleFonts.outfit(
+      titleLarge: GoogleFonts.schibstedGrotesk(
         fontSize: 20,
         fontWeight: FontWeight.w600,
         color: primaryText,
       ),
-      titleMedium: GoogleFonts.outfit(
+      titleMedium: GoogleFonts.schibstedGrotesk(
         fontSize: 17,
         fontWeight: FontWeight.w600,
         color: primaryText,
       ),
-      titleSmall: GoogleFonts.outfit(
+      titleSmall: GoogleFonts.schibstedGrotesk(
         fontSize: 15,
         fontWeight: FontWeight.w600,
         color: primaryText,
       ),
-      bodyLarge: GoogleFonts.outfit(
+      bodyLarge: GoogleFonts.schibstedGrotesk(
         fontSize: 16,
         color: primaryText,
         height: 1.45,
       ),
-      bodyMedium: GoogleFonts.outfit(
+      bodyMedium: GoogleFonts.schibstedGrotesk(
         fontSize: 15,
         color: secondaryText,
         height: 1.45,
       ),
-      bodySmall: GoogleFonts.outfit(fontSize: 13, color: mutedText),
-      labelLarge: GoogleFonts.outfit(
+      bodySmall: GoogleFonts.schibstedGrotesk(fontSize: 13, color: mutedText),
+      labelLarge: GoogleFonts.schibstedGrotesk(
         fontSize: 15,
         fontWeight: FontWeight.w600,
         color: scheme.primary,
       ),
-      labelMedium: GoogleFonts.outfit(
+      labelMedium: GoogleFonts.schibstedGrotesk(
         fontSize: 13,
         fontWeight: FontWeight.w600,
         color: secondaryText,
       ),
-      labelSmall: GoogleFonts.outfit(
+      labelSmall: GoogleFonts.schibstedGrotesk(
         fontSize: AppTypography.minimumSize,
         fontWeight: FontWeight.w600,
         color: mutedText,

@@ -7,14 +7,13 @@ import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/network/network_context_type.dart';
 import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_evidence.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_result.dart';
 import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
-import 'package:torcav/features/performance/presentation/widgets/speedometer_arc.dart';
+import 'package:torcav/features/performance/presentation/widgets/speed_stage/speed_dial.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_result.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
@@ -32,6 +31,7 @@ import 'package:torcav/features/security/presentation/widgets/security_alerts.da
 import 'package:torcav/features/security/presentation/widgets/security_header.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/channel_rating.dart';
 
+import '../helpers/status_field.dart';
 import '../helpers/widget_pump.dart';
 
 class _MockCallHealthCubit extends MockCubit<CallHealthState>
@@ -85,13 +85,11 @@ void main() {
           await pumpAppWidget(
             tester,
             SingleChildScrollView(
-              child: StatusHeroCard(
-                summary: const StatusSummaryBuilder().build(
+              child: statusFieldFor(
+                const StatusSummaryBuilder().build(
                   isConnected: true,
                   diagnosis: diagnosis,
                 ),
-                onFix: (_) {},
-                onSpeedTest: () {},
               ),
             ),
             surfaceSize: compactViewport,
@@ -130,7 +128,7 @@ void main() {
                     quality: ChannelQuality.congested,
                   ),
                 ],
-                newDeviceCount: 14,
+                newNetworkCount: 14,
                 recentEvents: [
                   SecurityEvent(
                     type: SecurityEventType.deauthAttackSuspected,
@@ -333,34 +331,39 @@ void main() {
   });
 
   group('Tier 2: Speedometer Boundary Values (0.0 Mbps vs 10000.0 Mbps)', () {
-    testWidgets('SpeedometerArc handles 0.0 Mbps download and upload', (
+    testWidgets('SpeedDial handles 0.0 Mbps download and upload', (
       tester,
     ) async {
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(maxSpeed: 1000.0, phase: SpeedTestPhase.download),
+        const SpeedDial(
+          progress: SpeedTestProgress(phase: SpeedTestPhase.download),
+        ),
         surfaceSize: compactViewport,
       );
-      await tester.pump(const Duration(milliseconds: 900));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
 
       expect(find.text('0.0'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('SpeedometerArc handles 10000.0 Mbps (10 Gbps) extreme speed', (
+    testWidgets('SpeedDial handles 10000.0 Mbps (10 Gbps) extreme speed', (
       tester,
     ) async {
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(
-          download: 10000.0,
-          upload: 10000.0,
-          maxSpeed: 10000.0,
-          phase: SpeedTestPhase.download,
+        const SpeedDial(
+          progress: SpeedTestProgress(
+            phase: SpeedTestPhase.download,
+            downloadMbps: 10000.0,
+            uploadMbps: 10000.0,
+          ),
         ),
         surfaceSize: compactViewport,
       );
-      await tester.pump(const Duration(milliseconds: 900));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
 
       expect(find.text('10000.0'), findsWidgets);
       expect(tester.takeException(), isNull);
@@ -374,6 +377,8 @@ void main() {
         'renders optimal zero-threat state with all clear indicators',
         (tester) async {
           const state = SecurityLoaded(
+            // Checked: without a score the header says so instead.
+            overallScore: 100,
             knownNetworks: [],
             trustedNetworkProfiles: [],
             recentEvents: [],
@@ -403,7 +408,10 @@ void main() {
           // No evil twin or WPS banners should be rendered
           expect(find.byIcon(Icons.gpp_maybe_rounded), findsNothing);
           expect(find.byIcon(Icons.lock_open_rounded), findsNothing);
-          expect(find.text('0'), findsOneWidget); // 0 active threats
+          expect(
+            find.textContaining('no alerts'),
+            findsOneWidget,
+          ); // zero alerts, said in words
           expect(tester.takeException(), isNull);
         },
       );
@@ -470,7 +478,10 @@ void main() {
 
         expect(find.byIcon(Icons.gpp_maybe_rounded), findsOneWidget);
         expect(find.byIcon(Icons.lock_open_rounded), findsOneWidget);
-        expect(find.text('50'), findsOneWidget); // 50 active threats
+        expect(
+          find.textContaining('50 alerts'),
+          findsOneWidget,
+        ); // 50 active threats
         expect(tester.takeException(), isNull);
       });
     },

@@ -185,6 +185,22 @@ void main() {
     expect(status.accessPointWatch, isFalse);
   });
 
+  test('status says what this build and this phone allow', () async {
+    stubChannel(
+      reply: {
+        'lastRunAtMs': null,
+        'accessPointWatch': false,
+        'accessPointWatchAvailable': false,
+        'batteryRestricted': true,
+      },
+    );
+
+    final status = await BackgroundMonitorImpl.forPlatform(() => true).status();
+
+    expect(status.accessPointWatchAvailable, isFalse);
+    expect(status.batteryRestricted, isTrue);
+  });
+
   test('findings are parsed and unknown kinds skipped', () {
     final findings = BackgroundMonitorImpl.parseFindings(
       '[{"kind":"internetDown","atMs":1000},'

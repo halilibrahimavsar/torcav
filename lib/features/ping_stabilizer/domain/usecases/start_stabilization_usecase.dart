@@ -18,7 +18,12 @@ class StartStabilizationUseCase {
       final granted = await _repository.requestVpnPermission();
       final wasGranted = granted.getOrElse(() => false);
       if (!wasGranted) {
-        return const Left(PermissionFailure('VPN permission denied.'));
+        return const Left(
+          PermissionFailure(
+            'VPN permission denied.',
+            messageKey: 'failureVpnPermissionDenied',
+          ),
+        );
       }
     }
     return _repository.start();

@@ -9,7 +9,6 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../domain/entities/port_scan_event.dart';
 import '../../domain/entities/service_fingerprint.dart';
 import '../../domain/usecases/port_scan_usecase.dart';
-import 'package:torcav/core/theme/semantic_colors.dart';
 
 enum _PortScanState { idle, scanning, done }
 
@@ -26,7 +25,13 @@ class PortScanPanel extends StatefulWidget {
     super.key,
     required this.ip,
     this.initialServices = const [],
+    this.onScanned,
   });
+
+  /// Called when a scan of the usual ports (or all of them) has finished,
+  /// with what answered. A hand-picked range does not count: finding nothing
+  /// in ports 1–2 says nothing about the device.
+  final ValueChanged<List<ServiceFingerprint>>? onScanned;
 
   /// Target host IP to probe.
   final String ip;
@@ -141,6 +146,9 @@ class _PortScanPanelState extends State<PortScanPanel> {
               _scannedPortCount = _totalPortsToScan;
               _currentPortScanning = null;
             });
+            if (_scanMode != _PortScanMode.custom) {
+              widget.onScanned?.call(List.unmodifiable(_scannedServices));
+            }
           },
           onError: (_) {
             if (!mounted) return;
@@ -201,334 +209,105 @@ class _PortScanSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
+    final quiet = context.type.bodySmall.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
+    final scanning = scanState == _PortScanState.scanning;
+    final port = currentPort;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
+        Wrap(
+          spacing: 8,
           children: [
-            Icon(
-              Icons.manage_search_rounded,
-              size: 14,
-              color: scheme.primary.withValues(alpha: 0.7),
-            ),
-            const SizedBox(width: 6),
-            Text(
-              context.l10n.portScanAction,
-              style: context.type.label.copyWith(
-                fontWeight: FontWeight.bold,
-                color: scheme.primary.withValues(alpha: 0.7),
+            for (final (mode, label) in [
+              (_PortScanMode.common, l10n.portScanCommonPorts),
+              (_PortScanMode.all, l10n.portScanAllPorts),
+              (_PortScanMode.custom, l10n.portScanCustomRange),
+            ])
+              ChoiceChip(
+                label: Text(label),
+                selected: scanMode == mode,
+                onSelected: scanning ? null : (_) => onModeChanged(mode),
               ),
-            ),
-            const Spacer(),
-            if (scanState == _PortScanState.scanning) ...[
-              Text(
-                '$scannedPortCount / $totalPortsToScan',
-                style: context.type.data.copyWith(
-                  color: scheme.primary.withValues(alpha: 0.6),
-                ),
-              ),
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 12,
-                height: 12,
-                child: CircularProgressIndicator(
-                  strokeWidth: 1.5,
-                  color: scheme.primary,
-                ),
-              ),
-            ] else if (scanState == _PortScanState.done) ...[
-              Icon(
-                Icons.check_circle_rounded,
-                size: 14,
-                color: scheme.tertiary,
-              ),
-              const SizedBox(width: 4),
-              Text(
-                context.l10n.phaseIdle,
-                style: context.type.label.copyWith(color: scheme.tertiary),
-              ),
-            ],
           ],
         ),
-
-        const SizedBox(height: 12),
-
-        // ── Scan Mode Toggle ──
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              _ModeTab(
-                label: context.l10n.portScanCommonPorts,
-                isActive: scanMode == _PortScanMode.common,
-                onTap: () => onModeChanged(_PortScanMode.common),
-              ),
-              const SizedBox(width: 8),
-              _ModeTab(
-                label: context.l10n.portScanAllPorts,
-                isActive: scanMode == _PortScanMode.all,
-                onTap: () => onModeChanged(_PortScanMode.all),
-              ),
-              const SizedBox(width: 8),
-              _ModeTab(
-                label: context.l10n.portScanCustomRange,
-                isActive: scanMode == _PortScanMode.custom,
-                onTap: () => onModeChanged(_PortScanMode.custom),
-              ),
-            ],
-          ),
-        ),
-
-        if (scanMode == _PortScanMode.all &&
-            scanState != _PortScanState.scanning) ...[
-          const SizedBox(height: 12),
-          _CyberInfoBox(
-            message: context.l10n.portScanFullScanWarning,
-            isWarning: true,
-          ),
+        if (scanMode == _PortScanMode.all && !scanning) ...[
+          const SizedBox(height: 8),
+          Text(l10n.portScanFullScanWarning, style: quiet),
         ],
-
-        if (scanMode == _PortScanMode.custom &&
-            scanState != _PortScanState.scanning) ...[
+        if (scanMode == _PortScanMode.custom && !scanning) ...[
           const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
                 child: _PortField(
                   controller: startPortController,
-                  label: context.l10n.portScanStartPort,
+                  label: l10n.portScanStartPort,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: _PortField(
                   controller: endPortController,
-                  label: context.l10n.portScanEndPort,
+                  label: l10n.portScanEndPort,
                 ),
               ),
             ],
           ),
-          Builder(
-            builder: (context) {
+          ListenableBuilder(
+            listenable: Listenable.merge([
+              startPortController,
+              endPortController,
+            ]),
+            builder: (context, _) {
               final start = int.tryParse(startPortController.text) ?? 1;
               final end = int.tryParse(endPortController.text) ?? 1024;
-              if (end - start > 1000) {
-                return Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: _CyberInfoBox(
-                    message: context.l10n.portScanTooManyPorts,
-                    isWarning: true,
-                  ),
-                );
-              }
-              return const SizedBox.shrink();
+              if (end - start <= 1000) return const SizedBox.shrink();
+              return Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(l10n.portScanTooManyPorts, style: quiet),
+              );
             },
           ),
         ],
-
-        if (scanState != _PortScanState.scanning) ...[
-          const SizedBox(height: 12),
-          if (services.isEmpty) ...[
-            Text(
-              context.l10n.portScanNoPortsProbed,
-              style: GoogleFonts.outfit(
-                color: scheme.onSurfaceVariant,
-                fontSize: 12,
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
-          Center(child: _ScanButton(onTap: onScanRequested)),
-        ],
-
-        if (scanState == _PortScanState.scanning) ...[
-          const SizedBox(height: 12),
-          _CyberInfoBox(
-            message:
-                currentPort != null
-                    ? context.l10n.portScanProbing(currentPort!)
-                    : (services.isEmpty
-                        ? context.l10n.portScanSearching
-                        : context.l10n.portScanFoundCount(services.length)),
+        const SizedBox(height: 12),
+        if (scanning) ...[
+          Text(
+            port != null
+                ? l10n.portScanProbing(port)
+                : services.isEmpty
+                ? l10n.portScanSearching
+                : l10n.portScanFoundCount(services.length),
+            style: quiet,
           ),
-          const SizedBox(height: 12),
-          _ScanProgressBar(
-            progress:
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value:
                 totalPortsToScan > 0 ? scannedPortCount / totalPortsToScan : 0,
-            color: scheme.primary,
           ),
           const SizedBox(height: 12),
-          Center(child: _StopButton(onTap: onStopRequested)),
+        ] else if (scanState == _PortScanState.done && services.isEmpty) ...[
+          Text(l10n.noOpenPortsFound, style: context.type.section),
+          const SizedBox(height: 12),
         ],
-
         if (services.isNotEmpty) ...[
-          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: services.map((s) => _ServiceChip(service: s)).toList(),
+            children: [for (final s in services) _ServiceChip(service: s)],
           ),
+          const SizedBox(height: 12),
         ],
-
-        if (scanState == _PortScanState.done && services.isEmpty) ...[
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Icon(
-                Icons.lock_rounded,
-                size: 14,
-                color: scheme.tertiary.withValues(alpha: 0.7),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                context.l10n.noOpenPortsFound,
-                style: GoogleFonts.outfit(
-                  color: scheme.onSurfaceVariant,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ],
+        OutlinedButton(
+          key: const ValueKey('port-scan'),
+          onPressed: scanning ? onStopRequested : onScanRequested,
+          child: Text(scanning ? l10n.cancelLabel : l10n.scanPortsCaps),
+        ),
       ],
-    );
-  }
-}
-
-class _ScanProgressBar extends StatelessWidget {
-  final double progress;
-  final Color color;
-
-  const _ScanProgressBar({required this.progress, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(4),
-      child: LinearProgressIndicator(
-        value: progress.clamp(0.0, 1.0),
-        backgroundColor: color.withValues(alpha: 0.1),
-        valueColor: AlwaysStoppedAnimation<Color>(color.withValues(alpha: 0.6)),
-        minHeight: 3,
-      ),
-    );
-  }
-}
-
-class _ScanButton extends StatelessWidget {
-  final VoidCallback onTap;
-  const _ScanButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: scheme.primary.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: scheme.primary.withValues(alpha: 0.25)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.radar_rounded, size: 14, color: scheme.primary),
-            const SizedBox(width: 6),
-            Text(
-              context.l10n.scanPortsCaps,
-              style: context.type.label.copyWith(
-                fontWeight: FontWeight.bold,
-                color: scheme.primary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _StopButton extends StatelessWidget {
-  final VoidCallback onTap;
-  const _StopButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: scheme.error.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: scheme.error.withValues(alpha: 0.3)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.stop_rounded, size: 14, color: scheme.error),
-            const SizedBox(width: 6),
-            Text(
-              context.l10n.cancelLabel,
-              style: context.type.label.copyWith(
-                fontWeight: FontWeight.bold,
-                color: scheme.error,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ModeTab extends StatelessWidget {
-  final String label;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  const _ModeTab({
-    required this.label,
-    required this.isActive,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final color =
-        isActive ? scheme.primary : scheme.onSurface.withValues(alpha: 0.4);
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color:
-              isActive
-                  ? scheme.primary.withValues(alpha: 0.1)
-                  : Colors.transparent,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(
-            color:
-                isActive
-                    ? scheme.primary.withValues(alpha: 0.3)
-                    : scheme.onSurface.withValues(alpha: 0.1),
-          ),
-        ),
-        child: Text(
-          label,
-          style: context.type.label.copyWith(
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-            color: color,
-          ),
-        ),
-      ),
     );
   }
 }
@@ -584,199 +363,29 @@ class _PortField extends StatelessWidget {
 
 // ── Service Chip ──────────────────────────────────────────────────
 
+/// One service that answered: its port and what usually runs there. How much
+/// it matters is the badge's verdict, said once for the whole device.
 class _ServiceChip extends StatelessWidget {
-  final ServiceFingerprint service;
   const _ServiceChip({required this.service});
 
-  Color _getServiceColor(BuildContext context, int port) {
-    final scheme = Theme.of(context).colorScheme;
-    if (port == 80 || port == 443 || port == 8080 || port == 8443) {
-      return scheme.tertiary;
-    }
-    if (port == 22 || port == 23) {
-      return scheme.error;
-    }
-    if (port == 21 || port == 445 || port == 139) {
-      return scheme.secondary;
-    }
-    if (port == 53) {
-      return context.semantic.info;
-    }
-    if (port == 3306 || port == 5432 || port == 1433 || port == 27017) {
-      return context.semantic.warning;
-    }
-    if (port == 3389 || port == 5900) {
-      return scheme.error;
-    }
-    if (port == 6379) {
-      return context.semantic.critical;
-    }
-    return scheme.outline;
-  }
-
-  IconData _getServiceIcon(int port) {
-    if (port == 80 || port == 443 || port == 8080 || port == 8443) {
-      return Icons.public_rounded;
-    }
-    if (port == 22) {
-      return Icons.terminal_rounded;
-    }
-    if (port == 23) {
-      return Icons.warning_rounded;
-    }
-    if (port == 21) {
-      return Icons.folder_shared_rounded;
-    }
-    if (port == 53) {
-      return Icons.dns_rounded;
-    }
-    if (port == 445 || port == 139) {
-      return Icons.storage_rounded;
-    }
-    if (port == 3389 || port == 5900) {
-      return Icons.desktop_windows_rounded;
-    }
-    if (port == 3306 || port == 5432 || port == 1433 || port == 27017) {
-      return Icons.table_chart_rounded;
-    }
-    if (port == 6379) {
-      return Icons.memory_rounded;
-    }
-    return Icons.settings_ethernet_rounded;
-  }
-
-  String _getRiskLabel(int port) {
-    if (port == 23) {
-      return 'CRITICAL';
-    }
-    if (port == 22 || port == 3389 || port == 5900) {
-      return 'HIGH';
-    }
-    if (port == 445 || port == 139 || port == 6379 || port == 27017) {
-      return 'HIGH';
-    }
-    if (port == 21 || port == 25 || port == 111 || port == 514) return 'MEDIUM';
-    return '';
-  }
+  final ServiceFingerprint service;
 
   @override
   Widget build(BuildContext context) {
-    final color = _getServiceColor(context, service.port);
-    final icon = _getServiceIcon(service.port);
-    final riskLabel = _getRiskLabel(service.port);
-    final hasDetail = service.product.isNotEmpty;
-
+    final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: scheme.surfaceContainer,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 12, color: color),
-          const SizedBox(width: 6),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${service.port}',
-                    style: context.type.data.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: color,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    service.serviceName.toUpperCase(),
-                    style: context.type.caption.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: color.withValues(alpha: 0.8),
-                    ),
-                  ),
-                  if (riskLabel.isNotEmpty) ...[
-                    const SizedBox(width: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 4,
-                        vertical: 1,
-                      ),
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                      child: Text(
-                        riskLabel,
-                        style: context.type.label.copyWith(
-                          fontWeight: FontWeight.w900,
-                          color: color,
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              if (hasDetail)
-                Text(
-                  service.product,
-                  style: context.type.data.copyWith(
-                    color: color.withValues(alpha: 0.6),
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CyberInfoBox extends StatelessWidget {
-  final String message;
-  final bool isWarning;
-
-  const _CyberInfoBox({required this.message, this.isWarning = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final color = isWarning ? scheme.error : scheme.primary;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: color.withValues(alpha: 0.2), width: 0.5),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isWarning
-                ? Icons.warning_amber_rounded
-                : Icons.info_outline_rounded,
-            size: 14,
-            color: color.withValues(alpha: 0.8),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              message,
-              style: context.type.caption.copyWith(
-                color: color.withValues(alpha: 0.9),
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
+      child: Text(
+        [
+          '${service.port}',
+          service.serviceName,
+          if (service.product.isNotEmpty) service.product,
+        ].join(' · '),
+        style: context.type.label.copyWith(color: scheme.onSurface),
       ),
     );
   }

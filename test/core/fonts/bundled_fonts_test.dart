@@ -10,7 +10,7 @@ void main() {
 
   setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  const families = ['Outfit', 'Share Tech Mono'];
+  const families = ['Schibsted Grotesk', 'Share Tech Mono'];
 
   for (final family in families) {
     test('$family resolves every weight from bundled assets', () async {

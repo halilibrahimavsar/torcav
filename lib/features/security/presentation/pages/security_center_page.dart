@@ -46,7 +46,10 @@ class _SecurityCenterView extends StatelessWidget {
         elevation: 0,
         title: Text(
           l10n.defenseTitle,
-          style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 18),
+          style: GoogleFonts.schibstedGrotesk(
+            fontWeight: FontWeight.w900,
+            fontSize: 18,
+          ),
         ),
         centerTitle: true,
         actions: [
@@ -174,7 +177,7 @@ class _SecurityCenterView extends StatelessWidget {
                             children: [
                               Text(
                                 l10n.hardenRouterTitle,
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.schibstedGrotesk(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 12,
                                 ),
@@ -182,7 +185,7 @@ class _SecurityCenterView extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text(
                                 l10n.hardenRouterSubtitle,
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.schibstedGrotesk(
                                   color: scheme.onSurfaceVariant,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
@@ -224,7 +227,7 @@ class _SecurityCenterView extends StatelessWidget {
                             children: [
                               Text(
                                 l10n.breachMonitorTitle,
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.schibstedGrotesk(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 12,
                                 ),
@@ -232,7 +235,7 @@ class _SecurityCenterView extends StatelessWidget {
                               const SizedBox(height: 4),
                               Text(
                                 l10n.breachMonitorSubtitle,
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.schibstedGrotesk(
                                   color: scheme.onSurfaceVariant,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
@@ -293,7 +296,7 @@ class _SecurityCenterView extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     l10n.securityAssessmentFailed,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: context.semantic.critical,
                       fontWeight: FontWeight.bold,
                     ),
@@ -304,7 +307,7 @@ class _SecurityCenterView extends StatelessWidget {
                     child: Text(
                       state.message,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: scheme.onSurface.withValues(alpha: 0.7),
                       ),
                     ),

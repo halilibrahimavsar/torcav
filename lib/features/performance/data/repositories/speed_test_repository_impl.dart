@@ -1,356 +1,392 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../domain/entities/speed_test_budget.dart';
+import '../../domain/entities/speed_test_failure.dart';
 import '../../domain/entities/speed_test_progress.dart';
 import '../../domain/repositories/speed_test_repository.dart';
+import '../../domain/services/latency_stats.dart';
+import '../../domain/services/throughput_meter.dart';
 
-// ── Time budgets ─────────────────────────────────────────────────────────────
-// Latency   : 1 warmup + 7 timed pings  →  ~1.5 s
-// Download  : keep making 20 MB requests until 10 s elapsed → always ≈ 10 s
-// Upload    : keep making 2 MB  requests until 10 s elapsed → always ≈ 10 s
-// Total     : ≈ 21–22 s on any connection speed.
-// ─────────────────────────────────────────────────────────────────────────────
-
-const _kPingPings = 7; // timed pings after 1 warmup
-const _kPingUrl = 'https://speed.cloudflare.com/__down?bytes=1'; // 1-byte body
-const _kConnectionTimeout = Duration(seconds: 10);
-const _kDrainTimeout = Duration(seconds: 2);
-
-// Shared with [SpeedTestBudget] so the data-cost estimate shown to the user
-// can never drift from what the test actually transfers.
-const _kDownloadDuration = SpeedTestBudget.download;
-// 20 MB is large enough to last several seconds on mid-speed links.
-// On very fast links (≥ 100 Mbps) it finishes quickly so we loop again.
-const _kDownloadChunkUrl = 'https://speed.cloudflare.com/__down?bytes=20000000';
-
-const _kUploadDuration = SpeedTestBudget.upload;
-// 2 MB per round: finishes in < 1 s at 16+ Mbps, ≈ 16 s at 1 Mbps.
-// We accept that a single round on a very slow link may overshoot the budget
-// slightly — accuracy matters more than strict timing on slow connections.
-const _kUploadChunkBytes = 2 * 1024 * 1024; // 2 MB
-const _kUploadUrl = 'https://speed.cloudflare.com/__up';
-
+/// Measures latency, download and upload against `speed.cloudflare.com`.
+///
+/// Time budgets, not sizes: ~1.5 s of pings, then 10 s in each direction, so
+/// a run takes about 22 s on any line (see [SpeedTestBudget]).
+///
+/// Cancelling the stream stops everything at once — transfers, the pings
+/// under load and their connections. A run that measures nothing ends in a
+/// [SpeedTestFailure], never in a result full of zeros.
 @LazySingleton(as: SpeedTestRepository)
 class SpeedTestRepositoryImpl implements SpeedTestRepository {
-  const SpeedTestRepositoryImpl();
+  const SpeedTestRepositoryImpl() : _config = const _RunConfig();
+
+  /// Points the test at a local server with short budgets.
+  @visibleForTesting
+  SpeedTestRepositoryImpl.forTest({
+    required String baseUrl,
+    Duration download = const Duration(milliseconds: 600),
+    Duration upload = const Duration(milliseconds: 600),
+    Duration pingTimeout = const Duration(milliseconds: 500),
+  }) : _config = _RunConfig(
+         baseUrl: baseUrl,
+         download: download,
+         upload: upload,
+         pingTimeout: pingTimeout,
+         tick: const Duration(milliseconds: 50),
+         loadedPingGap: const Duration(milliseconds: 50),
+         slowUploadGrace: const Duration(milliseconds: 500),
+       );
+
+  final _RunConfig _config;
 
   @override
-  Stream<SpeedTestProgress> runSpeedTest() async* {
-    yield* _runHttpSpeedTest();
+  Stream<SpeedTestProgress> runSpeedTest() {
+    late final StreamController<SpeedTestProgress> controller;
+    late final _SpeedTestRun run;
+    controller = StreamController<SpeedTestProgress>(
+      onListen: () async {
+        run = _SpeedTestRun(_config, controller.add);
+        try {
+          await run.execute();
+        } catch (e, st) {
+          if (!run.cancelled) controller.addError(e, st);
+        } finally {
+          run.cancel();
+          await controller.close();
+        }
+      },
+      // Not awaiting the run: on a stalled line that would leave "Stop"
+      // waiting for the very answer that is not coming.
+      onCancel: () => run.cancel(),
+    );
+    return controller.stream;
+  }
+}
+
+class _RunConfig {
+  const _RunConfig({
+    this.baseUrl = 'https://speed.cloudflare.com',
+    this.download = SpeedTestBudget.download,
+    this.upload = SpeedTestBudget.upload,
+    this.pingTimeout = const Duration(seconds: 3),
+    this.tick = const Duration(milliseconds: 200),
+    this.loadedPingGap = const Duration(milliseconds: 500),
+    this.slowUploadGrace = const Duration(seconds: 6),
+  });
+
+  final String baseUrl;
+  final Duration download;
+  final Duration upload;
+  final Duration pingTimeout;
+
+  /// How often a live reading is emitted.
+  final Duration tick;
+  final Duration loadedPingGap;
+
+  /// Extra time a very slow line gets to finish its first upload chunk.
+  final Duration slowUploadGrace;
+
+  static const pings = 7;
+
+  /// Parallel transfers, so one connection's limits do not cap the line.
+  static const downloadStreams = 4;
+  static const uploadStreams = 3;
+
+  static const connectTimeout = Duration(seconds: 8);
+
+  Uri get pingUri => Uri.parse('$baseUrl/__down?bytes=1');
+
+  /// Large enough to last seconds on mid-speed lines; faster ones loop.
+  Uri get downloadUri => Uri.parse('$baseUrl/__down?bytes=20000000');
+  Uri get uploadUri => Uri.parse('$baseUrl/__up');
+}
+
+/// One run: its connections, its timers and its numbers so far.
+class _SpeedTestRun {
+  _SpeedTestRun(this._config, this._emit);
+
+  final _RunConfig _config;
+  final void Function(SpeedTestProgress) _emit;
+  final Set<HttpClient> _clients = {};
+
+  bool cancelled = false;
+
+  SpeedTestProgress _now = const SpeedTestProgress(
+    phase: SpeedTestPhase.latency,
+  );
+
+  void cancel() {
+    cancelled = true;
+    for (final client in [..._clients]) {
+      _close(client);
+    }
   }
 
-  // ── HTTP path ─────────────────────────────────────────────────────────────
+  Future<void> execute() async {
+    _publish(_now);
 
-  Stream<SpeedTestProgress> _runHttpSpeedTest() async* {
-    final client = HttpClient()..connectionTimeout = _kConnectionTimeout;
+    await _measureLatency();
+    if (cancelled) return;
 
-    try {
-      // ── Phase 1 ───────────────────────────────────────────────────────────
-      yield const SpeedTestProgress(phase: SpeedTestPhase.latency);
-      final (latencyMs, jitterMs, packetLoss) = await _measureLatency(client);
+    _publish(_now.copyWith(phase: SpeedTestPhase.download, phaseProgress: 0));
+    await _measureDownload();
+    if (cancelled) return;
 
-      // ── Phase 2 ───────────────────────────────────────────────────────────
-      yield SpeedTestProgress(
-        phase: SpeedTestPhase.download,
-        latencyMs: latencyMs,
-        jitterMs: jitterMs,
-        packetLoss: packetLoss,
-      );
-
-      var downloadMbps = 0.0;
-      var loadedLatencyMs = 0.0;
-      final loadedSamples = <double>[];
-      var isTestingUnderLoad = true;
-
-      // Measure loaded latency in background during download
-      unawaited(
-        Future(() async {
-          final innerClient =
-              HttpClient()..connectionTimeout = const Duration(seconds: 2);
-          try {
-            while (isTestingUnderLoad) {
-              final sw = Stopwatch()..start();
-              try {
-                final req = await innerClient.getUrl(Uri.parse(_kPingUrl));
-                final resp = await req.close();
-                await resp.drain<void>();
-                sw.stop();
-                loadedSamples.add(sw.elapsedMilliseconds.toDouble());
-              } catch (_) {}
-              await Future<void>.delayed(const Duration(milliseconds: 500));
-            }
-          } finally {
-            innerClient.close(force: true);
-          }
-        }),
-      );
-
-      await for (final sample in _measureDownload(client)) {
-        downloadMbps = sample.mbps;
-        if (loadedSamples.isNotEmpty) {
-          loadedSamples.sort();
-          loadedLatencyMs = loadedSamples[loadedSamples.length ~/ 2];
-        }
-        yield SpeedTestProgress(
-          phase: SpeedTestPhase.download,
-          latencyMs: latencyMs,
-          jitterMs: jitterMs,
-          packetLoss: packetLoss,
-          downloadMbps: downloadMbps,
-          loadedLatencyMs: loadedLatencyMs,
-          phaseProgress: sample.fraction,
-        );
-      }
-
-      isTestingUnderLoad =
-          false; // Stop the background pings after download phase
-
-      // ── Phase 3 ───────────────────────────────────────────────────────────
-      yield SpeedTestProgress(
+    _publish(
+      _now.copyWith(
         phase: SpeedTestPhase.upload,
-        latencyMs: latencyMs,
-        jitterMs: jitterMs,
-        packetLoss: packetLoss,
-        downloadMbps: downloadMbps,
-        loadedLatencyMs: loadedLatencyMs,
-      );
+        phaseProgress: 0,
+        liveMbps: 0,
+      ),
+    );
+    await _measureUpload();
+    if (cancelled) return;
 
-      var uploadMbps = 0.0;
-      await for (final sample in _measureUpload(client)) {
-        uploadMbps = sample.mbps;
-        yield SpeedTestProgress(
-          phase: SpeedTestPhase.upload,
-          latencyMs: latencyMs,
-          jitterMs: jitterMs,
-          packetLoss: packetLoss,
-          downloadMbps: downloadMbps,
-          uploadMbps: uploadMbps,
-          loadedLatencyMs: loadedLatencyMs,
-          phaseProgress: sample.fraction,
-        );
-      }
+    _publish(
+      _now.copyWith(phase: SpeedTestPhase.done, phaseProgress: 1, liveMbps: 0),
+    );
+  }
 
-      yield SpeedTestProgress(
-        phase: SpeedTestPhase.done,
-        latencyMs: latencyMs,
-        jitterMs: jitterMs,
-        packetLoss: packetLoss,
-        downloadMbps: downloadMbps,
-        uploadMbps: uploadMbps,
-        loadedLatencyMs: loadedLatencyMs,
-        phaseProgress: 1,
-      );
-    } finally {
-      client.close(force: true);
-    }
+  void _publish(SpeedTestProgress progress) {
+    _now = progress;
+    if (!cancelled) _emit(progress);
   }
 
   // ── Latency ───────────────────────────────────────────────────────────────
-  //
-  // Strategy: warm up the TCP+TLS connection with one discarded request, then
-  // make [_kPingPings] timed GETs on the same keep-alive connection.
-  // Reporting the median removes the effect of OS/GC-induced spikes.
 
-  /// Returns (medianLatencyMs, jitterMs, packetLoss).
-  Future<(double, double, double)> _measureLatency(HttpClient client) async {
-    // Warmup — DNS + TCP + TLS paid here, not counted in results.
-    try {
-      final req = await client.getUrl(Uri.parse(_kPingUrl));
-      final resp = await req.close();
-      await resp.drain<void>();
-    } catch (_) {}
+  /// One discarded request pays for DNS, TCP and TLS; the timed ones reuse
+  /// its connection. Every reply is published, so the screen shows them
+  /// arrive instead of a pause.
+  Future<void> _measureLatency() async {
+    final client = _open();
+    await _ping(client, timeout: _RunConfig.connectTimeout);
 
     final samples = <double>[];
-    var failedCount = 0;
-
-    for (var i = 0; i < _kPingPings; i++) {
-      final sw = Stopwatch()..start();
-      try {
-        final req = await client.getUrl(Uri.parse(_kPingUrl));
-        final resp = await req.close();
-        await resp.drain<void>();
-        sw.stop();
-        samples.add(sw.elapsedMilliseconds.toDouble());
-      } catch (_) {
-        failedCount++;
+    var failed = 0;
+    for (var i = 0; i < _RunConfig.pings && !cancelled; i++) {
+      final rtt = await _ping(client);
+      if (rtt == null) {
+        failed++;
+        // Nothing has answered at all: there is no internet to measure.
+        if (samples.isEmpty && failed >= 3) {
+          throw const SpeedTestFailure(SpeedTestFailureReason.offline);
+        }
+      } else {
+        samples.add(rtt);
       }
+      _publish(
+        _now.copyWith(
+          latencyMs: LatencyStats.median(samples),
+          jitterMs: LatencyStats.jitter(samples),
+          packetLoss: failed / (i + 1) * 100,
+          phaseProgress: (i + 1) / _RunConfig.pings,
+        ),
+      );
     }
+    _close(client);
+  }
 
-    final packetLoss = (failedCount / _kPingPings) * 100;
-
-    if (samples.isEmpty) return (0.0, 0.0, packetLoss);
-    samples.sort();
-    final median = samples[samples.length ~/ 2];
-
-    // Jitter = mean absolute deviation between consecutive sorted samples.
-    double jitterSum = 0;
-    for (var i = 1; i < samples.length; i++) {
-      jitterSum += (samples[i] - samples[i - 1]).abs();
+  /// Round trip of a one-byte request in ms, or null when it failed.
+  Future<double?> _ping(HttpClient client, {Duration? timeout}) async {
+    final sw = Stopwatch()..start();
+    try {
+      await () async {
+        final request = await client.getUrl(_config.pingUri);
+        final response = await request.close();
+        await response.drain<void>();
+      }().timeout(timeout ?? _config.pingTimeout);
+      return sw.elapsedMicroseconds / 1000;
+    } catch (_) {
+      return null;
     }
-    final jitter = samples.length > 1 ? jitterSum / (samples.length - 1) : 0.0;
-
-    return (median, jitter, packetLoss);
   }
 
   // ── Download ──────────────────────────────────────────────────────────────
-  //
-  // Runs 4 parallel streams simultaneously to saturate the pipe.  Each stream
-  // independently downloads 20 MB chunks and reports its byte count to a
-  // shared accumulator.  The controller yields a live throughput reading
-  // every 200 ms until [_kDownloadDuration] has elapsed.
 
-  static const _kDownloadStreams = 4;
-
-  Stream<_ThroughputSample> _measureDownload(HttpClient client) async* {
+  Future<void> _measureDownload() async {
+    final client = _open();
+    final pingClient = _open();
     final sw = Stopwatch()..start();
-    var totalBytes = 0;
-    final controller = StreamController<int>();
+    final meter = ThroughputMeter();
+    final loaded = <double>[];
+    var refused = false;
+    var running = true;
 
-    // Spawn parallel downloader workers.
-    var activeWorkers = _kDownloadStreams;
-    for (var i = 0; i < _kDownloadStreams; i++) {
-      unawaited(
-        _downloadWorker(client, sw, controller).then((_) {
-          activeWorkers--;
-          if (activeWorkers == 0) controller.close();
-        }),
+    final ticker = Timer.periodic(_config.tick, (_) {
+      _publish(
+        _now.copyWith(
+          downloadMbps: meter.averageMbps,
+          liveMbps: meter.liveMbps(sw.elapsedMilliseconds),
+          loadedLatencyMs: LatencyStats.median(loaded),
+          phaseProgress: _fraction(sw.elapsed, _config.download),
+        ),
       );
-    }
+    });
+    // Closing the client is what ends a transfer that has stalled: its read
+    // would otherwise wait far past the budget.
+    final deadline = Timer(_config.download, () {
+      running = false;
+      _close(client);
+    });
 
-    var lastReportMs = -999;
-    await for (final bytes in controller.stream) {
-      totalBytes += bytes;
-      final elapsedMs = sw.elapsedMilliseconds;
-      if (elapsedMs > 500 && elapsedMs - lastReportMs >= 200) {
-        lastReportMs = elapsedMs;
-        yield _ThroughputSample(
-          _mbps(totalBytes, elapsedMs),
-          _fraction(elapsedMs, _kDownloadDuration),
-        );
+    // Latency while the line is busy — the difference to the idle figure is
+    // the bufferbloat evidence. The first reply includes the handshake.
+    unawaited(() async {
+      await _ping(pingClient);
+      while (running && !cancelled) {
+        final rtt = await _ping(pingClient);
+        if (rtt != null && running) loaded.add(rtt);
+        await Future<void>.delayed(_config.loadedPingGap);
       }
-    }
+    }());
 
-    if (totalBytes > 0 && sw.elapsedMilliseconds > 0) {
-      yield _ThroughputSample(_mbps(totalBytes, sw.elapsedMilliseconds), 1);
-    }
-  }
-
-  Future<void> _downloadWorker(
-    HttpClient client,
-    Stopwatch sw,
-    StreamController<int> sink,
-  ) async {
-    while (sw.elapsed < _kDownloadDuration) {
-      try {
-        final request = await client.getUrl(Uri.parse(_kDownloadChunkUrl));
-        final response = await request.close();
-        if (response.statusCode < 200 || response.statusCode >= 300) {
-          await response.drain<void>();
+    Future<void> worker() async {
+      while (running && !cancelled) {
+        try {
+          final request = await client.getUrl(_config.downloadUri);
+          final response = await request.close();
+          if (response.statusCode < 200 || response.statusCode >= 300) {
+            refused = true;
+            return;
+          }
+          await for (final chunk in response) {
+            if (!running) return;
+            meter.add(chunk.length, sw.elapsedMilliseconds);
+          }
+        } catch (_) {
           return;
         }
-        await for (final chunk in response) {
-          if (!sink.isClosed) sink.add(chunk.length);
-          if (sw.elapsed >= _kDownloadDuration) return;
-        }
-      } catch (_) {
-        return;
       }
     }
+
+    await Future.wait([
+      for (var i = 0; i < _RunConfig.downloadStreams; i++) worker(),
+    ]);
+    running = false;
+    ticker.cancel();
+    deadline.cancel();
+    _close(client);
+    _close(pingClient);
+    if (cancelled) return;
+
+    if (meter.totalBytes == 0) {
+      throw SpeedTestFailure(
+        refused
+            ? SpeedTestFailureReason.serverBusy
+            : SpeedTestFailureReason.offline,
+      );
+    }
+    _publish(
+      _now.copyWith(
+        downloadMbps: meter.averageMbps,
+        liveMbps: meter.averageMbps,
+        loadedLatencyMs: LatencyStats.median(loaded),
+        phaseProgress: 1,
+      ),
+    );
   }
 
   // ── Upload ────────────────────────────────────────────────────────────────
-  //
-  // Repeatedly POSTs a 2 MB payload to the Cloudflare upload endpoint.
-  // We measure wall-clock time from the first send to each server ACK so the
-  // result accurately reflects actual network throughput.
-  //
-  // Per-request timeout = remaining budget + 5 s grace.  This means:
-  //   - fast link (100 Mbps): 2 MB ≈ 0.16 s → many rounds, very accurate.
-  //   - slow link (1 Mbps)  : 2 MB ≈ 16 s  → one round, slight overshoot, but
-  //                           we still get a valid measurement.
 
-  Stream<_ThroughputSample> _measureUpload(HttpClient client) async* {
-    final payload = List<int>.filled(_kUploadChunkBytes, 0x41);
-    var totalBytes = 0;
+  static const _minChunk = 64 * 1024;
+  static const _maxChunk = 6 * 1024 * 1024;
+
+  /// Time one chunk should take; sizes adapt to it, so a slow line reports
+  /// as often as a fast one and does not overrun on one huge request.
+  static const _chunkTargetMs = 400;
+
+  /// Only bytes the server confirmed count: what sits in the phone's send
+  /// buffer has not been uploaded yet.
+  Future<void> _measureUpload() async {
+    final client = _open();
+    final payload = Uint8List(_maxChunk)..fillRange(0, _maxChunk, 0x41);
     final sw = Stopwatch()..start();
+    final meter = ThroughputMeter();
+    var running = true;
 
-    while (sw.elapsed < _kUploadDuration) {
-      final remainingMs = (_kUploadDuration - sw.elapsed).inMilliseconds.clamp(
-        0,
-        60000,
+    final ticker = Timer.periodic(_config.tick, (_) {
+      _publish(
+        _now.copyWith(
+          uploadMbps: meter.averageMbps,
+          liveMbps: meter.liveMbps(sw.elapsedMilliseconds),
+          phaseProgress: _fraction(sw.elapsed, _config.upload),
+        ),
       );
+    });
+    Timer? grace;
+    final deadline = Timer(_config.upload, () {
+      running = false;
+      if (meter.totalBytes > 0) {
+        _close(client);
+      } else {
+        grace = Timer(_config.slowUploadGrace, () => _close(client));
+      }
+    });
 
-      try {
-        final request = await client
-            .postUrl(Uri.parse(_kUploadUrl))
-            .timeout(_kConnectionTimeout);
-
-        request.headers.set(
-          HttpHeaders.contentTypeHeader,
-          'application/octet-stream',
-        );
-        request.contentLength = _kUploadChunkBytes;
-        request.add(payload);
-
-        // request.close() flushes the body AND waits for response headers.
-        // The server only responds after receiving all bytes, so this is the
-        // correct moment to stop the clock for upload throughput.
-        final response = await request.close().timeout(
-          Duration(milliseconds: remainingMs + 5000),
-        );
-
-        // Quickly discard the (empty) response body.
-        await response.drain<void>().timeout(_kDrainTimeout);
-
-        if (response.statusCode >= 200 && response.statusCode < 300) {
-          totalBytes += _kUploadChunkBytes;
-          final elapsedMs = sw.elapsedMilliseconds;
-          if (elapsedMs > 0) {
-            yield _ThroughputSample(
-              _mbps(totalBytes, elapsedMs),
-              _fraction(elapsedMs, _kUploadDuration),
-            );
-          }
+    Future<void> worker() async {
+      var chunk = 2 * _minChunk;
+      while (running && !cancelled) {
+        final startedMs = sw.elapsedMilliseconds;
+        try {
+          final request = await client.postUrl(_config.uploadUri);
+          request.headers.set(
+            HttpHeaders.contentTypeHeader,
+            'application/octet-stream',
+          );
+          request.contentLength = chunk;
+          request.add(Uint8List.sublistView(payload, 0, chunk));
+          final response = await request.close();
+          await response.drain<void>();
+          if (response.statusCode < 200 || response.statusCode >= 300) return;
+        } catch (_) {
+          return;
         }
-        // Non-2xx response: skip this round and try again (rate-limit etc.).
-      } on TimeoutException {
-        // Time budget exhausted mid-request — break cleanly.
-        break;
-      } catch (_) {
-        // Connection error — stop trying.
-        break;
+        final now = sw.elapsedMilliseconds;
+        meter.add(chunk, now);
+        final took = (now - startedMs).clamp(1, 1 << 20);
+        final ideal = chunk * _chunkTargetMs ~/ took;
+        chunk = ideal.clamp(chunk ~/ 4, chunk * 4).clamp(_minChunk, _maxChunk);
       }
     }
 
-    // Emit final computed value even if the last round slightly overshot the
-    // budget (slow-link case where one round > 10 s).
-    if (totalBytes > 0 && sw.elapsedMilliseconds > 0) {
-      yield _ThroughputSample(_mbps(totalBytes, sw.elapsedMilliseconds), 1);
-    }
+    await Future.wait([
+      for (var i = 0; i < _RunConfig.uploadStreams; i++) worker(),
+    ]);
+    ticker.cancel();
+    deadline.cancel();
+    grace?.cancel();
+    _close(client);
+
+    // A download worked, so a missing upload is reported as "not measured"
+    // (0) rather than throwing the whole result away.
+    _publish(
+      _now.copyWith(
+        uploadMbps: meter.averageMbps,
+        liveMbps: meter.averageMbps,
+        phaseProgress: 1,
+      ),
+    );
   }
 
   // ── Helpers ───────────────────────────────────────────────────────────────
 
-  /// Elapsed share of a phase's fixed time budget, clamped to 0..1. A slow
-  /// link can overshoot the budget on its last round; reporting >1 would drive
-  /// the bar past the phase's slice.
-  static double _fraction(int elapsedMs, Duration budget) =>
-      (elapsedMs / budget.inMilliseconds).clamp(0.0, 1.0);
-
-  static double _mbps(int bytes, int elapsedMs) {
-    if (elapsedMs <= 0) return 0;
-    return (bytes * 8) / (elapsedMs / 1000.0 * 1_000_000);
+  HttpClient _open() {
+    final client =
+        HttpClient()
+          ..connectionTimeout = _RunConfig.connectTimeout
+          // Count what crosses the line, not what it unpacks to.
+          ..autoUncompress = false;
+    _clients.add(client);
+    return client;
   }
-}
 
-/// One throughput reading plus how far through its phase's time budget the
-/// measurement is — the two things a caller needs to draw a live gauge and a
-/// moving progress bar from the same event.
-class _ThroughputSample {
-  const _ThroughputSample(this.mbps, this.fraction);
+  void _close(HttpClient client) {
+    if (_clients.remove(client)) client.close(force: true);
+  }
 
-  final double mbps;
-  final double fraction;
+  static double _fraction(Duration elapsed, Duration budget) =>
+      (elapsed.inMilliseconds / budget.inMilliseconds).clamp(0.0, 1.0);
 }

@@ -1,9 +1,11 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/motion/motion.dart';
 import '../../../performance/domain/entities/speed_test_progress.dart';
 import '../../domain/entities/diagnostic_findings.dart';
 import '../../domain/repositories/diagnostics_repository.dart';
@@ -49,12 +51,22 @@ class _ProgressStepsState extends State<ProgressSteps>
     _spin = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
-    )..repeat();
+    );
     _startedAt = DateTime.now();
     _ticker = Timer.periodic(
       const Duration(seconds: 1),
       (_) => setState(() {}),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Motion.reduced(context)) {
+      _spin.stop();
+    } else if (!_spin.isAnimating) {
+      _spin.repeat();
+    }
   }
 
   @override
@@ -88,7 +100,7 @@ class _ProgressStepsState extends State<ProgressSteps>
               alignment: Alignment.centerRight,
               child: Text(
                 l10n.diagRemainingSeconds(remaining),
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: theme.colorScheme.onSurfaceVariant,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -120,8 +132,8 @@ class _ProgressStepsState extends State<ProgressSteps>
             ),
             const SizedBox(width: 10),
             Text(
-              '%$pct',
-              style: GoogleFonts.outfit(
+              pct.percent(),
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -129,6 +141,16 @@ class _ProgressStepsState extends State<ProgressSteps>
             ),
           ],
         ),
+        // Above the steps: under the dial the list runs past the screen's
+        // edge, and stopping must not need a scroll.
+        if (widget.onStop != null) ...[
+          const SizedBox(height: 14),
+          OutlinedButton.icon(
+            onPressed: widget.onStop,
+            icon: const Icon(Icons.stop_rounded, size: 20),
+            label: Text(l10n.diagStopLabel),
+          ),
+        ],
         const SizedBox(height: 16),
         for (final step in DiagnosticsStep.values)
           Padding(
@@ -143,22 +165,6 @@ class _ProgressStepsState extends State<ProgressSteps>
               spin: _spin,
             ),
           ),
-        if (widget.onStop != null) ...[
-          const SizedBox(height: 18),
-          Align(
-            child: TextButton.icon(
-              onPressed: widget.onStop,
-              icon: const Icon(Icons.stop_rounded, size: 18),
-              label: Text(
-                l10n.diagStopLabel,
-                style: GoogleFonts.outfit(fontWeight: FontWeight.w700),
-              ),
-              style: TextButton.styleFrom(
-                foregroundColor: theme.colorScheme.error,
-              ),
-            ),
-          ),
-        ],
       ],
     );
   }
@@ -225,12 +231,13 @@ class _ProgressStepsState extends State<ProgressSteps>
       case SpeedTestPhase.latency:
         return context.l10n.dnsResultLatency(sample.latencyMs.round());
       case SpeedTestPhase.download:
-        return '↓ ${sample.downloadMbps.toStringAsFixed(1)} $mbps';
+        return '↓ ${sample.downloadMbps.fixed(1)} $mbps';
       case SpeedTestPhase.upload:
-        return '↑ ${sample.uploadMbps.toStringAsFixed(1)} $mbps';
+        return '↑ ${sample.uploadMbps.fixed(1)} $mbps';
       case SpeedTestPhase.done:
-        return '↓ ${sample.downloadMbps.toStringAsFixed(1)} / '
-            '↑ ${sample.uploadMbps.toStringAsFixed(1)} $mbps';
+        final upload = sample.uploadMbps > 0 ? sample.uploadMbps.fixed(1) : '—';
+        return '↓ ${sample.downloadMbps.fixed(1)} / '
+            '↑ $upload $mbps';
     }
   }
 
@@ -292,7 +299,7 @@ class _StepRow extends StatelessWidget {
             Expanded(
               child: Text(
                 label,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color:
                       active
                           ? theme.colorScheme.onSurface
@@ -307,7 +314,7 @@ class _StepRow extends StatelessWidget {
                 child: Text(
                   finding!,
                   textAlign: TextAlign.end,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.shareTechMono(
                     color:
@@ -327,7 +334,7 @@ class _StepRow extends StatelessWidget {
             padding: const EdgeInsets.only(left: 30, top: 2),
             child: Text(
               detail!,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.onSurfaceVariant,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

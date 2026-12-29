@@ -1,6 +1,9 @@
+import 'package:torcav/core/utils/local_number.dart';
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import '../../../../core/utils/vendor_name.dart';
 import '../../../app_shell/presentation/pages/tab_scroll_inset.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,6 +12,7 @@ import '../../../../core/extensions/notification_context_extensions.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import 'package:network_info_plus/network_info_plus.dart';
 import '../../data/stores/device_nickname_store.dart';
 import '../../domain/entities/host_scan_result.dart';
 
@@ -62,9 +66,18 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
   bool _vulnOnly = false;
   String _searchQuery = '';
 
+  /// This phone's own address, so it reads "This phone" instead of an IP.
+  String? _selfIp;
+
   @override
   void initState() {
     super.initState();
+    getIt<NetworkInfo>()
+        .getWifiIP()
+        .then((ip) {
+          if (mounted && ip != null) setState(() => _selfIp = ip);
+        })
+        .catchError((Object _) {});
     _searchController.addListener(() {
       setState(
         () => _searchQuery = _searchController.text.trim().toLowerCase(),
@@ -85,14 +98,14 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
           (ctx) => AlertDialog(
             title: Text(
               context.l10n.clearScanHistoryTitle,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               context.l10n.clearScanHistoryBody,
-              style: GoogleFonts.outfit(fontSize: 14),
+              style: GoogleFonts.schibstedGrotesk(fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -146,7 +159,6 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                     actionLabel: context.l10n.iUnderstand,
                     onAccept: () => Navigator.of(ctx).pop(true),
                     onCancel: () => Navigator.of(ctx).pop(false),
-                    color: Theme.of(context).colorScheme.secondary,
                   ),
             );
             if (context.mounted) {
@@ -181,6 +193,9 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                   message: context.l10n.iosLanDiscoveryLimited,
                 ),
 
+              if (state is NetworkScanInitial)
+                _DevicesIntro(onScan: widget.onRescan),
+
               // ── Full-screen radar (only when no results yet) ──
               if (state is NetworkScanLoading) const _ScanningIndicator(),
 
@@ -212,7 +227,6 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                   ),
                 ),
                 const SizedBox(height: 16),
-
                 _NetworkBentoHeader(
                   devices: loaded.devices,
                   hosts: loaded.hosts,
@@ -220,10 +234,7 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                 ),
                 if (Platform.isAndroid &&
                     loaded.hosts.any(
-                      (host) =>
-                          host.vendor.isEmpty ||
-                          host.vendor == 'Unknown' ||
-                          host.vendor == 'Android Device (MAC Restricted)',
+                      (host) => VendorName.known(host.vendor).isEmpty,
                     )) ...[
                   const SizedBox(height: 12),
                   _LanPlatformNotice(
@@ -264,7 +275,12 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
                                 _searchQuery,
                               ) &&
                               !h.vendor.toLowerCase().contains(_searchQuery) &&
-                              !(nicknames.get(h.mac)?.toLowerCase() ?? '')
+                              !(switch (h.identity) {
+                                        final id? =>
+                                          nicknames.get(id)?.toLowerCase(),
+                                        null => null,
+                                      } ??
+                                      '')
                                   .contains(_searchQuery)) {
                             return false;
                           }
@@ -274,8 +290,12 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
 
                   return hosts.asMap().entries.map((entry) {
                     return StaggeredEntry(
+                      key: ValueKey(entry.value.ip),
                       delay: Duration(milliseconds: 50 + entry.key * 30),
-                      child: HostDeviceCard(host: entry.value),
+                      child: HostDeviceCard(
+                        host: entry.value,
+                        isSelf: entry.value.ip == _selfIp,
+                      ),
                     );
                   });
                 }(),
@@ -301,6 +321,46 @@ class _NetworkScanViewState extends State<_NetworkScanView> {
   }
 }
 
+/// Before the first scan: what the tab is for, and the one button.
+class _DevicesIntro extends StatelessWidget {
+  const _DevicesIntro({required this.onScan});
+
+  final VoidCallback onScan;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 32),
+      child: Column(
+        children: [
+          Icon(Icons.devices_other_rounded, size: 48, color: scheme.primary),
+          const SizedBox(height: 16),
+          Text(
+            l10n.devicesIntroTitle,
+            textAlign: TextAlign.center,
+            style: context.type.title.copyWith(color: scheme.onSurface),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.devicesIntroBody,
+            textAlign: TextAlign.center,
+            style: context.type.body.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            key: const ValueKey('devices-intro-scan'),
+            onPressed: onScan,
+            icon: const Icon(Icons.search_rounded),
+            label: Text(l10n.devicesIntroCta),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _LanPlatformNotice extends StatelessWidget {
   const _LanPlatformNotice({required this.message});
 
@@ -308,7 +368,7 @@ class _LanPlatformNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const color = Colors.orange;
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -319,12 +379,12 @@ class _LanPlatformNotice extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline_rounded, color: color, size: 15),
+          Icon(Icons.info_outline_rounded, color: color, size: 15),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               message,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: color,
                 fontSize: 12,
                 height: 1.3,
@@ -350,35 +410,19 @@ class _ScanningIndicator extends StatelessWidget {
       alignment: Alignment.center,
       child: Column(
         children: [
+          // A plain spinner: the calm design has no radar sweeps.
           SizedBox(
-            width: 200,
-            height: 200,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                const NetworkScannerRadar(isScanning: true),
-                NeonGlowBox(
-                  glowColor: scheme.primary,
-                  child: Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: scheme.primary.withValues(alpha: 0.1),
-                    ),
-                    child: Icon(
-                      Icons.router_rounded,
-                      color: scheme.primary,
-                      size: 32,
-                    ),
-                  ),
-                ),
-              ],
+            width: 56,
+            height: 56,
+            child: CircularProgressIndicator(
+              strokeWidth: 3,
+              color: scheme.primary,
             ),
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 24),
           Text(
             l10n.activeNodeRecon,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: scheme.primary,
               fontSize: 14,
               fontWeight: FontWeight.bold,
@@ -387,7 +431,7 @@ class _ScanningIndicator extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.interrogatingSubnet,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 14,
             ),
@@ -468,7 +512,7 @@ class _NetworkBentoHeader extends StatelessWidget {
                           Expanded(
                             child: BentoStatTile(
                               label: context.l10n.riskAvgLabel,
-                              value: avgRisk.toStringAsFixed(1),
+                              value: avgRisk.fixed(1),
                               icon: Icons.gpp_maybe_rounded,
                               color:
                                   avgRisk > 5 ? scheme.error : scheme.tertiary,
@@ -517,77 +561,6 @@ class _NetworkBentoHeader extends StatelessWidget {
   }
 }
 
-class _PulseRing extends StatefulWidget {
-  final double delaySeconds;
-  final Color color;
-
-  const _PulseRing({required this.delaySeconds, required this.color});
-
-  @override
-  State<_PulseRing> createState() => _PulseRingState();
-}
-
-class _PulseRingState extends State<_PulseRing>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _opacity;
-  late Animation<double> _scale;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 3),
-    );
-
-    _opacity = Tween<double>(
-      begin: 0.5,
-      end: 0.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-    _scale = Tween<double>(
-      begin: 0.8,
-      end: 2.5,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
-
-    Future.delayed(
-      Duration(milliseconds: (widget.delaySeconds * 1000).toInt()),
-      () {
-        if (mounted) _controller.repeat();
-      },
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return Transform.scale(
-          scale: _scale.value,
-          child: Opacity(
-            opacity: _opacity.value,
-            child: Container(
-              width: 100,
-              height: 100,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: widget.color, width: 2),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
 // ── LAN Search & Filter Bar ──────────────────────────────────────────
 
 class _LanSearchBar extends StatelessWidget {
@@ -609,10 +582,13 @@ class _LanSearchBar extends StatelessWidget {
       children: [
         TextField(
           controller: controller,
-          style: GoogleFonts.outfit(color: scheme.onSurface, fontSize: 15),
+          style: GoogleFonts.schibstedGrotesk(
+            color: scheme.onSurface,
+            fontSize: 15,
+          ),
           decoration: InputDecoration(
             hintText: context.l10n.searchLanPlaceholder,
-            hintStyle: GoogleFonts.outfit(
+            hintStyle: GoogleFonts.schibstedGrotesk(
               color: scheme.onSurfaceVariant.withValues(alpha: 0.6),
             ),
             prefixIcon: Icon(
@@ -651,7 +627,7 @@ class _LanSearchBar extends StatelessWidget {
         FilterChip(
           label: Text(
             context.l10n.hasVulnerabilitiesLabel,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: vulnOnly ? scheme.onError : scheme.onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),

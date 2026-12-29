@@ -1,0 +1,38 @@
+Your internet is slow, but where is the problem? Torcav measures your connection from your phone, names the cause with the evidence, and shows the one step you can take.
+
+— Your connection at a glance
+The way from your phone to the router and the internet is drawn for you. You see which side the problem is on: the Wi-Fi signal, the router or the provider.
+
+— Pick your complaint, get to the fix
+• My internet is slow: measures signal, speed and DNS, then names the cause
+• One room has no signal: walk your home and see the weak spots on a map
+• Games or calls stutter: watches your connection and can pause the internet of other apps if you want
+• I need to talk to my provider: compares the speed you pay for with the speed you get and prepares a report you can send
+
+— Your home network
+• Who is on your Wi-Fi, and is there a device you do not know?
+• Is your channel crowded, and is changing it worth it?
+• Are your network's security settings good enough?
+• Share Wi-Fi with guests by QR code
+
+— Wi-Fi and mobile data
+See your operator, network type and signal. Every speed result is kept with the connection it was measured on, so a mobile result never counts against your home line.
+
+— For the curious
+Raw readings, channel view, network map, DNS test, and export to PDF, CSV or JSON are in the same app. They stay out of your way until you look for them.
+
+— Privacy
+No account, no ads, no analytics. Your measurements are stored encrypted on your phone. Every address the app contacts is listed in the privacy policy.
+
+— How Torcav uses the VPN service
+Torcav uses Android's VpnService only when you switch it on, for two functions. Both run on your phone; there is no Torcav VPN server:
+1. Fast DNS: sends lookups of site names to the public DNS server you choose. Web, game and call traffic does not enter the tunnel.
+2. Game and call session: while the session runs, connections of your other apps are refused on the phone. Their traffic is not read, stored or forwarded.
+You can switch either off at any time.
+
+— Good to know
+• Torcav does not change your router or other devices. It shows you the settings step by step; you make the change.
+• It cannot shorten the distance to a game server or give you more speed than your plan.
+• Android ties Wi-Fi names and scanning to the location permission. Your location is not stored or sent.
+• A speed test uses data: about 250 MB on a 100 Mbps line.
+• Scan only your own network or networks you are allowed to scan.

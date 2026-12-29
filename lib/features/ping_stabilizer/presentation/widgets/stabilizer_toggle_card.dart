@@ -1,26 +1,39 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/platform/battery_optimization.dart';
-import '../../../../core/theme/prominent_disclosure_dialog.dart';
+import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../bloc/ping_stabilizer_cubit.dart';
 import '../bloc/ping_stabilizer_state.dart';
+import 'stabilizer_start_flow.dart';
 
 /// Compact toggle used both on the Dashboard quick-access tile and on the
 /// PingStabilizerPage hero section.
+///
+/// With [onTap] (dashboard) a tap on the card opens the stabilizer page;
+/// without it (the page itself) a tap on the card flips the switch, so the
+/// whole card does what it looks like it does.
 class StabilizerToggleCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   const StabilizerToggleCard({super.key, this.onTap});
 
+  static Future<void> _toggle(BuildContext context, bool on) async {
+    final cubit = context.read<PingStabilizerCubit>();
+    if (!on) {
+      unawaited(cubit.stopStabilizer());
+      return;
+    }
+    await startStabilizerFlow(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = context.l10n;
     return BlocBuilder<PingStabilizerCubit, PingStabilizerState>(
       builder: (context, state) {
         final isActive = state.status == StabilizerStatus.active;
@@ -28,6 +41,22 @@ class StabilizerToggleCard extends StatelessWidget {
             state.status == StabilizerStatus.starting ||
             state.status == StabilizerStatus.requestingPermission ||
             state.status == StabilizerStatus.stopping;
+        final stats = state.stats;
+
+        final String subtitle;
+        if (!isActive) {
+          subtitle = l10n.pingStabilizerToggleHint;
+        } else if (stats.offline) {
+          subtitle = l10n.stabilizerNoNetwork;
+        } else if (stats.noResponse) {
+          subtitle = l10n.stabilizerNoResponse;
+        } else if (stats.answeredLatencies.isEmpty) {
+          subtitle = l10n.stabilizerHudMeasuring;
+        } else {
+          subtitle =
+              '${stats.ewmaLatencyMs.toStringAsFixed(0)} ms · '
+              '${l10n.jitterLabel.toLowerCase()} ${stats.jitterMs.fixed(1)} ms';
+        }
 
         return Card(
           color: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
@@ -41,7 +70,7 @@ class StabilizerToggleCard extends StatelessWidget {
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
-            onTap: onTap,
+            onTap: onTap ?? (isBusy ? null : () => _toggle(context, !isActive)),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -58,20 +87,15 @@ class StabilizerToggleCard extends StatelessWidget {
                       children: [
                         Text(
                           l10n.pingStabilizerDrawerLabel,
-                          style: GoogleFonts.outfit(
+                          style: context.type.label.copyWith(
                             fontSize: 14,
-                            fontWeight: FontWeight.bold,
                             color: scheme.onSurface,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          isActive
-                              ? '${state.stats.ewmaLatencyMs.toStringAsFixed(0)} ms · '
-                                  '${l10n.jitterLabel.toLowerCase()} ${state.stats.ewmaJitterMs.toStringAsFixed(1)} ms'
-                              : l10n.pingStabilizerToggleHint,
-                          style: TextStyle(
-                            fontSize: 12,
+                          subtitle,
+                          style: context.type.caption.copyWith(
                             color: scheme.onSurfaceVariant,
                           ),
                         ),
@@ -87,41 +111,7 @@ class StabilizerToggleCard extends StatelessWidget {
                   else
                     Switch(
                       value: isActive,
-                      onChanged: (v) async {
-                        final cubit = context.read<PingStabilizerCubit>();
-                        if (!v) {
-                          unawaited(cubit.stopStabilizer());
-                          return;
-                        }
-                        // Google Play VPN policy: show prominent disclosure
-                        // before requesting VpnService permission.
-                        final accepted = await showDialog<bool>(
-                          context: context,
-                          barrierDismissible: false,
-                          builder:
-                              (ctx) => ProminentDisclosureDialog(
-                                icon: Icons.shield_moon_rounded,
-                                title: l10n.pingStabilizerConsentTitle,
-                                description: l10n.pingStabilizerConsentDesc,
-                                privacyPoints: [
-                                  l10n.pingStabilizerConsentRouting,
-                                  l10n.pingStabilizerConsentDns,
-                                  l10n.pingStabilizerConsentControl,
-                                ],
-                                actionLabel: l10n.pingStabilizerConsentAction,
-                                onAccept: () => Navigator.of(ctx).pop(true),
-                                onCancel: () => Navigator.of(ctx).pop(false),
-                              ),
-                        );
-                        if (accepted != true) return;
-                        // The native alert engine delivers its value while
-                        // the app is closed — OEM battery managers must not
-                        // kill the VPN process.
-                        if (context.mounted) {
-                          await BatteryOptimization.ensureExemption(context);
-                        }
-                        unawaited(cubit.startStabilizer());
-                      },
+                      onChanged: (v) => _toggle(context, v),
                     ),
                 ],
               ),

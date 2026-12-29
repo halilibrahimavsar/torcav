@@ -42,8 +42,64 @@ void main() {
     expect(withGesture, greaterThan(100));
   });
 
+  testWidgets('clears a taller bar when the text is enlarged', (tester) async {
+    Future<double> at(double scale) async {
+      late double inset;
+      await tester.pumpWidget(
+        MediaQuery(
+          data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+          child: Builder(
+            builder: (context) {
+              inset = TabScrollInset.of(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      return inset;
+    }
+
+    final normal = await at(1);
+    expect(await at(1.3), greaterThan(normal));
+    // Labels stop growing, so the bar does too.
+    expect(await at(3), await at(TabScrollInset.maxLabelScale));
+  });
+
   test('the bar extent matches what the shell actually draws', () {
-    // _NeonBottomBar: docked, 56 content + 8 + 8 padding, no margin.
+    // _BottomBar: docked, 56 content + 8 + 8 padding, no margin.
     expect(TabScrollInset.barExtent, 72);
+  });
+
+  // The shell's scaffold hands its body the bar's height as padding and
+  // zeroes the view padding; the last row used to end up behind the bar on
+  // phones with three system buttons.
+  testWidgets('clears the bar inside the shell on a phone with buttons', (
+    tester,
+  ) async {
+    late double inset;
+    const buttons = EdgeInsets.only(bottom: 48);
+    const bar = TabScrollInset.barHeight + 48;
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(
+          size: Size(360, 760),
+          padding: buttons,
+          viewPadding: buttons,
+        ),
+        child: MaterialApp(
+          home: Scaffold(
+            extendBody: true,
+            bottomNavigationBar: const SizedBox(height: bar),
+            body: Builder(
+              builder: (context) {
+                inset = TabScrollInset.of(context);
+                return const SizedBox();
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(inset, greaterThan(bar));
   });
 }

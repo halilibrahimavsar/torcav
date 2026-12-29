@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
@@ -18,10 +19,12 @@ import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/l10n/locale_cubit.dart';
 import 'package:torcav/core/l10n/delegates/fallback_localization_delegate.dart';
 import 'package:torcav/core/theme/app_theme.dart';
+import 'package:torcav/core/theme/widgets/system_buttons_ground.dart';
 import 'package:torcav/core/theme/theme_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/core/storage/secure_storage_service.dart';
+import 'package:torcav/core/router/back_handling.dart';
 import 'package:torcav/core/router/launch_routes.dart';
 import 'package:torcav/core/router/router.dart';
 
@@ -139,7 +142,7 @@ class _NeonErrorWidget extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               l10n?.renderingErrorTitle ?? 'RENDERING FAILURE',
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: const Color(0xFFFF4444),
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
@@ -151,7 +154,7 @@ class _NeonErrorWidget extends StatelessWidget {
                   ? (l10n?.renderingErrorBody ??
                       'An unexpected system error occurred.')
                   : details.exceptionAsString(),
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: const Color(0xFF888888),
                 fontSize: 12,
               ),
@@ -175,12 +178,14 @@ class TorcavApp extends StatelessWidget {
       providers: [BlocProvider(create: (_) => getIt<LocaleCubit>())],
       child: BlocBuilder<LocaleCubit, Locale>(
         builder: (context, locale) {
+          LocalNumber.language = locale.languageCode;
           return BlocProvider(
             create: (_) => getIt<ThemeCubit>(),
             child: BlocBuilder<ThemeCubit, ThemeMode>(
               builder: (context, themeMode) {
                 return MaterialApp.router(
                   routerConfig: appRouter,
+                  onNavigationNotification: backHandlingFor(appRouter),
                   onGenerateTitle: (context) => context.l10n.appTitleLong,
                   debugShowCheckedModeBanner: false,
                   // Merkezi snackbar erişimi — AppNotifier.show() context'siz
@@ -203,6 +208,8 @@ class TorcavApp extends StatelessWidget {
                         statusBarIconBrightness:
                             isDark ? Brightness.light : Brightness.dark,
                         systemNavigationBarColor: theme.colorScheme.surface,
+                        // [SystemButtonsGround] draws it in the app's theme.
+                        systemNavigationBarContrastEnforced: false,
                         systemNavigationBarIconBrightness:
                             isDark ? Brightness.light : Brightness.dark,
                       ),
@@ -210,9 +217,15 @@ class TorcavApp extends StatelessWidget {
                       // transparent so every page sits on it.
                       child: ColoredBox(
                         color: AppTheme.groundOf(theme.brightness),
+                        // Pages reach under the status bar: the colour
+                        // field on Status is full-bleed. App bars and
+                        // [StateField] keep their content clear of it.
                         child: SafeArea(
+                          top: false,
                           bottom: false,
-                          child: child ?? const SizedBox.shrink(),
+                          child: SystemButtonsGround(
+                            child: child ?? const SizedBox.shrink(),
+                          ),
                         ),
                       ),
                     );

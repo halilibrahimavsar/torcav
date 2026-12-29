@@ -62,7 +62,15 @@ class AppSettings extends Equatable {
 
   /// Whether the user has enabled Pro Mode (displaying raw dBm, CIDR,
   /// full spectrum channels, and advanced telemetry instead of simplified guidance).
-  final bool isProMode;
+
+  /// The user has accepted the local-network scan disclosure once. Asked
+  /// again every session, it trained people to tap through it unread.
+  final bool lanScanConsentGiven;
+
+  /// The Status screen offered the closed-app watch / the scheduled speed
+  /// samples once and the user said "not now"; it is not offered again.
+  final bool watchOfferDismissed;
+  final bool probeOfferDismissed;
 
   const AppSettings({
     this.scanIntervalSeconds = 30,
@@ -83,7 +91,9 @@ class AppSettings extends Equatable {
     this.backgroundMonitoringEnabled = false,
     this.planDownloadMbps,
     this.scheduledSpeedTestEnabled = false,
-    this.isProMode = false,
+    this.lanScanConsentGiven = false,
+    this.watchOfferDismissed = false,
+    this.probeOfferDismissed = false,
   });
 
   AppSettings copyWith({
@@ -106,7 +116,9 @@ class AppSettings extends Equatable {
     double? planDownloadMbps,
     bool clearPlanDownloadMbps = false,
     bool? scheduledSpeedTestEnabled,
-    bool? isProMode,
+    bool? lanScanConsentGiven,
+    bool? watchOfferDismissed,
+    bool? probeOfferDismissed,
   }) {
     return AppSettings(
       scanIntervalSeconds: scanIntervalSeconds ?? this.scanIntervalSeconds,
@@ -138,7 +150,9 @@ class AppSettings extends Equatable {
               : (planDownloadMbps ?? this.planDownloadMbps),
       scheduledSpeedTestEnabled:
           scheduledSpeedTestEnabled ?? this.scheduledSpeedTestEnabled,
-      isProMode: isProMode ?? this.isProMode,
+      lanScanConsentGiven: lanScanConsentGiven ?? this.lanScanConsentGiven,
+      watchOfferDismissed: watchOfferDismissed ?? this.watchOfferDismissed,
+      probeOfferDismissed: probeOfferDismissed ?? this.probeOfferDismissed,
     );
   }
 
@@ -162,7 +176,9 @@ class AppSettings extends Equatable {
     backgroundMonitoringEnabled,
     planDownloadMbps,
     scheduledSpeedTestEnabled,
-    isProMode,
+    lanScanConsentGiven,
+    watchOfferDismissed,
+    probeOfferDismissed,
   ];
 
   Map<String, dynamic> toJson() {
@@ -185,7 +201,9 @@ class AppSettings extends Equatable {
       'backgroundMonitoringEnabled': backgroundMonitoringEnabled,
       'planDownloadMbps': planDownloadMbps,
       'scheduledSpeedTestEnabled': scheduledSpeedTestEnabled,
-      'isProMode': isProMode,
+      'lanScanConsentGiven': lanScanConsentGiven,
+      'watchOfferDismissed': watchOfferDismissed,
+      'probeOfferDismissed': probeOfferDismissed,
     };
   }
 
@@ -235,7 +253,18 @@ class AppSettings extends Equatable {
         json['scheduledSpeedTestEnabled'],
         fallback: false,
       ),
-      isProMode: _readBool(json['isProMode'], fallback: false),
+      lanScanConsentGiven: _readBool(
+        json['lanScanConsentGiven'],
+        fallback: false,
+      ),
+      watchOfferDismissed: _readBool(
+        json['watchOfferDismissed'],
+        fallback: false,
+      ),
+      probeOfferDismissed: _readBool(
+        json['probeOfferDismissed'],
+        fallback: false,
+      ),
     );
   }
 

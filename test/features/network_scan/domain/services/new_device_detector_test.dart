@@ -1,92 +1,93 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:network_info_plus/network_info_plus.dart';
 import 'package:torcav/core/storage/hive_storage_service.dart';
 import 'package:torcav/features/network_scan/domain/entities/host_scan_result.dart';
 import 'package:torcav/features/network_scan/domain/services/new_device_detector.dart';
 
 class _MockHiveStorage extends Mock implements HiveStorageService {}
 
-HostScanResult _host(String mac) => HostScanResult(
-  ip: '192.168.1.${mac.codeUnitAt(0)}',
-  mac: mac,
-  vendor: 'Vendor',
-  hostName: '',
-  osGuess: '',
-  latency: 0,
-  services: const [],
-  exposureFindings: const [],
-  exposureScore: 0,
-  deviceType: 'device',
-);
+class _MockNetworkInfo extends Mock implements NetworkInfo {}
+
+/// What Android gives for every other device on the LAN.
+const _noMac = '00:00:00:00:00:00';
+
+HostScanResult _host(int last, {String name = '', String mac = _noMac}) =>
+    HostScanResult(
+      ip: '192.168.1.$last',
+      mac: mac,
+      vendor: 'Unknown',
+      hostName: name,
+      osGuess: '',
+      latency: 0,
+      services: const [],
+      exposureFindings: const [],
+      exposureScore: 0,
+      deviceType: 'device',
+    );
 
 void main() {
   late _MockHiveStorage storage;
+  late _MockNetworkInfo info;
   late NewDeviceDetector detector;
-
-  setUpAll(() {
-    registerFallbackValue(<String>[]);
-  });
+  Map<dynamic, dynamic>? saved;
 
   setUp(() {
+    saved = null;
     storage = _MockHiveStorage();
+    info = _MockNetworkInfo();
     when(
-      () => storage.get<List<dynamic>>(
-        any(),
-        defaultValue: any(named: 'defaultValue'),
-      ),
-    ).thenReturn(null);
-    when(() => storage.save(any(), any())).thenAnswer((_) async {});
-    detector = NewDeviceDetector(storage);
+      () => storage.get<Map<dynamic, dynamic>>('known_devices'),
+    ).thenAnswer((_) => saved);
+    when(() => storage.save('known_devices', any<dynamic>())).thenAnswer((
+      call,
+    ) async {
+      saved = call.positionalArguments[1] as Map<dynamic, dynamic>;
+    });
+    when(info.getWifiName).thenAnswer((_) async => '"Home"');
+    detector = NewDeviceDetector(storage, info);
   });
 
-  test('returns every host as new when storage is empty', () {
-    final hosts = [_host('AA'), _host('BB')];
-    final result = detector.detectNew(hosts);
+  Future<List<String>> scan(List<HostScanResult> hosts) async => [
+    for (final h in await detector.review(hosts, subnet: '192.168.1.0/24'))
+      h.ip,
+  ];
 
-    expect(result.map((h) => h.mac).toList(), ['AA', 'BB']);
-    verify(() => storage.save('known_mac_addresses', any())).called(1);
+  test('the first scan of a network only learns it', () async {
+    expect(await scan([_host(1), _host(20)]), isEmpty);
+    expect(saved, isNotNull);
   });
 
-  test('filters out hosts whose MAC is already known', () {
-    when(
-      () => storage.get<List<dynamic>>(
-        any(),
-        defaultValue: any(named: 'defaultValue'),
-      ),
-    ).thenReturn(['AA']);
-
-    final result = detector.detectNew([_host('AA'), _host('CC')]);
-    expect(result.map((h) => h.mac).toList(), ['CC']);
+  test('a later device is new, although no device has a MAC', () async {
+    await scan([_host(1), _host(20)]);
+    expect(await scan([_host(1), _host(20), _host(31)]), ['192.168.1.31']);
+    // Reported once, then known.
+    expect(await scan([_host(1), _host(31)]), isEmpty);
   });
 
-  test('returns empty list and skips save when no new devices', () {
-    when(
-      () => storage.get<List<dynamic>>(
-        any(),
-        defaultValue: any(named: 'defaultValue'),
-      ),
-    ).thenReturn(['AA', 'BB']);
-
-    final result = detector.detectNew([_host('AA'), _host('BB')]);
-    expect(result, isEmpty);
-    verifyNever(() => storage.save(any(), any()));
+  test('a new name on a reused address is new', () async {
+    await scan([_host(20, name: 'laptop')]);
+    expect(await scan([_host(20, name: 'phone')]), ['192.168.1.20']);
   });
 
-  test('persists union of known + new MACs', () {
-    when(
-      () => storage.get<List<dynamic>>(
-        any(),
-        defaultValue: any(named: 'defaultValue'),
-      ),
-    ).thenReturn(['AA']);
+  test('a known name on a new address is not', () async {
+    await scan([_host(20, name: 'laptop')]);
+    expect(await scan([_host(42, name: 'laptop')]), isEmpty);
+  });
 
-    detector.detectNew([_host('AA'), _host('BB'), _host('CC')]);
+  test('a name that resolves later does not make the device new', () async {
+    await scan([_host(20)]);
+    expect(await scan([_host(20, name: 'printer')]), isEmpty);
+  });
 
-    final captured =
-        verify(
-              () => storage.save('known_mac_addresses', captureAny()),
-            ).captured.single
-            as List<dynamic>;
-    expect(captured.toSet(), {'AA', 'BB', 'CC'});
+  test('another network has its own baseline', () async {
+    await scan([_host(1)]);
+    when(info.getWifiName).thenAnswer((_) async => '"Office"');
+    expect(await scan([_host(1), _host(99)]), isEmpty);
+  });
+
+  test('an empty scan learns nothing', () async {
+    expect(await scan([]), isEmpty);
+    expect(saved, isNull);
   });
 }

@@ -18,6 +18,15 @@ class PlanComparison extends Equatable {
   /// trend sparkline.
   final List<double> recentDownloadsMbps;
 
+  /// At or above this share of the plan the line is delivering. The Speed
+  /// Doctor's plan rule and the Status speed tile read the same constants,
+  /// so "slow" means one thing everywhere.
+  static const double deliveringRatio = 0.8;
+
+  /// Below this share the line is under-delivering; between the two it is
+  /// "worth watching".
+  static const double acceptableRatio = 0.5;
+
   const PlanComparison({
     required this.planMbps,
     required this.avgDownloadMbps,
@@ -33,8 +42,8 @@ class PlanComparison extends Equatable {
 
   PlanVerdict get verdict {
     if (sampleCount == 0) return PlanVerdict.noData;
-    if (deliveredRatio >= 0.8) return PlanVerdict.delivering;
-    if (deliveredRatio >= 0.5) return PlanVerdict.acceptable;
+    if (deliveredRatio >= deliveringRatio) return PlanVerdict.delivering;
+    if (deliveredRatio >= acceptableRatio) return PlanVerdict.acceptable;
     return PlanVerdict.underDelivering;
   }
 

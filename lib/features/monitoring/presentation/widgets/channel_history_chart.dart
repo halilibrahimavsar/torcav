@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
@@ -234,7 +235,7 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
         const SizedBox(height: 8),
         Text(
           context.l10n.historySummaryInfo(sessions.length, filtered.length),
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 12,
             color: Theme.of(
               context,
@@ -315,7 +316,7 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
         child: Text(
           context.l10n.noHistoryPlaceholder,
           textAlign: TextAlign.center,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 15,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
             height: 1.5,
@@ -350,7 +351,7 @@ class _ChannelHistoryChartState extends State<ChannelHistoryChart> {
         Center(
           child: Text(
             context.l10n.historyNoDataForFilter,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 15,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               height: 1.5,
@@ -497,7 +498,7 @@ class _ControlBar extends StatelessWidget {
         ),
         child: Text(
           _timeRangeLabels[idx],
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: isSelected ? primary : onSurface.withValues(alpha: 0.4),
@@ -570,14 +571,14 @@ class _SummaryStatsRow extends StatelessWidget {
                 AppColors.neonGreen,
                 Theme.of(context).brightness,
               ),
-              subValue: bestRating?.toStringAsFixed(1),
+              subValue: bestRating?.fixed(1),
             ),
           ),
           const SizedBox(width: 8),
           Expanded(
             child: BentoStatTile(
               label: l10n.historyAvgRating,
-              value: avgRating.toStringAsFixed(1),
+              value: avgRating.fixed(1),
               icon: Icons.analytics_outlined,
               color: AppColors.adaptive(
                 AppColors.neonCyan,
@@ -681,7 +682,7 @@ class _InteractiveLegend extends StatelessWidget {
             ],
             Text(
               'CH $ch',
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 12,
                 color: color,
                 fontWeight: FontWeight.bold,
@@ -852,13 +853,13 @@ class _BarView extends StatelessWidget {
                 getTooltipColor:
                     (_) =>
                         isDark
-                            ? const Color(0xFF1E293B)
+                            ? Theme.of(context).colorScheme.surfaceContainerHigh
                             : Theme.of(context).colorScheme.surface,
                 getTooltipItem: (group, groupIndex, rod, rodIndex) {
                   final ch = channels[group.x];
                   return BarTooltipItem(
                     'CH $ch\n${rod.toY.toStringAsFixed(0)}',
-                    GoogleFonts.outfit(
+                    GoogleFonts.schibstedGrotesk(
                       color: colorForIndex(groupIndex, channels.length),
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -1078,7 +1079,7 @@ class _LineView extends StatelessWidget {
                 getTooltipColor:
                     (_) =>
                         isDark
-                            ? const Color(0xFF1E293B)
+                            ? Theme.of(context).colorScheme.surfaceContainerHigh
                             : Theme.of(context).colorScheme.surface,
                 getTooltipItems: (touchedSpots) {
                   return touchedSpots.map((spot) {
@@ -1087,7 +1088,7 @@ class _LineView extends StatelessWidget {
                     return LineTooltipItem(
                       'CH $ch: ${spot.y.toStringAsFixed(0)}'
                       '${time.isNotEmpty ? '\n$time' : ''}',
-                      GoogleFonts.outfit(
+                      GoogleFonts.schibstedGrotesk(
                         color:
                             spot.bar.color ??
                             Theme.of(context).colorScheme.primary,

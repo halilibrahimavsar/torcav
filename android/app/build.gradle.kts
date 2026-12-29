@@ -61,21 +61,22 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(flutter.minSdkVersion, 24)
-        // Play Console requires targetSdk 35 (Android 15) for new app
-        // submissions and updates starting 2026.
-        targetSdk = 35
+        // Google Play accepts new apps and updates only at API 36 (Android 16)
+        // or higher since 31 August 2026.
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
         ndk {
-            // Sceneform/ARCore legacy plugins usually only support these architectures.
+            // Phones; Flutter adds x86_64 to app bundles by itself.
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
     }
 
     packaging {
         jniLibs {
-            // Required for legacy Sceneform native libraries to be loaded correctly on AGP 8.0+
+            // Native libraries are extracted at installation, as in every
+            // build tested so far.
             useLegacyPackaging = true
         }
     }
@@ -131,10 +132,4 @@ dependencies {
     // Background monitoring ticks (MonitoringWorker). WorkManager survives
     // Doze + reboots and has no foreground-service time cap.
     implementation("androidx.work:work-runtime-ktx:2.10.1")
-
-    // Native ARCore scene view (replaces deprecated Sceneform).
-    // SceneView wraps ARCore + Filament so we can ship a PlatformView that
-    // streams real vertical-plane polygons into Dart via EventChannel.
-    implementation("io.github.sceneview:arsceneview:2.2.1")
-    implementation("com.google.ar:core:1.45.0")
 }

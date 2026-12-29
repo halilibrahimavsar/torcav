@@ -59,7 +59,7 @@ class BentoStatTile extends StatelessWidget {
             Text(
               value,
               maxLines: 1,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.onSurface,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,

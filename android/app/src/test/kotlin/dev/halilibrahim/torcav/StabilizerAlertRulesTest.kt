@@ -126,16 +126,77 @@ class StabilizerAlertRulesTest {
         assertTrue(alerts.none { it is StabilizerAlert.PacketLoss })
     }
 
+    /** Feeds a window where every [period]th probe is lost (separate bursts). */
+    private fun StabilizerAlertRules.feedRepeatedLoss(
+        count: Int,
+        period: Int,
+        startMs: Long = t0,
+    ): List<StabilizerAlert> {
+        val out = mutableListOf<StabilizerAlert>()
+        repeat(count) { i ->
+            out += onSample(5.0, lost = i % period == period - 1, nowMs = startMs + i * 1_000L).alerts
+        }
+        return out
+    }
+
     @Test
-    fun `sustained loss past the minimum window alerts once`() {
-        val alerts = rules().feed(
-            StabilizerAlertRules.LOSS_MIN_SAMPLES,
-            jitterMs = 5.0,
-            lost = true,
-        )
+    fun `losses that keep coming back alert once`() {
+        // One lost probe in every ten: 10 % over the window, in many bursts.
+        val alerts = rules().feedRepeatedLoss(StabilizerAlertRules.LOSS_WINDOW, period = 10)
         val loss = alerts.filterIsInstance<StabilizerAlert.PacketLoss>()
         assertEquals(1, loss.size)
-        assertEquals(100.0, loss.single().lossPct, 0.001)
+        assertTrue(loss.single().lossPct >= StabilizerAlertRules.LOSS_ALERT_PCT)
+    }
+
+    @Test
+    fun `one run of timeouts is a dropout, not persistent loss`() {
+        // The airplane-mode false alarm: three lost probes in a row, then
+        // nothing but answers. Not "repeated".
+        val r = rules()
+        r.feed(40, jitterMs = 5.0)
+        val alerts = r.feed(8, jitterMs = 5.0, lost = true, startMs = t0 + 40_000) +
+            r.feed(10, jitterMs = 5.0, startMs = t0 + 48_000)
+        assertTrue(alerts.none { it is StabilizerAlert.PacketLoss })
+    }
+
+    @Test
+    fun `three lost probes in a full window are not enough`() {
+        // The old rule fired at 5 % = 3 of 60; that is not evidence of a bad
+        // link, and the alert said "persistent".
+        val r = rules()
+        repeat(StabilizerAlertRules.LOSS_WINDOW) { i ->
+            r.onSample(5.0, lost = i % 20 == 19, nowMs = t0 + i * 1_000L)
+        }
+        val alerts = r.onSample(5.0, false, t0 + 61_000L).alerts
+        assertTrue(alerts.none { it is StabilizerAlert.PacketLoss })
+    }
+
+    @Test
+    fun `no network means no loss alert`() {
+        val r = rules()
+        val alerts = mutableListOf<StabilizerAlert>()
+        repeat(120) { i ->
+            alerts += r.onSample(0.0, lost = true, nowMs = t0 + i * 1_000L, online = false).alerts
+        }
+        assertTrue(alerts.isEmpty())
+    }
+
+    @Test
+    fun `recovery withdraws the loss alert`() {
+        val r = rules()
+        r.feedRepeatedLoss(StabilizerAlertRules.LOSS_WINDOW, period = 10)
+        // A clean minute pushes every loss out of the window.
+        val alerts = r.feed(StabilizerAlertRules.LOSS_WINDOW, jitterMs = 5.0, startMs = t0 + 60_000)
+        assertTrue(alerts.contains(StabilizerAlert.Cleared(StabilizerAlert.Kind.LOSS)))
+    }
+
+    @Test
+    fun `going offline withdraws an active alert`() {
+        val r = rules()
+        r.feedRepeatedLoss(StabilizerAlertRules.LOSS_WINDOW, period = 10)
+        val outcome = r.onSample(0.0, lost = true, nowMs = t0 + 61_000L, online = false)
+        assertTrue(outcome.alerts.contains(StabilizerAlert.Cleared(StabilizerAlert.Kind.LOSS)))
+        assertTrue(outcome.active.isEmpty())
     }
 
     @Test
@@ -188,5 +249,119 @@ class StabilizerAlertRulesTest {
         assertEquals(0.0, outcome.lossPct, 0.001)
         assertTrue(outcome.alerts.isEmpty())
         assertNull(outcome.alerts.firstOrNull())
+    }
+
+    // ── Jitter recovery ─────────────────────────────────────────────────
+
+    @Test
+    fun `a settled link withdraws the jitter alert`() {
+        val r = rules()
+        r.feed(3, jitterMs = 99.0)
+        val alerts = r.feed(StabilizerAlertRules.JITTER_RESET_WINDOW, jitterMs = 5.0, startMs = t0 + 3_000)
+        assertTrue(alerts.contains(StabilizerAlert.Cleared(StabilizerAlert.Kind.JITTER)))
+    }
+
+    // ── Latency rise (bufferbloat) ──────────────────────────────────────
+
+    private fun StabilizerAlertRules.feedLatency(
+        count: Int,
+        latencyMs: Double,
+        startMs: Long,
+    ): List<StabilizerAlert> {
+        val out = mutableListOf<StabilizerAlert>()
+        repeat(count) { i ->
+            out += onSample(1.0, lost = false, nowMs = startMs + i * 1_000L, latencyMs = latencyMs).alerts
+        }
+        return out
+    }
+
+    @Test
+    fun `a sustained latency rise alerts once with the baseline`() {
+        // The measured bufferbloat case: 47 ms idle, 117 ms under upload.
+        val r = rules()
+        r.feedLatency(40, 47.0, t0)
+        val alerts = r.feedLatency(30, 117.0, t0 + 40_000)
+        val rise = alerts.filterIsInstance<StabilizerAlert.LatencyRise>()
+        assertEquals(1, rise.size)
+        assertEquals(47.0, rise.single().baselineMs, 0.001)
+        assertEquals(117.0, rise.single().latencyMs, 0.001)
+    }
+
+    @Test
+    fun `a short latency spike does not alert`() {
+        val r = rules()
+        r.feedLatency(40, 20.0, t0)
+        // Four slow probes among ten: the median stays at the baseline.
+        val alerts = r.feedLatency(4, 300.0, t0 + 40_000) + r.feedLatency(6, 20.0, t0 + 44_000)
+        assertTrue(alerts.none { it is StabilizerAlert.LatencyRise })
+    }
+
+    @Test
+    fun `a rise smaller than the margin does not alert`() {
+        // 10 → 45 ms is 4.5x but only +35 ms: below the 50 ms floor.
+        val r = rules()
+        r.feedLatency(40, 10.0, t0)
+        val alerts = r.feedLatency(30, 45.0, t0 + 40_000)
+        assertTrue(alerts.none { it is StabilizerAlert.LatencyRise })
+    }
+
+    @Test
+    fun `no latency verdict before the baseline is trusted`() {
+        val r = rules()
+        r.feedLatency(10, 20.0, t0)
+        val alerts = r.feedLatency(10, 400.0, t0 + 10_000)
+        assertTrue(alerts.none { it is StabilizerAlert.LatencyRise })
+    }
+
+    @Test
+    fun `latency back to normal withdraws the alert`() {
+        val r = rules()
+        r.feedLatency(40, 47.0, t0)
+        r.feedLatency(30, 117.0, t0 + 40_000)
+        val alerts = r.feedLatency(15, 50.0, t0 + 70_000)
+        assertTrue(alerts.contains(StabilizerAlert.Cleared(StabilizerAlert.Kind.LATENCY)))
+    }
+
+    @Test
+    fun `a new network starts the baseline over`() {
+        val r = rules()
+        r.feedLatency(40, 10.0, t0) // fibre
+        val cleared = r.onNetworkChanged()
+        assertTrue(cleared.isEmpty())
+        // Mobile is slower by nature; that is not a "rise".
+        r.feedLatency(40, 70.0, t0 + 40_000)
+        val outcome = r.onSample(1.0, false, t0 + 81_000, latencyMs = 70.0)
+        assertTrue(outcome.alerts.none { it is StabilizerAlert.LatencyRise })
+        assertEquals(70.0, outcome.baselineMs!!, 0.001)
+    }
+
+    @Test
+    fun `active episodes are reported for the in-app cards`() {
+        val r = rules()
+        r.feedLatency(40, 47.0, t0)
+        r.feedLatency(30, 117.0, t0 + 40_000)
+        val outcome = r.onSample(1.0, false, t0 + 70_000, latencyMs = 117.0)
+        assertEquals(setOf(StabilizerAlert.Kind.LATENCY), outcome.active)
+    }
+
+    // ── RFC 3550 jitter ─────────────────────────────────────────────────
+
+    @Test
+    fun `jitter is the smoothed rtt change, not one noisy probe`() {
+        val j = JitterEstimator()
+        j.onRtt(20.0)
+        // One 100 ms outlier moves the estimate by |D|/16, not to 80 ms.
+        assertEquals(5.0, j.onRtt(100.0), 0.001)
+    }
+
+    @Test
+    fun `steady rtt keeps jitter at zero, alternating rtt converges`() {
+        val j = JitterEstimator()
+        repeat(20) { j.onRtt(30.0) }
+        assertEquals(0.0, j.jitterMs, 0.001)
+        repeat(200) { i -> j.onRtt(if (i % 2 == 0) 10.0 else 70.0) }
+        assertEquals(60.0, j.jitterMs, 0.5)
+        j.reset()
+        assertEquals(0.0, j.jitterMs, 0.001)
     }
 }

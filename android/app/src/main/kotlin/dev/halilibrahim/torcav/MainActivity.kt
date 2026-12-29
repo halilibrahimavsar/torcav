@@ -5,7 +5,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.os.Bundle
 import android.text.TextUtils
-import dev.halilibrahim.torcav.ar.ArScenePlugin
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
@@ -18,6 +18,7 @@ class MainActivity : FlutterActivity() {
     private val SPEED_PROBE_CHANNEL = "torcav/speed_probe"
 
     private val LAUNCH_CHANNEL = "torcav/launch"
+    private val SCREEN_CHANNEL = "torcav/screen"
 
     private var pingStabilizerHandler: PingStabilizerChannelHandler? = null
     private var connectivityHandler: ConnectivityChannelHandler? = null
@@ -49,14 +50,12 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
-        ArScenePlugin().register(
-            flutterEngine.dartExecutor.binaryMessenger,
-            flutterEngine.platformViewsController.registry,
-        )
-
         pingStabilizerHandler = PingStabilizerChannelHandler(this, applicationContext).also {
             it.register(flutterEngine.dartExecutor.binaryMessenger)
         }
+
+        PlaySessionChannelHandler(applicationContext)
+            .register(flutterEngine.dartExecutor.binaryMessenger)
 
         CellularChannelHandler(applicationContext)
             .register(flutterEngine.dartExecutor.binaryMessenger)
@@ -82,6 +81,25 @@ class MainActivity : FlutterActivity() {
                     }
                     else -> result.notImplemented()
                 }
+            }
+        }
+
+        // A walk through the home goes on without touches; a screen that went
+        // dark would stop the steps and the signal readings with it.
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            SCREEN_CHANNEL,
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "keepOn" -> {
+                    if (call.arguments == true) {
+                        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    } else {
+                        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    }
+                    result.success(null)
+                }
+                else -> result.notImplemented()
             }
         }
 
@@ -127,6 +145,13 @@ class MainActivity : FlutterActivity() {
                 "status" -> {
                     result.success(MonitoringWorker.status(applicationContext))
                 }
+                // "Delete all my data": everything the services kept.
+                "wipeData" -> {
+                    MonitoringWorker.wipeData(applicationContext)
+                    SpeedProbeWorker.wipeData(applicationContext)
+                    PlaySessionService.wipeData(applicationContext)
+                    result.success(null)
+                }
                 "peekEvents" -> {
                     result.success(MonitoringWorker.peekEvents(applicationContext))
                 }
@@ -156,6 +181,9 @@ class MainActivity : FlutterActivity() {
                 }
                 "peek" -> {
                     result.success(SpeedProbeWorker.peek(applicationContext))
+                }
+                "networkSignature" -> {
+                    result.success(NetworkSignature.current(applicationContext))
                 }
                 "ack" -> {
                     val upToMs = (call.argument<Number>("upToMs") ?: 0L).toLong()

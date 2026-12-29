@@ -10,11 +10,10 @@ class RelativeTime {
 
   static String format(AppLocalizations l10n, DateTime at, {DateTime? now}) {
     final elapsed = (now ?? DateTime.now()).difference(at);
-    if (elapsed.inHours < 1) {
-      // A future or just-now timestamp reads as "0 min ago" rather than a
-      // negative figure.
-      return l10n.timeAgoMinutes(elapsed.inMinutes.clamp(0, 59));
-    }
+    // Under a minute — or a slightly-future clock — is "just now", never
+    // "0 min ago".
+    if (elapsed.inMinutes < 1) return l10n.justNow;
+    if (elapsed.inHours < 1) return l10n.timeAgoMinutes(elapsed.inMinutes);
     if (elapsed.inDays < 1) return l10n.timeAgoHours(elapsed.inHours);
     return l10n.timeAgoDays(elapsed.inDays);
   }

@@ -17,6 +17,13 @@ import java.net.InetSocketAddress
 object DnsQuery {
     const val CANARY = "cloudflare.com"
 
+    /**
+     * Names the resolver benchmark alternates between. Both are canaries on
+     * the privacy list; asking only `cloudflare.com` favoured Cloudflare's
+     * own resolver, which answers it from authority.
+     */
+    val BENCH_NAMES = listOf(CANARY, "google.com")
+
     /** A standard recursive A query for [name] with transaction [id]. */
     fun aQuery(name: String = CANARY, id: Int = 0x1234): ByteArray {
         val out = ArrayList<Byte>(32)
@@ -41,13 +48,14 @@ object DnsQuery {
         ip: String,
         timeoutMs: Int,
         id: Int = 0x1234,
+        name: String = CANARY,
         prepare: (DatagramSocket) -> Unit = {},
     ): Double {
         val socket = DatagramSocket()
         return try {
             prepare(socket)
             socket.soTimeout = timeoutMs
-            val payload = aQuery(id = id)
+            val payload = aQuery(name = name, id = id)
             val target = InetAddress.getByName(ip)
             val start = System.nanoTime()
             socket.send(DatagramPacket(payload, payload.size, InetSocketAddress(target, 53)))

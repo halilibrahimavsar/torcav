@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
@@ -21,7 +22,7 @@ class LiveMetricsBento extends StatelessWidget {
   final List<int> rssiHistory; // recent RSSI dBm samples (oldest -> newest)
   final List<int> scoreHistory;
   final List<ChannelRating> channelRatings;
-  final int newDeviceCount;
+  final int newNetworkCount;
   final List<SecurityEvent> recentEvents;
   final double? lastDownloadMbps;
   final double? lastUploadMbps;
@@ -40,7 +41,7 @@ class LiveMetricsBento extends StatelessWidget {
     required this.rssiHistory,
     required this.scoreHistory,
     required this.channelRatings,
-    required this.newDeviceCount,
+    required this.newNetworkCount,
     required this.recentEvents,
     required this.lastDownloadMbps,
     required this.lastUploadMbps,
@@ -60,7 +61,7 @@ class LiveMetricsBento extends StatelessWidget {
     return context.l10n.a11yChannelBars(
       channelRatings.length,
       best.channel,
-      best.rating.toStringAsFixed(1),
+      best.rating.fixed(1),
     );
   }
 
@@ -110,10 +111,10 @@ class LiveMetricsBento extends StatelessWidget {
       _MetricTile(
         delayMs: 240,
         accent: context.semantic.category(3),
-        title: context.l10n.metricNewDevices,
+        title: context.l10n.metricNewNetworks,
         onTap: onTapDevices,
-        semanticValue: context.l10n.a11yNewDevices(newDeviceCount),
-        child: _NewDeviceCounter(count: newDeviceCount),
+        semanticValue: context.l10n.a11yNewNetworks(newNetworkCount),
+        child: _NewNetworkCounter(count: newNetworkCount),
       ),
       _MetricTile(
         delayMs: 320,
@@ -132,8 +133,8 @@ class LiveMetricsBento extends StatelessWidget {
             lastDownloadMbps == null
                 ? context.l10n.a11ySpeedSnapshotEmpty
                 : context.l10n.a11ySpeedSnapshot(
-                  lastDownloadMbps!.toStringAsFixed(1),
-                  (lastUploadMbps ?? 0).toStringAsFixed(1),
+                  lastDownloadMbps!.fixed(1),
+                  (lastUploadMbps ?? 0) > 0 ? lastUploadMbps!.fixed(1) : '—',
                 ),
         child: _SpeedSnapshot(
           downloadMbps: lastDownloadMbps,
@@ -201,7 +202,6 @@ class _MetricTile extends StatelessWidget {
   Widget _visual(BuildContext context) {
     return StaggeredEntry(
       delay: Duration(milliseconds: delayMs),
-      slideOffset: 16,
       child: CyberNeomorphicButton(
         onPressed: onTap,
         borderRadius: 18,
@@ -314,7 +314,7 @@ class SignalWaveform extends StatelessWidget {
           alignment: Alignment.bottomLeft,
           child: Text(
             pct != null ? '$pct%' : '—',
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: scheme.onSurface,
               fontSize: 18,
               fontWeight: FontWeight.w900,
@@ -348,10 +348,10 @@ class _ScoreSparkline extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              scores.isEmpty ? '—' : '${scores.last}%',
+              scores.isEmpty ? '—' : scores.last.percent(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: scheme.onSurface,
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
@@ -412,8 +412,8 @@ class _ScoreSparkline extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '${scores.last}%',
-                style: GoogleFonts.outfit(
+                scores.last.percent(),
+                style: GoogleFonts.schibstedGrotesk(
                   color: color,
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
@@ -521,9 +521,9 @@ class _ChannelBars extends StatelessWidget {
   }
 }
 
-class _NewDeviceCounter extends StatelessWidget {
+class _NewNetworkCounter extends StatelessWidget {
   final int count;
-  const _NewDeviceCounter({required this.count});
+  const _NewNetworkCounter({required this.count});
 
   @override
   Widget build(BuildContext context) {
@@ -539,12 +539,12 @@ class _NewDeviceCounter extends StatelessWidget {
             builder: (context, v, _) {
               return NeonText(
                 '${v.round()}',
-                style: GoogleFonts.outfit(
-                  color: context.semantic.warning,
+                style: GoogleFonts.schibstedGrotesk(
+                  color: context.semantic.category(3),
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
                 ),
-                glowColor: context.semantic.warning,
+                glowColor: context.semantic.category(3),
                 glowRadius: count > 0 ? 8 : 0,
               );
             },
@@ -659,7 +659,7 @@ class _ThreatSeverity extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     '${e.count}',
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: scheme.onSurface,
                       fontSize: 12,
                       fontWeight: FontWeight.w900,
@@ -724,8 +724,8 @@ class _SpeedSnapshot extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  downloadMbps!.toStringAsFixed(1),
-                  style: GoogleFonts.outfit(
+                  downloadMbps!.fixed(1),
+                  style: GoogleFonts.schibstedGrotesk(
                     color: scheme.primary,
                     fontSize: 16,
                     fontWeight: FontWeight.w900,
@@ -756,8 +756,8 @@ class _SpeedSnapshot extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  (uploadMbps ?? 0).toStringAsFixed(1),
-                  style: GoogleFonts.outfit(
+                  (uploadMbps ?? 0) > 0 ? uploadMbps!.fixed(1) : '—',
+                  style: GoogleFonts.schibstedGrotesk(
                     color: scheme.secondary,
                     fontSize: 14,
                     fontWeight: FontWeight.w900,

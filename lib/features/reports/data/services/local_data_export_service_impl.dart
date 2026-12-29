@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../domain/services/csv_cell.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:torcav/core/storage/hive_storage_service.dart';
@@ -170,15 +171,7 @@ class LocalDataExportServiceImpl implements LocalDataExportService {
 
   String _csvCell(dynamic raw) {
     final value = raw is Map || raw is List ? _csvCellOfNested(raw) : raw;
-    final stringValue = value?.toString() ?? '';
-    final needsQuotes =
-        stringValue.contains(',') ||
-        stringValue.contains('"') ||
-        stringValue.contains('\n') ||
-        stringValue.contains('\r');
-    if (!needsQuotes) return stringValue;
-    final escaped = stringValue.replaceAll('"', '""');
-    return '"$escaped"';
+    return csvCell(value?.toString() ?? '');
   }
 
   /// Nested maps/lists are kept faithful by serialising them as a JSON
@@ -327,6 +320,18 @@ class LocalDataExportServiceImpl implements LocalDataExportService {
                 'upload_mbps': r.uploadMbps,
                 'packet_loss': r.packetLoss,
                 'loaded_latency_ms': r.loadedLatencyMs,
+                // Where it ran: an export mixing Wi-Fi and mobile-data
+                // results without saying which is which misleads.
+                'link': r.measuredOn.link.key,
+                'ssid':
+                    r.measuredOn.ssid == null
+                        ? null
+                        : _maskSsid(r.measuredOn.ssid!, anonymize),
+                'rssi': r.measuredOn.rssi,
+                'link_speed_mbps': r.measuredOn.linkSpeedMbps,
+                'network_context': r.measuredOn.context?.name,
+                'carrier': r.measuredOn.carrier,
+                'generation': r.measuredOn.generation,
               },
             )
             .toList();

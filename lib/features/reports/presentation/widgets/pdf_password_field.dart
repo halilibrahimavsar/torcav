@@ -2,16 +2,16 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import '../../domain/services/pdf_lock_service.dart';
 
-/// Expandable card that allows protecting exported PDF reports with AES encryption
+/// Folded row that allows protecting exported PDF reports with AES encryption
 /// and unlocking previously encrypted `.torcav-pdf` files.
 class PdfPasswordField extends StatefulWidget {
   final String value;
@@ -28,7 +28,6 @@ class PdfPasswordField extends StatefulWidget {
 }
 
 class _PdfPasswordFieldState extends State<PdfPasswordField> {
-  bool _expanded = false;
   bool _obscure = true;
 
   Future<void> _openLockedReport() async {
@@ -140,64 +139,20 @@ class _PdfPasswordFieldState extends State<PdfPasswordField> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.4),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          InkWell(
-            onTap: () => setState(() => _expanded = !_expanded),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.lock_outline_rounded,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.protectPdfTitle,
-                        style: GoogleFonts.outfit(
-                          color: theme.colorScheme.primary,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        widget.value.isEmpty
-                            ? l10n.pdfLockedHint
-                            : l10n.pdfLockedLabel,
-                        style: GoogleFonts.outfit(
-                          color: theme.colorScheme.onSurfaceVariant,
-                          fontSize: 12,
-                          height: 1.3,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(
-                  _expanded
-                      ? Icons.keyboard_arrow_up_rounded
-                      : Icons.keyboard_arrow_down_rounded,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ],
+    return PlainFold(
+      title: widget.value.isEmpty ? l10n.protectPdfTitle : l10n.pdfLockedLabel,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.pdfLockedHint,
+              style: context.type.bodySmall.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
-          ),
-          if (_expanded) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             TextField(
               obscureText: _obscure,
               decoration: InputDecoration(
@@ -233,7 +188,7 @@ class _PdfPasswordFieldState extends State<PdfPasswordField> {
               label: Text(l10n.openLockedReport),
             ),
           ],
-        ],
+        ),
       ),
     );
   }

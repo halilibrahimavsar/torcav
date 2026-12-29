@@ -67,7 +67,7 @@ void main() {
       expect(outerRadius1, closeTo(outerRadius2, 0.1));
     });
 
-    test('arranges all nodes in a circle when no center node exists', () {
+    test('spreads the nodes evenly around when there is no center node', () {
       final topology = NetworkTopology(
         nodes: [
           buildTopologyNode(id: 'a'),
@@ -78,10 +78,13 @@ void main() {
         timestamp: DateTime(2026),
       );
 
-      final positions = TopologyViewData.calculatePositions(topology, size);
+      final positions = TopologyViewData.calculatePositions(
+        topology,
+        const Size(600, 632),
+      );
       final radii =
           positions.values
-              .map((o) => (o - const Offset(400, 300)).distance)
+              .map((o) => (o - const Offset(300, 316)).distance)
               .toList();
       expect(radii[0], closeTo(radii[1], 0.1));
       expect(radii[1], closeTo(radii[2], 0.1));
@@ -150,10 +153,10 @@ void main() {
       );
     });
 
-    test('returns Icons.computer for the current device', () {
+    test('returns a phone for the current device', () {
       expect(
         TopologyViewData.materialIcon(buildTopologyNode(isCurrentDevice: true)),
-        Icons.computer,
+        Icons.smartphone,
       );
     });
 

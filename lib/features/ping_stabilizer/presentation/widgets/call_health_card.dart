@@ -1,7 +1,10 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:flutter/material.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../core/errors/failure_labels.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/theme/app_typography.dart';
@@ -40,7 +43,7 @@ class CallHealthCard extends StatelessWidget {
                 CallHealthInitial() => const _InitialView(),
                 CallHealthTesting() => const _TestingView(),
                 CallHealthFailure(:final failure) => _FailureView(
-                  message: failure.message,
+                  message: FailureLabels.resolve(context.l10n, failure),
                 ),
                 CallHealthSuccess(:final result) => _SuccessView(
                   result: result,
@@ -90,7 +93,7 @@ class _Header extends StatelessWidget {
               Flexible(
                 child: Text(
                   context.l10n.callHealthTitle,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: scheme.onSurface,
@@ -130,7 +133,7 @@ class _Header extends StatelessWidget {
                       : const Icon(Icons.refresh_rounded, size: 14),
               label: Text(
                 context.l10n.callHealthRunTest,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
@@ -156,7 +159,7 @@ class _InitialView extends StatelessWidget {
       children: [
         Text(
           context.l10n.callHealthSubtitle,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 13,
             color: scheme.onSurfaceVariant,
             height: 1.3,
@@ -170,7 +173,7 @@ class _InitialView extends StatelessWidget {
             icon: const Icon(Icons.play_arrow_rounded, size: 16),
             label: Text(
               context.l10n.callHealthRunTest,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
@@ -202,7 +205,7 @@ class _TestingView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               context.l10n.callHealthTesting,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: scheme.onSurfaceVariant,
@@ -280,12 +283,8 @@ class _SuccessView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  result.mosScore.toStringAsFixed(1),
-                  style: GoogleFonts.shareTechMono(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: ratingColor,
-                  ),
+                  result.mosScore.fixed(1),
+                  style: context.type.title.copyWith(color: ratingColor),
                 ),
               ),
               const SizedBox(width: 12),
@@ -295,7 +294,7 @@ class _SuccessView extends StatelessWidget {
                   children: [
                     Text(
                       ratingLabel,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: scheme.onSurface,
@@ -303,7 +302,7 @@ class _SuccessView extends StatelessWidget {
                     ),
                     Text(
                       'ITU-T G.107 • R-Factor ${result.rFactor.toStringAsFixed(0)}/100',
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         fontSize: 12,
                         color: scheme.onSurfaceVariant,
                       ),
@@ -330,7 +329,7 @@ class _SuccessView extends StatelessWidget {
               child: _MetricChip(
                 icon: Icons.waves_rounded,
                 label: context.l10n.jitterStatLabel,
-                value: '${result.jitterMs.toStringAsFixed(1)} ms',
+                value: '${result.jitterMs.fixed(1)} ms',
               ),
             ),
           ],
@@ -342,7 +341,7 @@ class _SuccessView extends StatelessWidget {
               child: _MetricChip(
                 icon: Icons.error_outline_rounded,
                 label: context.l10n.lossStatLabel,
-                value: '${result.packetLossPct.toStringAsFixed(1)}%',
+                value: result.packetLossPct.percent(1),
               ),
             ),
             const SizedBox(width: 8),
@@ -387,7 +386,7 @@ class _SuccessView extends StatelessWidget {
       NatType.coneNat => context.l10n.callHealthNatCone,
       NatType.symmetricNat => context.l10n.callHealthNatSymmetric,
       NatType.udpBlocked => context.l10n.callHealthNatBlocked,
-      NatType.unknown => 'Unknown',
+      NatType.unknown => context.l10n.callHealthNatUndetermined,
     };
   }
 }
@@ -423,7 +422,7 @@ class _MetricChip extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 12,
                     color: scheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
@@ -436,11 +435,7 @@ class _MetricChip extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             value,
-            style: GoogleFonts.shareTechMono(
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              color: scheme.onSurface,
-            ),
+            style: context.type.label.copyWith(color: scheme.onSurface),
             overflow: TextOverflow.ellipsis,
           ),
         ],

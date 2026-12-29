@@ -68,6 +68,7 @@ class CellularChannelHandler(private val context: Context) :
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "getStatus" -> readStatusFresh(result)
+            "country" -> result.success(country())
             else -> result.notImplemented()
         }
     }
@@ -109,6 +110,13 @@ class CellularChannelHandler(private val context: Context) :
             }
         }
         finish(null)
+    }
+
+    /** ISO code of the network's country, else the SIM's; no permission. */
+    private fun country(): String? {
+        val tm = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
+        return tm?.networkCountryIso?.takeIf { it.isNotBlank() }
+            ?: tm?.simCountryIso?.takeIf { it.isNotBlank() }
     }
 
     private fun hasLocation(): Boolean = ContextCompat.checkSelfPermission(

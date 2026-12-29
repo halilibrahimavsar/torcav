@@ -1,4 +1,3 @@
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -6,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../../data/datasources/breach_data_source.dart';
 import '../bloc/breach_monitor_cubit.dart';
 import '../bloc/breach_monitor_state.dart';
 import 'package:torcav/core/theme/app_typography.dart';
@@ -55,7 +55,10 @@ class _BreachMonitorLocked extends StatelessWidget {
         elevation: 0,
         title: Text(
           l10n.breachMonitorTitle,
-          style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16),
+          style: GoogleFonts.schibstedGrotesk(
+            fontWeight: FontWeight.w900,
+            fontSize: 16,
+          ),
         ),
         centerTitle: true,
       ),
@@ -70,7 +73,7 @@ class _BreachMonitorLocked extends StatelessWidget {
               Text(
                 l10n.breachMonitorSubtitle,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
@@ -114,13 +117,7 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
   void _recomputePrefix() {
     final text = _controller.text;
     final next =
-        text.isEmpty
-            ? ''
-            : sha1
-                .convert(text.codeUnits)
-                .toString()
-                .toUpperCase()
-                .substring(0, 5);
+        text.isEmpty ? '' : BreachDataSource.hashPassword(text).substring(0, 5);
     if (next != _outgoingPrefix) {
       setState(() => _outgoingPrefix = next);
     }
@@ -147,7 +144,10 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
         elevation: 0,
         title: Text(
           l10n.breachMonitorTitle,
-          style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16),
+          style: GoogleFonts.schibstedGrotesk(
+            fontWeight: FontWeight.w900,
+            fontSize: 16,
+          ),
         ),
         centerTitle: true,
       ),
@@ -272,7 +272,7 @@ class _BreachMonitorViewState extends State<_BreachMonitorView> {
     );
   }
 
-  TextStyle _bodyStyle(ColorScheme scheme) => GoogleFonts.outfit(
+  TextStyle _bodyStyle(ColorScheme scheme) => GoogleFonts.schibstedGrotesk(
     color: scheme.onSurfaceVariant,
     fontSize: 13,
     fontWeight: FontWeight.w600,
@@ -309,7 +309,7 @@ class _ExplainerCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
                   ),
@@ -359,7 +359,7 @@ class _NumberedStep extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: scheme.onSurfaceVariant,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -390,7 +390,7 @@ class _SafetyBullet extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: scheme.onSurface,
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -484,7 +484,7 @@ class _TransparencyReadout extends StatelessWidget {
           else
             Text(
               l10n.breachTransparencyEmpty,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: scheme.onSurfaceVariant,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -543,7 +543,7 @@ class _ResultArea extends StatelessWidget {
                       (compromised
                           ? l10n.breachResultCompromisedTitle
                           : l10n.breachResultSafeTitle),
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: color,
                         fontSize: 15,
                         fontWeight: FontWeight.w900,
@@ -558,7 +558,7 @@ class _ResultArea extends StatelessWidget {
                 compromised
                     ? l10n.breachResultCompromised(result.exposureCount)
                     : l10n.breachResultSafe,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: scheme.onSurface,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -569,7 +569,7 @@ class _ResultArea extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   l10n.breachAdvice,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: scheme.onSurfaceVariant,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'measured_on.dart';
+
 class SpeedTestResult extends Equatable {
   final int? id;
   final DateTime recordedAt;
@@ -10,6 +12,9 @@ class SpeedTestResult extends Equatable {
   final double packetLoss;
   final double loadedLatencyMs;
 
+  /// The link the test ran over; see [MeasuredOn.countsForPlan].
+  final MeasuredOn measuredOn;
+
   const SpeedTestResult({
     this.id,
     required this.recordedAt,
@@ -19,7 +24,20 @@ class SpeedTestResult extends Equatable {
     required this.uploadMbps,
     this.packetLoss = 0,
     this.loadedLatencyMs = 0,
+    this.measuredOn = MeasuredOn.unknown,
   });
+
+  SpeedTestResult withMeasuredOn(MeasuredOn measuredOn) => SpeedTestResult(
+    id: id,
+    recordedAt: recordedAt,
+    latencyMs: latencyMs,
+    jitterMs: jitterMs,
+    downloadMbps: downloadMbps,
+    uploadMbps: uploadMbps,
+    packetLoss: packetLoss,
+    loadedLatencyMs: loadedLatencyMs,
+    measuredOn: measuredOn,
+  );
 
   @override
   List<Object?> get props => [
@@ -31,5 +49,6 @@ class SpeedTestResult extends Equatable {
     uploadMbps,
     packetLoss,
     loadedLatencyMs,
+    measuredOn,
   ];
 }

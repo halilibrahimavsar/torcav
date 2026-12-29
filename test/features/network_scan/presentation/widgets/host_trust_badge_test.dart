@@ -14,7 +14,7 @@ void main() {
   HostTrustAssessment assess(HostTrustLevel level) {
     return HostTrustAssessment(
       level: level,
-      headline: 'sample headline',
+      headline: HostTrustHeadline.finding,
       reasons: const [HostTrustReason(summary: 'open port 23')],
     );
   }

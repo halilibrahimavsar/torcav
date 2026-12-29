@@ -3,7 +3,6 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-
 import 'package:injectable/injectable.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:wifi_scan/wifi_scan.dart';
@@ -161,6 +160,12 @@ class AndroidWifiDataSource implements WifiDataSource {
       // from the native method channel. Failures here are non-fatal.
       final extended = await WifiExtendedChannel.getExtendedResults();
 
+      // Older Android versions leave the management-frame tags out of the
+      // capability string altogether; then their absence says nothing.
+      final reportsPmf = extended.values.any(
+        (e) => WifiExtendedChannel.hasPmf(e['capabilities'] as String?),
+      );
+
       final networks =
           results
               .map((result) {
@@ -193,7 +198,10 @@ class AndroidWifiDataSource implements WifiDataSource {
                           : null,
                   hasPmf:
                       ext != null
-                          ? WifiExtendedChannel.hasPmf(capabilities)
+                          ? pmfFromCapabilities(
+                            capabilities,
+                            reportsPmf: reportsPmf,
+                          )
                           : null,
                   rawCapabilities: capabilities,
                   apMldMac: ext?['apMldMac'] as String?,
@@ -242,14 +250,37 @@ class AndroidWifiDataSource implements WifiDataSource {
     return 0;
   }
 
-  SecurityType _mapCapabilitiesToSecurity(String capabilities) {
+  /// Whether management frames are protected; null when the platform does
+  /// not say. SAE cannot be used without PMF.
+  @visibleForTesting
+  static bool? pmfFromCapabilities(
+    String? capabilities, {
+    required bool reportsPmf,
+  }) {
+    if (capabilities == null) return null;
+    if (capabilities.toUpperCase().contains('SAE') ||
+        WifiExtendedChannel.hasPmf(capabilities)) {
+      return true;
+    }
+    return reportsPmf ? false : null;
+  }
+
+  SecurityType _mapCapabilitiesToSecurity(String capabilities) =>
+      securityFromCapabilities(capabilities);
+
+  @visibleForTesting
+  static SecurityType securityFromCapabilities(String capabilities) {
     final caps = capabilities.toUpperCase();
     if (caps.trim().isEmpty) {
       // No capability data at all — claiming "open" here would raise a false
       // critical "Open Network" finding downstream.
       return SecurityType.unknown;
     }
-    if (caps.contains('WPA3') || caps.contains('SAE')) {
+    // 192-bit enterprise (Suite B) is WPA3 although it is announced as RSN.
+    if (caps.contains('WPA3') ||
+        caps.contains('SAE') ||
+        caps.contains('SUITE_B') ||
+        caps.contains('SUITE-B')) {
       return SecurityType.wpa3;
     }
     if (caps.contains('WPA2') || caps.contains('RSN')) {
@@ -260,6 +291,10 @@ class AndroidWifiDataSource implements WifiDataSource {
     }
     if (caps.contains('WEP')) {
       return SecurityType.wep;
+    }
+    // WAPI is encrypted, just not a family this app can rate.
+    if (caps.contains('WAPI')) {
+      return SecurityType.unknown;
     }
     return SecurityType.open;
   }

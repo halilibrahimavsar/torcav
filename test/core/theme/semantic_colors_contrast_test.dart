@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/theme/app_theme.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
+import 'package:torcav/core/theme/state_field_palette.dart';
 import 'package:torcav/features/heatmap/domain/services/signal_tier.dart';
 
 /// WCAG 2.1 relative luminance.
@@ -44,6 +45,7 @@ const _darkSurfaces = <String, Color>{
 const _lightSurfaces = <String, Color>{
   'lightSurface': AppColors.lightSurface,
   'lightBg': AppColors.lightBg,
+  'soft panel': AppColors.lightSurfaceSecondary,
 };
 
 void main() {
@@ -239,7 +241,7 @@ void main() {
     // These paint icons and borders, not text, so 3:1 is the applicable bar
     // (WCAG 1.4.11) — not the 4.5:1 that governs SemanticColors. The scale is
     // five steps precisely so gradation stays readable; collapsing it into
-    // three verdicts would lose information the AR HUD depends on.
+    // three verdicts would lose information the signal map depends on.
     test('dark', () {
       for (final tier in SignalTier.values) {
         final color = signalTierColor(tier);
@@ -380,5 +382,55 @@ void main() {
         SemanticColors.dark.categorical.length,
       );
     });
+  });
+
+  group('the verdict fields', () {
+    for (final (theme, palette) in const [
+      ('light', StateFieldPalette.light),
+      ('dark', StateFieldPalette.dark),
+    ]) {
+      for (final tone in FieldTone.values) {
+        test('$theme ${tone.name}: every word on the field is readable', () {
+          final c = palette.of(tone);
+          final chip = Color.alphaBlend(c.chip, c.ground);
+          for (final ground in [c.ground, chip]) {
+            expect(contrastRatio(c.ink, ground), greaterThanOrEqualTo(_aa));
+            expect(contrastRatio(c.muted, ground), greaterThanOrEqualTo(_aa));
+          }
+          expect(
+            contrastRatio(c.onButton, c.button),
+            greaterThanOrEqualTo(_aa),
+          );
+          expect(
+            contrastRatio(c.button, c.ground),
+            greaterThanOrEqualTo(_aaNonText),
+          );
+        });
+      }
+
+      test('$theme: the four verdicts have four grounds', () {
+        final grounds = FieldTone.values.map((t) => palette.of(t).ground);
+        expect(grounds.toSet(), hasLength(FieldTone.values.length));
+      });
+    }
+  });
+
+  test('app bars ask for status icons that read on their theme', () {
+    expect(
+      AppTheme
+          .lightTheme
+          .appBarTheme
+          .systemOverlayStyle
+          ?.statusBarIconBrightness,
+      Brightness.dark,
+    );
+    expect(
+      AppTheme
+          .darkTheme
+          .appBarTheme
+          .systemOverlayStyle
+          ?.statusBarIconBrightness,
+      Brightness.light,
+    );
   });
 }

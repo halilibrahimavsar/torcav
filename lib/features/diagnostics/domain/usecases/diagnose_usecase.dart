@@ -1,6 +1,9 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:torcav/core/network/network_context_type.dart';
+import '../../../performance/domain/entities/plan_comparison.dart';
+import '../../../security/domain/entities/dns_test_result.dart';
 import '../../../wifi_scan/domain/entities/wifi_network.dart';
 import '../../../wifi_scan/domain/services/channel_rating_engine.dart';
 import '../entities/diagnosis_evidence.dart';
@@ -22,30 +25,57 @@ class DiagnoseUseCase {
   DiagnosisResult call(DiagnosisInputs inputs) {
     final evidence = <DiagnosisEvidence>[];
 
+    if (inputs.internetUnreachable) {
+      evidence.add(
+        const DiagnosisEvidence(
+          category: RootCauseCategory.noInternet,
+          severity: 1,
+        ),
+      );
+    }
+
     final signal = _evaluateWeakSignal(inputs.connectedNetwork);
     if (signal != null) evidence.add(signal);
 
     final channel = _evaluateCrowdedChannel(inputs);
     if (channel != null) evidence.add(channel);
 
-    final bufferbloat = _evaluateBufferbloat(inputs.speedTest);
+    // A result over mobile data describes the operator's network: no router,
+    // plan or home-line advice follows from it.
+    final overMobile = inputs.speedTest?.measuredOn.isMobile ?? false;
+
+    final bufferbloat =
+        overMobile ? null : _evaluateBufferbloat(inputs.speedTest);
     if (bufferbloat != null) evidence.add(bufferbloat);
 
-    final dns = _evaluateSlowDns(inputs.dnsBenchmark);
+    final dns = _evaluateSlowDns(inputs.dnsBenchmark, inputs.systemDns);
     if (dns != null) evidence.add(dns);
 
     // ISP suppressed on public/guest networks — the user does not own the
     // upstream link, so suggesting "call your ISP" would be misleading.
-    if (inputs.context != NetworkContextType.public &&
+    if (overMobile) {
+      final mobile = _evaluateMobileSlow(inputs);
+      if (mobile != null) evidence.add(mobile);
+    } else if (inputs.context != NetworkContextType.public &&
         inputs.context != NetworkContextType.guest) {
       final isp = _evaluateIspSlow(inputs);
-      if (isp != null) evidence.add(isp);
+      // With a weak Wi-Fi signal the slow reading is the Wi-Fi's: the line
+      // behind it was not measured.
+      final weakWifi =
+          (signal?.severity ?? 0) >=
+          DiagnosticThresholds.primaryCauseSeverityFloor;
+      if (isp != null &&
+          !(weakWifi && isp.category == RootCauseCategory.ispSlow)) {
+        evidence.add(isp);
+      }
     }
 
     evidence.sort((a, b) => b.severity.compareTo(a.severity));
 
     final primary =
-        (evidence.isEmpty ||
+        inputs.internetUnreachable
+            ? RootCauseCategory.noInternet
+            : (evidence.isEmpty ||
                 evidence.first.severity <
                     DiagnosticThresholds.primaryCauseSeverityFloor)
             ? RootCauseCategory.healthy
@@ -90,7 +120,14 @@ class DiagnoseUseCase {
     final connected = inputs.connectedNetwork;
     if (connected == null || inputs.visibleNetworks.isEmpty) return null;
 
-    final ratings = _ratingEngine.calculateRatings(inputs.visibleNetworks);
+    // The user's own radios are not their channel's crowd.
+    final ratings = _ratingEngine.calculateRatings(
+      ChannelRatingEngine.neighboursOf(
+        inputs.visibleNetworks,
+        bssid: connected.bssid,
+        ssid: connected.ssid,
+      ),
+    );
     if (ratings.isEmpty) return null;
 
     // Find the rating row matching the connected network's frequency.
@@ -114,12 +151,12 @@ class DiagnoseUseCase {
       metricKey: 'sdMetricChannel',
       metricParams: {
         'channel': connectedRating.channel,
-        'score': score.toStringAsFixed(1),
+        'score': score.fixed(1),
       },
       thresholdKey: 'sdThresholdChannel',
       thresholdParams: {
-        'healthy': DiagnosticThresholds.channelHealthyScore.toStringAsFixed(1),
-        'severe': DiagnosticThresholds.channelSevereScore.toStringAsFixed(1),
+        'healthy': DiagnosticThresholds.channelHealthyScore.fixed(1),
+        'severe': DiagnosticThresholds.channelSevereScore.fixed(1),
       },
       actions: const [
         DiagnosticAction(labelKey: 'speedDoctorActionChangeChannel'),
@@ -161,10 +198,35 @@ class DiagnoseUseCase {
     );
   }
 
+  DiagnosisEvidence? _evaluateMobileSlow(DiagnosisInputs inputs) {
+    final download = inputs.speedTest!.downloadMbps;
+    final severity =
+        ((DiagnosticThresholds.ispSlowAbsoluteMbps - download) /
+                DiagnosticThresholds.ispSlowAbsoluteMbps)
+            .clamp(0.0, 1.0)
+            .toDouble();
+    if (severity <= 0) return null;
+    return DiagnosisEvidence(
+      category: RootCauseCategory.mobileSlow,
+      severity: severity,
+      metricKey: 'sdMetricIspNoPhy',
+      metricParams: {'download': download.fixed(1)},
+      thresholdKey: 'sdThresholdIsp',
+      thresholdParams: {
+        'healthy': DiagnosticThresholds.ispSlowAbsoluteMbps.toStringAsFixed(0),
+      },
+    );
+  }
+
   DiagnosisEvidence? _evaluateIspSlow(DiagnosisInputs inputs) {
     final speed = inputs.speedTest;
     final connected = inputs.connectedNetwork;
     if (speed == null) return null;
+
+    final plan = inputs.planMbps;
+    if (plan != null && plan > 0) {
+      return _evaluatePlanShortfall(inputs, speed.downloadMbps, plan);
+    }
 
     final phy = connected?.estimatedMaxThroughputMbps;
     final download = speed.downloadMbps;
@@ -189,7 +251,7 @@ class DiagnoseUseCase {
       severity: severity,
       metricKey: phy == null ? 'sdMetricIspNoPhy' : 'sdMetricIsp',
       metricParams: {
-        'download': download.toStringAsFixed(1),
+        'download': download.fixed(1),
         'phy': phy?.toStringAsFixed(0),
       },
       thresholdKey: 'sdThresholdIsp',
@@ -203,20 +265,114 @@ class DiagnoseUseCase {
     );
   }
 
-  DiagnosisEvidence? _evaluateSlowDns(dnsBenchmark) {
-    if (dnsBenchmark == null) return null;
-    final latency = dnsBenchmark.latencyMs;
-    if (latency < 0) return null; // -1 marks a failed probe
+  /// With a declared plan, "slow" means "well below what is paid for" — the
+  /// same line the Status speed tile and the plan card draw, so the hero,
+  /// the tile and the Speed Doctor give one answer.
+  ///
+  /// When the phone's own Wi-Fi link rate could not have carried the plan,
+  /// the shortfall is the Wi-Fi's, not the provider's: blaming the line then
+  /// would send the user to a complaint the provider rightly rejects.
+  DiagnosisEvidence? _evaluatePlanShortfall(
+    DiagnosisInputs inputs,
+    double download,
+    double plan,
+  ) {
+    final ratio = download / plan;
+    final severity = planShortfallSeverity(ratio);
+    if (severity <= 0) return null;
+
+    final link = inputs.linkSpeedMbps;
+    // A link rate below what was actually downloaded is an idle or stale
+    // reading (radios drop the rate when quiet), not a ceiling.
+    final linkCredible = link != null && link > 0 && link >= download;
+    final neededLink =
+        plan *
+        PlanComparison.deliveringRatio /
+        DiagnosticThresholds.wifiPracticalShare;
+    if (linkCredible && link < neededLink) {
+      return DiagnosisEvidence(
+        category: RootCauseCategory.wifiLinkLimited,
+        severity: severity,
+        metricKey: 'sdMetricWifiLink',
+        metricParams: {'link': '$link', 'plan': _mbps(plan)},
+        thresholdKey: 'sdThresholdWifiLink',
+        thresholdParams: {'needed': neededLink.ceil().toString()},
+        actions: const [
+          DiagnosticAction(labelKey: 'speedDoctorActionSwitchTo5Ghz'),
+          DiagnosticAction(labelKey: 'speedDoctorActionMoveCloser'),
+        ],
+      );
+    }
+
+    return DiagnosisEvidence(
+      category: RootCauseCategory.ispSlow,
+      severity: severity,
+      metricKey: 'sdMetricIspPlan',
+      metricParams: {
+        'download': download.fixed(1),
+        'plan': _mbps(plan),
+        'pct': (ratio * 100).round().toString(),
+      },
+      thresholdKey: 'sdThresholdIspPlan',
+      thresholdParams: {
+        'healthy': (PlanComparison.deliveringRatio * 100).round().toString(),
+      },
+      actions: const [
+        DiagnosticAction(labelKey: 'speedDoctorActionCallIsp'),
+        DiagnosticAction(labelKey: 'speedDoctorActionRunWiredTest'),
+      ],
+    );
+  }
+
+  /// Severity of delivering [ratio] of the plan, on the scale every other
+  /// rule uses: 0 at or above the "delivering" line, from the primary-cause
+  /// floor (0.4, "worth watching") up to just under the problem line (0.7)
+  /// across the "acceptable" band, and 0.7–1.0 below it — so the hero's
+  /// attention/problem split falls exactly where the plan card's does.
+  static double planShortfallSeverity(double ratio) {
+    const delivering = PlanComparison.deliveringRatio;
+    const acceptable = PlanComparison.acceptableRatio;
+    const floor = DiagnosticThresholds.primaryCauseSeverityFloor;
+    if (ratio.isNaN || ratio >= delivering) return 0;
+    if (ratio >= acceptable) {
+      return floor + (delivering - ratio) / (delivering - acceptable) * 0.29;
+    }
+    return (0.7 + (acceptable - ratio) / acceptable * 0.3).clamp(0.7, 1.0);
+  }
+
+  static String _mbps(double v) =>
+      v == v.roundToDouble() ? v.toStringAsFixed(0) : v.fixed(1);
+
+  DiagnosisEvidence? _evaluateSlowDns(
+    DnsBenchmarkResult? best,
+    DnsBenchmarkResult? system,
+  ) {
+    if (best == null || best.latencyMs < 0) return null; // -1: failed probe
+    // Without a reading of the resolver in use, the best public one is the
+    // only DNS figure there is.
+    final comparable = system != null && system.latencyMs >= 0;
+    final latency = comparable ? system.latencyMs : best.latencyMs;
+    final switchable =
+        !comparable ||
+        DiagnosticThresholds.dnsWorthSwitching(
+          currentMs: system.latencyMs,
+          candidateMs: best.latencyMs,
+        );
     final span =
         (DiagnosticThresholds.dnsSevereMs - DiagnosticThresholds.dnsHealthyMs)
             .toDouble();
     final raw = (latency - DiagnosticThresholds.dnsHealthyMs) / span;
-    final severity = raw.clamp(0.0, 1.0).toDouble();
+    // Nothing faster to switch to means DNS is not what to fix.
+    final severity = switchable ? raw.clamp(0.0, 1.0).toDouble() : 0.0;
     return DiagnosisEvidence(
       category: RootCauseCategory.slowDns,
       severity: severity,
-      metricKey: 'sdMetricDns',
-      metricParams: {'name': dnsBenchmark.name, 'latency': latency},
+      metricKey: comparable ? 'sdMetricDnsCurrent' : 'sdMetricDns',
+      metricParams: {
+        'name': best.name,
+        'latency': latency,
+        if (comparable) 'best': best.latencyMs,
+      },
       thresholdKey: 'sdThresholdDns',
       thresholdParams: {
         'healthy': DiagnosticThresholds.dnsHealthyMs,

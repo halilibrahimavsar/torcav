@@ -90,6 +90,34 @@ void main() {
       }
     });
 
+    test('a hidden maker is not evidence about the device', () {
+      // Android withholds other devices' MACs; feeding the placeholder to
+      // the model labelled every such device an "IP Camera".
+      for (final placeholder in [
+        'Unknown',
+        'Unknown (Android Limited)',
+        'Android Device (Restricted)',
+        'Android Device (MAC Restricted)',
+      ]) {
+        final features = DeviceFeatureExtractor.extractFeatures(
+          HostScanResult(
+            ip: '192.168.1.6',
+            mac: '00:00:00:00:00:00',
+            vendor: placeholder,
+            hostName: '',
+            latency: 4,
+            osGuess: '',
+            services: const [],
+            exposureFindings: const [],
+            exposureScore: 0.0,
+            deviceType: '',
+          ),
+        );
+
+        expect(features.every((v) => v == 0), isTrue, reason: placeholder);
+      }
+    });
+
     test(
       'decodeOutput correctly resolves logits to best category with confidence',
       () {

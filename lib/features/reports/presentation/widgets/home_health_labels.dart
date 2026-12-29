@@ -19,12 +19,13 @@ class HomeHealthLabels {
   /// The headline sentence, assembled in the reader's language rather than by
   /// concatenating a dial name onto an English template.
   static String headline(AppLocalizations l10n, HomeHealthReport report) {
-    final name = dial(l10n, report.worstDial);
+    final worst = report.worstDial;
+    final name = worst == null ? '' : dial(l10n, worst);
     return switch (report.headlineKey) {
       'healthHeadlineGreat' => l10n.healthHeadlineGreat,
       'healthHeadlineFocus' => l10n.healthHeadlineFocus(name),
       'healthHeadlineAttention' => l10n.healthHeadlineAttention(name),
-      _ => l10n.healthHeadlineGreat,
+      _ => l10n.healthHeadlinePartial,
     };
   }
 
@@ -33,6 +34,7 @@ class HomeHealthLabels {
   static String? action(AppLocalizations l10n, HealthAction a) => switch (a
       .key) {
     'healthActionMonthlyRecheck' => l10n.healthActionMonthlyRecheck,
+    'healthActionMeasureRest' => l10n.healthActionMeasureRest,
     'healthActionWifi' => l10n.healthActionWifi,
     'healthActionSecurity' => l10n.healthActionSecurity,
     'healthActionInternet' => l10n.healthActionInternet,

@@ -6,14 +6,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/network/network_context_type.dart';
 import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
+import 'package:torcav/features/dashboard/presentation/status_wording.dart';
+import 'package:torcav/features/dashboard/presentation/widgets/status_field.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_evidence.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_inputs.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_result.dart';
 import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
-import 'package:torcav/features/performance/presentation/widgets/speedometer_arc.dart';
+import 'package:torcav/features/performance/presentation/widgets/speed_stage/speed_dial.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_result.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
@@ -29,9 +30,9 @@ import 'package:torcav/features/security/presentation/bloc/security_bloc.dart'
     hide SecurityEvent;
 import 'package:torcav/features/security/presentation/widgets/security_alerts.dart';
 import 'package:torcav/features/security/presentation/widgets/security_header.dart';
-import 'package:torcav/features/security/presentation/widgets/security_status_radar.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/channel_rating.dart';
 
+import '../helpers/status_field.dart';
 import '../helpers/widget_pump.dart';
 
 class _MockCallHealthCubit extends MockCubit<CallHealthState>
@@ -52,7 +53,7 @@ void main() {
       'Scenario 1: Operational Health & Live Telemetry Monitoring Session in Turkish',
       (tester) async {
         final now = DateTime.now();
-        RootCauseCategory? triggeredCategory;
+        StatusAction? triggered;
 
         final diagnosis = DiagnosisResult(
           timestamp: now,
@@ -107,13 +108,12 @@ void main() {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                StatusHeroCard(
-                  summary: const StatusSummaryBuilder().build(
+                statusFieldFor(
+                  const StatusSummaryBuilder().build(
                     isConnected: true,
                     diagnosis: diagnosis,
                   ),
-                  onFix: (category) => triggeredCategory = category,
-                  onSpeedTest: () {},
+                  onAction: (action) => triggered = action,
                 ),
                 const SizedBox(height: 12),
                 LiveMetricsBento(
@@ -121,7 +121,7 @@ void main() {
                   rssiHistory: const [-68, -65, -62, -59, -55],
                   scoreHistory: const [82, 85, 87, 90, 92],
                   channelRatings: channelRatings,
-                  newDeviceCount: 2,
+                  newNetworkCount: 2,
                   recentEvents: recentEvents,
                   lastDownloadMbps: 185.4,
                   lastUploadMbps: 54.2,
@@ -148,21 +148,14 @@ void main() {
         await tester.pump(const Duration(milliseconds: 1200));
 
         // Verify the verdict hero and the metrics render together.
-        expect(find.byType(StatusHeroCard), findsOneWidget);
+        expect(find.byType(StatusField), findsOneWidget);
         expect(find.byType(LiveMetricsBento), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // The hero's single action opens the guide for the primary cause.
-        await tester.tap(
-          find
-              .descendant(
-                of: find.byType(StatusHeroCard),
-                matching: find.byType(InkWell),
-              )
-              .first,
-        );
+        await tester.tap(find.byKey(const ValueKey('status-action')));
         await tester.pump(const Duration(milliseconds: 50));
-        expect(triggeredCategory, equals(RootCauseCategory.bufferbloat));
+        expect(triggered, StatusAction.fixCause);
 
         expect(tester.takeException(), isNull);
       },
@@ -230,11 +223,11 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 2000));
 
-        // Verifies radar sweep, animated score, and warning banners
-        expect(find.byType(SecurityStatusRadar), findsOneWidget);
+        // Verifies the verdict header and the warning banners
+        expect(find.byType(SecurityCenterBentoHeader), findsOneWidget);
         expect(find.byType(EvilTwinAlertBanner), findsOneWidget);
         expect(find.byType(WpsWarningCard), findsOneWidget);
-        expect(find.text('34'), findsOneWidget);
+        expect(find.textContaining('34/100'), findsOneWidget);
         expect(find.byIcon(Icons.gpp_maybe_rounded), findsOneWidget);
         expect(find.byIcon(Icons.lock_open_rounded), findsOneWidget);
         expect(tester.takeException(), isNull);
@@ -345,22 +338,26 @@ void main() {
         // Stage 1: Idle state (0 Mbps)
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(key: ValueKey('speed_idle')),
+          const SpeedDial(
+            key: ValueKey('speed_idle'),
+            progress: SpeedTestProgress(phase: SpeedTestPhase.idle),
+          ),
           surfaceSize: compactViewport,
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
-        expect(find.text('Tap to start'), findsOneWidget);
-        expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
+        expect(find.text('0.0'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Stage 2: Download Phase (Ramp-up to 480.5 Mbps)
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
+          const SpeedDial(
             key: ValueKey('speed_download'),
-            download: 480.5,
-            phase: SpeedTestPhase.download,
+            progress: SpeedTestProgress(
+              phase: SpeedTestPhase.download,
+              downloadMbps: 480.5,
+            ),
           ),
           surfaceSize: compactViewport,
         );
@@ -373,11 +370,13 @@ void main() {
         // Stage 3: Upload Phase (112.4 Mbps)
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
+          const SpeedDial(
             key: ValueKey('speed_upload'),
-            download: 480.5,
-            upload: 112.4,
-            phase: SpeedTestPhase.upload,
+            progress: SpeedTestProgress(
+              phase: SpeedTestPhase.upload,
+              downloadMbps: 480.5,
+              uploadMbps: 112.4,
+            ),
           ),
           surfaceSize: compactViewport,
         );
@@ -390,11 +389,13 @@ void main() {
         // Stage 4: Test Completion Summary
         await pumpAppWidget(
           tester,
-          const SpeedometerArc(
+          const SpeedDial(
             key: ValueKey('speed_done'),
-            download: 480.5,
-            upload: 112.4,
-            phase: SpeedTestPhase.done,
+            progress: SpeedTestProgress(
+              phase: SpeedTestPhase.done,
+              downloadMbps: 480.5,
+              uploadMbps: 112.4,
+            ),
           ),
           surfaceSize: const Size(412, 915),
         );
@@ -453,20 +454,20 @@ void main() {
               key: sessionKey,
               child: Column(
                 children: [
-                  StatusHeroCard(
-                    summary: const StatusSummaryBuilder().build(
+                  statusFieldFor(
+                    const StatusSummaryBuilder().build(
                       isConnected: true,
                       diagnosis: diagnosis,
                     ),
-                    onFix: (_) {},
-                    onSpeedTest: () {},
                   ),
                   const SizedBox(height: 12),
-                  SpeedometerArc(
+                  SpeedDial(
                     key: ValueKey('ops_speed_${loc.languageCode}'),
-                    download: 220.0,
-                    upload: 65.0,
-                    phase: SpeedTestPhase.download,
+                    progress: const SpeedTestProgress(
+                      phase: SpeedTestPhase.download,
+                      downloadMbps: 220.0,
+                      uploadMbps: 65.0,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   LiveJitterChart(stats: jitterStats),
@@ -486,7 +487,7 @@ void main() {
             reason:
                 'Session encountered overflow in locale ${loc.languageCode}',
           );
-          expect(find.byType(StatusHeroCard), findsOneWidget);
+          expect(find.byType(StatusField), findsOneWidget);
           expect(find.text('220.0'), findsAtLeastNWidgets(1));
         }
       },

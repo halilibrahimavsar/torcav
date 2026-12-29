@@ -9,9 +9,6 @@ class AppLocalizationsKu extends AppLocalizations {
   AppLocalizationsKu([String locale = 'ku']) : super(locale);
 
   @override
-  String get appName => 'Torcav';
-
-  @override
   String get deviceTypeRouterGateway => 'Router / dergeh';
 
   @override
@@ -24,13 +21,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get deviceTypeLaptop => 'Laptop';
 
   @override
-  String get deviceTypeMobileDevice => 'Cîhazê mobîl';
+  String get deviceTypeMobileDevice => 'Telefon';
 
   @override
   String get deviceTypeTablet => 'Tablet';
 
   @override
-  String get deviceTypeSmartTV => 'TV Aqilmend';
+  String get deviceTypeSmartTV => 'Televîzyon';
 
   @override
   String get deviceTypeNASStorage => 'NAS/cîhê hilanînê';
@@ -77,12 +74,12 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String networksCount(int count) {
-    return '$count TOR';
+    return '$count tor';
   }
 
   @override
   String filteredNetworksCount(int count, int total) {
-    return '$count JI $total TORAN';
+    return '$count ji $total toran';
   }
 
   @override
@@ -92,16 +89,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get livePulse => 'Pîvandin';
 
   @override
-  String get liveLabel => 'Zindî';
-
-  @override
   String get networkLogs => 'Logên torê';
-
-  @override
-  String get connectedStatusCaps => 'Girêdayî';
-
-  @override
-  String get disconnectedStatusCaps => 'Qutkirî';
 
   @override
   String get ipLabel => 'IP';
@@ -110,10 +98,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get gatewayLabel => 'Dergeh';
 
   @override
-  String get latestSnapshotTitle => 'Wêneyê Dawî ya Torê';
-
-  @override
-  String get noSnapshotAvailable => 'Daneyên wêneyê tune...';
+  String get noSnapshotAvailable =>
+      'Hêj şopandin tune. Pêşî Torên derdorê veke.';
 
   @override
   String get scanComparisonTitle => 'Berawirdkirina taranê';
@@ -153,7 +139,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get securityLabel => 'Ewlekarî';
 
   @override
-  String get initiatingSpectrumScan => 'Tarana spektrumê dest pê dike...';
+  String get initiatingSpectrumScan => 'Li torên derdorê dinêrim...';
 
   @override
   String get broadcastingProbeRequests => 'Daxwazên probe tên weşandin...';
@@ -165,7 +151,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get noNetworksMatchFilter => 'Tu tor bi parzûna we re li hev nakin';
 
   @override
-  String get searchSsidBssidVendor => 'Li SSID, BSSID an Firoşkar bigere...';
+  String get searchSsidBssidVendor => 'Li torê bigere';
 
   @override
   String sortPrefix(String option) {
@@ -207,15 +193,6 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get avgSignalLabel => 'Sînyala navîn';
-
-  @override
-  String get notAvailable => 'Tune';
-
-  @override
-  String get dbmCaps => 'dBm';
-
-  @override
   String get interfaceLabel => 'Navber';
 
   @override
@@ -255,7 +232,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get deviceTypeWorkstation => 'Îstgeha kar';
 
   @override
-  String get deviceTypePrinterIoT => 'Çapker/IoT';
+  String get deviceTypePrinterIoT => 'Çaper an cîhaza mala jîr';
 
   @override
   String get vendorAndroidRestricted => 'Cîhaza Android (sînordar)';
@@ -275,11 +252,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get saveReportDialog => 'Raporê tomar bike';
 
   @override
-  String savedToast(String path) {
-    return 'Rapor li $path hate tomarkirin';
-  }
-
-  @override
   String get errorLabel => 'Şaşî';
 
   @override
@@ -289,16 +261,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get scanning => 'Taran dike...';
 
   @override
-  String get shieldActive => 'Mertal Aktîf e';
+  String get intelligenceReportTitle => 'Kurteya şopandinê';
 
   @override
-  String get threatsDetected => 'Xeter hatin dîtin';
-
-  @override
-  String get intelligenceReportTitle => 'Rapora îstîxbaratê';
-
-  @override
-  String get discoveredEndpointsTitle => 'Navnîşanên hatine dîtin';
+  String get discoveredEndpointsTitle => 'Cîhazên hatine dîtin';
 
   @override
   String newDeviceFound(String ip) {
@@ -320,7 +286,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get refreshScanTooltip => 'Taranê nû bike';
 
   @override
-  String get band24Ghz => '2.4 GHz';
+  String get band24Ghz => '2,4 GHz';
 
   @override
   String get band5Ghz => '5 GHz';
@@ -329,7 +295,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get band6Ghz => '6 GHz';
 
   @override
-  String get no24GhzChannels => 'Kanalên 2.4 GHz nehatin dîtin.';
+  String get no24GhzChannels => 'Kanalên 2,4 GHz nehatin dîtin.';
 
   @override
   String get no5GhzChannels => 'Kanalên 5 GHz nehatin dîtin.';
@@ -339,21 +305,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get analyzing => 'Analîz dike...';
-
-  @override
-  String get trafficLabel => 'Trafîk';
-
-  @override
-  String get normalSpeed => 'Normal';
-
-  @override
-  String get fastSpeed => 'Bilez';
-
-  @override
-  String get overdriveSpeed => 'Overdrive';
-
-  @override
-  String get noTopologyData => 'Daneyên Topolojiyê Nîn in';
 
   @override
   String get runScanFirst => 'Pêşî taranek bike ku nexşeya torê were avakirin';
@@ -366,46 +317,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get gatewayDevice => 'Dergeh';
-
-  @override
-  String get mobileDevice => 'Mobîl';
-
-  @override
-  String get deviceLabel => 'Amûr';
-
-  @override
-  String get iotDevice => 'IoT';
-
-  @override
-  String get analyzingNode => 'Girêk analîz dike';
-
-  @override
-  String get topologyGuideTitle => 'Rehbera topolojiyê';
-
-  @override
-  String get topologyGuideDesc =>
-      'Avahiya torê û girêdana cîhazên xwe fêm bikin.';
-
-  @override
-  String get gatewayTitle => 'Dergeh';
-
-  @override
-  String get gatewayDesc =>
-      'Mêjiyê navendî yê torê we. Hemû tîrafîka derveyî ji vê nodê derbas dibe.';
-
-  @override
-  String get deviceLayersTitle => 'Qatên cîhazan';
-
-  @override
-  String get deviceLayersDesc =>
-      'Cîhaz li gorî rola xwe têne kategorîzekirin: Bingehîn (Router/AP), Mobîl, û IoT/Periferî.';
-
-  @override
-  String get pathwaysTitle => 'Rêyên girêdanê';
-
-  @override
-  String get pathwaysDesc =>
-      'Torên nûjen girêdanên bi têl (Ethernet) û bêtêl (Wi-Fi) tevlihev dikin. Xetên rast girêdanên bi têl ên leza bilind nîşan didin, xetên xelekî jî beşên bêtêl nîşan didin.';
 
   @override
   String get pingAction => 'Gecikiyayî test bike';
@@ -421,36 +332,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get theme => 'Tema';
-
-  @override
-  String get settingsBackgroundStyle => 'Şêwaza paşperdeyê';
-
-  @override
-  String get backgroundNeomorphic => 'Neomorfîk (performansa bilind)';
-
-  @override
-  String get backgroundClassic => 'Tora klasîk';
-
-  @override
-  String get backgroundAuroraMesh => 'Aurora mesh (ezmûnî)';
-
-  @override
-  String get backgroundHoloSphere => 'Gogê holografîk (3D)';
-
-  @override
-  String get backgroundNeuralPulse => 'Pulsê nöral (anîmasyonî)';
-
-  @override
-  String get backgroundAegisShield => 'Mertala aegis';
-
-  @override
-  String get backgroundSignalTopography => 'Topografyaya sînyalê';
-
-  @override
-  String get backgroundQuantumMesh => 'Tora kuantûmî';
-
-  @override
-  String get settingsScanBehavior => 'Tevgera taraneyê';
 
   @override
   String get settingsDefaultScanPasses => 'Derbasbûnên taranê';
@@ -487,37 +368,25 @@ class AppLocalizationsKu extends AppLocalizations {
   String get lightTheme => 'Ronî';
 
   @override
-  String get systemTheme => 'Sîstem';
+  String get exportJson => 'Wekî JSON bişîne';
 
   @override
-  String get sectionStatus => 'Rewş';
+  String get exportHtml => 'Wekî rûpela webê bişîne (HTML)';
 
   @override
-  String get reportsSubtitle => 'Tarana Torê û Ewlekariya Îstîxbaratê';
+  String get exportPdf => 'Wekî PDF bişîne';
 
   @override
-  String get exportOptionsTitle => 'Vebijarkên derxistinê';
-
-  @override
-  String get exportJson => 'Wek JSON derxe';
-
-  @override
-  String get exportHtml => 'Wek HTML derxe';
-
-  @override
-  String get exportPdf => 'Wek PDF derxe';
-
-  @override
-  String get printPdf => 'PDF çap bike';
+  String get printPdf => 'Çap bike';
 
   @override
   String get navWifi => 'WLAN';
 
   @override
-  String get backendLabel => 'Backend';
+  String get backendLabel => 'Rêbaz';
 
   @override
-  String get defenseTitle => 'Parastin';
+  String get defenseTitle => 'Ewlehî';
 
   @override
   String get knownNetworks => 'Torên nas';
@@ -536,10 +405,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get dnsSecurityTitle => 'Tevahiya DNS';
 
   @override
-  String get dnsPerformanceBenchmark => 'Pîvana performansê';
-
-  @override
-  String get dnsRecommended => 'Têne pêşniyarkirin';
+  String get dnsPerformanceBenchmark => 'Kîjan bileztir e?';
 
   @override
   String dnsResultLatency(int ms) {
@@ -568,36 +434,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get osDetectAction => 'OS bibîne';
 
   @override
-  String get portScanAction => 'Portan bitare';
-
-  @override
   String get latencyLabel => 'Derengî';
 
   @override
   String get hostnameLabel => 'Hostname';
-
-  @override
-  String get filterAll => 'Hemû';
-
-  @override
-  String get filterCore => 'Bingehîn';
-
-  @override
-  String get filterMobile => 'Mobîl';
-
-  @override
-  String get filterIot => 'IoT';
-
-  @override
-  String get filterOther => 'Yên din';
-
-  @override
-  String get authLocalSystem => 'Auth sîstema xwecîhî';
-
-  @override
-  String remoteNodeIdLabel(String id) {
-    return 'REMOTE_NODE_ID: $id';
-  }
 
   @override
   String logIdLabel(String id) {
@@ -610,19 +450,7 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get dnsStatusPending => 'Li bendê';
-
-  @override
-  String get dnsStatusNotAssessed => 'Nehatiye Nirxandin';
-
-  @override
   String get dnsStatusInconsistent => 'Nebiçewt';
-
-  @override
-  String get dnsStatusEnabled => 'Çalak';
-
-  @override
-  String get dnsStatusDisabled => 'Neçalak';
 
   @override
   String get notAvailableCaps => 'Tune';
@@ -676,7 +504,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get evilTwinSafeWhatIs =>
-      'Piraniya routerên malê heman navê Wi-Fi (SSID) li ser 2.4 GHz, 5 GHz û carinan 6 GHz belav dikin. Telefona we wan wek xalên gihîştinê yên cûda dibîne her çend ew yek cîhaz bin jî. Pergalên mesh jî bi heman awayî dixebitin — her nod bi yek navê hevpar.';
+      'Piraniya routerên malê heman navê Wi-Fi (SSID) li ser 2,4 GHz, 5 GHz û carinan 6 GHz belav dikin. Telefona we wan wek xalên gihîştinê yên cûda dibîne her çend ew yek cîhaz bin jî. Pergalên mesh jî bi heman awayî dixebitin — her nod bi yek navê hevpar.';
 
   @override
   String get evilTwinSafeWhyItMatters =>
@@ -811,17 +639,17 @@ class AppLocalizationsKu extends AppLocalizations {
   String get networkSecurity => 'Ewlehiya torê';
 
   @override
-  String get portScanCommonPorts => 'Portên hevpar';
+  String get portScanCommonPorts => 'Deriyên berbelav';
 
   @override
-  String get portScanCustomRange => 'Rêjeya taybet';
+  String get portScanCustomRange => 'Navber';
 
   @override
-  String get portScanAllPorts => 'Hemû port';
+  String get portScanAllPorts => 'Hemû';
 
   @override
   String get portScanFullScanWarning =>
-      'Skankirina hemû 65.535 portan dê demeke dirêj bikişîne.';
+      'Nihêrtina li hemû 65.535 deriyan dirêj dikişîne.';
 
   @override
   String get portScanStartPort => 'Porta destpêkê';
@@ -831,7 +659,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get portScanTooManyPorts =>
-      'Hişyarî: Skankirina >1000 portan dikare hêdî bibe';
+      'Nihêrtina li zêdetirî 1000 deriyan dikare hêdî be.';
 
   @override
   String get portScanSearching =>
@@ -846,10 +674,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String portScanFoundCount(int count) {
     return 'Heta niha $count xizmetên vekirî hatin dîtin.';
   }
-
-  @override
-  String get portScanNoPortsProbed =>
-      'Hîn tu port nehatine skankirin. Ji bo dîtina xizmetên vekirî skanekê bidin destpêkirin.';
 
   @override
   String get capabilitiesLabel => 'Taybetmendî';
@@ -871,7 +695,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get tagWpsDesc =>
-      'Kêmasiyên ewlehiyê yên naskirî di WPS (Wi-Fi Protected Setup) de hene. Dikare rê bide êrîşkaran ku PIN-ê bi brute-force bişkînin û têkevin hundur.';
+      'WPS (Wi-Fi Protected Setup) vekirî ye. Heke rûter rêbaza PIN destûr bide, PIN dikare bi ceribandinê were dîtin; WPS ya bi bişkokê pir kêmtir vekirî ye.';
 
   @override
   String get tagPmfDesc =>
@@ -893,35 +717,14 @@ class AppLocalizationsKu extends AppLocalizations {
   String get tagUnknownDesc => 'Ala taybetmendiya torê ji beacon frame.';
 
   @override
-  String get scanProfileLabel => 'Profîla taranê';
-
-  @override
-  String get infoScanProfileFastDesc =>
-      'Bilez: Kontrola ping a bilez — di çirkeyan de amûran dibîne.';
-
-  @override
-  String get infoScanProfileBalancedDesc =>
-      'Hevseng: Ping + portên hevpar — hûrguliyên zêdetir dibîne.';
-
-  @override
-  String get infoScanProfileAggressiveDesc =>
-      'Zêde: Tarana portan a tije — ya herî berfireh lê ya herî hêdî ye.';
-
-  @override
-  String get activeNodeRecon => 'Nasîna aktîf a navendan';
+  String get activeNodeRecon => 'Li cîhazan tê gerîn…';
 
   @override
   String get interrogatingSubnet =>
-      'Ji bo mêvandarên bersivdar li subnet heyî digere...';
+      'Ji her navnîşana tora te tê pirsîn ka kî li wir e.';
 
   @override
   String get nodesLabel => 'Navend';
-
-  @override
-  String get scanElapsedLabel => 'Dem';
-
-  @override
-  String get scanRateLabel => 'Lez';
 
   @override
   String get riskAvgLabel => 'Navîna Rîskê';
@@ -979,7 +782,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get securitySummaryCritical =>
-      'Hişyarî: Ev tor ne ewle ye. Kesên li nêzîk dikarin trafîka înterneta we bibînin. VPN bikar bînin an torê biguherînin.';
+      'Hişyarî: Ev tor ne ewle ye. Kesên nêzîk dikarin bibînin tu bi kîjan malperan ve girê didî û her tiştê ku bi HTTPS nehatiye parastin. VPN bikar bîne an torê biguherîne.';
 
   @override
   String get riskFactorNoEncryption => 'Şîfrekirin nayê bikaranîn';
@@ -1017,7 +820,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String signalMonitoringTitle(String ssid) {
-    return 'ŞOPANDINA SÎNYALÊ: $ssid';
+    return 'Sînyal: $ssid';
   }
 
   @override
@@ -1033,22 +836,12 @@ class AppLocalizationsKu extends AppLocalizations {
   String get frequencyCaps => 'Frekans';
 
   @override
-  String errorPrefix(String message) {
-    return 'Şaşî: $message';
-  }
-
-  @override
   String bandChannels(String band) {
-    return '$band KANAL';
+    return 'Kanalên $band';
   }
 
   @override
   String get recommendedChannel => 'Kanala pêşniyarkirî';
-
-  @override
-  String channelInfo(int ch, int freq) {
-    return 'Kanala $ch · $freq MHz';
-  }
 
   @override
   String get riskFactorFingerprintDrift =>
@@ -1086,9 +879,6 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get channelBondingDesc =>
       'Girêdana kanalan 2 an zêdetir kanalên cîranê hev dixe yek ku firehiya bandê zêde bibe (40 MHz = 2×, 80 MHz = 4×, 160 MHz = 8×). Kanalên firehtir leza zêdetir didin lê dikarin bandorê li ser torên cîran jî bikin.';
-
-  @override
-  String get spectrumOptimizationCaps => 'Optmîzasyona spektrumê';
 
   @override
   String get qualityExcellent => 'Zaf baş';
@@ -1147,49 +937,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get navDiscovery => 'Cîhaz';
 
   @override
-  String get navOperations => 'Amûr';
-
-  @override
-  String get navLan => 'LAN';
-
-  @override
-  String get systemStatus => 'Rewşa pergalê';
-
-  @override
-  String get interfaceTheme => 'Mijara navrûyê';
-
-  @override
-  String get phasePing => 'Qonax: ping';
-
-  @override
-  String get phaseDownload => 'Qonax: daxistin';
-
-  @override
-  String get phaseUpload => 'Qonax: barkirin';
-
-  @override
-  String get phaseDone => 'Qonax: temam';
+  String get navOperations => 'Çareser bike';
 
   @override
   String get loading => 'Tê barkirin...';
 
   @override
-  String get profileTitle => 'Navenda profilê';
-
-  @override
-  String get activeSessionLabel => 'Danişîna çalak';
-
-  @override
-  String get networkStatusLabel => 'Rewşa torê';
-
-  @override
   String get ssid => 'SSID';
-
-  @override
-  String get lastScanTitle => 'Skana dawî';
-
-  @override
-  String get lastSnapshot => 'Veqetandina dawî';
 
   @override
   String get channelInterferenceDescription =>
@@ -1240,16 +994,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get dnsSecurityTest => 'Testa Ewlehiya DNS';
 
   @override
-  String get dnsSecure => 'Ewle';
+  String get dnsSecure => 'Di DNS\'a te de pirsgirêk nedît';
 
   @override
-  String get dnsWarning => 'Hişyarî';
+  String get dnsWarning => 'Di DNS\'a te de tiştek heye ku divê lê bê nihêrtin';
 
   @override
-  String get dnsLeakDetected => 'Derketin hat dîtin';
-
-  @override
-  String get dnsHijacked => 'Hat revandin';
+  String get dnsHijacked => 'Bersivên DNS\'a te tên guhertin';
 
   @override
   String dnsLastCheck(String hour, String minute) {
@@ -1257,7 +1008,7 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get dnsTestNow => 'Niha test bike';
+  String get dnsTestNow => 'Testê dest pê bike';
 
   @override
   String get dnsTesting => 'Tê testkirin...';
@@ -1266,31 +1017,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get dnsCurrentDns => 'DNS ya niha';
 
   @override
-  String get dnsIspProvider => 'Dabînkerê ISP';
-
-  @override
-  String get phaseIdle => 'Amade';
-
-  @override
-  String get performanceTitle => 'Testa lezê';
+  String get dnsIspProvider => 'Çareserker';
 
   @override
   String get jitterLabel => 'Jitter';
-
-  @override
-  String get whatThisMeans => 'Êvê çi tê wateya';
-
-  @override
-  String get channelRecommendation => 'Pêşniyara kanalê';
-
-  @override
-  String switchToChannel(int channel) {
-    return 'Biçe Kanala $channel';
-  }
-
-  @override
-  String get channelCongestionHint =>
-      'Kanala we tijî ye. Guherandin dikare lezê baştir bike.';
 
   @override
   String get evilTwinAlertTitle => 'Xalê gihîştinê yê derewîn hate dîtin';
@@ -1304,28 +1034,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get wpsWarningBody =>
-      'WPS xeletiyên ewlehiyê hene. Ji mîhengên rûterê xwe neçalak bike.';
-
-  @override
-  String get heatmapTutorialTitle => 'Nexşeya germahiyê çawa bikar bînim';
-
-  @override
-  String get heatmapTutorialStep1 =>
-      'Seansek nû destpê bike, li TOMAR DEST PÊ KE bikirtînin.';
-
-  @override
-  String get heatmapTutorialStep2 =>
-      'Biçin her quncikek û li cîhê xwe nexşeyê bikirtînin.';
-
-  @override
-  String get heatmapTutorialStep3 => 'Sor = nîşan qels. Kesk = nîşan xurt.';
-
-  @override
-  String get heatmapTutorialStep4 =>
-      'Dema ku hat xulasekirin, RAWEST û SAVE bikirtînin.';
-
-  @override
-  String get gotIt => 'Fêhm kir';
+      'Li nêzîk torên bi WPS vekirî hene. Heke rêbaza PIN vekirî be, şîfre dikare were derbaskirin; heke rûtera te ye, wê bigire.';
 
   @override
   String get speedTestHistory => 'Dîroka testê';
@@ -1349,7 +1058,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get vulnLabNoNetwork =>
-      'Ne bi torek Wi-Fi ve girêdayî ye. Berî testê bimeşînin pêşî girê bidin.';
+      'Hîn skanek ji bo testê tune. Wi-Fi û destûra cih veke, torên nêzîk skan bike û paşê li vir testan bide destpêkirin.';
 
   @override
   String get vulnLabAllClear =>
@@ -1357,7 +1066,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String vulnLabFoundCount(int count) {
-    return '$count pirsgirêk hat dîtin';
+    return '$count pirsgirêk hatin dîtin';
   }
 
   @override
@@ -1368,9 +1077,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get trustedBaselineBadge => 'Bingehên bawer';
-
-  @override
-  String get dnsEvidenceTitle => 'Delîlên DNS';
 
   @override
   String get dnsProtocol => 'Protokol';
@@ -1402,13 +1108,6 @@ class AppLocalizationsKu extends AppLocalizations {
       'Gava dabînkerê torê we an kesekî xerab pirsên DNS ya we ber bi serverên xirab ve dizivirîne. Ev dihêle ew çalakiya we bişopînin an hin malperan asteng bikin.';
 
   @override
-  String get dnsInfoLeakTitle => 'Derketina DNS';
-
-  @override
-  String get dnsInfoLeakDesc =>
-      'Tewra dema hûn VPN bikar tînin jî, pirsên we dikarin ji tunela ewle derbas bibin û biçin serverên ISPya we. Ev dîroka geran a we ji dabînkerê torê re \"derdixe\".';
-
-  @override
   String get dnsInfoEncryptedTitle => 'DNS ya Şîfrekirî (DoH/DoT)';
 
   @override
@@ -1421,13 +1120,6 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get dnsInfoDnssecDesc =>
       'Extensionên Ewlehiya DNS îmzayên kriptografîk li pirsên we zêde dikin. Ev pêşî li \"spoofing\"ê digire, ku serverek navnîşanên IP yên sexte ji bo malperên rewa dişîne.';
-
-  @override
-  String get dnsInfoLatencyTitle => 'Gecikîna DNS (RTT)';
-
-  @override
-  String get dnsInfoLatencyDesc =>
-      'Dema Çûn-Vegerê (RTT) dipîve ka çiqas dem digire ku pirsek here server û vegere. Gecikîna kêmtir tê wateya geran a torê ya zûtir û performansa çêtir.';
 
   @override
   String get dnsInfoResolverDriftTitle => 'Zivirîna resolverê DNS';
@@ -1458,11 +1150,11 @@ class AppLocalizationsKu extends AppLocalizations {
       'Navnîşana IP ya herêmî ya routera we. Hemû tîrafîka we ji vê xalê derbas dibe. Heke ev nişkave biguhere, dibe ku nîşana êrîşeke Man-in-the-Middle be.';
 
   @override
-  String get dnsReadyStatus => 'Amade ji bo nirxandinê';
+  String get dnsReadyStatus => 'DNS\'a te saxlem e?';
 
   @override
   String get dnsIdleDescription =>
-      'Ji bo piştrastkirina tevahî û performansa DNS taramekê bimeşînin.';
+      'Dinêre ka kî navên malperan çareser dike, gelo bersiv tên guhertin û kîjan herî bilez e.';
 
   @override
   String get netSecInfoTitle => 'Modula ewlehiya torê';
@@ -1472,25 +1164,21 @@ class AppLocalizationsKu extends AppLocalizations {
       'Tevahiya torên girêdayî dişopîne, xalên gihîştinê yên xirab dide dîtin, û profîlên Wi-Fi yên baweriya we yên li hember êrîşên Evil Twin diparêze.';
 
   @override
-  String get spectrumOptimizationOpsSubtitle =>
-      'Nirxandina kanalê · tevliheviyê';
-
-  @override
-  String get aboutSpectrumTitle => 'Optîmîzekirina Spektrumê Çi ye?';
+  String get aboutSpectrumTitle => 'Kanal çi ye?';
 
   @override
   String get aboutSpectrumWhatHeader => 'Çi ye?';
 
   @override
   String get aboutSpectrumWhatBody =>
-      'Cîhazên Wi-Fi bi rêya beşên frekansê yên bi navê \"kanal\" diaxivin. Bandê 2.4 GHz tenê 3 kanalên bi rastî ne-li-ser-hev hene (1, 6, 11) û herî gelemperî ye. Bandê 5 GHz pir kanalên zêdetir û tevliheviya kêmtir heye. Bandê herî nû 6 GHz (Wi-Fi 6E/7) di piraniya malan de hema bibêje vala ye.';
+      'Cîhazên Wi-Fi bi rêya beşên frekansê yên bi navê \"kanal\" diaxivin. Bandê 2,4 GHz tenê 3 kanalên bi rastî ne-li-ser-hev hene (1, 6, 11) û herî gelemperî ye. Bandê 5 GHz pir kanalên zêdetir û tevliheviya kêmtir heye. Bandê herî nû 6 GHz (Wi-Fi 6E/7) di piraniya malan de hema bibêje vala ye.';
 
   @override
   String get aboutSpectrumWhyHeader => 'Bi kêrî çi tê?';
 
   @override
   String get aboutSpectrumWhyBody =>
-      'Gava gelek tor heman kanalê parve dikin, divê dorê bigirin û her tişt hêdî dibe (Tevliheviya Heman Kanalê). Li 2.4 GHz, kanalên cîran jî li ser hev radikevin û dengê paşxaneyî çêdikin (Tevliheviya Kanalê Cîran). Hilbijartina kanaleke bêdeng rasterast lez, derengî û aramiya girêdanê baştir dike.';
+      'Gava gelek tor heman kanalê parve dikin, divê dorê bigirin û her tişt hêdî dibe (Tevliheviya Heman Kanalê). Li 2,4 GHz, kanalên cîran jî li ser hev radikevin û dengê paşxaneyî çêdikin (Tevliheviya Kanalê Cîran). Hilbijartina kanaleke bêdeng rasterast lez, derengî û aramiya girêdanê baştir dike.';
 
   @override
   String get aboutSpectrumHowHeader => 'Çawa dixebite?';
@@ -1500,21 +1188,14 @@ class AppLocalizationsKu extends AppLocalizations {
       'Ev rûpel hemû torên Wi-Fi yên derdorê dişopîne û her kanalê li gorî hejmara torên hevrik, hêza sînyalê û li-ser-hev-ketina bi cîranan re ji 0 heya 10 puan dide. Kanalek bi rengê kesk (≥8) hilbijêre: ev kanal niha herî kêm gelemperî ye. Tabela Dîrokê nîşan dide ku kanal li ser demê paqij dimîne an na.';
 
   @override
-  String get bandSpectrumTitle => 'Spektruma kanalê';
+  String get bandSpectrumTitle => 'Aramiya kanalan';
 
   @override
   String get bandSpectrumInfoTitle => 'Spektruma kanalê';
 
   @override
   String get bandSpectrumInfoBody =>
-      'Her bar yek kanal e. Barên bilind û kesk bêdeng in; barên kurt û sor gelemperî ne. Li barekê bide ku puanê (0-10) bibînî. Her tora ku heman kanalê parve dike 2 puanan kêm dike (Tevliheviya Heman Kanalê); li 2.4 GHz torên kanalên cîran jî kêmtir kêm dikin (Tevliheviya Kanalê Cîran). Torên nêzîk û xurt bêtir tê cezakirin ji yên dûr û qels.';
-
-  @override
-  String get recommendationInfoTitle => 'Pêşniyaz çawa tê kirin?';
-
-  @override
-  String get recommendationInfoBody =>
-      'Her kanal ji 10 puanan dest pê dike. Tora bi heman kanalê her yek 2 puanan (×hêza sînyalê) kêm dike. Torên cîran ên 2.4 GHz li gorî mesafeyê 0.2-1.5 puanan kêm dikin. Kanalên DFS (parve bi radarê) 0.5 puanan winda dikin. Kanala bi puanê herî bilind serketî ye. Di rewşa wekheviyê de kanala bi hejmara biçûktir tê tercîhkirin.';
+      'Her bar yek kanal e. Barên bilind û kesk bêdeng in; barên kurt û sor gelemperî ne. Li barekê bide ku puanê (0-10) bibînî. Her tora ku heman kanalê parve dike 2 puanan kêm dike (Tevliheviya Heman Kanalê); li 2,4 GHz torên kanalên cîran jî kêmtir kêm dikin (Tevliheviya Kanalê Cîran). Torên nêzîk û xurt bêtir tê cezakirin ji yên dûr û qels.';
 
   @override
   String get consistentChannelInfoTitle => 'Kanala Herî Baş ya Berdewam';
@@ -1539,9 +1220,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get howToChangeChannelTitle => 'Kanalê Wi-Fi çawa biguherînim?';
-
-  @override
-  String get howToChangeChannelSubtitle => 'Rêbera gav-bi-gav ji bo routera te';
 
   @override
   String get guideConnectedTo => 'Tora girêdayî';
@@ -1592,7 +1270,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get guideStep3Body =>
-      'Bijareya Channel/Kanal bibîne. Auto-yê biguhêre bo kanala pêşniyazkirî di ekrana berê de. Heke routerê te ji bo 2.4 GHz û 5 GHz cuda nîşan dide, ji bo her bandê kanala xwe ya pêşniyazkirî saz bike. Tê tomarkirin/sepandinê bitikîne. Wi-Fi dê demek kurt ji nû ve dest pê bike.';
+      'Bijareya Channel/Kanal bibîne. Auto-yê biguhêre bo kanala pêşniyazkirî di ekrana berê de. Heke routerê te ji bo 2,4 GHz û 5 GHz cuda nîşan dide, ji bo her bandê kanala xwe ya pêşniyazkirî saz bike. Tê tomarkirin/sepandinê bitikîne. Wi-Fi dê demek kurt ji nû ve dest pê bike.';
 
   @override
   String get guideMenuPathLabel => 'Riya menûyê';
@@ -1606,14 +1284,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get channelWidthBody =>
-      'Pehnatiya kanalê wek hejmara şiritan a otoyolê ye:\n• 20 MHz = 1 şirit. Hêdî lê li hember trafîkê bi hêz. Ji bo 2.4 GHz a tijî baştirîn.\n• 40 MHz = 2 şirit. Du qatî leza daneyan, lê bi cîranan re zêdetir li hev radikeve.\n• 80 MHz = 4 şirit. Lez — tenê di 5 GHz/6 GHz de.\n• 160 MHz = 8 şirit. Lezê herî bilind, lê nîvê bandê 5 GHz digire; tenê heke cîran tune be watedar e.\n\nQayîdeya giştî: di 2.4 GHz de 20 MHz; di 5 GHz de 80 MHz; di 6 GHz de heke berdest be 160 MHz.';
+      'Pehnatiya kanalê wek hejmara şiritan a otoyolê ye:\n• 20 MHz = 1 şirit. Hêdî lê li hember trafîkê bi hêz. Ji bo 2,4 GHz a tijî baştirîn.\n• 40 MHz = 2 şirit. Du qatî leza daneyan, lê bi cîranan re zêdetir li hev radikeve.\n• 80 MHz = 4 şirit. Lez — tenê di 5 GHz/6 GHz de.\n• 160 MHz = 8 şirit. Lezê herî bilind, lê nîvê bandê 5 GHz digire; tenê heke cîran tune be watedar e.\n\nQayîdeya giştî: di 2,4 GHz de 20 MHz; di 5 GHz de 80 MHz; di 6 GHz de heke berdest be 160 MHz.';
 
   @override
   String get guideRisksHeader => 'Guhertina kanalê ewle ye?';
 
   @override
   String get guideRisksBody =>
-      'Erê — bi tevahî ewle ye. Guhertina kanalê ji bilî qutbûnek 5-10 çirkeyî ya ku dema router radio ji nû ve dest pê dike çêdibe, hîç bandorek ewlehiyê an performansê tune. Navê torê (SSID), şîfre, qaîdeyên port-yönlendirmeyê, kontrolên dêûbavî û her mîhengek din çawa hebû dimîne. Cihazên girêdayî bixweber ji nû ve têne girêdan. Heke paşê tişt xerabtir xuya bike, dikarî ji heman menûyê vegerî ser Auto û router bi xwe kanalek hilbijêre.';
+      'Bi gelemperî erê. Dema router radyoyê ji nû ve dide destpêkirin girêdan demeke kurt qut dibe û cîhaz bi xwe vedigerin; navê torê û şîfre nayên guhertin. Di 2,4 GHz de 1, 6 an 11 hilbijêre. Di 5 GHz de 52–144 kanalên radarê ne: heke router radarê bibîne dibe ku çend deqeyan weşan neke. Hin kanal dibe ku li welatê te an cîhazên kevn neyên. Heke tiştek xerabtir bibe, di heman menûyê de vegere Auto.';
 
   @override
   String get guideNoConnection =>
@@ -1624,20 +1302,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String currentChannelBannerYouAreOn(String channel) {
-    return 'Niha li ser $channel yî';
+    return 'Niha li ser $channel';
   }
 
   @override
-  String currentChannelBannerSwitchTo(String channel, String delta) {
-    return 'Ji bo +$delta puan biçe ser $channel';
-  }
+  String get currentChannelBannerOptimal => 'Ev jixwe kanala herî aram a vir e';
 
   @override
-  String get currentChannelBannerOptimal =>
-      'Tu jixwe li ser kanala pêşniyazkirî yî';
-
-  @override
-  String get spectrumOverlapTitle => 'Li-ser-hev-ketina Toran';
+  String get spectrumOverlapTitle => 'Kî li ser kîjan kanalê ye?';
 
   @override
   String get spectrumOverlapInfoTitle => 'Li-ser-hev-ketina Toran';
@@ -1722,7 +1394,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get advancedBandSteeringBody =>
-      'Routerên nû band-steering pêşkêş dikin: yek SSID ji bo hem 2.4 hem 5 GHz, router cihazên kapasîteyî dixe nav 5 GHz. Erêniyên: hêsan, cihaz bi awayekî otomatîk diguhere. Neyîniyên: hin cihazên IoT (priz, kamera) tenê 2.4 GHz dibînin; gava router wê bandê di dema steeringê de veşêre nikare têkeve. Çareya temerî: SSID-an cuda bike (mînak \"MalaMin\" li ser 5 GHz, \"MalaMin-IoT\" li ser 2.4 GHz) ji bo sazkirinê û paşê heke bixwazî bike yek.';
+      'Routerên nû band-steering pêşkêş dikin: yek SSID ji bo hem 2,4 hem 5 GHz, router cihazên kapasîteyî dixe nav 5 GHz. Erêniyên: hêsan, cihaz bi awayekî otomatîk diguhere. Neyîniyên: hin cihazên IoT (priz, kamera) tenê 2,4 GHz dibînin; gava router wê bandê di dema steeringê de veşêre nikare têkeve. Çareya temerî: SSID-an cuda bike (mînak \"MalaMin\" li ser 5 GHz, \"MalaMin-IoT\" li ser 2,4 GHz) ji bo sazkirinê û paşê heke bixwazî bike yek.';
 
   @override
   String get advancedWmmTitle => 'WMM / QoS';
@@ -1748,7 +1420,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get routerGroupsInfoBody =>
-      'Gava heman router heman SSID li ser ji yek bandê zêdetir weşan dike (mînak 2.4 GHz CH 6 û 5 GHz CH 36), em wan li vir kom dikin da ku tu her du radyoyan bera ya hev bidî. Bişkokek bandê bide ku biçî wê tabê.';
+      'Gava heman router heman SSID li ser ji yek bandê zêdetir weşan dike (mînak 2,4 GHz CH 6 û 5 GHz CH 36), em wan li vir kom dikin da ku tu her du radyoyan bera ya hev bidî. Bişkokek bandê bide ku biçî wê tabê.';
 
   @override
   String crossBandSiblingHint(String band, String channel, String rating) {
@@ -1784,14 +1456,8 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String dualBandSiblingBanner(String band, String channel) {
-    return 'Radyoya $band ya routera te: $channel';
+    return 'Weşana $band ya modema te: $channel';
   }
-
-  @override
-  String get acknowledgedLabel => 'Têgehiştî';
-
-  @override
-  String get speedDoctorTitle => 'Doktorê lez';
 
   @override
   String get speedDoctorTagline => 'Çima înternet hêdî ye?';
@@ -1800,36 +1466,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get evilTwinDetailTitle => 'Bêtira Evil Twin';
 
   @override
-  String get pingStabilizerTitle => 'Stabîlîzatorê ping';
+  String get pingStabilizerTitle => 'DNS-a bilez û şopandina pingê';
 
   @override
-  String get pingStabilizerSubtitle => 'Tunela derengmayînê ya li ser cîhazê';
+  String get pingStabilizerToggleHint => 'Girtî';
 
   @override
-  String get pingStabilizerToggleHint => 'Bide bo stabîlîzekirinê';
-
-  @override
-  String get pingStabilizerDrawerLabel => 'Stabîlîzatorê ping';
-
-  @override
-  String get onboardingStartScanning => 'Tarandinê dest pê bike';
-
-  @override
-  String get onboardingNext => 'Pêş';
-
-  @override
-  String get onboardingWelcomeTitle => 'Bi xêr hatin Torcavê';
-
-  @override
-  String get onboardingWelcomeBody =>
-      'Analîzkerek Wi-Fi ya cyberpunk ku ji we re dibe alîkar hawîrdora xwe ya bêtêl fêm bikin, kanala herî baş bibînin, û gefên ewlehiyê bibînin.';
-
-  @override
-  String get onboardingLocationTitle => 'Destûra Cih';
-
-  @override
-  String get onboardingLocationBody =>
-      'Android ji bo tarandina torên Wi-Fi destûra Cih hewce dike. Ji bo nîşandana nexşeyên germahiyê yên sînyalê, em senzorên çalakiyê jî bikar tînin. Hemû dane li ser cîhaza we dimîne û qet nayê barkirin. Cihê we tenê ji bo xwendina sînyalên Wi-Fi yên nêzîk tê bikaranîn.';
+  String get pingStabilizerDrawerLabel => 'DNS-a bilez û ping';
 
   @override
   String get onboardingLocationEnable => 'Cihê çalak bike';
@@ -1842,84 +1485,8 @@ class AppLocalizationsKu extends AppLocalizations {
       'Ji kerema xwe ji bo berdewamiyê hemû şertan bipejirînin';
 
   @override
-  String get onboardingNotificationsTitle => 'Hişyarîyên ewlehiyê';
-
-  @override
-  String get onboardingNotificationsBody =>
-      'Gava ku Torcav bûyerek ewlehiyê di tora we de tespît bike agahdar bibin — xalên gihîştinê yên cêwiyê, portên vekirî, revandina DNSê. Hemû hişyarî li ser amûrê têne çêkirin; tu daneyek nayê şandin ser servereke.';
-
-  @override
-  String get onboardingNotificationsEnable => 'Hişyariyan çalak bike';
-
-  @override
-  String get onboardingNotificationsSkip => 'Niha derbas bike';
-
-  @override
-  String get onboardingTourTitle => 'Sê tab';
-
-  @override
-  String get onboardingTourDashboardLabel => 'Rewş';
-
-  @override
-  String get onboardingTourDashboardDesc =>
-      'Girêdana te baş e an na — û çi bikî';
-
-  @override
-  String get onboardingTourDiscoveryLabel => 'Cîhaz';
-
-  @override
-  String get onboardingTourDiscoveryDesc =>
-      'Kî bi tora te ve girêdayî ye; Wi-Fi bi mêvanan re parve bike';
-
-  @override
-  String get onboardingTourOperationsLabel => 'Amûr';
-
-  @override
-  String get onboardingTourOperationsDesc =>
-      'Testa lezê, berfirehî, ewlehî û amûrên pispor';
-
-  @override
-  String get onboardingContextTitle => 'Hûn ê li ku derê Torcavê bikar tînin?';
-
-  @override
-  String get onboardingContextBody =>
-      'Ev diyar dike ka xala ewlehiyê çiqas tund e gava em bi xwe nizanibin. Hûn dikarin her dem biguherînin, û paşê ji bo her torê veguherandinek bikin.';
-
-  @override
-  String get onboardingContextHomeTitle => 'Bi piranî mal / ofîsa min';
-
-  @override
-  String get onboardingContextHomeBody =>
-      'Nirxandina tund. Her guherîna nediyar a şîfrekirinê an cîhazên nû yên li ser LAN bi dengekî bilind têne nîşankirin.';
-
-  @override
-  String get onboardingContextPublicTitle =>
-      'Bi piranî qehwexane / otêl / firodgeh';
-
-  @override
-  String get onboardingContextPublicBody =>
-      'Nirxandina şîfrekirinê nerm e (van torên bi gelemperî vekirî ne) lê hesasiyeta li hember SSIDên xapînok û şêwazên evil-twin bilindtir e. Tarandina LAN ya çalak bi xwerû tê rawestandin.';
-
-  @override
-  String get onboardingContextGuestTitle => 'Bi piranî torên mêvan / hevpar';
-
-  @override
-  String get onboardingContextGuestBody =>
-      'Heman Wi-Fi wek hevalan, malbat, an hevkaran. Guherîn tê hêvîkirin; em ne li ser her cîhazê nû hişyar dikin.';
-
-  @override
-  String get onboardingContextUnknownTitle => 'Hê ne diyar';
-
-  @override
-  String get onboardingContextUnknownBody =>
-      'Standardek bihêz tune. Em ê ji nasnameya her torê texmîn bikin û bihêlin hûn rast bikin.';
-
-  @override
-  String get onboardingDoneTitle => 'Hemû amade ye';
-
-  @override
   String get onboardingDoneBody =>
-      'Torcav alîkarek torê ye ku pêşengiyê dide nepenîtiyê. Ew ji bo torên ku xwedî wan in an destûra nirxandina wan hene amûrên teşhîskirinê û tund kirinê yên ewle peyda dike. Ti dane naye berhevkirin an ji derve nayê şandin.';
+      'Torcav li tora te dinêre û tiştekî li ser wê naguherîne. Encamên te li ser vê telefonê dimînin: hesab tune, ewr tune, analîtîk tune. Testên ku tu didî destpêkirin tenê bi xizmetên ku di polîtîkaya nepenîtiyê de hatine binavkirin ve girê didin (mînak servera testa lezê).';
 
   @override
   String get onboardingAcceptPrefix => 'Min xwend û qebûl kir ';
@@ -1934,9 +1501,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get onboardingPrivacyLink => 'Siyaseta nepenîtiyê';
 
   @override
-  String get onboardingAcceptSuffix => '.';
-
-  @override
   String get onboardingConfirmPermission =>
       'Ez piştrast dikim ku destûra min ji bo tarandina torên ku ez ê analîz bikim heye.';
 
@@ -1948,16 +1512,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get appTitle => 'Torcav';
 
   @override
-  String get ssidLabel => 'SSID';
-
-  @override
-  String get noSecurityFindings => 'Tu dîtina ewlehiyê nehat tespîtkirin.';
-
-  @override
-  String get resetToInferred => 'Vegere etîketa xweber';
-
-  @override
-  String get internetSlowQuestion => 'Gelo internet hêdî ye?';
+  String get resetToInferred => 'Vegere hilbijartina xweber';
 
   @override
   String get securityAlertsTitle => 'Hişyariyên ewlehiyê';
@@ -1969,11 +1524,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get clearAll => 'Hemûyan pak bike';
 
   @override
-  String get eventsRetentionInfo =>
-      'Bûyer 30 rojan têne hilanîn. Ji bo betalkirinê ber bi çepê ve bikişînin.';
-
-  @override
-  String get allSystemsClear => 'Hemû pergal pak in';
+  String get allSystemsClear => 'Hişyariya nû tune';
 
   @override
   String get heuristicDetectionNote =>
@@ -2037,24 +1588,27 @@ class AppLocalizationsKu extends AppLocalizations {
   String get cancelLabel => 'Betal bike';
 
   @override
-  String get networkAuditConsentTitle => 'Razibûna teftîşa torê';
+  String get networkAuditConsentTitle => 'Cîhazên li ser tora xwe bibîne';
 
   @override
   String get networkAuditConsentDesc =>
-      'Tarandina torê ya çalak tîrafîkê ji bo naskirina cîhaz û xizmetan çêdike. Ev dibe ku ji hêla pergalên ewlehiyê yên torê ve were nîşankirin.';
+      'Torcav ji bo dîtina kîjan cîhaz bersiv didin, bi kurtî li her navnîşana tora te ya herêmî dixe. Hin modem an amûrên ewlehiyê dibe ku vê seyrûseferê bibînin.';
 
   @override
-  String get consentScanNodes => 'Torê herêmî ji bo nodên çalak bitarîne';
+  String get consentScanNodes =>
+      'Cîhazên ku li ser Wi-Fi ya te bersiv didin rêz dike';
 
   @override
-  String get consentFingerprint => 'Xizmetên vekirî û OSê nas bike';
+  String get consentFingerprint =>
+      'Cureyê her cîhazê ji tiştên ku ew li ser xwe parve dike texmîn dike';
 
   @override
-  String get consentIdentifyVulns => 'Qelsiyên gengaz nas bike';
+  String get consentIdentifyVulns =>
+      'Cîhazên bi xizmetên ku divê ne vekirî bin nîşan dide';
 
   @override
   String get consentConfirmAuth =>
-      'Piştrast bikin ku destûra we ji bo vê torê heye';
+      'Tenê torên ku yên te ne an destûra te heye kontrol bikî bitarîne';
 
   @override
   String get iUnderstand => 'Fêm kirim';
@@ -2072,20 +1626,13 @@ class AppLocalizationsKu extends AppLocalizations {
       'Hilberîner tune: Android navnîşana MAC ya LAN ya vê cîhazê ji sepanan re eşkere nake.';
 
   @override
-  String get speedDoctorLongDesc =>
-      'Di ~30 saniyeyan de testên sînyal, kanal, lez û DNS dimeşîne û ji we re dibêje kîjan girêdan di zincîrê de asteng e.';
-
-  @override
-  String get startDiagnosis => 'Teşhîsê dest pê bike';
-
-  @override
   String speedDoctorDataCostKnown(int megabytes) {
-    return 'Ev teşhîs nêzîkî $megabytes MB dane bi kar tîne — li gorî leza we ya dawî ya pîvandî. Wi-Fi tercîh bikin da ku ji para mobîl neçe.';
+    return 'Nêzîkî $megabytes MB dane bi kar tîne.';
   }
 
   @override
   String speedDoctorDataCostUnknown(int megabytes) {
-    return 'Ev teşhîs 10 ç. daxistin û 10 ç. barkirin dike; dana ku tê bikaranîn bi leza xeta we re zêde dibe — li ser girêdaneke 100 Mbps nêzîkî $megabytes MB. Wi-Fi tercîh bikin da ku ji para mobîl neçe.';
+    return 'Dane bi kar tîne: li ser xeteke 100 Mbps nêzîkî $megabytes MB.';
   }
 
   @override
@@ -2095,7 +1642,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get runAgain => 'Dîsa bimeşîne';
 
   @override
-  String get aboutSpeedDoctorTitle => 'Derbarê Speed Doctor';
+  String get aboutSpeedDoctorTitle => 'Derbarê vê pîvanê de';
 
   @override
   String get sdAboutWhatTitle => 'Ev çi ye?';
@@ -2192,48 +1739,26 @@ class AppLocalizationsKu extends AppLocalizations {
       'Dema bi torek giştî an mêvan ve girêdayî ne, taqîbê çalak rawestîne. Tê pêşniyarkirin — tarandinên çalak li ser torên ku ne yên we ne rîska sereke ya hiqûqî ne.';
 
   @override
-  String get backgroundMonitoringLabel => 'Şopandina paşxaneyê';
+  String get backgroundMonitoringLabel => 'Dema sepan girtî be bişopîne';
 
   @override
   String get backgroundMonitoringDesc =>
-      'Dema ku sepan girtî ye, nêzîkî her 30 deqîqeyan girêdana te kontrol dike: heke Wi-Fi înternetê winda bike an DNS ya modemê bersiv nede, tu agahdariyekê distînî. Android dikare kontrolan ji bo pîlê dereng bixe.';
+      'Nêzîkî her 30 deqeyan carekê dinêre, heke înternet qut bibe agahdar dike. Android dikare ji bo pîlê dereng bixe.';
 
   @override
   String get portScanTimeoutLabel => 'Dema Rawestandinê ya Tarandina Portê';
 
   @override
-  String get privacyAndDataLabel => 'Nepenîtî û dane';
+  String get privacyAndDataLabel => 'Daneyên te';
 
   @override
-  String get dataRetentionLabel => 'Hilanîna daneyan';
+  String get dataRetentionLabel => 'Dîrokê biparêze';
 
   @override
-  String get scanHistoryRetentionLabel => 'Dîroka tarandinê';
+  String get replayOnboardingLabel => 'Danasînê dîsa nîşan bide';
 
   @override
-  String get speedTestsRetentionLabel => 'Testên lezê';
-
-  @override
-  String get securityEventsRetentionLabel => 'Bûyerên ewlehiyê';
-
-  @override
-  String get replayOnboardingLabel => 'Rêberiyê dîsa bibîne';
-
-  @override
-  String get replayOnboardingDesc => 'Tûra bi xêrhatinê dîsa bibînin.';
-
-  @override
-  String get wipeAllDataLabel => 'Hemû daneyên herêmî jê bibe';
-
-  @override
-  String get wipeAllDataDesc =>
-      'Hemû dîroka tarandinê, testên lez, bûyerên ewlehiyê û nirxandinên kanalê ji vê cîhazê jê dibe.';
-
-  @override
-  String get aboutLabel => 'Derbarê';
-
-  @override
-  String get legalDisclaimerTitle => 'Redkirina hiqûqî';
+  String get wipeAllDataLabel => 'Hemû daneyên min jê bibe';
 
   @override
   String get legalDisclaimerBody =>
@@ -2271,15 +1796,8 @@ class AppLocalizationsKu extends AppLocalizations {
       'Hemû danişînên tarandina Wi-Fi yên tomarkirî werin jêbirin? Ev nayê vegerandin.';
 
   @override
-  String get transparentSignalAnalysisTitle => 'Analîza sînyalê ya şefaf';
-
-  @override
-  String get transparentSignalAnalysisDesc =>
-      'Analîza spektrûmê ya pêşketî ji bo teftîşa ewlehiyê. Tenê pêvajokirina herêmî.';
-
-  @override
   String get cachedResultsWarning =>
-      'Encamên cache têne nîşandan — Android frekansa tarandinê sînordar dike. ~30 s bisekinin û ji bo daneyên zindî nû bikin.';
+      'Ev lîste hinekî kevn e. Android rê nade şopandina pir caran; piştî 30 çirkeyan nû bike.';
 
   @override
   String get enableDeepScanBodyWifi =>
@@ -2297,12 +1815,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get autoLabel => 'Xweber';
-
-  @override
-  String get lightLabel => 'Ronî';
-
-  @override
-  String get darkLabel => 'Tarî';
 
   @override
   String get dismissLabel => 'Bigire';
@@ -2330,13 +1842,6 @@ class AppLocalizationsKu extends AppLocalizations {
       'Nikarî bigihîje serverên testa DNS. Girêdana xwe kontrol bikin.';
 
   @override
-  String get dnsLeakDetectedTitle => 'Derketina DNS hat dîtin';
-
-  @override
-  String get dnsLeakDetectedDesc =>
-      'Pirsên DNS ya we ji resolvera pêşbînîkirî derdikevin, dibe ku çalakiya geriyana we ji ISP an aliyên din re eşkere bike.';
-
-  @override
   String get dnsHijackingDetectedTitle => 'Revandina DNS hat dîtin';
 
   @override
@@ -2358,10 +1863,6 @@ class AppLocalizationsKu extends AppLocalizations {
       'Dema bi înternetê ve girêdayî bin dîsa biceribînin.';
 
   @override
-  String get dnsLeakRecommendation =>
-      'Resolvereke DNS ya bawer mîheng bikin (mînak 1.1.1.1 an 9.9.9.9) û DNS-over-HTTPS (DoH) an DNS-over-TLS (DoT) çalak bikin.';
-
-  @override
   String get dnsHijackingRecommendation =>
       'Yekser biçin ser VPNê. Pirsên DNS ya we têne destwerdan.';
 
@@ -2371,7 +1872,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String openNetworksNearbyTitle(int count) {
-    return '$count Torên Vekirî Nêzîk';
+    return '$count torên vekirî li nêzîk';
   }
 
   @override
@@ -2381,12 +1882,12 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String wpsEnabledNearbyTitle(int count) {
-    return '$count Tor(ên) bi WPS Çalak';
+    return '$count tor bi WPS çalak';
   }
 
   @override
   String wpsEnabledNearbyDesc(int count) {
-    return 'WPS li ser $count tor(ên) nêzîk çalak e. PINa WPS dikare bi zorê were şikandin, bi tevahî derbasî şîfreya Wi-Fi bibe.';
+    return 'WPS li ser $count torên nêzîk vekirî ye. Li cihê ku rûter rêbaza PIN destûr dide, PIN dikare were texmînkirin û şîfre were derbaskirin.';
   }
 
   @override
@@ -2405,26 +1906,26 @@ class AppLocalizationsKu extends AppLocalizations {
       'Hin daneyên we ji bo çareserkirina pirsgirêkek bîranînê hatin sifirkirin. Heke pêwîst be, torên xwe yên pêbawer ji nû ve mîheng bikin.';
 
   @override
-  String get pingStabilizerConsentTitle => 'Aramkerê Pingê çalak bike';
+  String get pingStabilizerConsentTitle => 'DNS-a bilez veke';
 
   @override
   String get pingStabilizerConsentDesc =>
-      'Ji bo pîşkandina jitterê û beralikirina DNSê ji bo lîstik/weşana aram, dê tunelek VPNê ya li ser amûrê were avakirin.';
+      'Li ser telefona te girêdaneke VPN ya herêmî tê avakirin. Lêpirsînên DNS ên sîstemê bi wê ve diçin pêşkêşkerê DNS ê ku tu hildibijêrî, û Torcav derengiyê bi lêpirsînên DNS ên biçûk dipîve. Ew trafîka lîstik an axaftinê bilez nake û pêş naxe.';
 
   @override
   String get pingStabilizerConsentRouting =>
-      'Trafîka we li ser amûra we dimîne. Tu daneyek nayê şandin ser servereke dûr.';
+      'Lêpirsînên te yên DNS diçin pêşkêşkerê ku tu hildibijêrî (wek Cloudflare 1.1.1.1); ew navên ku tu dipirsî û navnîşana IP ya te dibîne. Pêşkêşkera Torcav bi xwe tune û tiştek nayê tomarkirin.';
 
   @override
   String get pingStabilizerConsentDns =>
-      'Tenê pirsên DNSê têne beralikirin; pakêtên din bê guhertin derbas dibin.';
+      'Tenê lêpirsînên DNS dikevin tunelê; trafîka web, lîstik û axaftinê nakeve tunelê û riya xwe ya asayî dişopîne.';
 
   @override
   String get pingStabilizerConsentControl =>
-      'Hûn dikarin tunelê her gav ji vê ekranê an ji hişyariyê rawestînin.';
+      'Tu dikarî tunelê her gav ji vê ekranê an ji agahdariyê rawestînî.';
 
   @override
-  String get pingStabilizerConsentAction => 'Aramkerê dest pê bike';
+  String get pingStabilizerConsentAction => 'Dest pê bike';
 
   @override
   String get appTitleLong => 'Torcav analîzkerê Wi-Fi';
@@ -2482,7 +1983,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Torcav li ser prensîba \"Nepenîtî wek Standard\" hatiye avakirin. Hema hemû bayt li ser cîhaza we dimîne — ti hesab, ti senkronîzasyona cloud, ti analytics, ti reklam. Çend taybetmendî bi endpointên teknîkî yên giştî ve girêdayî ne (Cloudflare, proba portala girtî ya Google, resolverên DNS yên giştî) — ew tenê IP ya we dibînin, qet nasnavekî hundirîn ê Torcavê na. Hûn dikarin bi yek tikandinê hemû tomarên hilanîbûyî jê bibin.';
+      'Torcav li ser prensîba \"Nepenîtî wek Standard\" hatiye avakirin. Hema hemû bayt li ser cîhaza we dimîne — ti hesab, ti senkronîzasyona cloud, ti analytics, ti reklam. Çend taybetmendî bi endpointên teknîkî yên giştî ve girêdayî ne (Cloudflare, proba portala girtî ya Google, resolverên DNS yên giştî, pêşkêşkerên STUN ên Google) — ew tenê IP ya we dibînin, qet nasnavekî hundirîn ê Torcavê na. Hûn dikarin bi yek tikandinê hemû tomarên hilanîbûyî jê bibin.';
 
   @override
   String get privacyViewFullGithub => 'Siyaseta tevahî li ser GitHubê bibîne';
@@ -2524,14 +2025,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyLocationBody =>
-      'Android ji bo çalakkirina tarandina Wi-Fi destûra cih hewce dike. Torcav wê tenê ji bo vê armancê bikar tîne — em koordînatên GPS naxwînin û tevgerê naşopînin. Tenê heke tu şopandina xala gihîştinê ya vebijarkî vekî, destûra “her dem” tê xwestin da ku kontrola paşxanê bibîne tu bi kîjan xala gihîştinê ve girêdayî yî.';
+      'Android ji bo çalakkirina tarandina Wi-Fi destûra cih hewce dike. Torcav wê tenê ji bo vê armancê bikar tîne — em koordînatên GPS naxwînin û tevgerê naşopînin. Dema sepan girtî ye cih nayê bikaranîn.';
 
   @override
   String get privacySensorsTitle => 'Senzor û Nexşeya Germahiyê';
 
   @override
   String get privacySensorsBody =>
-      'Naskirina çalakiyê + IMU/barometer di dema anketên nexşeya germahiyê de têne bikaranîn da ku hêza sînyalê li gorî rêça we ya relatîf (destpêk = destpêka tarandinê) were nexşekirin. GPS nayê bikaranîn.';
+      'Nexşeya sînyalê sensorên tevgerê û pûsulayê bi kar tîne da ku bişopîne tu di malê de çawa dimeşî. Ne kamera ne jî GPS tê bikaranîn.';
 
   @override
   String get privacyAiTitle => 'AI / dabeşkirina herêmî';
@@ -2548,14 +2049,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyCloudflareBody =>
-      'Speed Doctor û rûpela testa lezê 10 çirke daxistin û 10 çirke barkirin li hember speed.cloudflare.com dikin; dana ku tê bikaranîn bi leza xeta we re zêde dibe (li ser 100 Mbps nêzîkî 250 MB, li ser xeteke gigabit çend qat zêdetir). Cloudflare IP-ya we dibîne — tu nasnavê Torcav an telemetrî nayê zêdekirin.';
+      '“Bipîve û baştir bike” û rûpela testa lezê 10 çirke daxistin û 10 çirke barkirin li hember speed.cloudflare.com dikin; dana ku tê bikaranîn bi leza xeta we re zêde dibe (li ser 100 Mbps nêzîkî 250 MB, li ser xeteke gigabit çend qat zêdetir). Cloudflare IP-ya we dibîne — tu nasnavê Torcav an telemetrî nayê zêdekirin.';
 
   @override
   String get privacyDnsProbesTitle => 'Probên DNS yên Giştî';
 
   @override
   String get privacyDnsProbesBody =>
-      '1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS û AdGuard ji bo pîvana DNS û tespîtkirina derketinê têne pirsîn; kontrola paşxanê tenê dema ku DNS ya modema te bersiv nede ji 1.1.1.1 dipirse. Ew pirsên DNS yên standard ji bo navên naskirî yên wekî google.com û cloudflare.com dibînin (ti nasnavên bikarhêner).';
+      'Ji bo berawirdkirina DNS, google.com ji 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS û AdGuard tê pirsîn (bê nasnameya bikarhêner). Testa DNS van navan jî ji çareserkerê te dipirse: google.com û cloudflare.com, whoami.akamai.net (kî bersiv dide), dnssec-failed.org ku bi qestî xelet hatiye îmzekirin (testa DNSSEC) û navekî tesadufî yê tune (testa desteserkirinê). Kontrola paşperdeyê 1.1.1.1 tenê dema DNS ya modemê bersiv nade dipirse. Dema sabîtkerê pingê vekirî ye, lêpirsîn diçin pêşkêşkara ku te hilbijartiye; dereng bi lêpirsînên cloudflare.com tê pîvan.';
 
   @override
   String get privacyCaptivePortalTitle => 'Proba portala girtî';
@@ -2626,7 +2127,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get privacyEffectiveDate =>
-      'Ji 08.05.2026 ve derbasdar • Guhertoya 1.0';
+      'Ji 30.12.2026 ve derbasdar • Guhertoya 1.0';
 
   @override
   String get hardeningTitle => 'Tundkirina routerê';
@@ -2699,7 +2200,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get hardeningDisableWpsBody =>
-      'WPS dihêle êrîşkar di çend demjimêran de şîfreya Wi-Fi ya we derbas bikin. Wê bigirin.';
+      'Heke rêbaza PIN ya WPS vekirî be, êrîşkar dikare PIN biceribîne û bigihîje şîfreya te. Wê bigire.';
 
   @override
   String get hardeningEnablePmfTitle => 'PMF / 802.11w çalak bike';
@@ -2784,7 +2285,7 @@ class AppLocalizationsKu extends AppLocalizations {
       'Dema bi torên nenas an bêbawer ve girêdayî dibin, VPNeke bawer bikar bînin.';
 
   @override
-  String get exportLocalDataTitle => 'Daneyên herêmî eksport bike';
+  String get exportLocalDataTitle => 'Hemû tomarên li ser telefonê';
 
   @override
   String get exportLocalDataDesc =>
@@ -2900,9 +2401,6 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get heatmapSettingsTitle => 'Mîhengên nexşeya germahiyê';
-
-  @override
   String get dnsLabel => 'DNS';
 
   @override
@@ -2921,30 +2419,30 @@ class AppLocalizationsKu extends AppLocalizations {
   String get randomizedMacDetectedLabel => 'MAC ya Rasthatî Hat Dîtin';
 
   @override
-  String get howPingStabilizerWorksTitle => 'Ping Stabilizer çawa dixebite';
+  String get howPingStabilizerWorksTitle => 'DNS-a bilez çawa dixebite';
 
   @override
   String get stabilizerExplainerSubtitle =>
-      'Li ser cîhazê, bêyî server, belaş.';
+      'Li ser cîhaza te dixebite; tenê DNS diguherîne û girêdana te dişopîne.';
 
   @override
   String get whatItDoesTitle => 'Ew çi dike';
 
   @override
   String get whatItDoesBullet1 =>
-      'Tunelek VPN ya herêmî li ser cîhaza we ava dike — ti tîrafîk ji serverekî aliyê sêyem derbas nabe.';
+      'Li ser telefona te girêdaneke VPN ya herêmî ava dike. Tenê lêpirsînên DNS ên sîstemê dikevinê; trafîka din nakeve û tiştek di ser pêşkêşkereke Torcav re derbas nabe.';
 
   @override
   String get whatItDoesBullet2 =>
-      'Pirsên DNS ber bi resolvera herî zû (1.1.1.1, 8.8.8.8, 9.9.9.9, …) dizivirîne, bi zindî tê pîvandin.';
+      'Lêpirsînên DNS dişîne pêşkêşkerê ku tu hildibijêrî. Dema hilbijartina otomatîk vekirî be (standard) pêşkêşkeran bi rêkûpêk dipîve û dema yek eşkere bileztir be derbasî wî dibe.';
 
   @override
   String get whatItDoesBullet3 =>
-      'Her saniyeyê derengî/jitterê dişopîne û dema zêdebûnek berdewam bike hişyar dike û dibêje hûn dikarin çi bikin.';
+      'Derengî, jitter û windabûna pakêtan dişopîne; dema pirsgirêkek ji çend saniyeyan dirêjtir bajo te hişyar dike û dibêje tu dikarî çi bikî. Dema pirsgirêk derbas bibe hişyarî bi xwe radibe.';
 
   @override
   String get whatItDoesBullet4 =>
-      'Fîltera EWMA (nimûneyên nû giranîtir têne hesibandin) bikar tîne da ku ji xirabûna rastîn re bertek nîşan bide, ne ji dengê pakêtekî bi tenê.';
+      'Jitter navgîniya nermkirî ya guherîna derengiyê di navbera pîvandinên li pey hev de ye (rêbaza RFC 3550 ya ku sepanên axaftinê bi kar tînin). Pîvandin bi lêpirsînên biçûk ên ji pêşkêşkerê DNS ê hilbijartî re tê kirin; derengiya te ya ji pêşkêşkera lîstikê re dikare cuda be.';
 
   @override
   String get whatItDoesNotTitle => 'Ew çi NAKE';
@@ -2971,7 +2469,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get risksBullet2 =>
-      'Tenê yek VPN bi carekê dikare bimeşe. Heke sepaneke VPN ya din girêdayî be, ev ê red bike ku dest pê bike.';
+      'Android di heman demê de tenê yek VPN dimeşîne. Heke VPN-eke din vekirî be (VPN-a kar, astengkerê reklaman…), Torcav pêşî te hişyar dike; heke tu dîsa jî dest pê bikî, ew VPN tê qutkirin. Heke paşê VPN-eke din were vekirin, DNS-a bilez radiweste.';
 
   @override
   String get risksBullet3 =>
@@ -2983,35 +2481,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get risksBullet5 =>
-      'Guhertina xweber a DNS dema tunel çalak be dê biguherîne kîjan resolver bersivên we dide. Ew guherîn dema hûn stabilizer rawestînin vedigere.';
+      'Guherîna otomatîk, dema tunel vekirî be, pêşkêşkerê ku bersiva lêpirsînên te dide diguherîne. Dema DNS-a bilez raweste, telefon vedigere mîhenga xwe ya DNS.';
 
   @override
   String get risksBullet6 =>
-      'Bikaranîna bataryayê hindik e (~3-5%/saet li gorî testên me) lê ne sifir e — dema qedandina lîstinê wê bigirin.';
-
-  @override
-  String get shieldIntegrityLabel => 'Tevahiya qewlên parastinê';
-
-  @override
-  String get activeThreatsLabel => 'Gefên çalak';
-
-  @override
-  String get shieldStatusOptimal => 'Başterîn';
-
-  @override
-  String get shieldStatusWarning => 'Hişyarî';
-
-  @override
-  String get shieldStatusCritical => 'Kirîtîk';
-
-  @override
-  String get securityScoreLabel => 'Xala ewlehiyê';
-
-  @override
-  String get systemStatusLabel => 'Rewşa pergalê';
-
-  @override
-  String get scanningAllCaps => 'Tê tarandin';
+      'Dema dixebite her saniyeyê lêpirsîneke DNS a biçûk dişîne (saetê nêzîkî 0,6 MB); dema ekran girtî be û axaftin tune be, her 10 saniyeyan carekê. Li ser daneya mobîl dikare bataryayê hinekî zûtir biqedîne; dema karê te qediya wî bigire.';
 
   @override
   String bssidLabel(String bssid) {
@@ -3133,7 +2607,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get hardeningUseWpa3OrWpa2AesStep6 =>
-      'Heke mîhengên we yên 2.4 GHz û 5 GHz cûda ne, HERDU bandan biguherînin.';
+      'Heke mîhengên we yên 2,4 GHz û 5 GHz cûda ne, HERDU bandan biguherînin.';
 
   @override
   String get hardeningUseWpa3OrWpa2AesStep7 =>
@@ -3303,7 +2777,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get hardeningStrongPassphraseStep6 =>
-      'Heke torên we yên 2.4 GHz û 5 GHz cûda ne, HERDUYAN biguherînin.';
+      'Heke torên we yên 2,4 GHz û 5 GHz cûda ne, HERDUYAN biguherînin.';
 
   @override
   String get hardeningStrongPassphraseStep7 =>
@@ -3348,7 +2822,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get rule_wifi_open_network_desc =>
-      'Şîfrekirin nehat dîtin. Hemû tîrafîk bi awayê text ê sade dikare were guhdarîkirin.';
+      'Şîfrekirin tune. Kesên nêzîk dikarin bibînin tu bi kîjan malperan ve girêdidî û her tiştê ku bi HTTPS nayê parastin bixwînin.';
 
   @override
   String get rule_wifi_open_network_rec =>
@@ -3400,11 +2874,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get rule_wifi_wps_enabled_desc =>
-      'Wi-Fi Protected Setup (WPS) çalak e. Moda PINa WPS di demjimêran de dikare bi zorê were şikandin, ji her şîfreyekê derbas dibe.';
+      'WPS vekirî ye. Heke modem destûrê dide rêbaza WPS PIN, PIN dikare were texmînkirin û şîfre were derbaskirin; WPS ya bi bişkokê pir kêmtir vekirî ye. Skan nikare bibîne kîjan rêbaz çalak e.';
 
   @override
   String get rule_wifi_wps_enabled_rec =>
-      'WPS di panela admin a routerê de neçalak bikin. Tenê şîfreya WPA2/WPA3 bikar bînin.';
+      'WPS di mîhengên modemê de bigire; ji bo girêdana amûrên nû şîfre bes e.';
 
   @override
   String get rule_wifi_pmf_not_enforced_title =>
@@ -3423,11 +2897,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get rule_wifi_suspicious_sibling_ap_desc =>
-      'Xalek gihîştinê ya nêzîk vî SSIDî parve dike lê nasnameya wê li hev nayê — ev şêwaza ku êrîşkar ji bo xwe wek Wi-Fiyeke rastîn nîşan dide bikar tîne.';
+      'Xalek gihîştinê ya nêzîk navê vê torê bi şîfrekirinek pir qels an bê şîfre bi kar tîne. Torek sexte wisa xuya dike.';
 
   @override
   String get rule_wifi_suspicious_sibling_ap_rec =>
-      'Heta hûn BSSIDya li piştê routera xwe piştrast bikin, şîfreyan têxin vê torê nekin.';
+      'Berî ku şîfre binivîsî, kontrol bike tu bi kîjanê ve girêdayî yî.';
 
   @override
   String get rule_wifi_suspicious_ssid_title => 'Navê Torê yê Guman';
@@ -3453,11 +2927,11 @@ class AppLocalizationsKu extends AppLocalizations {
       'Ji admînê torê bixwazin kanalekî kêmtir qelebalix hilbijêre.';
 
   @override
-  String get rule_wifi_only_24ghz_title => 'Tenê 2.4 GHz';
+  String get rule_wifi_only_24ghz_title => 'Tenê 2,4 GHz';
 
   @override
   String get rule_wifi_only_24ghz_desc =>
-      'Ev tor tenê li ser bandê 2.4 GHz yê qelebalix belav dibe. 5 GHz performansek çêtir peyda dike.';
+      'Ev tor tenê li ser bandê 2,4 GHz yê qelebalix belav dibe. 5 GHz performansek çêtir peyda dike.';
 
   @override
   String get rule_wifi_only_24ghz_rec =>
@@ -3468,11 +2942,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get rule_trusted_baseline_drift_desc =>
-      'Ev xala gihîştinê êdî bi nasnameya ku we berê pê bawer kiribû re li hev nayê.';
+      'Mîhengên ewlehiyê yên vê xala gihîştinê ji dema ku te pê bawer kir qelstir in.';
 
   @override
   String get rule_trusted_baseline_drift_rec =>
-      'Mîhengên routerê ji nû ve piştrast bikin û tenê heke guherîn bi qest bûbe dîsa bawer bikin.';
+      'Mîhengên modemê kontrol bike; heke te guhertin nekiriye, dîsa bi torê bawer neke.';
 
   @override
   String get rule_hardware_vulnerability_title => 'Hardwarea qels';
@@ -3494,9 +2968,6 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get outOf100Label => '/100';
-
-  @override
   String get networkLabel => 'Tor';
 
   @override
@@ -3507,23 +2978,22 @@ class AppLocalizationsKu extends AppLocalizations {
       'Ji bo dagirtina demnameyê taranakiya xwe ya yekem bimeşînin.';
 
   @override
-  String get networkContextTitle => 'Çarçoveya torê';
+  String get networkContextTitle => 'Ev der kîjan tor e?';
 
   @override
   String get networkContextHomeDesc =>
-      'Mal, ofîs, an routera we ya naskirî. Standardên tund tên bicîhanîn.';
+      'Modema te an a kesekî ku nas dikî. Leza pakêtê tenê li vir didim ber hev.';
 
   @override
   String get networkContextPublicDesc =>
-      'Qehwexane, otêl, firodgeh, an hotspoteke vekirî. VPN/HTTPS tê pêşniyarkirin bi tundî.';
+      'Kafe, otêl, balafirgeh. Hişyariyên ewlehiyê li vir tundtir in.';
 
   @override
   String get networkContextGuestDesc =>
-      'Beşa mêvan a torek naskirî. Guherîna xwezayî tê hêvîkirin.';
+      'Toreke ku kesekî ji bo mêvanan vekiriye.';
 
   @override
-  String get networkContextUnknownDesc =>
-      'Bihêlin Torcav ji sînyalên pasîf çarçoveyê texmîn bike.';
+  String get networkContextUnknownDesc => 'Biryarê ji min re bihêle.';
 
   @override
   String scanVia(String backend) {
@@ -3573,13 +3043,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get dnsHijacking => 'Revandina DNS';
 
   @override
-  String networksWithCount(int count) {
-    return 'Tor ($count)';
-  }
-
-  @override
   String signalStability(String stability) {
-    return 'Aramî $stability';
+    return 'Guherîna sînyalê ±$stability dB';
   }
 
   @override
@@ -3590,9 +3055,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get metricChannels => 'Kanal';
-
-  @override
-  String get metricNewDevices => 'Cîhazên nû';
 
   @override
   String get metricThreats => 'Gef';
@@ -3619,9 +3081,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get hardenRouterSubtitle => 'Lîsteya kontrolê ya ewlehiyê';
 
   @override
-  String get packetLossLabel => 'Windabûna pakêtan';
-
-  @override
   String get loadedLatencyLabel => 'Gecikîna bi bar';
 
   @override
@@ -3634,55 +3093,16 @@ class AppLocalizationsKu extends AppLocalizations {
   String get whyItMattersSection => 'Ev çima girîng e';
 
   @override
-  String get covShort => 'KAP';
-
-  @override
-  String get sigShort => 'SNY';
-
-  @override
-  String get motShort => 'TEV';
-
-  @override
-  String get wifiShort => 'Wi-Fi';
-
-  @override
-  String get camShort => 'KAM';
-
-  @override
-  String get discardSurveyTooltip => 'Anketê jê bibe';
-
-  @override
-  String get finishReviewTooltip => 'Biqedîne û Binirxîne';
-
-  @override
-  String get noDataAtLocation => 'Li vî cihî dane tune';
-
-  @override
   String get rssiLabel => 'RSSI';
-
-  @override
-  String get statusLabel => 'Rewş';
-
-  @override
-  String get floorLabel => 'Qat';
-
-  @override
-  String get positionLabel => 'Cih';
-
-  @override
-  String get samplesLabel => 'Nimûne';
 
   @override
   String get capturedLabel => 'Hatiye girtin';
 
   @override
-  String get heatmapPermissionsTitle => 'Destûrên nexşeya germahiyê';
+  String get heatmapPermissionsTitle => 'Ji bo nexşeyê destûra cih';
 
   @override
-  String get realignCompassTooltip => 'Pusulayê ji nû ve rêz bike';
-
-  @override
-  String get exportCsvLabel => 'CSV eksport bike';
+  String get exportCsvLabel => 'Wekî tablo bişîne (CSV)';
 
   @override
   String get setDeviceType => 'Cureya cîhazê saz bike';
@@ -3700,10 +3120,10 @@ class AppLocalizationsKu extends AppLocalizations {
   String get unknownMacRestricted => 'MAC nenas (sînordar)';
 
   @override
-  String get scanPortsCaps => 'Portan bitare';
+  String get scanPortsCaps => 'Li deriyên vekirî binêre';
 
   @override
-  String get noOpenPortsFound => 'Portek vekirî nehat dîtin';
+  String get noOpenPortsFound => 'Min deriyekî vekirî nedît';
 
   @override
   String get criticalCaps => 'Kirîtîk';
@@ -3770,15 +3190,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get categoryHealthy => 'Tendurist';
 
   @override
-  String get severityHigh => 'Bilind';
-
-  @override
-  String get severityMed => 'Navîn';
-
-  @override
-  String get severityLow => 'Nizim';
-
-  @override
   String get speedDoctorActionMoveCloser => 'Nêzî routerê biçin';
 
   @override
@@ -3842,11 +3253,11 @@ class AppLocalizationsKu extends AppLocalizations {
       'Dema girêdan mijûl be gecikîn dijîşe. Ji bo birêvebirina pêketinên tîrafîkê QoS / SQM li ser routera xwe çalak bikin.';
 
   @override
-  String get primaryCauseIspSlowTitle => 'Sînora derbaziya ISPê';
+  String get primaryCauseIspSlowTitle => 'Xeta te hêdî xuya dike';
 
   @override
   String get primaryCauseIspSlowDesc =>
-      'Girêdana we ya Wi-Fi tendurist e lê leza dadanînê kêm e. Asteng bi îhtîmaleke mezin pîlana we ya înternetê an dabînkerê jorîn e.';
+      'Girêdana te ya Wi-Fi tendurist xuya dike lê daxistin kêm e. Asteng bi îhtîmaleke mezin di xetê an operatorê de ye.';
 
   @override
   String get primaryCauseSlowDnsTitle => 'DNS ya hêdî';
@@ -3860,7 +3271,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get primaryCauseHealthyDesc =>
-      'Ti astengek negihîşt asta hişyariyê. Girêdana we niha baş xuya dike.';
+      'Tiştek ku girêdana te hêdî dike nehat dîtin.';
 
   @override
   String get diagStepReadingSignal => 'Sînyal tê xwendin';
@@ -3887,16 +3298,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get idle => 'Bêkar';
 
   @override
-  String get surveyComplete => 'Anket qediya';
-
-  @override
   String get coverage => 'Kapsam';
-
-  @override
-  String get blindSpots => 'Deverên kor';
-
-  @override
-  String get saveAndFinish => 'Tomar bike û biqedîne';
 
   @override
   String get diagStepFinalizing => 'Teşhîs tê qedandin';
@@ -3979,162 +3381,77 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get heatmapPageTitle => 'Plana malê + nexşeya germahiyê ya Wi-Fi';
+  String get heatmapPageTitle => 'Nexşeya sînyalê';
 
   @override
-  String get heatmapPageSubtitle => 'Sînor, kapsam, û deverên lawaz';
+  String get heatmapHistoryTooltip => 'Meşên berê';
 
   @override
-  String get heatmapHistoryTooltip => 'Anketên tomarkirî veke';
+  String get heatmapRestartSurvey => 'Dîsa bimeşe';
 
   @override
-  String get heatmapThemeToggleTooltip =>
-      'Dîmenê biguherîne (Blueprint / Neon)';
-
-  @override
-  String get heatmapSamplesShort => 'nimûne';
-
-  @override
-  String get heatmapRestartSurvey => 'Anketê ji nû ve dest pê bike';
-
-  @override
-  String get heatmapRenameSurvey => 'Anketê ji nû ve nav lê bike';
+  String get heatmapRenameSurvey => 'Navê biguherîne';
 
   @override
   String get heatmapShareHeatmap => 'Nexşeya germahiyê parve bike';
 
   @override
-  String get heatmapRenameDialogTitle => 'Anketê ji nû ve nav lê bike';
+  String get heatmapRenameDialogTitle => 'Navê biguherîne';
 
   @override
   String get heatmapSave => 'Tomar bike';
 
   @override
-  String get heatmapShareSubject => 'Lêgerîna Min a Torcav AR Wi-Fi';
+  String get heatmapShareSubject => 'Nexşeya min a sînyalê ya Torcav';
 
   @override
   String get heatmapShareText =>
       'Min nexşeya Wi-Fi ya mala xwe bi Torcav çêkir! Li xalên mirî binêre. Bibîne çima înterneta te hêdî ye û Torcav daxîne: torcav.com';
 
   @override
-  String get heatmapSamplesLabel => 'Nimûne';
-
-  @override
-  String get heatmapAvgSignalLabel => 'Sînyala navîn';
-
-  @override
-  String get heatmapNotAvailable => 'Ne amade';
-
-  @override
-  String get heatmapNoSurveyYetTitle => 'Anketekê dest pê bikin';
+  String get heatmapNoSurveyYetTitle =>
+      'Li malê bigere, ez cihên qels nîşan bidim';
 
   @override
   String get heatmapNoSurveyYetBody =>
-      'Pêşî gerekî dest pê bikin. Dîmena encamê dê paşê sînor û nexşeya germahiyê bi hev re nîşan bide.';
+      'Telefonê di destê xwe de bigire û li odeyan bigere. Di dawiyê de cihên qels li ser nexşeyê dibînî û dixwînî ka çi dikarî bikî.';
 
   @override
-  String get heatmapWalkToBeginTitle => 'Meşê dest pê bikin';
+  String get heatmapStartSurvey => 'Dest bi meşê bike';
 
   @override
-  String get heatmapWalkToBeginBody =>
-      'Dema hûn çend gavan di her odeyê de bavêjin, rêça û xalên sînyalê xuya dibin.';
+  String get heatmapSessionNameField => 'Nav';
 
   @override
-  String get heatmapStartSurvey => 'Anketê dest pê bike';
+  String get heatmapSavedSurveysTitle => 'Meşên berê';
 
   @override
-  String get heatmapNewSurveyDialogTitle => 'Anketa nû';
+  String get heatmapNoSavedSurveys => 'Hêj meşeke tomarkirî tune.';
 
   @override
-  String heatmapDefaultSessionName(String time) {
-    return 'Anket $time';
-  }
-
-  @override
-  String get heatmapSessionNameField => 'Navê anketê';
-
-  @override
-  String get heatmapNewSurveyHint =>
-      'Gava anket dest pê dike, dema hûn dilivin nimûneyên sînyalê bixweber têne zêdekirin. Heke sînorekî odeyê yê bihêztir dixwazin biçin AR.';
-
-  @override
-  String get heatmapSavedSurveysTitle => 'Anketên tomarkirî';
-
-  @override
-  String get heatmapNoSavedSurveys => 'Hê anketek tomarkirî tune.';
-
-  @override
-  String heatmapSavedSurveySubtitle(int samples, int weak, String timestamp) {
-    return '$samples nimûne · $weak devera lawaz · $timestamp';
-  }
-
-  @override
-  String get heatmapDeleteSurveyTooltip => 'Anketê jê bibe';
-
-  @override
-  String channelShort(int channel) {
-    return 'KN $channel';
-  }
-
-  @override
-  String get langEnglish => 'English';
-
-  @override
-  String get langTurkish => 'Türkçe';
-
-  @override
-  String get langKurdish => 'Kurdî';
-
-  @override
-  String get langGerman => 'Deutsch';
-
-  @override
-  String get startNowCaps => 'Dest pê bike';
+  String get heatmapDeleteSurveyTooltip => 'Vê meşê jê bibe';
 
   @override
   String get howToFixSection => 'Çawa tê sererastkirin';
 
   @override
-  String get endSurveyDialogTitle => 'Anket biqedîne?';
+  String get endSurveyDialogTitle => 'Ji meşê derkevî?';
 
   @override
   String get endSurveyDialogBody =>
-      'Heke hûn wê jê bibin, daneyên anketa we ya niha wê winda bibin. Tomar bike an Jê Bibe?';
-
-  @override
-  String get endSurveyReviewBody => 'Nirxandina danişînê bête terikandin?';
-
-  @override
-  String get discardAction => 'Jê bibe';
-
-  @override
-  String get exitAction => 'Derkeve';
+      'Heke derkevî, ev meş tê jêbirin. Ji bo parastinê li “Biqedîne” bixe.';
 
   @override
   String get continueAction => 'Berdewam';
 
   @override
-  String get discardSurveyDialogTitle => 'Anket were jêbirin?';
-
-  @override
-  String get discardSurveyDialogBody =>
-      'Hemû daneyên tomarkirî yên vê danişînê wê ji bo her û her werin jêbirin.';
-
-  @override
   String get autoSamplingDistance => 'Dûrahiya nimûneya xweber';
-
-  @override
-  String get appearanceLabel => 'Xuyang';
 
   @override
   String get clearHistoryAction => 'Dîrokê pak bike';
 
   @override
-  String get dataUsageWarningTitle => 'Hişyariya bikaranîna daneyê';
-
-  @override
-  String get dataUsageWarningBody =>
-      'Ev testa lezê ~300–500 MB dane dadixe. Heke hûn li ser girêdanek mobîl/pîvanî ne, ev dibe ku dravdan çêbike an kotaya daneya we bixwe.';
+  String get dataUsageWarningTitle => 'Daneyên mobîl tên bikaranîn';
 
   @override
   String latencyExcellentTitle(String ms) {
@@ -4170,7 +3487,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get latencyHighBody =>
-      'Gecikîneke berçav. Banga vîdyoyê û lîstik dibe ku hêdî xuya bikin. Nêzî routera xwe biçin.';
+      'Derengiyeke diyar. Gotûbêj û lîstik dibe ku giran bibin. Nêzîkî modemê bibe û dîsa biceribîne.';
 
   @override
   String jitterStableTitle(String ms) {
@@ -4198,7 +3515,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get jitterGoodBody =>
-      'Ji bo bang û stream têra xwe aram e. Guherîna piçûk li ser Wi-Fiyê normal e.';
+      'Ji bo gotûbêj û streamê têra xwe saz e. Guherînên biçûk normal in.';
 
   @override
   String get jitterModerateBody =>
@@ -4244,7 +3561,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get downloadSlowBody =>
-      'Pir sînordar. Nêzî routera xwe biçin an li tevliheviyê kontrol bikin.';
+      'Pir sînorkirî. Nêzîkî modemê dîsa bipîve; heke her wisa bimîne, em sedemê bibînin.';
 
   @override
   String uploadFastTitle(String mbps) {
@@ -4283,21 +3600,21 @@ class AppLocalizationsKu extends AppLocalizations {
       'Hildakişîna pir hêdî. Vîdyoya zindî û senkronîzasyona cloud dê zehmet bibin.';
 
   @override
-  String get packetLossPerfectTitle => 'Windabûna pakêtan: %0 — bêkêmasî';
+  String get packetLossPerfectTitle => 'Ping bêbersiv tune';
 
   @override
   String packetLossMinimalTitle(String pct) {
-    return 'Windabûna Pakêtan: %$pct — Hindik';
+    return 'Pingên bêbersiv: %$pct — kêm';
   }
 
   @override
   String packetLossHighTitle(String pct) {
-    return 'Windabûna Pakêtan: %$pct — Bilind';
+    return 'Pingên bêbersiv: %$pct — zêde';
   }
 
   @override
   String get packetLossPerfectBody =>
-      'Girêdaneke bihêz. Di dema nirxandinê de ti pakêtên daneyê winda nebûn.';
+      'Hemû daxwazên kurt ên di dema pîvanê de hatin şandin bersiv dan.';
 
   @override
   String get packetLossMinimalBody =>
@@ -4305,7 +3622,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get packetLossHighBody =>
-      'Dane têne windakirin. Ev di bang û lîstikan de qutbûnê çêdike. Li tevliheviya Wi-Fiyê kontrol bikin.';
+      'Hin daxwaz bêbersiv man. Gotûbêj û lîstik dibe ku asê bimînin.';
 
   @override
   String loadedLatencyExcellentTitle(String ms) {
@@ -4406,98 +3723,25 @@ class AppLocalizationsKu extends AppLocalizations {
   String get trustLevelRisky => 'Rîskdar';
 
   @override
-  String get wipeAllDialogTitle => 'Hemû daneyan jê bibe';
+  String get wipeAllDialogTitle => 'Hemû dane bên jêbirin?';
 
   @override
   String get wipeAllDialogBody =>
-      'Ev ê ji bo her û her hemû dîroka tarandina herêmî, tomarên testa lezê, bûyerên ewlehiyê, nirxandinên kanalê û wêneyên di bîrê de jê bibe. Ev çalakî nayê vegerandin.';
+      'Şopandin, pîvan û hişyarî bi temamî ji vê telefonê tên jêbirin. Nayê vegerandin.';
 
   @override
-  String get wipeAllAction => 'Hemûyan jê bibe';
+  String get wipeAllAction => 'Jê bibe';
 
   @override
   String get allDataWiped => 'Hemû daneyên herêmî hatin jêbirin.';
 
   @override
-  String get systemDefault => 'Standarda pergalê';
+  String get systemDefault => 'Wekî telefonê';
 
   @override
   String portScanTimeoutMs(int ms) {
     return '$ms ms';
   }
-
-  @override
-  String get legendAndNodes => 'Çîrok û nod';
-
-  @override
-  String get legendGateway => 'Dergeh';
-
-  @override
-  String get legendGatewayDesc => 'Xala têketina navendî ya torê';
-
-  @override
-  String get legendAccessPoint => 'Xala gihîştinê';
-
-  @override
-  String get legendAccessPointDesc => 'Belavkerê sînyala WiFi';
-
-  @override
-  String get legendMobile => 'Mobîl';
-
-  @override
-  String get legendMobileDesc => 'Cîhazên destan ên şexsî';
-
-  @override
-  String get legendIot => 'IoT';
-
-  @override
-  String get legendIotDesc => 'Malê aqilmend û senzor';
-
-  @override
-  String get legendDevice => 'Cîhaz';
-
-  @override
-  String get legendDeviceDesc => 'Komputer, TV, hwd.';
-
-  @override
-  String get surveyStageStandby => 'Li bendê';
-
-  @override
-  String get surveyStageInitializing => 'Tê dest pêkirin';
-
-  @override
-  String get surveyStageSweepRooms => 'Odeyan bitare';
-
-  @override
-  String get surveyStageWeakZone => 'Devera lawaz';
-
-  @override
-  String get surveyStageWrapUp => 'Biqedîne';
-
-  @override
-  String get surveyStageReview => 'Nirxandin';
-
-  @override
-  String get connectionTypesHeader => 'Cureyên girêdanê';
-
-  @override
-  String get connTypeSolidLineLabel => 'Xeta rast (şîn)';
-
-  @override
-  String get connTypeSolidLineDesc =>
-      'Girêdana Ethernet ya bi têl a leza bilind';
-
-  @override
-  String get connTypeGradientLabel => 'Gradient a Ronîkirî (Cyan)';
-
-  @override
-  String get connTypeGradientDesc => 'Girêdana WiFi ya bêtêl';
-
-  @override
-  String get connTypePulsingLabel => 'Xala Daneyê ya Lêdanê';
-
-  @override
-  String get connTypePulsingDesc => 'Li ser girêdanê tîrafîka çalak hat dîtin';
 
   @override
   String get uploadLabel => 'Hildakişîn';
@@ -4506,12 +3750,11 @@ class AppLocalizationsKu extends AppLocalizations {
   String get downloadLabel => 'Dadanîn';
 
   @override
-  String get speedTestSemanticsIdle =>
-      'Nîşangira testa lezê. Ji bo destpêkirinê bitikîne.';
+  String get speedTestSemanticsIdle => 'Testa lezê dest pê bike';
 
   @override
   String speedTestSemanticsRunning(String mbps) {
-    return 'Testa lezê dimeşe — $mbps Mbps dadanîn. Ji bo rawestandinê bitikîne.';
+    return 'Testa lezê dixebite, niha $mbps Mbps';
   }
 
   @override
@@ -4520,101 +3763,19 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get measurementLockedTitle => 'Pîvan girtî ye';
-
-  @override
   String get measurementLockNoWifi =>
-      'Ji bo girtina armanca anketê bi torek Wi-Fi ve girê bidin.';
-
-  @override
-  String measurementLockReconnect(String bssid) {
-    return 'Ji bo berdewamkirina nimûnegirtinê dîsa bi $bssid ve girê bidin.';
-  }
-
-  @override
-  String get waitingForSignalTitle => 'Li bendê sînyala nû ye';
-
-  @override
-  String get waitingForSignalBody =>
-      'RSSI ji 3 saniyeyan kevintir e. Kurt bimeşin an cih negirin ji bo taranekek nû.';
-
-  @override
-  String get signalDroppedTitle => 'Sînyal daket';
-
-  @override
-  String get signalDroppedBody =>
-      'Sînyala Wi-Fi ji -85dBm kêmtir e. Nêzî Xala Gihîştinê biçin.';
-
-  @override
-  String get compassDriftTitle => 'Guherîna pusulayê hat dîtin';
-
-  @override
-  String get measurementLockMagnetic =>
-      'Tevliheviya magnetîkî hat dîtin. Bi şêwaza 8-ê bimeşin an li Ji Nû Ve Rêzkirinê bitikînin.';
-
-  @override
-  String get placeSurveyOriginTitle => 'Destpêka anketê dane';
-
-  @override
-  String get measurementLockAnchor =>
-      'Berî tomarkirina xalan, li rûyekî hatî dîtin bitikînin da ku anketa AR were girêdan.';
-
-  @override
-  String get trackingLostTitle => 'Şopandin winda bû';
-
-  @override
-  String get measurementLockTracking =>
-      'Şopandina tevgerê ne berdest e. Hêdî bimeşin heta ku şopandin vegere.';
-
-  @override
-  String get readyBannerTapFinish => 'Ji bo qedandina taranê bitikîne';
-
-  @override
-  String get ssidChipLock => 'Girtin';
-
-  @override
-  String get ssidChipHold => 'Bigire';
-
-  @override
-  String get guidanceStageIdle => 'Bêkar';
-
-  @override
-  String get guidanceStageInitializing => 'Tê Destpêkirin';
-
-  @override
-  String get guidanceStageMappingSignal => 'Sînyal tê nexşekirin';
-
-  @override
-  String get guidanceStageScanningWeakZones => 'Deverên lawaz têne tarandin';
-
-  @override
-  String get guidanceStageReadyToFinish => 'Amade ji bo Qedandinê';
-
-  @override
-  String get guidanceStageReviewing => 'Tê Nirxandin';
-
-  @override
-  String get signalProbeHint =>
-      'Nêzî xala sînyalê ya girtî bicerbin bitikînin.';
+      'Bi Wi-Fi ve girê bide û destûra cih bide.';
 
   @override
   String get wifiSecurityOpen => 'Vekirî';
 
   @override
-  String get newSessionPermissionsBody =>
-      'Ji bo çêkirina nexşeyên germahiyê yên rast û nexşekirina kapsama torê, Torcavê gihîştina hin taybetmendiyên cîhazê hewce dike:';
-
-  @override
   String get newSessionPermLocation =>
-      'Cih (ji bo nexşekirina sînyalê li koordînatan)';
-
-  @override
-  String get newSessionPermCamera =>
-      'Kamera (bijarte, ji bo taybetmendiyên nexşekirina dîtbarî)';
+      'Cih: Android tenê bi vê destûrê dibêje ku tu bi kîjan weşana Wi-Fi ve girêdayî yî.';
 
   @override
   String get reportsMacMaskDesc =>
-      'Berî eksportê 3 oktetên dawî (XX:XX:XX) vediçêre';
+      'Berî parvekirinê beşa dawî ya navnîşanên xala gihîştinê (XX:XX:XX) vedişêre.';
 
   @override
   String get reportsShareSubject => 'Rapora tarandina Torcav';
@@ -4630,32 +3791,6 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String exportFailedError(String error) {
     return 'Eksport biserneket: $error';
-  }
-
-  @override
-  String get tapToStart => 'Ji bo destpêkirinê bitikîne';
-
-  @override
-  String get tapToStop => 'Ji bo Rawestandinê bitikîne';
-
-  @override
-  String get liveWifi => 'Wi-Fi zindî';
-
-  @override
-  String get signalProbeTitle => 'Proba sînyalê';
-
-  @override
-  String get statusOptimal => 'Başterîn';
-
-  @override
-  String get statusFair => 'Navîn';
-
-  @override
-  String get statusCritical => 'Kirîtîk';
-
-  @override
-  String daysCount(int count) {
-    return '${count}r';
   }
 
   @override
@@ -4690,19 +3825,19 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get sdWeakSignalHowToFix1 =>
-      'Nêzî routerê an cihekî kêmtir astengkirî biçin.';
+      'Nêzî modemê bibe an biçe cihekî ku di navberê de kêmtir dîwar hene.';
 
   @override
   String get sdWeakSignalHowToFix2 =>
-      'Nodek mesh / dirêjkerê Wi-Fi li vê deverê zêde bikin.';
+      'Heke odeya ku tu pir bi kar tînî dûr be, li wir yekîneyeke mesh an berfirehkera Wi-Fi deyne.';
 
   @override
   String get sdWeakSignalHowToFix3 =>
-      'Heke routera we li ser vî SSIDî 5 GHz an 6 GHz destek dike, dema hûn di rêza dîtinê de ne wê bandê bikar bînin.';
+      'Nêzî modemê tora 5 GHz bi kar bîne; li dûr 2,4 GHz ji dîwaran çêtir derbas dibe.';
 
   @override
   String get sdWeakSignalHowToFix4 =>
-      'Kontrol bikin ku router di nav dolabekî de, li piştî TVyekê, an li kêleka mîkroçalvê nehatiye veşartin.';
+      'Modemê ji nav dolabê, ji pişt televîzyonê, ji kêleka mîkrodalgayê derxe.';
 
   @override
   String sdWeakSignalEstimate(String gain) {
@@ -4719,19 +3854,19 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get sdCrowdedChannelHowToFix1 =>
-      'Rûpela admin a routerê veke û kanala Wi-Fi bi destan biguherîne (Nirxandina Kanalê ya sepanê ya herî paqij pêşniyar dike).';
+      'Li rûpela modemê bikeve mîhengên Wi-Fi û kanalê biguherîne.';
 
   @override
   String get sdCrowdedChannelHowToFix2 =>
-      'Li ser 2.4 GHz, kanalên 1 / 6 / 11 tercîh bikin — ew li hev nakevin.';
+      'Li 2,4 GHz tenê 1, 6 an 11 hilbijêre; ew li ser hev nayên.';
 
   @override
   String get sdCrowdedChannelHowToFix3 =>
-      'Heke routera we 5 GHz an 6 GHz destek dike, cîhazê bibin wê bandê: gelek kanalên paqij bêtir li wir hene.';
+      'Heke modema te 5 GHz hebe, telefona xwe pê ve girêde; li wir gelek kanalên vala hene.';
 
   @override
   String get sdCrowdedChannelHowToFix4 =>
-      'Ji bo routerên du-bandî, ji her bandê re SSIDek cûda bidin da ku cîhaz dev ji vegerîna kanalek 2.4 GHz ya qelebalix berdin.';
+      'Navên cuda bide 2,4 û 5 GHz da ku cîhaz venegerin ya qerebalix.';
 
   @override
   String sdCrowdedChannelEstimate(String gain) {
@@ -4748,19 +3883,19 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get sdBufferbloatHowToFix1 =>
-      'QoS / SQM (carinan \"Smart Queue Management\" an \"Adaptive QoS\" jê re tê gotin) li rûpela admin a routera xwe çalak bikin.';
+      'Li rûpela modemê mîhenga QoS, SQM an \"rêza jîr\" veke.';
 
   @override
   String get sdBufferbloatHowToFix2 =>
-      'Firmware ya routerê nû bikin — firmware ya nûjen bi xwerû disîplîneke rêzê ya çêtir peyda dike.';
+      'Nivîsbariya modemê nû bike; guhertoyên nû dikarin qerebalixiyê çêtir birêve bibin.';
 
   @override
   String get sdBufferbloatHowToFix3 =>
-      'Heke router gelek sal kevn e û SQM tune, guherandina wê bi modelek nû bi gelemperî tenê çareya rastîn e.';
+      'Heke modem kevn be û ev mîheng tune be, çareya mayînde bi piranî modemeke nûtir e.';
 
   @override
   String get sdBufferbloatHowToFix4 =>
-      'Firehiya banda hildakişînê di routerê de hinekî ji pîlana we ya rastîn nizimtir bisînorînin (mînak %90) da ku rêz li ser routerê bimîne, ne li ISPê.';
+      'Li modemê leza barkirinê bi qasî %90 ê pakêta xwe sînor bike; barkirinên mezin xetê nagirin.';
 
   @override
   String sdBufferbloatEstimate(String reduction) {
@@ -4769,31 +3904,31 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get sdIspSlowWhatIs =>
-      'Girêdana we ya Wi-Fi tendurist e û radyo dikare pir zêdetir ji ya ku bi rastî derbas dibe hilgire. Asteng li jorîn a routerê ye.';
+      'Wi-Fi ya te saxlem xuya dike û dikare ji ya ku niha tê pir zêdetir hilgire. Asteng bi îhtîmaleke mezin berî modemê ye, li aliyê operatorê.';
 
   @override
   String get sdIspSlowWhyItMatters =>
-      'Ti mîhengkirina router an Wi-Fiyê alîkariyê nake — girêdana ji ISPya we ber bi routerê ve asta jorîn e. Vê wek daneyeke ji bo nûvekirina pîlanê an banga destekê bihesibînin, ne wek pirsgirêkek Wi-Fi.';
+      'Tu mîhenga Wi-Fi an modemê vê cudahiyê nagire. Heke bi kablo jî hêdî be, li ba operatorê qeydek veke an pakêta xwe binirxîne.';
 
   @override
   String get sdIspSlowHowToFix1 =>
-      'Testê bi kabloya Ethernet ji nû ve bimeşînin da ku piştrast bikin radyo ne kêmasî ye.';
+      'Ji bo derxistina Wi-Fi ji holê, li cem modemê (heke hebe bi kabloyê) dîsa bipîve.';
 
   @override
   String get sdIspSlowHowToFix2 =>
-      'Pîlana ISPê ya ku hûn didin dravê kontrol bikin — encama testê divê di rojeke baş de bi ~%80 li hev bike.';
+      'Di demên cuda de, êvar jî tê de, bipîve. Heke tenê êvaran hêdî be, bi gelemperî xet qelebalix e.';
 
   @override
   String get sdIspSlowHowToFix3 =>
-      'Di demjimêrên cûda yên rojê de biceribînin. Heke tenê êvaran hêdî be, dibe ku beşa ISPê qelebalix be.';
+      'Ji rojên cuda çend encaman berhev bike; operator dikare testek tenê bi hêsanî paşguh bike.';
 
   @override
   String get sdIspSlowHowToFix4 =>
-      'Heke encam bi domdarî ji pîlana we pir kêmtir be, bi encama testa lezê bi ISPê re têkilî daynin.';
+      'Heke lez bi berçavî di binê pakêta te de bimîne, rapora lezê ji operatorê xwe re bişîne.';
 
   @override
   String sdIspSlowEstimate(String phy, String download) {
-    return 'Wi-Fiya we dikare heta ~$phy Mbps hilgire; hûn niha $download Mbps distînin. Valahî li jorîn a routerê ye.';
+    return 'Wi-Fi ya te dikare bi qasî $phy Mbps hilgire; tu niha $download Mbps distînî. Cudahî bi îhtîmaleke mezin berî modemê ye.';
   }
 
   @override
@@ -4806,15 +3941,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get sdSlowDnsHowToFix1 =>
-      'DNS ya cîhaz an routera xwe bibin resolvereke giştî ya zû — 1.1.1.1 (Cloudflare), 8.8.8.8 (Google), an 9.9.9.9 (Quad9).';
-
-  @override
-  String get sdSlowDnsHowToFix2 =>
-      'DNS-over-HTTPS (DoH) an DNS-over-TLS (DoT) di OS an browsera xwe de çalak bikin da ku lêgerînan jî bişîfrînin.';
+      'Vê telefonê derbasî DNS\'eke bileztir bike.';
 
   @override
   String get sdSlowDnsHowToFix3 =>
-      'Heke DNSya ISPya we hêdî ye, resolverê li ser routerê saz bikin da ku hemû mal sûd bibîne, ne tenê yek cîhaz.';
+      'Ji bo ku tevahiya malê bilez bibe, heman guhertinê li modemê bike: 1.1.1.1, 8.8.8.8 an 9.9.9.9.';
 
   @override
   String sdSlowDnsEstimate(int reduction) {
@@ -4823,7 +3954,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get sdHealthyWhatIs =>
-      'Speed Doctor pênc tiştan kontrol dike: hêza sînyalê, qelebalixiya kanalê, lez di bin barê de (bufferbloat), derbaziya dadanînê li hember kapasîteya Wi-Fi, û dema çareserkirina DNS.';
+      'Pênc tişt tên kontrolkirin: hêza sînyalê, qelebalixiya kanalê, lez di bin barê de (bufferbloat), leza daxistinê li hember kapasîteya Wi-Fi, û dema çareserkirina DNS.';
 
   @override
   String get sdHealthyWhyItMatters =>
@@ -4947,12 +4078,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get stabilizerFasterDnsTitle => 'DNS ya zûtir berdest e';
 
   @override
-  String get stabilizerPacketLossTitle => 'Windabûna pakêtan a domdar';
-
-  @override
-  String stabilizerJitterSpikeBody(String threshold, int window) {
-    return 'Jitter ji bo $window nimûneyan ji $threshold ms derbas bû. Pirsgirêk ne di vê cîhazê de ye, di rêya torê de ye: nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û daxistinên mezin rawestînin.';
-  }
+  String get stabilizerPacketLossTitle => 'Windabûna pakêtan a dubare';
 
   @override
   String stabilizerFasterDnsBody(String label) {
@@ -4961,11 +4087,11 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String stabilizerPacketLossBody(String loss) {
-    return 'Windabûna pakêtan %$loss e. Derbasbûna toreke bihêztir (nêzîkî modemê an daneya mobîl) bi gelemperî dibe alîkar.';
+    return 'Di deqeya dawî de %$loss ji pîvandinan bê bersiv man, û ev dubare dibe. Heke sînyala Wi-Fi qels be, nêzîkî modemê bûn an derbasbûna daneya mobîl bi gelemperî dibe alîkar.';
   }
 
   @override
-  String get connCompareTitle => 'Berhevdana girêdanan';
+  String get connCompareTitle => 'Wi-Fi an daneyên mobîl?';
 
   @override
   String get connCompareCellular => 'Mobîl';
@@ -4993,11 +4119,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get connCompareEven => 'Girêdan hevseng xuya dikin';
 
   @override
-  String get connCompareInUse => 'ji bo daneyan tê bikaranîn';
-
-  @override
   String stabilizerNativeJitterBody(String jitter, String threshold) {
-    return 'Jitter $jitter ms e (sînor $threshold ms). Nêzîkî modemê bibin an daxistinên mezin rawestînin.';
+    return 'Jitter $jitter ms e (sînor $threshold ms). Nêzîkî modemê bibe an daxistinên mezin rawestîne.';
   }
 
   @override
@@ -5009,15 +4132,15 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get stabilizerAlertChannelName => 'Hişyariyên stabilizer';
+  String get stabilizerAlertChannelName => 'Hişyariyên DNS-a bilez û pingê';
 
   @override
   String get stabilizerAlertChannelDesc =>
-      'Pêşniyarên jitter, windabûna pakêtan û DNS ji ping stabilizer.';
+      'Agahiyên derengî, jitter, windabûna pakêtan û DNS ji DNS-a bilez.';
 
   @override
   String get stabilizerHudChannelDesc =>
-      'Danezana domdar dema tunela ping stabilizer a li ser cîhazê çalak e.';
+      'Agahdariya domdar dema DNS-a bilez vekirî be.';
 
   @override
   String get stabilizerHudMeasuring => 'Tê pîvandin…';
@@ -5042,9 +4165,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get callHealthTesting => 'Rêya STUN û Medyayê tê ceribandin...';
-
-  @override
-  String get callHealthScoreLabel => 'Pûana Qalîteyê ya MOS';
 
   @override
   String get callHealthRatingExcellent => 'Qalîteya HD ya Berbiçav';
@@ -5077,17 +4197,11 @@ class AppLocalizationsKu extends AppLocalizations {
   String get callHealthNatBlocked => 'UDP hat astengkirin (dîwarê ewlehiyê)';
 
   @override
-  String get batteryOptimizationTitle => 'Destûra xebata paşxanê bide';
+  String get bgBatteryHint =>
+      'Heke agahdarî dereng tên: di rûpela ku vedibe de bikeve Bataryayê û sînor rake.';
 
   @override
-  String get batteryOptimizationBody =>
-      'Ji bo ku hişyarî dema sepan girtî ye jî bixebitin, divê Torcav ji optimîzasyona bataryayê were derxistin. Wekî din Android dikare çavdêriyê li ser vê cîhazê bêdeng bike.';
-
-  @override
-  String get batteryOptimizationAction => 'Destûr bide';
-
-  @override
-  String get batteryOptimizationLater => 'Niha na';
+  String get bgBatteryOpen => 'Mîhengê veke';
 
   @override
   String get backgroundMonitoringNotifWarning =>
@@ -5180,7 +4294,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String channelWithRating(int channel, String rating) {
-    return 'KN $channel ($rating)';
+    return 'kanala $channel ($rating/10)';
   }
 
   @override
@@ -5240,12 +4354,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get securityErrorMessage => 'Kontrola ewlehiyê bi ser neket.';
 
   @override
-  String get recommendedActionsTitle => 'Çalakiyên têne pêşniyarkirin';
-
-  @override
-  String get ptsLabel => 'Xal';
-
-  @override
   String get hardenRouterTaskTitle => 'Routerê xurt bike';
 
   @override
@@ -5295,66 +4403,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get speedHubTitle => 'Lez';
-
-  @override
-  String get speedHubCompareSection =>
-      'Tê dayîn vs tê stendin · Berawirdkirina Wi-Fi/mobîl';
-
-  @override
-  String get speedModeQuickTest => 'Testa bilez';
-
-  @override
-  String get speedModeDiagnose => 'Teşhîs';
-
-  @override
-  String get opsGroupSecurity => 'Tora min ewle ye?';
-
-  @override
-  String get opsGroupSpeed => 'Leza min bes e?';
-
-  @override
-  String opsStatusAlerts(int count) {
-    return '$count hişyariyên vekirî';
-  }
-
-  @override
-  String get opsStatusNoAlerts => 'Hişyariya vekirî tune';
-
-  @override
-  String opsStatusLastSpeed(String ago, String mbps) {
-    return '$ago · ↓ $mbps Mbps';
-  }
-
-  @override
-  String get opsStatusNeverRun => 'Hîn nehatiye xebitandin';
-
-  @override
-  String get opsGroupCoverage => 'Berfirehiya min çawa ye?';
-
-  @override
-  String get opsGroupReports => 'Delîl lazim e';
-
-  @override
-  String get opsGroupApp => 'Sepan';
-
-  @override
-  String get opsProfileSubtitle => 'Rewşa cîhaz, tor û destûran';
-
-  @override
-  String get opsSettingsSubtitle => 'Tema, dema hilgirtinê û nihênî';
-
-  @override
-  String get opsSpeedSubtitle => 'Testa lezê û teşhîsa înterneta hêdî';
-
-  @override
-  String get opsSecuritySubtitle => 'Tehdîd, şîfrekirin û vekolîna kûr';
-
-  @override
-  String get opsHeatmapSubtitle =>
-      'Berfirehiyê nexşe bike, deverên mirî bibîne';
-
-  @override
-  String get opsReportsSubtitle => 'Raporta tenduristiya torê derxe';
 
   @override
   String get breachMonitorTitle => 'Çavdêra derketinê';
@@ -5455,7 +4503,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get dnsInfoDohDesc =>
-      'DoH lêgerînên DNSê yên ku diyar dikin tu kîjan malperan diçî şîfre dike û wan di nav trafîka tora HTTPS ya asayî de vedişêre. Bi vî awayî peydakerê înternetê yan êrîşkarek di torê de nikare lêgerînên te bibîne yan te biçe malperek sexte. Heke \'Gihîştî\' nivîsî be, ev tor destûrê dide DoH.';
+      'DoH lêpirsînên DNS di nav trafîka HTTPS ya asayî de şîfre dike. \"Tê gihîştin\" tenê nîşan dide ku ev tor destûrê dide DoH, ne ku telefona te bi kar tîne. Ji bo şîfrekirina lêpirsînên telefonê, DNS ya Taybet di mîhengên Android de veke.';
 
   @override
   String get dnsInfoDotTitle => 'DNS over TLS (DoT)';
@@ -5465,26 +4513,7 @@ class AppLocalizationsKu extends AppLocalizations {
       'DoT jî lêgerînên DNSê yên te şîfre dike, lê vê yekê li ser kanalek şîfrekirî ya cuda li portê 853 dike. Armanc heman e: parastina nepenîtiya lêgerînên DNSê. Hin tor portê 853 asteng dikin — wê demê tu \'Astengkirî\' dibînî û cîhaza te dibe ku vegere DNSa neşîfrekirî.';
 
   @override
-  String get dashAdvancedMetrics => 'Pîvanên pêşketî';
-
-  @override
-  String get dashSectionTools => 'Amûr';
-
-  @override
-  String get dashHeroOtherIssues => 'Dîtinên din';
-
-  @override
-  String get dashSignalLabel => 'Sînyal';
-
-  @override
   String get dashSsidHidden => 'Navê torê veşartî ye';
-
-  @override
-  String get dashGrantLocationHint =>
-      'Ji bo dîtina navê torê destûra cihê bide';
-
-  @override
-  String get dashConnDetailTitle => 'Kitekitên girêdanê';
 
   @override
   String get dashConnDetailCopyHint => 'Ji bo kopîkirinê li nirxekê bide';
@@ -5495,24 +4524,11 @@ class AppLocalizationsKu extends AppLocalizations {
   }
 
   @override
-  String get dashHeroTopAction => 'Gava herî baş a niha';
-
-  @override
-  String get dashHeroSeeFullDiagnosis => 'Teşhîsa tevahî bibîne';
-
-  @override
-  String get dashHeroDisconnectedHint =>
-      'Bi Wi-Fi ve girêbide, ez ê tora te analîz bikim û rewşê ji te re kurt bikim.';
-
-  @override
-  String get planSpeedTitle => 'Ya tu didî vs ya tu digirî';
-
-  @override
-  String get planSpeedEnterCta => 'Leza plansaziyê binivîse';
+  String get planSpeedEnterCta => 'Leza pakêta min binivîse';
 
   @override
   String get planSpeedSheetHint =>
-      'Leza daxistinê ya ku pakêta înternetê ya te soz dide (Mbps). Di peymana te an fatûreya te de nivîsandî ye.';
+      'Leza daxistinê ya pakêta te ya înternetê. Li ser fatûreyê an di sepana operator de dinivîse.';
 
   @override
   String get planSpeedPlanLabel => 'Pîlan';
@@ -5521,31 +4537,9 @@ class AppLocalizationsKu extends AppLocalizations {
   String get planSpeedMeasuredLabel => 'Navîn';
 
   @override
-  String get planSpeedNoData =>
-      'Hîn pîvandin tune — li jêr testeke lezê bimeşîne.';
-
-  @override
-  String planSpeedSamples(int count) {
-    return 'navîna $count testan';
-  }
-
-  @override
   String planSpeedPercentOfPlan(int percent) {
     return '%$percent ya plansaziya te';
   }
-
-  @override
-  String get planSpeedVerdictDelivering => 'Tu ya ku tu didî distînî.';
-
-  @override
-  String get planSpeedVerdictAcceptable =>
-      'Hinekî di bin plansaziya te de — bişopîne.';
-
-  @override
-  String get planSpeedVerdictUnder => 'Gelekî di bin ya ku tu didî de.';
-
-  @override
-  String get planSpeedReportCta => 'Rapora ISS amade bike';
 
   @override
   String get ispEvidenceTitle => 'Torcav — belgeya leza înternetê';
@@ -5561,14 +4555,14 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get ispEvidenceDisclaimer =>
-      'Nîşe: Bi sepana Torcav li ser Wi-Fi hatiye pîvandin. Encamên yekane li gorî dema rojê û şert û mercên malê diguherin; ya watedar navîna gelek testan e.';
+      'Têbînî: ev pîvan li ser vê telefonê bi Torcav û bi Wi-Fi\'ya malê hatine girtin. Encamên yekane li gorî saetê û rewşa Wi-Fi diguherin. Ev rapor leza pîvayî tomar dike; tu encameke qanûnî garantî nake.';
 
   @override
-  String get scheduledSpeedTestLabel => 'Pîvandinên lezê yên plansazkirî';
+  String get scheduledSpeedTestLabel => 'Rojê du caran lezê bipîve';
 
   @override
   String get scheduledSpeedTestDesc =>
-      'Rojê nêzî du caran leza daxistinê dipîve, tenê li ser Wi-Fi û qet li ser daneyên mobîl na. Dema ku lez aram bibe disekine; li gorî xeta te her pîvandin çend MB heta herî zêde 100 MB bi kar tîne. Trenda ya-tu-didî-ya-tu-digirî bixweber ava dike.';
+      'Tenê li ser Wi-Fi, ji bo her pîvanê herî zêde 100 MB. Daneyên mobîl bi kar nayîne.';
 
   @override
   String get reviewLanDevicesTaskTitle => 'Amûrên li ser tora xwe binirxîne';
@@ -5593,51 +4587,37 @@ class AppLocalizationsKu extends AppLocalizations {
       'Trafîka li vir dibe ku were girtin. Tu mîhengek rûterê vê çareser nake — girêdanê qut bike û daneya mobîl an torek pêbawer bikar bîne.';
 
   @override
-  String get openMenuTooltip => 'Menuyê veke';
-
-  @override
-  String get closeTooltip => 'Bigire';
-
-  @override
   String get showPasswordTooltip => 'Şîfreyê nîşan bide';
 
   @override
   String get hidePasswordTooltip => 'Şîfreyê veşêre';
 
   @override
-  String get placementTitle => 'Rûterê xwe li ku deynî';
+  String get placementNoSurvey => 'Di vê meşê de pîvan tune';
 
   @override
-  String get placementNoSurvey =>
-      'Dema pîvan çalak e li dora xwe bigere da ku em bikaribin cihê rûterê pêşniyar bikin.';
+  String get placementGoodCoverage => 'Cihên ku lê geriyayî baş digirin';
 
   @override
-  String get placementGoodCoverage =>
-      'Berfirehî baş xuya dike — di bin ji sedî 5 ya qada ku te lê geriya de sînyal qels bû.';
+  String get placementGoodCoverageDetail => 'Ne hewce ye ku modemê bar bikî.';
 
   @override
-  String get placementGoodCoverageDetail =>
-      'Ne hewce ye rûterê bilivînî. Ger cihê rûterê biguherînî an dîwar û mobîlyayên nû zêde bikî, pîvanê dubare bike.';
-
-  @override
-  String get placementRelocate =>
-      'Xalên qels li cem hev kom bûne — rûterê ber bi wê deverê ve bilivîne.';
+  String get placementRelocate => 'Modemê nêzî cihê qels bike';
 
   @override
   String get placementRelocateDetail =>
-      'Nêzîkî nîvê rê di navbera cihê niha yê rûterê û navenda qada mirî de armanc bike, dûrî tiştên metalî yên mezin (TV, mîkrodalge, sarincok).';
+      'Cihên qels li cem hev in. Modemê heta nîvê rê ber bi wir ve bibe; ji televîzyon, mîkrodalga û sarincê dûr bigire.';
 
   @override
-  String get placementAddMesh =>
-      'Xalên qels li gelek odeyan belav bûne; livandina rûterê bi tenê wê çareser nake.';
+  String get placementAddMesh => 'Barkirina modemê têrê nake';
 
   @override
   String get placementAddMeshDetail =>
-      'Nêzîkî navenda qada mirî, li cihekî ku rûtera te bibîne, girêkek mesh zêde bike. Du xalên gihîştinê qadên qels ên belavbûyî bi awayekî çareser dikin ku livandin nikare.';
+      'Cihên qels belav bûne. Di navbera modem û cihên qels de amûreke mesh deyne.';
 
   @override
   String placementDeadZoneCount(int dead, int total) {
-    return '$dead ji $total xalên pîvandinê qels bûn';
+    return 'Ji $total cihên pîvandî $dead qels bûn';
   }
 
   @override
@@ -5653,7 +4633,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get healthDialInternet => 'Înternet';
 
   @override
-  String get healthDialLan => 'Eşkerebûna LAN';
+  String get healthDialLan => 'Cîhazên li torê';
 
   @override
   String get healthHeadlineGreat => 'Tora te ya malê di rewşeke baş de ye.';
@@ -5665,7 +4645,7 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String healthHeadlineAttention(String dial) {
-    return '$dial bal dixwaze — li gavên jêrîn binêre.';
+    return 'Pêşî li vê binêre: $dial.';
   }
 
   @override
@@ -5678,27 +4658,27 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get healthActionSecurity =>
-      'Navenda ewlehiyê veke û encamên nîşankirî çareser bike — sêrbazê hişkkirina rûterê yên hevpar gav bi gav rave dike.';
+      'Di ekrana Rewşê de li rêza Ewlehiyê bixe; ez gav bi gav vedibêjim çi bikî.';
 
   @override
   String get healthActionInternet =>
-      'Ji bo vekolîna sedema bingehîn Speed Doctor bimeşîne: bufferbloat, kanala qerebalix an sînorê pakêta ISS.';
+      'Di ekrana Rewşê de li nûkirinê bixe; ez sedema hêdîbûnê dibînim.';
 
   @override
   String healthActionLanRisky(String ip, String vendor) {
-    return 'Amûra li $ip ($vendor) wek metirsîdar hatiye nîşankirin. Ji bo sedemê karta wê di şopandina torê de veke.';
+    return 'Cîhaza li $ip ($vendor) xeternak xuya dike. Di tabloya Cîhazan de lê bixe, sedem li wir e.';
   }
 
   @override
   String get healthActionLanCaution =>
-      'Çend amûr hinekî eşkere ne. Ji bo dîtina ka çi vekirî ye li her nîşana HAY JÊ BE bitikîne.';
+      'Li ser çend cîhazan derîyek vekirî heye. Di tabloya Cîhazan de dibînî kîjan in.';
 
   @override
   String get healthActionShare =>
-      'Vê raporê bi kesê ku torê diparêze re parve bike da ku heman wêne di tomarê de be.';
+      'Heke kesek din torê bi rê ve dibe, vê kurteyê jê re bişîne.';
 
   @override
-  String get healthReportShare => 'Rapora tenduristiyê parve bike';
+  String get healthReportShare => 'Kurteyê bişîne';
 
   @override
   String get healthReportEmpty =>
@@ -5729,18 +4709,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get a11yChannelBarsEmpty => 'hêj nirxandina kanalê tune';
 
   @override
-  String a11yNewDevices(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count amûrên nû',
-      one: '1 amûra nû',
-      zero: 'amûrên nû tune',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String a11yThreatEvents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -5759,11 +4727,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get a11ySpeedSnapshotEmpty => 'hêj testa leza tune';
-
-  @override
-  String a11ySpeedTrendChart(int count, String min, String max, String plan) {
-    return 'Rêça lezê: $count test, di navbera $min û $max megabît de, li hember pakêta $plan megabît';
-  }
 
   @override
   String a11ySpectrumChart(int count) {
@@ -5800,25 +4763,6 @@ class AppLocalizationsKu extends AppLocalizations {
       zero: 'hêj pîvan tune',
     );
     return 'Nexşeya berfirehiyê: $_temp0, $weak ji wan qels';
-  }
-
-  @override
-  String a11yTopologyGraph(int nodes, int edges) {
-    String _temp0 = intl.Intl.pluralLogic(
-      nodes,
-      locale: localeName,
-      other: '$nodes amûr',
-      one: '1 amûr',
-      zero: 'amûr tune',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      edges,
-      locale: localeName,
-      other: '$edges girêdan',
-      one: '1 girêdan',
-      zero: 'girêdan tune',
-    );
-    return 'Nexşeya torê: $_temp0, $_temp1. Lîsteya amûran a jêrîn heman agahiyê wek nivîs dihewîne.';
   }
 
   @override
@@ -5906,15 +4850,15 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get risksBullet7 =>
-      'Dema dimeşe, sepanên din nikarin ping bişînin resolverên hatine girtin (mînak 8.8.8.8) û DNS-a şîfrekirî (DoH/DoT) ber bi wan ve tê redkirin; gerok vedigerin DNS-a asayî.';
+      'Heke DNS-a taybet (moda hişk) vekirî be, DNS-a bilez dest pê nake: Android nikare herduyan bi hev re bimeşîne û tu sepan nikaribe navnîşanan bibîne. Heke dema ew dixebite DNS-a taybet were vekirin, DNS-a bilez xwe digire.';
 
   @override
   String get callHealthAdviceSymmetricNat =>
-      'Modema we NAT-a sîmetrîk bikar tîne, ku dikare axaftinan bi ser relayan re derbas bike. Çalakkirina UPnP li ser modemê an bikaranîna daneya mobîl ji bo axaftinê bi gelemperî dibe alîkar.';
+      'Tora te (modem an operator) NAT-a sîmetrîk bikar tîne, lewma gotûbêj dibe ku bi rêya serverekî navîn biçin. Heke pirsgirêk hebe, bi daneya mobîl biceribîne.';
 
   @override
   String get callHealthAdviceJitter =>
-      'Kalîteya axaftinê ji ber jitter an windabûna li ser girêdana we sînordar e. Nêzîkî modemê bibin, 5 GHz an kablo tercîh bikin û di dema axaftinê de daxistinên mezin rawestînin.';
+      'Guherîn an daxwazên bêbersiv kalîteya gotûbêjê sînor dikin. Li Wi-Fi nêzîkî modemê bibe û 5 GHz hilbijêre; di dema gotûbêjê de daxistinên mezin rawestîne.';
 
   @override
   String get storageEphemeralNotice =>
@@ -5934,13 +4878,6 @@ class AppLocalizationsKu extends AppLocalizations {
 
   @override
   String get deviceNicknameClear => 'Navê rake';
-
-  @override
-  String get opsGroupGuests => 'Mêvanên te hene?';
-
-  @override
-  String get opsWifiShareSubtitle =>
-      'Mêvan bi skenkirinê girê bidin — bêyî nivîsandina şîfreyê';
 
   @override
   String get wifiShareTitle => 'Wi-Fi parve bike';
@@ -6011,7 +4948,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get statusLevelUnknown => 'Nayê zanîn';
 
   @override
-  String get statusTitleHealthy => 'Her tişt baş e';
+  String get statusTitleHealthy => 'Girêdana te baş e';
 
   @override
   String get statusTitleDisconnected => 'Tu bi Wi-Fi ve ne girêdayî yî';
@@ -6030,7 +4967,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get statusTitleBufferbloat => 'Dema barkirî be girêdana te disekine';
 
   @override
-  String get statusTitleIspSlow => 'Dibe ku tu leza ku tu didî nastînî';
+  String get statusTitleIspSlow => 'Xeta te hêdî ye';
 
   @override
   String get statusTitleSlowDns => 'Rûpel dereng vedibin';
@@ -6059,21 +4996,7 @@ class AppLocalizationsKu extends AppLocalizations {
       'Dîtina navnîşanên înternetê (DNS) dirêj dikişîne.';
 
   @override
-  String statusMeasured(String metric) {
-    return 'Hatiye pîvan: $metric';
-  }
-
-  @override
-  String get statusFixCta => 'Ez çawa çareser bikim?';
-
-  @override
-  String get statusFixCtaSub => 'Rêber gav bi gav';
-
-  @override
   String get statusSpeedTestCta => 'Testa lezê bike';
-
-  @override
-  String get statusSpeedTestCtaSub => 'Nêzîkî 20 saniyeyan';
 
   @override
   String statusOtherIssues(int count) {
@@ -6090,27 +5013,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get statusHideOtherIssues => 'Pirsgirêkên biçûk veşêre';
 
   @override
-  String get statusFixShort => 'Çareser bike';
-
-  @override
-  String get statusRecheck => 'Dîsa kontrol bike';
-
-  @override
-  String get statusConnectedNetwork => 'Tora girêdayî';
-
-  @override
   String get statusRevealSsid => 'Destûr bide da ku navê torê bibînî';
-
-  @override
-  String statusHealthScore(int score) {
-    return 'Puana tenduristiyê $score/100';
-  }
-
-  @override
-  String get statusExpertDetails => 'Hûrguliyên pispor';
-
-  @override
-  String get tileSignal => 'Sînyal';
 
   @override
   String get tileSpeed => 'Lez';
@@ -6128,36 +5031,13 @@ class AppLocalizationsKu extends AppLocalizations {
   String get signalWeak => 'Qels';
 
   @override
-  String get signalCaptionStrong => 'Wergirtina baş';
-
-  @override
   String get signalCaptionFair => 'Carinan dibe ku hêdî bibe';
 
   @override
   String get signalCaptionWeak => 'Dibe ku lez kêm bibe';
 
   @override
-  String get speedGood => 'Baş';
-
-  @override
-  String get speedLow => 'Kêm';
-
-  @override
-  String get speedVeryLow => 'Pir kêm';
-
-  @override
   String get speedNotMeasured => 'Nehatiye pîvan';
-
-  @override
-  String speedCaptionVsPlan(int pct) {
-    return 'Li gorî pakêtê %$pct';
-  }
-
-  @override
-  String get speedCaptionRunTest => 'Ji bo testê bitikîne';
-
-  @override
-  String get securityCaptionNoAlerts => 'Hişyarî tune ne';
 
   @override
   String securityCaptionAlerts(int count) {
@@ -6177,14 +5057,8 @@ class AppLocalizationsKu extends AppLocalizations {
   String get securityCaptionAtRisk => 'Parastina qels';
 
   @override
-  String get securityCaptionUnknown => 'Hê nehatiye kontrolkirin';
-
-  @override
   String get connCompareBasis =>
       'Berawird li gorî hêza sînyalê ye, ne pîvana lezê.';
-
-  @override
-  String get fixGuideLabel => 'Rêbera çareseriyê';
 
   @override
   String get fixGuideTitleWeakSignal => 'Sînyalê xurt bike';
@@ -6202,17 +5076,6 @@ class AppLocalizationsKu extends AppLocalizations {
   String get fixGuideTitleSlowDns => 'DNS bilezîne';
 
   @override
-  String get fixWhatHappened => 'Çi bû?';
-
-  @override
-  String get fixStepsTitle => 'Gav · yên ku te qedandine bitikîne';
-
-  @override
-  String fixStepsProgress(int done, int total) {
-    return '$done / $total gav';
-  }
-
-  @override
   String get fixOpenRouterPage => 'Rûpela modemê veke';
 
   @override
@@ -6224,7 +5087,7 @@ class AppLocalizationsKu extends AppLocalizations {
   String get fixOpenDnsOptimizer => 'DNS li vê telefonê biguherîne';
 
   @override
-  String get fixOpenPlanReport => 'Rapora operatorê veke';
+  String get fixOpenPlanReport => 'Raporê bibîne';
 
   @override
   String get fixOpenHeatmap => 'Odeyên qels li nexşeyê bibîne';
@@ -6290,41 +5153,16 @@ class AppLocalizationsKu extends AppLocalizations {
   String get fixTryAgain => 'Dîsa bipîve';
 
   @override
-  String get expertViewTitle => 'Dîtina pispor';
-
-  @override
-  String get expertViewSubtitle =>
-      'Nirxên xav (dBm, kanal, IP) û amûrên pispor nîşan dide.';
-
-  @override
-  String get toolsExpertGroup => 'Amûrên pispor';
-
-  @override
-  String get toolsExpertHint =>
-      'Dîtina pispor veke da ku amûrên zêdetir û nirxên xav bibînî.';
-
-  @override
-  String get toolsNearbyNetworks => 'Torên Wi-Fi yên derdorê';
-
-  @override
-  String get toolsNearbyNetworksSubtitle =>
-      'Sînyala zindî, kanal û cureyê ewlehiyê';
+  String get toolsNearbyNetworks => 'Torên derdorê';
 
   @override
   String get settingsPlanSpeed => 'Leza pakêta min';
-
-  @override
-  String get settingsPlanSpeedDesc =>
-      'Em bi vê dibêjin ka tu tiştê ku tu didî distînî an na.';
 
   @override
   String get settingsPlanSpeedNotSet => 'Nehatiye danîn';
 
   @override
   String get settingsAdvanced => 'Pêşketî';
-
-  @override
-  String get settingsAdvancedSubtitle => 'Skan, skana kûr û hûrguliyên din';
 
   @override
   String get onboardingIntroTitle =>
@@ -6532,4 +5370,1910 @@ class AppLocalizationsKu extends AppLocalizations {
   @override
   String get signalGraphScanNote =>
       'Sînyala torên din tenê bi şopandina Wi-Fi tê xwendin; Android vê di 2 deqîqeyan de 4 caran destûr dide, grafîk jî bi vê lezê diçe.';
+
+  @override
+  String sdMetricIspPlan(String download, String pct, String plan) {
+    return '$download Mbps — %$pct ji pakêta te ya $plan Mbps';
+  }
+
+  @override
+  String sdThresholdIspPlan(String healthy) {
+    return 'Tendurist ≥ %$healthy ji pakêtê';
+  }
+
+  @override
+  String sdMetricWifiLink(String link, String plan) {
+    return 'Leza girêdana Wi-Fi: $link Mbps · pakêt: $plan Mbps';
+  }
+
+  @override
+  String sdThresholdWifiLink(String needed) {
+    return 'Ji bo vê pakêtê leza girêdanê ≥ $needed Mbps pêwîst e';
+  }
+
+  @override
+  String get primaryCauseWifiLinkLimitedTitle =>
+      'Girêdana Wi-Fi lezê sînor dike';
+
+  @override
+  String get primaryCauseWifiLinkLimitedDesc =>
+      'Girêdana Wi-Fi ya telefona te bi modemê re têra hilgirtina pakêta te nake. Dibe ku xet baş be; asteng di girêdana Wi-Fi de ye.';
+
+  @override
+  String get statusTitleWifiLinkLimited => 'Wi-Fi ya te ji pakêta te hêdîtir e';
+
+  @override
+  String get statusCauseWifiLinkLimited =>
+      'Xet baş xuya dike; girêdana Wi-Fi ya telefona te nikare leza tevahî hilgire.';
+
+  @override
+  String get fixGuideTitleWifiLinkLimited => 'Girêdana Wi-Fi bilez bike';
+
+  @override
+  String get categoryWifiLink => 'Girêdana Wi-Fi';
+
+  @override
+  String get sdWifiLinkLimitedWhatIs =>
+      'Leza girêdanê ew lez e ku telefon û modem di hewayê de li ser li hev kirine. Daxistinên rastîn tenê digihîjin nêzîkî %60 a wê; girêdanek 72 Mbps herî zêde ~45 Mbps dide.';
+
+  @override
+  String get sdWifiLinkLimitedWhyItMatters =>
+      'Heke leza girêdanê ji ya ku pakêta te hewce dike kêmtir be, asteng ne operator e; gilî bikî, bi heqî bersiva \"xeta we normal e\" tê.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix1 =>
+      'Heke modema te tora 5 GHz hebe (pir caran heman nav bi \"5G\"), pê ve girêde; bi gelemperî çend qat bileztir e.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix2 =>
+      'Li cem modemê dîsa bipîve; heke lez pir zêde bibe, sînor dûrahî an dîwar in.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix3 =>
+      'Telefonên kevn û cîhazên tenê 2,4 GHz bi Wi-Fi nagihîjin lezên pakêtê yên bilind; dibe ku kablo an cîhazek nûtir pêwîst be.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix4 =>
+      'Tenê heke li cem modemê û li ser 5 GHz jî hêdî bimîne, ji operatorê re ragihîne.';
+
+  @override
+  String sdWifiLinkLimitedEstimate(String max, String plan) {
+    return 'Bi vê girêdanê herî zêde ~$max Mbps distînî; pakêta te $plan Mbps e.';
+  }
+
+  @override
+  String speedTestMobileDataBody(int megabytes) {
+    return 'Tu li ser daneyên mobîl î. Testek nêzîkî $megabytes MB bi kar tîne û ji kotaya te kêm dibe. Li ser Wi-Fi belaş e.';
+  }
+
+  @override
+  String downloadVsPlanTitle(String mbps, int pct) {
+    return 'Daxistin: $mbps Mbps — %$pct ji pakêta te';
+  }
+
+  @override
+  String speedResultVsPlan(int pct, String plan) {
+    return '%$pct ji pakêta te ya $plan Mbps';
+  }
+
+  @override
+  String get statusCauseHealthyWithNote =>
+      'Girêdana te baş e; li jêr mijarek heye ku hêjayî nihêrînê ye.';
+
+  @override
+  String get statusTitleOpenNetwork => 'Wi-Fi ya te bê şîfre ye';
+
+  @override
+  String get statusCauseOpenNetwork =>
+      'Girêdana te baş e; lê her kesê nêzîk dikare bikeve vê torê û bibîne tu bi kîjan malperan ve girê didî û tiştên bê HTTPS.';
+
+  @override
+  String get statusTitleOutdatedSecurity => 'Parastina Wi-Fi ya te kevn e';
+
+  @override
+  String get statusCauseOutdatedSecurity =>
+      'Girêdana te baş e; lê tor şîfrekirineke kevn (WEP/WPA) ya ku hêsan tê şikandin bi kar tîne.';
+
+  @override
+  String get statusTitlePublicNetwork => 'Tu li ser toreke giştî yî';
+
+  @override
+  String get statusCausePublicNetwork =>
+      'Kesên din ên li ser vê torê dikarin bibînin tu bi kîjan malperan ve girê didî û tiştên bê HTTPS; karên wekî bankeyê ji daneyên mobîl re bihêle.';
+
+  @override
+  String get statusTitleRouterRisk =>
+      'Mîhengeke ewlehiyê ya modemê divê were rastkirin';
+
+  @override
+  String get statusCauseRouterRisk =>
+      'Girêdana te baş e; kontrola ewlehiyê di mîhengên modemê de pirsgirêkek dît.';
+
+  @override
+  String get secGuideOpenTitle => 'Şîfreyekê li tora xwe bike';
+
+  @override
+  String get secGuideOutdatedTitle => 'Şîfrekirinê nû bike';
+
+  @override
+  String get secGuidePublicTitle => 'Li ser tora giştî ewle bimîne';
+
+  @override
+  String get secGuideRouterTitle => 'Mîhenga modemê rast bike';
+
+  @override
+  String get secGuideRouterLogin =>
+      'Rûpela rêveberiyê ya modema xwe veke (bişkoka jêrîn). Agahiyên têketinê bi gelemperî li ser etîketa binê modemê ne.';
+
+  @override
+  String get secGuideOpen2 =>
+      'Di mîhenga ewlehiya bêtêl (Wi-Fi) de WPA2-Kesane an WPA3 hilbijêre û şîfreyeke herî kêm 12 tîpî diyar bike.';
+
+  @override
+  String get secGuideReconnect =>
+      'Tomar bike. Cîhazên te bi şîfreya nû ji nû ve girê didin; paşê li vir dîsa kontrol bike.';
+
+  @override
+  String get secGuideOutdated2 =>
+      'Cureyê ewlehiyê ji WEP an WPA biguherîne WPA2-Kesane (AES) an WPA3.';
+
+  @override
+  String get secGuideOutdated3 =>
+      'Heke vebijarkek wiha tune be dibe ku modem pir kevn be; ji operatorê xwe yekî nûtir bixwaze.';
+
+  @override
+  String get secGuidePublic1 =>
+      'Bankeyî, dayîn û guhertina şîfreyê ji daneyên mobîl an toreke ku tu pê bawer dikî re bihêle.';
+
+  @override
+  String get secGuidePublic2 =>
+      'Li ser malperên ku di barika navnîşanê de nîşana kilîtê tune ne şîfre nenivîse.';
+
+  @override
+  String get secGuidePublic3 =>
+      'Bila telefona te bi xwe bi vê torê ve girênede: di mîhengên Wi-Fi de ji bo wê \"Girêdana otomatîk\" bigire.';
+
+  @override
+  String get secGuideRouter2 =>
+      'Mîhenga ku kontrola ewlehiyê nîşan da biguherîne (mînak WPS bigire). Kîjan e, di navenda ewlehiyê de tê nivîsîn.';
+
+  @override
+  String get secGuideDoneRecheck => 'Min kir — dîsa kontrol bike';
+
+  @override
+  String get secGuideOpenSecurity => 'Hemû kontrolên ewlehiyê bibîne';
+
+  @override
+  String get statusWhatToDoCta => 'Ez dikarim çi bikim?';
+
+  @override
+  String get secGuideGotIt => 'Min fêm kir';
+
+  @override
+  String get secGuideThisIsHome => 'Ev tora min a malê ye';
+
+  @override
+  String get ispEvidenceSpread => 'Herî kêm / navîn / herî zêde';
+
+  @override
+  String get ispEvidenceEvening => 'Êvar (19:00–24:00)';
+
+  @override
+  String get ispEvidenceDaytime => 'Rojê ya mayî';
+
+  @override
+  String ispEvidenceTestsCount(int count) {
+    return '$count pîvan';
+  }
+
+  @override
+  String get ispEvidenceServer =>
+      'Servera pîvanê: Cloudflare (speed.cloudflare.com), bi sepana Torcav. Ev ne pîvaneke fermî ye.';
+
+  @override
+  String get ispEvidenceNextStepsHeader => 'Tu dikarî çi bikî';
+
+  @override
+  String get ispEvidenceStepIsp =>
+      'Bi vê raporê serî li xizmeta xerîdar a operatorê xwe bide û hejmareke tomarê bistîne.';
+
+  @override
+  String get ispEvidenceStepBtkTest =>
+      'Ji heman navnîşanê bi sepana fermî ya Testa Lezê ya BTKê jî bipîve û encamê biparêze; heke dikarî, bi kabloyê bi modemê ve girêdayî.';
+
+  @override
+  String get ispEvidenceStepEscalate =>
+      'Heke çareser nebe, tu dikarî ji BTKê re (bi rêya e-Devlet) gilî bikî û ji bo nakokiyên fatûreyê serî li Lijneya Hakem a Xerîdaran (Tüketici Hakem Heyeti) bidî.';
+
+  @override
+  String get ispEvidenceStepOfficialTest =>
+      'Heke saziya ragihandinê ya welatê te testeke lezê ya fermî hebe, ji heman navnîşanê bi wê jî bipîve û encamê biparêze; heke dikarî, bi kabloyê bi modemê ve girêdayî.';
+
+  @override
+  String get ispEvidenceStepRegulator =>
+      'Heke çareser nebe, tu dikarî serî li saziya ragihandinê an saziya parastina xerîdaran a welatê xwe bidî.';
+
+  @override
+  String get devicesIntroTitle => 'Bibîne kî bi Wi-Fi ya te ve girêdayî ye';
+
+  @override
+  String get devicesIntroBody =>
+      'Torcav cîhazên ku li ser tora te bersiv didin rêz dike. Li ser wan tiştek nayê guhertin.';
+
+  @override
+  String get devicesIntroCta => 'Cîhazan bibîne';
+
+  @override
+  String devicesOnNetworkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cîhaz girêdayî ne',
+      zero: 'Cîhaz nehat dîtin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deviceThisPhone => 'Ev telefon';
+
+  @override
+  String get deviceRouter => 'Modem';
+
+  @override
+  String get securityCalmChecking => 'Tê kontrolkirin…';
+
+  @override
+  String get securityCalmSecure => 'Tora te parastî xuya dike';
+
+  @override
+  String get securityCalmAttention => 'Çend mijar hene ku hêjayî nihêrînê ne';
+
+  @override
+  String get securityCalmCritical =>
+      'Pirsgirêkeke ewlehiyê heye ku divê were rastkirin';
+
+  @override
+  String securityCalmSummary(int score, int alerts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      alerts,
+      locale: localeName,
+      other: '$alerts hişyarî',
+      zero: 'hişyarî tune',
+    );
+    return 'Puana ewlehiyê $score/100 · $_temp0';
+  }
+
+  @override
+  String get reportsMaskIdentifiersTitle => 'Nasnameyên cîhazan veşêre';
+
+  @override
+  String get offerProbeTitle => 'Ez delîlan bixweber berhev bikim?';
+
+  @override
+  String get offerProbeBody =>
+      'Rojê du caran, tenê li ser Wi-Fi dipîve; daneyên mobîl bi kar nayîne. Piştî çend rojan raporek çêdibe ku tu nîşanî operatorê bidî.';
+
+  @override
+  String get offerWatchTitle => 'Dema sepan girtî ye jî ez çavdêriyê bikim?';
+
+  @override
+  String get offerWatchBody =>
+      'Torcav nêzîkî her 30 deqîqeyan kontrol dike ka înternet û DNS bersiv didin, û heke rawestin agahdarî dişîne. Android dikare ji bo baterî kontrolan dereng bixe.';
+
+  @override
+  String get offerTurnOn => 'Veke';
+
+  @override
+  String get measuredOnWifi => 'Wi-Fi';
+
+  @override
+  String measuredOnWifiNamed(String ssid) {
+    return 'Wi-Fi · $ssid';
+  }
+
+  @override
+  String get measuredOnMobile => 'Daneya mobîl';
+
+  @override
+  String measuredOnMobileNamed(String operator) {
+    return 'Daneya mobîl · $operator';
+  }
+
+  @override
+  String get measuredOnEthernet => 'Kablo';
+
+  @override
+  String get measuredOnUnknown => 'Girêdan nehatiye tomarkirin';
+
+  @override
+  String speedMeasuredOnMobileNote(String where) {
+    return 'Bi $where hate pîvan — bi pakêta înterneta malê re nayê berhevkirin.';
+  }
+
+  @override
+  String speedMeasuredOnOtherNote(String where) {
+    return 'Li ser $where hate pîvan — ne tora te ya malê ye, bi pakêta te re nehat berhevkirin.';
+  }
+
+  @override
+  String ispEvidenceMeasuredOn(String networks) {
+    return 'Cihê pîvanê: $networks (Wi-Fi ya malê). Encamên daneya mobîl ne tê de ne.';
+  }
+
+  @override
+  String ispEvidenceWifiLink(int dbm, int linkMbps) {
+    return 'Wi-Fi di dema pîvanan de: sînyala navîn $dbm dBm, leza girêdanê $linkMbps Mbps.';
+  }
+
+  @override
+  String get whatItDoesNotBullet4 =>
+      'Malperên astengkirî venake: DNS nayê şîfrekirin û astengiyên operatorê wekî xwe dimînin. Ji bo navekî astengkirî gerok li şûna rûpela astengiyê piştî çend saniyeyan xeletiya \"nehat dîtin\" nîşan dide.';
+
+  @override
+  String get risksBullet8 =>
+      'Cloudflare û Quad9 cihê te yê nêzîkî naşînin, ji ber vê yekê hin xizmet (axaftina vîdyoyî, weşan) dibe ku te bişînin pêşkêşkereke hinekî dûrtir; ev dikare çend deh ms zêde bike. Google û OpenDNS wê dişînin.';
+
+  @override
+  String get stabilizerLatencyRiseTitle => 'Derengî zêde bû';
+
+  @override
+  String stabilizerLatencyRiseBody(String latency, String baseline) {
+    return 'Derengî $latency ms e; li vê torê bi gelemperî $baseline ms e. Ev bi gelemperî tê wê wateyê ku xet tije ye: daxistineke mezin, paşkeftek an cîhazên din ên li ser torê. Rawestandina wan derengiyê kêm dike.';
+  }
+
+  @override
+  String get stabilizerHudOffline => 'girêdan tune';
+
+  @override
+  String get stabilizerHudNoResponse => 'bersiv tune';
+
+  @override
+  String get stabilizerNoNetwork => 'Girêdan tune';
+
+  @override
+  String get stabilizerNoResponse => 'Bersiv tune';
+
+  @override
+  String get stabilizerStoppedTitle => 'DNS-a bilez rawestiya';
+
+  @override
+  String get stabilizerStoppedPrivateDnsBody =>
+      'DNS-a taybet hat vekirin. Android nikare herduyan bi hev re bimeşîne; DNS-a taybet jixwe çareserkereke şîfrekirî bi kar tîne.';
+
+  @override
+  String get stabilizerStoppedRevokedBody =>
+      'VPN-eke din hat vekirin, an jî VPN di mîhengan de hat qutkirin.';
+
+  @override
+  String get stabilizerUnexpectedStopBody =>
+      'DNS-a bilez bêyî ku tu wê bigirî rawestiya. Dibe ku telefon ji nû ve dest pê kiribe an Android sepan girtibe. Heke tu bixwazî dîsa veke.';
+
+  @override
+  String get stabilizerPrivateDnsTitle => 'DNS-a taybet vekirî ye';
+
+  @override
+  String stabilizerPrivateDnsBody(String name) {
+    return 'DNS-a taybet ($name) vekirî ye. Android nikare DNS-a bilez bi wê re bimeşîne: tu sepan nikaribe navnîşanan bibîne. DNS-a taybet jixwe çareserkereke şîfrekirî bi kar tîne, ji ber vê yekê pêdiviya te bi DNS-a bilez tune. Heke tu dîsa jî bixwazî bi kar bînî, pêşî di mîhengên telefonê de DNS-a taybet bike \"Otomatîk\".';
+  }
+
+  @override
+  String get stabilizerOtherVpnTitle => 'VPN-eke din vekirî ye';
+
+  @override
+  String get stabilizerOtherVpnBody =>
+      'Android di heman demê de tenê yek VPN dimeşîne. Heke tu DNS-a bilez vekî, VPN-a niha vekirî (VPN-a kar, astengkerê reklaman…) tê qutkirin û parastin an gihîştina ku ew dide jî diçe.';
+
+  @override
+  String get stabilizerStartAnywayAction => 'Dîsa jî veke';
+
+  @override
+  String get stabilizerDnsUnreachableTitle => 'Pêşkêşkerên DNS nayên gihîştin';
+
+  @override
+  String get stabilizerDnsUnreachableBody =>
+      'Tu pêşkêşkerê DNS bersiv neda. An tu ne girêdayî yî an jî ev tor pêşkêşkerên DNS ên derve asteng dike (hin torên otêl, dibistan û ofîsan wiha ne). Bi DNS-a bilez vekirî sepan nikaribûn navnîşanan bibînin, ji ber vê yekê ew nehat destpêkirin.';
+
+  @override
+  String get stabilizerDnsAllSlowTitle =>
+      'Tu pêşkêşkerê DNS di bin 50 ms de nîne';
+
+  @override
+  String stabilizerDnsAllSlowBody(String label, String ms) {
+    return 'Ya herî bilez $label e: $ms ms. Ev nîşan dide ku derengî ne ji DNS lê ji girêdanê bi xwe tê: sînyala Wi-Fi ya qels, xeteke tije an girêdana derve ya operatorê. DNS-a bilez nikare vê çareser bike. Nêzîkî modemê bûn, derbasbûna 5 GHz an kabloyê, an rawestandina daxistinên ku xetê tije dikin bêtir dibe alîkar.';
+  }
+
+  @override
+  String stabilizerDnsAllSlowSystemFasterBody(String system, String best) {
+    return 'Pêşkêşkerê DNS ê giştî yê herî bilez $best ms digire, lê DNS-a tora te bi xwe di $system ms de bersiv dide. Bi DNS-a bilez vekirî, lêgerîna navan hêdî dibe; wê girtî bihêle.';
+  }
+
+  @override
+  String get stabilizerDnsSystemFasterTitle => 'DNS-a tora te jixwe bilez e';
+
+  @override
+  String stabilizerDnsSystemFasterBody(String system, String best) {
+    return 'DNS-a tora te bi xwe di $system ms de bersiv dide, ya giştî ya herî bilez di $best ms de. Li vir DNS-a bilez lêgerîna navan bilez nake; ji bo DNS ne hewce ye ku tu wê vekî. Ji bo şopandina pînga zindî tu dîsa jî dikarî wê vekî.';
+  }
+
+  @override
+  String get stabilizerRemeasureDns => 'Dîsa bipîve';
+
+  @override
+  String get stabilizerMeasuringDns => 'Pêşkêşkerên DNS têne pîvandin…';
+
+  @override
+  String get stabilizerSystemDnsLabel => 'DNS-a tora te';
+
+  @override
+  String get stabilizerSystemDnsHint =>
+      'Ji bo berhevdanê; dema DNS-a bilez girtî be tê bikaranîn';
+
+  @override
+  String get stabilizerAutoDnsHint =>
+      'Otomatîk: pêşkêşkerê herî bilez hildibijêre û dema yekî eşkere bileztir derkeve derbasî wî dibe.';
+
+  @override
+  String get privacyStunTitle => 'Testa kalîteya axaftinê (STUN)';
+
+  @override
+  String get privacyStunBody =>
+      'Dema tu testa kalîteya axaftinê dest pê dikî, sepan çend pakêtên STUN ên biçûk dişîne stun.l.google.com û stun1.l.google.com. Ev pêşkêşker tenê navnîşana IP ya giştî û porta te dibînin — heman kontrola ku sepanên axaftinê dikin. Test tenê dema tu dest pê bikî dixebite.';
+
+  @override
+  String get failureVpnPermissionDenied =>
+      'Destûra VPN nehat dayîn. DNS-a bilez tenê bi wê dixebite; dîsa veke û dema Android dipirse \"Baş e\" bitikîne.';
+
+  @override
+  String get failureStabilizerStart =>
+      'DNS-a bilez dest pê nekir. Dîsa biceribîne; heke pirsgirêk bidome, telefonê ji nû ve dest pê bike.';
+
+  @override
+  String get failureCallHealth =>
+      'Testa kalîteya axaftinê temam nebû. Girêdana xwe ya înternetê kontrol bike û dîsa biceribîne; hin tor pêşkêşkerên STUN ên ku ev test bi kar tîne asteng dikin.';
+
+  @override
+  String get speedStart => 'Dest pê bike';
+
+  @override
+  String get speedIdleHint =>
+      'Derengî, dadanîn û hildakişîn di nêzîkî 20 çirkeyan de têne pîvandin.';
+
+  @override
+  String get speedAllFigures => 'Hemû pîvan û wateya wan';
+
+  @override
+  String get speedFindCauseCta => 'Sedemê bibîne û baştir bike';
+
+  @override
+  String get speedTestAgain => 'Dîsa bipîve';
+
+  @override
+  String get speedRibbonTitle => 'Lez di dema testê de';
+
+  @override
+  String speedRibbonPeak(String mbps) {
+    return 'herî zêde $mbps Mbps';
+  }
+
+  @override
+  String speedRibbonSemantics(String mbps) {
+    return 'Xêza leza testê, herî zêde $mbps Mbps';
+  }
+
+  @override
+  String get speedFailOfflineTitle => 'Înternet nehat gihîştin';
+
+  @override
+  String get speedFailOfflineBody =>
+      'Servera pîvanê bersiv neda. Girêdana xwe kontrol bike û dîsa biceribîne. Tiştek nehat tomarkirin.';
+
+  @override
+  String get speedFailBusyTitle => 'Servera pîvanê niha mijûl e';
+
+  @override
+  String get speedFailBusyBody =>
+      'Înterneta te dixebite, lê server test qebûl nekir. Piştî çend deqîqeyan dîsa biceribîne.';
+
+  @override
+  String get deleteEntryTooltip => 'Vê encamê jê bibe';
+
+  @override
+  String get activityFitTitle => 'Ev lez têra çi dike?';
+
+  @override
+  String get activityFitNote =>
+      'Ji bo yek cîhazê ye; yên din ên li malê heman xetê parve dikin.';
+
+  @override
+  String get activityFitGood => 'Baş';
+
+  @override
+  String get activityFitLimited => 'Li ser sînor';
+
+  @override
+  String get activityFitPoor => 'Têrê nake';
+
+  @override
+  String get activityVideo4k => 'Fîlm û rêzefîlmên 4K';
+
+  @override
+  String get activityVideoCall => 'Axaftina bi vîdyo';
+
+  @override
+  String get activityGaming => 'Lîstikên serhêl';
+
+  @override
+  String get activityLargeFiles => 'Dakêşana dosyayên mezin';
+
+  @override
+  String get fitLimitDownload => 'Leza dadanînê kêm e';
+
+  @override
+  String get fitLimitUpload => 'Leza hildakişînê kêm e';
+
+  @override
+  String get fitLimitLatency => 'Dema xet tijî ye bersiv dereng tên';
+
+  @override
+  String get fitLimitStability => 'Girêdan ne aram e';
+
+  @override
+  String get categoryInternet => 'Înternet';
+
+  @override
+  String get primaryCauseNoInternetTitle => 'Înternet tune';
+
+  @override
+  String get primaryCauseNoInternetDesc =>
+      'Telefon bi modemê ve girêdayî ye, lê ji derveyî modemê bersiv nayê. Pirsgirêk di modemê an di xeta operatorê de ye.';
+
+  @override
+  String get statusTitleNoInternet => 'Înternet nayê';
+
+  @override
+  String get statusCauseNoInternet =>
+      'Tu bi modemê ve girêdayî yî, lê modem nagihîje înternetê.';
+
+  @override
+  String get fixGuideTitleNoInternet => 'Înternetê vegerîne';
+
+  @override
+  String get sdNoInternetWhatIs =>
+      'Telefon li ser Wi-Fi ye, lê ti navnîşana li derveyî modemê bersiv neda.';
+
+  @override
+  String get sdNoInternetWhyItMatters =>
+      'Heta ev baş nebe, ti mîhenga din cudahiyê çênake.';
+
+  @override
+  String get sdNoInternetHowToFix1 =>
+      'Fîşa modemê bikişîne, 30 çirkeyan bisekine, dîsa pê ve bike. Amadebûna wê 2–3 deqîqe dikişîne.';
+
+  @override
+  String get sdNoInternetHowToFix2 =>
+      'Li otêl, kafe an yurtê gerokê veke: dibe ku pêşî rûpeleke têketinê derkeve.';
+
+  @override
+  String get sdNoInternetHowToFix3 =>
+      'Bi cîhazeke din biceribîne. Heke li wir dixebite, Wi-Fi ya vî telefonî bigire û veke.';
+
+  @override
+  String get sdNoInternetHowToFix4 =>
+      'Heke ronahiya înternetê (an DSL/PON) ya modemê venakeve, xet xerab e: li operatorê xwe bigere.';
+
+  @override
+  String sdMetricDnsCurrent(int latency, String name, int best) {
+    return 'DNS ya te $latency ms · ya herî zû $name $best ms';
+  }
+
+  @override
+  String get oneTapTitle => 'Bipîve û baştir bike';
+
+  @override
+  String get oneTapStepMeasure => 'Sînyal, lez û DNS dipîve (nêzîkî 30 çirke)';
+
+  @override
+  String get oneTapStepCause => 'Sedema hêdîbûnê bi delîlê dibêje';
+
+  @override
+  String get oneTapStepFix =>
+      'Ji te re dibêje li ser telefonê çi dibe, û bi yek destdanê dike';
+
+  @override
+  String get oneTapPreparing => 'Tê nihêrîn ka çi dikare bê kirin…';
+
+  @override
+  String get oneTapPlanTitle => 'Ya ku Torcav wê bike';
+
+  @override
+  String get oneTapDoneTitle => 'Hat kirin';
+
+  @override
+  String get oneTapApply => 'Bi kar bîne';
+
+  @override
+  String get oneTapApplying => 'Tê sepandin…';
+
+  @override
+  String get oneTapUndo => 'Vegerîne';
+
+  @override
+  String get oneTapScopeNote =>
+      'Tenê ev telefon tê guhertin; dest nadin modema te. Dibe ku Android destûrê bixwaze. Her tişt dikare were vegerandin.';
+
+  @override
+  String get oneTapItemFailed =>
+      'Nehat vekirin. Heke te destûr neda, dikarî dîsa biceribînî.';
+
+  @override
+  String get oneTapNothingToDo =>
+      'Girêdana te baş e û li ser telefonê tiştek nemaye ku were kirin.';
+
+  @override
+  String get oneTapDnsTitle => 'Derbasî DNS-eke zûtir bibe';
+
+  @override
+  String oneTapDnsBody(int after, int before) {
+    return 'Navnîşanên malperan di şûna $before ms de di $after ms de têne dîtin, rûpel zûtir dest bi vebûnê dikin. Ji bo vê VPN-eke herêmî li ser telefonê dixebite; tenê pirsên DNS jê derbas dibin.';
+  }
+
+  @override
+  String get oneTapProbeTitle => 'Rojê du caran leza te bipîve';
+
+  @override
+  String get oneTapWatchTitle => 'Dema sepan girtî ye girêdanê bişopîne';
+
+  @override
+  String get oneTapYourStep => 'Gava ku ji te re maye';
+
+  @override
+  String get oneTapShowSteps => 'Gavan nîşan bide';
+
+  @override
+  String get playTitle => 'Lîstik û axaftin';
+
+  @override
+  String get playIntro =>
+      'Sepana xwe hilbijêre û dest pê bike. Torcav girêdana te dipîve, Wi-Fi hişyar digire û heke bixwazî sepanên din radiwestîne.';
+
+  @override
+  String get playPickApp => 'Sepanê hilbijêre';
+
+  @override
+  String get playGames => 'Lîstik';
+
+  @override
+  String get playTalk => 'Axaftin û peyam';
+
+  @override
+  String get playOther => 'Sepanên din';
+
+  @override
+  String get playPauseTitle => 'Sepanên din rawestîne';
+
+  @override
+  String get playPauseBody =>
+      'Heta ku tu biqedînî bê înternet dimînin. Telefon, SMS û sepanên peyamê yên belav (wek WhatsApp, Telegram, Signal) vekirî dimînin.';
+
+  @override
+  String get playOtherVpn =>
+      'VPN\'ek din vekirî ye. Ji bo ku ew neyê girtin, sepanên din nayên rawestandin.';
+
+  @override
+  String get playKeepOpen => 'Yên ku vekirî dimînin hilbijêre';
+
+  @override
+  String get playKeepOpenHint =>
+      'Telefon, SMS, sepanên peyamê yên belav û sepana ku te daye destpêkirin vekirî dimînin. Axaftinên di sepanên wek Instagram an Snapchat de û hin sepanên acîl têne rawestandin; heke pêwîst be li vir zêde bike.';
+
+  @override
+  String get playStart => 'Dest pê bike';
+
+  @override
+  String get playChecking => 'Girêdana te tê pîvandin, nêzîkî 10 çirke';
+
+  @override
+  String playRunningFor(String app) {
+    return 'Ji bo $app vekirî ye';
+  }
+
+  @override
+  String playPausedCount(String n) {
+    return '$n sepan hatin rawestandin';
+  }
+
+  @override
+  String get playNothingPaused => 'Tu sepan nehatiye rawestandin';
+
+  @override
+  String get playRadioAwake => 'Wi-Fi hişyar tê girtin';
+
+  @override
+  String get playRadioNeedsWindow =>
+      'Ji bo ku Wi-Fi hişyar bimîne divê pencereya biçûk a pingê li ser ekranê bimîne';
+
+  @override
+  String get playNoWindow =>
+      'Ev telefon nikare pencereya geryok nîşan bide. Dibe ku Wi-Fi dema lîstikê bikeve doxa teserûfê.';
+
+  @override
+  String get playFinish => 'Biqedîne';
+
+  @override
+  String get playWifiUnsteadyTitle => 'Wi-Fi ya te niha ne aram e';
+
+  @override
+  String get playWifiUnsteadyBody =>
+      'Heta modema te jî dereng bersiv dide. Ya herî baş nêzîkbûna modemê ye.';
+
+  @override
+  String get playMoveTo5Ghz =>
+      'Tu li ser tora 2,4 GHz yî. Heke tora 5 GHz ya modema te hebe, derbasî wê bibe.';
+
+  @override
+  String get playLineUnsteadyTitle => 'Xeta te niha ne aram e';
+
+  @override
+  String get playLineUnsteadyBody =>
+      'Modema te zû bersiv dide, derengî piştî wê dest pê dike. Heke li malê daxistin an barkirineke mezin hebe, rawestîne.';
+
+  @override
+  String get playMobileUnsteadyTitle => 'Girêdana te ya mobîl niha ne aram e';
+
+  @override
+  String get playMobileUnsteadyBody =>
+      'Here cihekî ku sînyal lê xurttir e an jî heke hebe Wi-Fi bi kar bîne.';
+
+  @override
+  String get playOfflineTitle => 'Nikare xwe bigihîne înternetê';
+
+  @override
+  String get playOfflineBody => 'Girêdana xwe kontrol bike û dîsa biceribîne.';
+
+  @override
+  String get playMobileBetter =>
+      'Daneya te ya mobîl di heman demê de hat pîvandin û aramtir derket. Heke Wi-Fi bigirî, sepana te daneya mobîl bi kar tîne.';
+
+  @override
+  String get playOpenPanel => 'Mîhengên girêdanê';
+
+  @override
+  String get playStartAnyway => 'Dîsa jî dest pê bike';
+
+  @override
+  String playRadioGain(String before, String after) {
+    return 'Dema Wi-Fi hişyar hat girtin, bersivên dereng ên modemê ji $before ms daketin $after ms.';
+  }
+
+  @override
+  String get playRadioNoGain =>
+      'Di pîvana dawî de hişyargirtina Wi-Fi ferqeke eşkere çênekir.';
+
+  @override
+  String get playStartFailed => 'Danişîn nikarî dest pê bike. Dîsa biceribîne.';
+
+  @override
+  String get playConsentDesc =>
+      'Ji bo vê yekê VPN\'eke herêmî li ser telefona te vedibe û Android destûrê ji te dixwaze. Tenê sepanên rawestandî dikevin wê û girêdanên wan li wir têne redkirin.';
+
+  @override
+  String get playConsentPrivate =>
+      'Lîstika te, sepanên ku tu vekirî dihêlî, axaftinên telefonê û SMS nakevin VPN\'ê. Tu trafîk nayê xwendin an ji pêşkêşkerekê re nayê şandin.';
+
+  @override
+  String get playConsentEffect =>
+      'Daxistin û paşvekişandina sepanên rawestandî disekinin, agahdariyên wan dikarin dereng bên.';
+
+  @override
+  String get playConsentEnd =>
+      'Dema tu biqedînî hemû dîsa girê didin. Heke ji bîr bikî, piştî ku ekran 10 deqe girtî bimîne danişîn bi xwe diqede.';
+
+  @override
+  String get playConsentAction => 'Bidomîne';
+
+  @override
+  String get playLastTitle => 'Danişîna dawî';
+
+  @override
+  String playLastLength(String app, String minutes) {
+    return '$app · $minutes deq';
+  }
+
+  @override
+  String playLastPing(String ms) {
+    return 'Bi gelemperî $ms ms';
+  }
+
+  @override
+  String playLastSpikes(String n) {
+    return '$n pengav';
+  }
+
+  @override
+  String get playReviewCalm => 'Girêdana te aram bû.';
+
+  @override
+  String get playReviewWifi =>
+      'Piraniya pengavan ji Wi-Fi hatin. Nêzîkî modemê bibe an derbasî 5 GHz bibe.';
+
+  @override
+  String get playReviewLine =>
+      'Wi-Fi ya te baş bû, pengav piştî modemê dest pê kirin. Sedema herî zêde daxistin û barkirina cîhazên din ên malê ye; heke bidome, ji operatora xwe bipirse.';
+
+  @override
+  String get playReviewMobile =>
+      'Pengav ji girêdana mobîl hatin. Li cihekî ku sînyal xurt e an bi Wi-Fi biceribîne.';
+
+  @override
+  String get playReviewMixed =>
+      'Çavkaniya pengavan ne yek e. Carek din nêzîkî modemê biceribîne.';
+
+  @override
+  String get playLimitsTitle => 'Çi dike, çi nikare bike';
+
+  @override
+  String get playCanRadio =>
+      'Nahêle Wi-Fi di navbera paketan de bikeve doxa teserûfê.';
+
+  @override
+  String get playCanPause =>
+      'Nahêle paşvekişandin û nûvekirinên vê telefonê xetê tijî bikin.';
+
+  @override
+  String get playCanTell => 'Dibêje ka pengav ji Wi-Fi an ji xetê hat.';
+
+  @override
+  String get playCannotDistance =>
+      'Nikare dûrahiya pêşkêşkera lîstikê kurt bike; pinga te ya herî kêm wek xwe dimîne.';
+
+  @override
+  String get playCannotOthers =>
+      'Nikare rê li cîhazên din ên malê bigire ku xetê bi kar neynin.';
+
+  @override
+  String get playDnsSection => 'DNS ya bilez û pîvana zindî';
+
+  @override
+  String get playHudSteady => 'Aram';
+
+  @override
+  String get playHudWifi => 'Wi-Fi dereng xist';
+
+  @override
+  String get playHudLine => 'Xetê dereng xist';
+
+  @override
+  String get playHudMobile => 'Mobîl dereng ma';
+
+  @override
+  String get playHudUnknown => 'Girêdan dereng ma';
+
+  @override
+  String playHudBack(String app) {
+    return 'Vegere $app';
+  }
+
+  @override
+  String playNotifPaused(String n) {
+    return '$n sepan heta ku tu biqedînî bê înternet in';
+  }
+
+  @override
+  String get playEndedTitle => 'Danişîn qediya';
+
+  @override
+  String get playEndedBody =>
+      'Vekirî mabû, Torcav girt. Hemû sepan dîsa girêdayî ne.';
+
+  @override
+  String get playChannelName => 'Danişîna lîstik û axaftinê';
+
+  @override
+  String get playChannelDesc => 'Dema danişîn didome xuya dibe.';
+
+  @override
+  String get privacyPlayTitle => 'Danişîna lîstik û axaftinê';
+
+  @override
+  String get privacyPlayBody =>
+      'Lîsteya sepanên sazkirî tenê li ser telefona te tê xwendin: da ku tu sepanekê hilbijêrî û diyar bibe ka kîjan têne rawestandin. Ji tu derê re nayê şandin. Rawestandin VPN\'eke herêmî ye ku tenê sepanên rawestandî dikevin wê; trafîka wan nayê xwendin an tomarkirin, tenê tê redkirin. Di dema danişînê de her çirke ping ji modema te re tê şandin û lêpirsîneke biçûk a cloudflare.com diçe pêşkêşkereke DNS ya giştî. Berî destpêkê heman lêpirsîn bi daneya mobîl jî nêzîkî 20 caran tê pirsîn.';
+
+  @override
+  String get playPhoneBusyTitle => 'Ev telefon niha înternetê pir bi kar tîne';
+
+  @override
+  String get playPhoneBusyBody =>
+      'Sepanek di paşperdeyê de dadixe an bar dike. Heke sepanên din rawestînî, xet vala dibe.';
+
+  @override
+  String get statusTitleNotMeasured => 'Hîn nehatiye pîvan';
+
+  @override
+  String get statusCauseNotMeasured =>
+      'Tu girêdayî yî, lê min hîn leza te nepîvaye. Piştî pîvanê dikarim bibêjim baş e yan na.';
+
+  @override
+  String get statusCauseHealthyNoSignal => 'Girêdana te niha baş xuya dike.';
+
+  @override
+  String get ruleSameNameTitle => 'Heman nav, amûrek din';
+
+  @override
+  String get ruleSameNameDesc =>
+      'Xalek gihîştinê ya din bi hardwareke cuda navê vê torê bi kar tîne. Dubarekar an modema duyem wisa xuya dike; torek sexte jî dikare.';
+
+  @override
+  String get ruleSameNameRec =>
+      'Heke dubarekar an modema te ya duyem tune be, berî nivîsandina şîfreyê kontrol bike tu bi kîjanê ve girêdayî yî.';
+
+  @override
+  String get rule_wifi_wpa3_transition_title => 'Moda têkel a WPA2/WPA3';
+
+  @override
+  String get rule_wifi_wpa3_transition_desc =>
+      'Tor WPA3 pêşkêş dike lê hîn jî WPA2 dipejirîne; amûrek dikare ber bi rêbaza kevn ve were kişandin.';
+
+  @override
+  String get rule_wifi_wpa3_transition_rec =>
+      'Gava hemû amûrên te WPA3 piştgirî dikin, modemê tenê bike WPA3.';
+
+  @override
+  String get securityNotCheckedTitle => 'Hîn nehatiye kontrolkirin';
+
+  @override
+  String get securityNotCheckedBody =>
+      'Min torê te di skanê de nedît. Dema Wi-Fi girêdayî be û destûra cih û xizmeta cih vekirî bin, ez dikarim kontrol bikim.';
+
+  @override
+  String get auditConnectedNotTested =>
+      'Tora te ya girêdayî nehat testkirin: di skanê de nehat dîtin. Divê Wi-Fi, destûra cih û xizmeta cih vekirî bin.';
+
+  @override
+  String get auditPartialClear =>
+      'Testên din tiştek nedîtin, lê tora te bi xwe nehat testkirin.';
+
+  @override
+  String get dnsUndetermined => 'Nehat diyarkirin';
+
+  @override
+  String get dnsProtocolPrivate => 'Şîfrekirî (DNS ya Taybet a Android)';
+
+  @override
+  String get dnsProtocolPlain => 'Bê şîfre';
+
+  @override
+  String get dnssecValidating => 'Piştrast dike';
+
+  @override
+  String get dnssecNotValidating => 'Piştrast nake';
+
+  @override
+  String get dnsOwnerNetwork => 'Ya torê an operatorê te';
+
+  @override
+  String dnsOwnerPublic(String name) {
+    return 'DNS ya giştî ($name)';
+  }
+
+  @override
+  String get dnsInfoResolverTitle => 'Çareserkera DNS';
+
+  @override
+  String get dnsInfoResolverDesc =>
+      'Pêşkêşkara ku lêpirsînên te bersiv dide, li gorî navnîşana ku ji derve tê dîtin. Ev ne testa rijandina VPN ye.';
+
+  @override
+  String get primaryCauseMobileSlowTitle => 'Girêdana mobîl hêdî ye';
+
+  @override
+  String get primaryCauseMobileSlowDesc =>
+      'Ev bi daneya mobîl hat pîvan; tu eleqeya wê bi modem û xeta malê re tune.';
+
+  @override
+  String get statusTitleMobileSlow => 'Girêdana te ya mobîl hêdî ye';
+
+  @override
+  String get statusCauseMobileSlow =>
+      'Min bi daneya mobîl pîva û lez kêm derket.';
+
+  @override
+  String get fixGuideTitleMobileSlow =>
+      'Tiştên ku tu dikarî li ser daneya mobîl biceribînî';
+
+  @override
+  String get categoryMobile => 'Daneya mobîl';
+
+  @override
+  String get sdMobileSlowWhatIs =>
+      'Leza ku telefona te bi daneya mobîl digire niha kêm e.';
+
+  @override
+  String get sdMobileSlowWhyItMatters =>
+      'Leza mobîl li gorî cih, dem û qerebalixiya stasyonê pir diguhere.';
+
+  @override
+  String get sdMobileSlowHowToFix1 =>
+      'Li nêzîkî pencereyê an li derve dîsa bipîve.';
+
+  @override
+  String get sdMobileSlowHowToFix2 =>
+      'Moda balafirê veke û bigire da ku telefon ji nû ve girêbide.';
+
+  @override
+  String get sdMobileSlowHowToFix3 =>
+      'Di mîhengên tora mobîl de kontrol bike ku 4G/5G vekirî ye.';
+
+  @override
+  String get sdMobileSlowHowToFix4 =>
+      'Heke di demên cuda de jî hêdî bimîne, bi operatorê xwe re biaxive.';
+
+  @override
+  String get fixResultNotMeasured => 'Nikarîbûm dîsa bipîvim';
+
+  @override
+  String get fixResultNotMeasuredBody =>
+      'Vê carê pirsgirêk nehat pîvan, lewma nikarim bibêjim çareser bûye yan na. Dema li ser heman torê bî dîsa biceribîne.';
+
+  @override
+  String get currentChannelBannerNoGain =>
+      'Guhertina kanalê cudahiyeke diyar çênake';
+
+  @override
+  String get metricNewNetworks => 'Torên nû';
+
+  @override
+  String a11yNewNetworks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'li nêzîk $count torên Wi-Fi yên nû',
+      one: 'li nêzîk 1 tora Wi-Fi ya nû',
+      zero: 'li nêzîk tora Wi-Fi ya nû tune',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ispEvidenceTitleFew => 'Torcav — pîvanên leza înternetê';
+
+  @override
+  String get ispEvidenceDisclaimerFew =>
+      'Têbînî: ev pîvan li ser vê telefonê bi Torcav û bi Wi-Fi\'ya malê hatine girtin. Ewqas pîvanên kêm pirsgirêkê îsbat nakin; li roj û saetên cuda pîvanên din lazim in.';
+
+  @override
+  String get uploadNotMeasuredTitle => 'Barkirin nehat pîvan';
+
+  @override
+  String get uploadNotMeasuredBody =>
+      'Gava barkirinê encam neda; ev nayê wê wateyê ku leza barkirinê sifir e. Dîsa bipîve.';
+
+  @override
+  String get latencyHighBodyMobile =>
+      'Derengiyeke diyar. Gotûbêj û lîstik dibe ku giran bibin. Li cihekî sînyal baştir e dîsa biceribîne.';
+
+  @override
+  String get jitterUnstableBodyMobile =>
+      'Guherîneke bilind; gotûbêj dibe ku qut bibin. Di daneya mobîl de sînyala qels an stasyona qerebalix dibe sedem.';
+
+  @override
+  String get downloadSlowBodyMobile =>
+      'Pir sînorkirî. Leza mobîl li gorî cih û demê diguhere; li cihekî din dîsa bipîve.';
+
+  @override
+  String get loadedLatencyPoorBodyMobile =>
+      'Dema xet tije ye derengî pir zêde dibe; di dema daxistineke mezin de gotûbêj dibe ku asê bimînin.';
+
+  @override
+  String get failureCallHealthNoReply =>
+      'Servera ceribandinê qet bersiv neda, lewma kalîteya gotûbêjê nehat pîvan. Girêdana xwe kontrol bike; hin tor trafîka UDP ya vê ceribandinê asteng dikin.';
+
+  @override
+  String get callHealthNatUndetermined => 'Nehat diyarkirin';
+
+  @override
+  String get trustLevelUnchecked => 'Nehat kontrolkirin';
+
+  @override
+  String get trustHeadlineRouterClean =>
+      'Modema te. Li ser deriyên kontrolkirî xizmeteke bi rîsk tune.';
+
+  @override
+  String get trustHeadlineRouterUnchecked =>
+      'Modema te. Deriyên wê hê nehatine kontrolkirin.';
+
+  @override
+  String get trustHeadlineNoRiskyPorts =>
+      'Li ser deriyên kontrolkirî xizmeteke bi rîsk tune.';
+
+  @override
+  String get trustHeadlinePortsUnchecked =>
+      'Deriyên vê cîhazê hê nehatine kontrolkirin. Kartê veke û porta bişkîne.';
+
+  @override
+  String get trustHeadlineUnfamiliar =>
+      'Ev cîhaz biyanî xuya dike; piştrast be ku ya te ye.';
+
+  @override
+  String get trustHeadlineMultipleIssues =>
+      'Li ser vê cîhazê çend pirsgirêk xuya dikin.';
+
+  @override
+  String get trustHeadlineSomeWeakSignals =>
+      'Çend nîşan hene ku divê bêne dîtin; lezgîn nîne.';
+
+  @override
+  String trustReasonExposure(String score) {
+    return 'Pûana eşkerebûnê $score/100: li ser vê cîhazê çend qelsî.';
+  }
+
+  @override
+  String get trustReasonUnfamiliar =>
+      'Hilberîner an nav li cîhazên te yên din nade.';
+
+  @override
+  String get trustReasonUnfamiliarFix =>
+      'Heke tu nas nakî, şîfreya Wi-Fi biguherîne û rûpela rêveberiya modemê kontrol bike.';
+
+  @override
+  String get healthHeadlinePartial =>
+      'Yên pîvayî baş xuya dikin; hin qad hê nehatine pîvan.';
+
+  @override
+  String get healthActionMeasureRest =>
+      'Ji bo valahiyan testa lezê û skankirina cîhazan bike; wê demê rapor temam dibe.';
+
+  @override
+  String get healthDialNotMeasured => 'nehat pîvan';
+
+  @override
+  String healthOverallIncomplete(int count) {
+    return '$count/4 qad hatin pîvan';
+  }
+
+  @override
+  String get failureScanNeedsLocalNetwork =>
+      'Lêgerîna cîhazan tenê di Wi-Fi an tora kabloyî de dixebite. Dema daneya mobîl vekirî be, tora operatorê nayê lêgerîn.';
+
+  @override
+  String a11yTopologyGraph(int devices, int networks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      devices,
+      locale: localeName,
+      other: '$devices cîhaz',
+      one: '1 cîhaz',
+      zero: 'cîhaz tune',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      networks,
+      locale: localeName,
+      other: 'li nêzîk $networks torên Wi-Fi',
+      one: 'li nêzîk 1 tora Wi-Fi',
+      zero: 'li nêzîk tora Wi-Fi tune',
+    );
+    return 'Nexşeya torê: $_temp0, $_temp1. Lîsteya cîhazan heman agahiyê wek nivîs dihewîne.';
+  }
+
+  @override
+  String get reportShared => 'Rapor hat parvekirin';
+
+  @override
+  String get reportDisclaimerTitle => 'Hişyariya qanûnî';
+
+  @override
+  String get reportDisclaimerBody =>
+      'Ev rapor encamên çavdêriya torên ku bikarhêner destûra wan heye dihewîne. Heke agahiyên cîhazên kesên din tê de hebin, berî parvekirinê erkên razîbûnê (GDPR/KVKK) binirxînin.';
+
+  @override
+  String get onboardingLocationBlocked =>
+      'Android êdî paceya destûrê nîşan nade. Tu dikarî cihê ji mîhengên Torcav veke.';
+
+  @override
+  String eventsRetentionInfo(int days) {
+    return 'Bûyer $days rojan têne parastin. Ji bo rakirinê ber bi çepê ve bikişîne.';
+  }
+
+  @override
+  String daysCount(int count) {
+    return '$count roj';
+  }
+
+  @override
+  String get scanSourceAndroid => 'Skankirina Wi-Fi ya Android';
+
+  @override
+  String get scanProfileFast => 'Bilez';
+
+  @override
+  String get scanProfileBalanced => 'Hevseng';
+
+  @override
+  String get scanProfileThorough => 'Berfireh';
+
+  @override
+  String get evidenceDeepScan =>
+      'Skankirina kûr (lêpirsîna çalak) ya ku te daye destpêkirin vekirî ye.';
+
+  @override
+  String evidenceWep(String bssid) {
+    return 'Xala gihîştinê $bssid şîfrekirina WEP radigihîne.';
+  }
+
+  @override
+  String get evidenceLegacyWpa =>
+      'Xala gihîştinê li şûna WPA2/WPA3 WPA ya kevn radigihîne.';
+
+  @override
+  String get evidenceSaePsk =>
+      'Xala gihîştinê hem SAE (WPA3) hem jî PSK (WPA2) radigihîne.';
+
+  @override
+  String get evidenceHiddenSsid => 'Tor bêyî nîşandana navê xwe weşanê dike.';
+
+  @override
+  String evidenceWeakRssi(String dbm) {
+    return 'Sînyala pîvandî $dbm dBm ye, gelekî li jêr navbera pêşniyarkirî.';
+  }
+
+  @override
+  String evidenceWps(String bssid) {
+    return 'Xala gihîştinê $bssid piştgiriya WPS radigihîne.';
+  }
+
+  @override
+  String get evidenceNoPmf =>
+      'Skankirinê ji bo vê tora WPA2/WPA3 parastina çarçoveyên rêveberiyê (PMF) ragihand nekir.';
+
+  @override
+  String evidenceLureName(String ssid) {
+    return 'Navê \"$ssid\" dişibihe şablonek ku pir caran ji bo teqlîda xalên giştî tê bikaranîn.';
+  }
+
+  @override
+  String evidenceCrowdedChannel(int count, int channel) {
+    return 'Li ser kanala $channel $count torên nêzîk hatin dîtin.';
+  }
+
+  @override
+  String get evidenceNo5ghz =>
+      'Di vê skankirinê de xala gihîştinê ya 5 GHz bi heman navî nehat dîtin.';
+
+  @override
+  String evidenceBaselineChanged(String items, String bssid) {
+    return 'Ji dema ku te pê bawer kir guherî: $items. Xala gihîştinê: $bssid.';
+  }
+
+  @override
+  String get evidenceDriftSecurity => 'şîfrekirin';
+
+  @override
+  String evidenceVulnerableHardware(String prefix) {
+    return 'Hardwarê ku bi $prefix dest pê dike bi komeke modelan a bi qelsiyên naskirî re li hev tê.';
+  }
+
+  @override
+  String evidenceNxdomain(String ips) {
+    return 'Navekî domaînê yê tune çareser bû bo $ips. Dibe ku ev beralîkirina reklamê ya peydaker an rûpela têketinê be.';
+  }
+
+  @override
+  String evidenceDnsNoAnswer(String domain) {
+    return 'Ji bo $domain tu navnîşan venegeriya. Dibe ku tor asteng dike an DNS xerab e.';
+  }
+
+  @override
+  String evidenceCaptivePortal(String code) {
+    return 'Kontrola girêdanê li şûna 204 HTTP $code vegerand: rûpeleke têketinê trafîkê beralî dike.';
+  }
+
+  @override
+  String evidenceGatewayChanged(String before, String now) {
+    return 'Deriyê torê guherî: dema baweriyê $before, niha $now. Dibe ku modem hatibe guherandin, torek din be, an serverek DHCP ya sexte.';
+  }
+
+  @override
+  String get evidenceDnsUnreachable => 'Di dema skankirinê de DNS bersiv neda.';
+
+  @override
+  String evidenceArp(String ip, String count) {
+    return 'Deriyê torê $ip nasnameya çêkerê hardwarê bi $count navnîşanan re parve dike. Dibe ku jehrîkirina ARP be.';
+  }
+
+  @override
+  String evidenceService(String service, String port) {
+    return 'Xizmeta $service li ser porta $port guhdarî dike.';
+  }
+
+  @override
+  String evidenceTwin(String confidence, String peer) {
+    return 'Bawerî %$confidence. Bi xala gihîştinê $peer re hat berawirdkirin.';
+  }
+
+  @override
+  String evidenceTwinSignals(String list) {
+    return 'Nîşan: $list';
+  }
+
+  @override
+  String evidenceTwinMitigations(String list) {
+    return 'Yên ku sivik dikin: $list';
+  }
+
+  @override
+  String get signalTierExcellent => 'Pir baş';
+
+  @override
+  String get signalTierGood => 'Baş';
+
+  @override
+  String get signalTierFair => 'Navîn';
+
+  @override
+  String get signalTierWeak => 'Qels';
+
+  @override
+  String get signalTierPoor => 'Pir qels';
+
+  @override
+  String get statusTitleSpeedLow => 'Leza te kêm e';
+
+  @override
+  String get statusCauseSpeedLow =>
+      'Di pîvana dawî de lez kêm derket lê min sedem fêm nekir. Pîvaneke din dibe ku nîşan bide.';
+
+  @override
+  String statusCauseIspSlowPlan(int pct) {
+    return 'Wi-Fi ya malê saxlem e. Ji operatorê te tenê %$pct ê pakêta te tê.';
+  }
+
+  @override
+  String get statusCauseNotMeasuredStrong =>
+      'Wi-Fi li vir bihêz e. Bêyî ku li xetê binêrim nikarim bibêjim baş e an xirab e.';
+
+  @override
+  String get statusMeasureCta => 'Bipîve, 20 saniye';
+
+  @override
+  String statusCauseHealthyPlan(int pct) {
+    return '%$pct ê pakêta te tê. Tiştekî ku tu bikî tune.';
+  }
+
+  @override
+  String get statusCauseHealthyPlanFull =>
+      'Pakêta te bi tevahî tê. Tiştekî ku tu bikî tune.';
+
+  @override
+  String statusCauseHealthyMeasured(String mbps) {
+    return 'Di pîvana dawî de $mbps Mbps hat. Tiştekî ku tu bikî tune.';
+  }
+
+  @override
+  String get statusLoading => 'Li girêdana te dinêrim';
+
+  @override
+  String get statusStopCta => 'Dev jê berde';
+
+  @override
+  String get statusRunWifi => 'Ji modema te dipirsim';
+
+  @override
+  String get statusRunWifiBody => 'Pêşî li Wi-Fi dinêrim.';
+
+  @override
+  String get statusRunLine => 'Li xeta te dinêrim';
+
+  @override
+  String get statusRunLineBody => 'Niha rêya te ya înternetê dipîvim.';
+
+  @override
+  String get statusRunDownloadBody => 'Niha leza xeta te dipîvim.';
+
+  @override
+  String get statusRunUploadBody => 'Leza şandinê dipîvim.';
+
+  @override
+  String get statusRunLast => 'Nihêrîneke dawî';
+
+  @override
+  String get statusRunLastBody =>
+      'Pirsên navnîşanan diceribînim, paşê encamê dibêjim.';
+
+  @override
+  String get legSolid => 'Saxlem';
+
+  @override
+  String get legSlow => 'Hêdî';
+
+  @override
+  String get legCut => 'Qut';
+
+  @override
+  String get legNotChecked => 'Nehat nêrîn';
+
+  @override
+  String get legHidden => 'Ne diyar e';
+
+  @override
+  String get legCrowded => 'Qerebalix';
+
+  @override
+  String get legNotConnected => 'Ne girêdayî ye';
+
+  @override
+  String get legHomeWifi => 'Wi-Fi ya malê';
+
+  @override
+  String get legMobileSignal => 'Sînyala mobîl';
+
+  @override
+  String get legProviderLine => 'Xeta operatorê';
+
+  @override
+  String get legLooking => 'Dinêrim';
+
+  @override
+  String get legNext => 'Di rêzê de';
+
+  @override
+  String get legMeasuring => 'Dipîvim';
+
+  @override
+  String get pathPhone => 'Telefon';
+
+  @override
+  String get pathTower => 'Bircê';
+
+  @override
+  String get pathInternet => 'Înternet';
+
+  @override
+  String pathSemantics(String wifi, String line) {
+    return 'Girêdana telefonê bi torê re: $wifi. Xeta ber bi înternetê: $line.';
+  }
+
+  @override
+  String get rawRouterAnswer => 'Bersiva modemê';
+
+  @override
+  String get rawSignal => 'Sînyal';
+
+  @override
+  String get rawLinkSpeed => 'Leza girêdanê';
+
+  @override
+  String get rawPing => 'Ping';
+
+  @override
+  String get rawDnsAnswer => 'Bersiva DNS';
+
+  @override
+  String get rawMobileNetwork => 'Tora mobîl';
+
+  @override
+  String get statusRowWifiSignal => 'Sînyala Wi-Fi';
+
+  @override
+  String get statusRowNoIssue => 'Pirsgirêk tune';
+
+  @override
+  String get statusRowSecure => 'Tora te şîfrekirî ye.';
+
+  @override
+  String get statusRowSpeedNotMeasured => 'Min ev girêdan hîn nepîvaye.';
+
+  @override
+  String get statusRowPreviousResult => 'Pîvana berê';
+
+  @override
+  String statusRowSpeedVsPlan(String plan, String when) {
+    return 'Pakêta te $plan Mbps e · $when';
+  }
+
+  @override
+  String get solveTitle => 'Çi bû?';
+
+  @override
+  String get solveSlowTitle => 'Înternet hêdî ye';
+
+  @override
+  String get solveSlowBody =>
+      'Ez dipîvim û dibêjim ka pirsgirêk di Wi-Fi de ye an di xetê de ye. 20 saniye.';
+
+  @override
+  String get solveRoomTitle => 'Li odeyekê nakişîne';
+
+  @override
+  String get solveRoomBody =>
+      'Dema tu li malê digerî ez sînyalê li nexşeyê datînim';
+
+  @override
+  String get solveLagTitle => 'Di lîstik û axaftinê de asê dimîne';
+
+  @override
+  String get solveLagBody => 'Ez dikarim sepanên din ên vê telefonê rawestînim';
+
+  @override
+  String get solveStrangerTitle => 'Gelo di tora min de biyanî heye?';
+
+  @override
+  String get solveStrangerBody =>
+      'Cîhazên girêdayî nîşan didim, yên nenas vediqetînim';
+
+  @override
+  String get solveProviderTitle => 'Ez ê bi operatorê re biaxivim';
+
+  @override
+  String get solveProviderBody => 'Pîvanên te dikim raporeke ku were şandin';
+
+  @override
+  String get solveGuestTitle => 'Ez ê Wi-Fi bidim mêvan';
+
+  @override
+  String get solveGuestBody => 'Kodekê amade dikim, dema bişopîne tê girêdan';
+
+  @override
+  String get solveToolsTitle => 'Amûrên pîvanê';
+
+  @override
+  String get solveSignalGraphNeedsWifi =>
+      'Ji bo grafîka sînyalê pêşî bi Wi-Fi yekê ve girêde.';
+
+  @override
+  String get toolSpeedHistory => 'Testa lezê û dîrok';
+
+  @override
+  String get toolRawData => 'Daneyên xav';
+
+  @override
+  String get toolChannels => 'Kanal';
+
+  @override
+  String get toolSignalGraph => 'Grafîka sînyalê';
+
+  @override
+  String get toolDnsTest => 'Testa DNS';
+
+  @override
+  String get toolNetworkMap => 'Nexşeya torê';
+
+  @override
+  String devicesUnknownCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cîhazan nas nakim',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicesScannedOn(String ssid, String ago) {
+    return '$ssid, hat şopandin: $ago';
+  }
+
+  @override
+  String devicesScannedAgo(String ago) {
+    return 'Hat şopandin: $ago';
+  }
+
+  @override
+  String get devicesStillLooking => 'Hîn digerim, lîste dikare dirêj bibe.';
+
+  @override
+  String get devicesLooking => 'Li cîhazan digerim';
+
+  @override
+  String get devicesCouldNotLook => 'Min nekarî li cîhazan binêrim';
+
+  @override
+  String get devicesRescan => 'Dîsa bişopîne';
+
+  @override
+  String get devicesKnownTitle => 'Yên tu nas dikî';
+
+  @override
+  String get devicesStrangerAdvice =>
+      'Heke yek hebe ku tu hîn nas nakî, şîfreya Wi-Fi li modemê biguherîne. Yê ku şîfreyê nizane nikare dîsa girêbide.';
+
+  @override
+  String get deviceAskCta => 'Ev çi ye?';
+
+  @override
+  String deviceAskTitle(String name) {
+    return '$name çi ye?';
+  }
+
+  @override
+  String get deviceAskBody => 'Hilbijêre, êdî napirsim.';
+
+  @override
+  String get deviceAskOther => 'Ez bi xwe binivîsim';
+
+  @override
+  String get deviceChangeKind => 'Cureyê wê biguherîne';
+
+  @override
+  String deviceSavedAs(String kind) {
+    return 'Wekî $kind hat tomarkirin';
+  }
+
+  @override
+  String get deviceFindShort => 'Bibîne';
+
+  @override
+  String get deviceFindTitle => 'Bibîne ka kîjan e';
+
+  @override
+  String get deviceFindBody =>
+      'Wi-Fi ya cîhaza ku tu jê guman dikî bigire, paşê dîsa bişopîne. Ya ku winda dibe ew e.';
+
+  @override
+  String get deviceFindCta => 'Min girt, dîsa bişopîne';
+
+  @override
+  String deviceFindGone(String ip) {
+    return '$ip êdî bersiv nade. Bi îhtîmaleke mezin cîhaza ku te girt ew bû.';
+  }
+
+  @override
+  String deviceFindStill(String ip) {
+    return '$ip hîn girêdayî ye. Bi cîhazeke din biceribîne.';
+  }
+
+  @override
+  String get deviceNeedsLook => 'Deriyekî wê vekirî ye, bitikîne û binêre';
+
+  @override
+  String get devicePortsTitle => 'Kontrola deriyên vekirî';
+
+  @override
+  String get devicePortsBody =>
+      'Li xizmetên ku cîhaz li torê vekirî dihêle dinêre. Tiştekî li cîhazê naguherîne.';
+
+  @override
+  String get deviceTypeComputer => 'Komputer';
+
+  @override
+  String get deviceTypePrinter => 'Çaper';
+
+  @override
+  String get deviceTypeSmartHome => 'Mala jîr';
+
+  @override
+  String get guideStepsTitle => 'Van biceribîne';
+
+  @override
+  String guidePatternAll(int count) {
+    return 'Ji $count pîvanên dawî yek jî nêzî pakêta te nebû';
+  }
+
+  @override
+  String guidePatternSome(int count, int short) {
+    return 'Ji $count pîvanên dawî $short bi eşkereyî di bin pakêta te de bûn';
+  }
+
+  @override
+  String guidePatternBody(String best, String median) {
+    return 'Herî bilind $best, navîn $median Mbps.';
+  }
+
+  @override
+  String guidePlanLine(String plan) {
+    return 'Pakêta te: $plan Mbps';
+  }
+
+  @override
+  String guidePlanBarsSemantics(String values, String plan) {
+    return 'Pîvan ji kevn ber bi nû: $values Mbps. Pakêt: $plan Mbps.';
+  }
+
+  @override
+  String get onboardingTourOperationsLabel => 'Çareser bike';
+
+  @override
+  String get onboardingTourOperationsDesc =>
+      'Pirsgirêka xwe hilbijêre, em ê yên mayî bibêjin';
+
+  @override
+  String get onboardingTourDiscoveryDesc => 'Kî bi Wi-Fi ya te ve girêdayî ye';
+
+  @override
+  String statusRowMeasured(String when) {
+    return 'Hat pîvan: $when';
+  }
+
+  @override
+  String get legWifi => 'Wi-Fi';
+
+  @override
+  String get deviceNameless => 'Cîhaza bênav';
+
+  @override
+  String get providerNoPlanTitle => 'Leza pakêta te çend e?';
+
+  @override
+  String get providerNoPlanBody =>
+      'Li ser fatûreya te an di sepana operatorê te de dinivîse. Pîvanên te bi wê re didim ber hev.';
+
+  @override
+  String get providerNoTestsTitle => 'Divê ez pêşî bipîvim';
+
+  @override
+  String get providerNoTestsBody =>
+      'Dema ku bi Wi-Fi ya malê ve girêdayî yî çend caran bipîve. Raporê ez amade dikim.';
+
+  @override
+  String get providerUnderTitle => 'Tu leza ku pereyê wê didî nastînî';
+
+  @override
+  String get providerBelowTitle => 'Tu hinekî di bin pakêta xwe de yî';
+
+  @override
+  String get providerGoodTitle => 'Tu leza ku pereyê wê didî distînî';
+
+  @override
+  String providerAverageBody(String average, String plan) {
+    return 'Navîniya pîvanên te $average Mbps e, pakêta te $plan Mbps e.';
+  }
+
+  @override
+  String get providerTestsRow => 'Hejmara pîvanan';
+
+  @override
+  String providerMoreTests(int target) {
+    return '$target pîvan bêtir qanih dikin. Di rojên cuda de, êvarê jî bipîve.';
+  }
+
+  @override
+  String get providerShare => 'Raporê bişîne';
+
+  @override
+  String get providerMeasure => 'Niha bipîve';
+
+  @override
+  String get providerMeasureAgain => 'Careke din bipîve';
+
+  @override
+  String get dataRetentionBody =>
+      'Şopandin, pîvan û hişyarî piştî vê demê ji telefonê tên jêbirin.';
+
+  @override
+  String get scanTargetLabel => 'Tora ku bê şopandin';
+
+  @override
+  String get dnsTestAgain => 'Dîsa test bike';
+
+  @override
+  String get dnsFastest => 'herî bilez';
+
+  @override
+  String get channelStay => 'Ne hewce ye kanala xwe biguherînî';
+
+  @override
+  String channelSwitch(int channel) {
+    return 'Modema xwe bibe ser kanala $channel';
+  }
+
+  @override
+  String channelSwitchWhy(int channel, String rating) {
+    return 'Kanala $channel bi awayekî diyar aramtir e ($rating/10)';
+  }
+
+  @override
+  String channelQuietest(int channel) {
+    return 'Kanala herî aram a vê bandê: $channel';
+  }
+
+  @override
+  String get channelsMore => 'Hemû kanal û hûrgulî';
+
+  @override
+  String get reportsScanSection => 'Şopandina Wi-Fi ya dawî';
+
+  @override
+  String get walkStartTitle => 'Dest bi meşê bike';
+
+  @override
+  String get walkStartBody => 'Telefonê li pêşiya xwe bigire, hêdî here.';
+
+  @override
+  String get walkSweepTitle => 'Bikeve odeyên din jî';
+
+  @override
+  String get walkWeakTitle => 'Li vir sînyal qels e';
+
+  @override
+  String get walkWeakBody =>
+      'Hinekî li dora wê bigere, da ku bibînim li ku diqede.';
+
+  @override
+  String get walkEnoughTitle => 'Te têra xwe geriya';
+
+  @override
+  String get walkEnoughBody => 'Tu dikarî biqedînî an jî bidomînî.';
+
+  @override
+  String get walkPausedTitle => 'Tomarkirin rawestiya';
+
+  @override
+  String get walkOtherAccessPoint =>
+      'Telefon derbasî weşaneke din a malê bû. Dema vegere ya yekem, tomarkirin didome.';
+
+  @override
+  String get walkWaitingTitle => 'Li benda sînyalê ye';
+
+  @override
+  String get walkWaitingBody =>
+      'Çend gavan bavêje, tomarkirin bixweber didome.';
+
+  @override
+  String get walkNoSignalTitle => 'Li vir hema bêje sînyal tune';
+
+  @override
+  String get walkNoSignalBody => 'Min tomar kir. Bidomîne.';
+
+  @override
+  String get walkSignalHere => 'Sînyala li vir';
+
+  @override
+  String walkRecorded(int count) {
+    return '$count cih hatin tomarkirin';
+  }
+
+  @override
+  String get walkMapEmpty => 'Dema tu dimeşî, nexşe li vir tê xêzkirin.';
+
+  @override
+  String get walkFinish => 'Biqedîne';
+
+  @override
+  String get walkDone => 'Temam';
+
+  @override
+  String get walkLeaveTooltip => 'Ji meşê derkeve';
+
+  @override
+  String get walkDiscard => 'Jê bibe û derkeve';
+
+  @override
+  String get walkKeepGoing => 'Bidomîne';
+
+  @override
+  String walkSpotTitle(String level) {
+    return 'Sînyala li vir: $level';
+  }
+
+  @override
+  String get heatmapTutorialTitle => 'Nexşeya sînyalê ya malê derxe';
+
+  @override
+  String get heatmapNewSurveyDialogTitle => 'Meşa nû';
+
+  @override
+  String get heatmapNewSurveyHint =>
+      'Dema ku dimeşî sînyal bixweber tê tomarkirin.';
+
+  @override
+  String get surveyComplete => 'Meş qediya';
+
+  @override
+  String get heatmapTutorialStep1 =>
+      'Li “Dest bi meşê bike” bixe. Dema ku dimeşî sînyal bixweber tê tomarkirin.';
+
+  @override
+  String get heatmapTutorialStep2 =>
+      'Bikeve her odeyê; ji korîdor û quncikan jî derbas bibe.';
+
+  @override
+  String get discardSurveyTooltip => 'Vê meşê jê bibe';
+
+  @override
+  String get placementTooShort => 'Ji bo biryarê meşeke kurt';
+
+  @override
+  String get placementTooShortDetail =>
+      'Bikeve çend odeyên din, paşê biqedîne.';
+
+  @override
+  String get mapFitTooltip => 'Tevahiya nexşeyê nîşan bide';
 }

@@ -742,116 +742,38 @@ adb logcat *:S flutter:V TorcavStabilizer:V
 
 # 🗺️ BÖLÜM 6 — Heatmap (T50-T59)
 
-## T50 — Heatmap: 3-izin prominent disclosure
-**Önkoşul:** Camera, Location, ActivityRecognition izinleri verilmedi.
-**Adımlar:**
-1. Operations → Heatmap.
-2. "New Session" butonu.
-3. Session adı yaz: "Living Room".
-4. "Continue" bas.
+## T50 — Sinyal haritası: izin
+**Adımlar:** Çöz → "Bir odada çekmiyor" → "Yürüyüşe başla" (konum izni henüz yokken).
 
 **Beklenen:**
-- ✅ ProminentDisclosureDialog:
-  - İkon: map_rounded
-  - Başlık: "Heatmap Permissions"
-  - 3 privacy point:
-    - Location (Wi-Fi BSSID için)
-    - Activity recognition (step counter)
-    - Camera (AR pose)
-- ✅ "Continue" → 3 izin TOPLU istek (sistem dialogları).
-
-**Bug işaretleri:**
-- 🔴 Disclosure YOK → Kısım 11 B11.✅1 kırık
-- ❌ İzinler ayrı ayrı isteniyorsa → batch request bozuk
-
-**İlgili denetim:** Kısım 11 B11.✅1
+- ✅ Yalnız konum izni açıklanır ve istenir; kamera ve hareket izni istenmez.
 
 ---
 
-## T51 — Heatmap session başlatma
-**Adımlar:** T50 sonrası, tüm izinler verilmiş.
+## T51 — Sinyal haritası: yürüyüş
+**Adımlar:** İzin verildikten sonra evde iki üç oda gez.
 
 **Beklenen:**
-- ✅ AR view açılır (kamera akışı).
-- ✅ AR HUD overlay: scan progress, RSSI live tag.
+- ✅ Harita ekranın ortasını doldurur ve adım attıkça büyür; tek yönerge görünür.
+- ✅ "Buradaki sinyal" ve kaydedilen nokta sayısı güncellenir.
+- ✅ Ekran yürüyüş boyunca kararmaz; bitince normal süresine döner.
 
 ---
 
-## T52 — Heatmap: Yürürken nokta toplama
-**Adımlar:**
-1. Telefonu yürüyerek 2-3 adım at.
-2. AR HUD'da step indicator göster.
+## T52 — Sinyal haritası: sonuç
+**Adımlar:** "Bitir".
 
 **Beklenen:**
-- ✅ Her adımda yeni heatmap point eklenir.
-- ✅ "Sample count" artar.
+- ✅ Sekiz noktadan azsa hüküm verilmez, biraz daha gezmen istenir.
+- ✅ Yeterliyse tek öneri gösterilir; yürüyüş geçmişte durur, görüntüsü paylaşılabilir.
 
 ---
 
-## T53 — Heatmap: Floor change (barometer)
-**Önkoşul:** Çok katlı bina.
-**Adımlar:** Asansör/merdivenle bir kat çıkıp inerek session test.
+## T53 — Sinyal haritası: kat değişimi
+**Önkoşul:** Çok katlı bina ve barometreli telefon.
 
 **Beklenen:**
-- ✅ Floor index değişir (barometer-based).
-
-**Not:** Tek katlı ortamda atlanır.
-
----
-
-## T54 — Heatmap: Sparse region uyarısı
-**Adımlar:** Yeterli ölçüm yapmadan dur.
-
-**Beklenen:**
-- ✅ "Sparse coverage" arrow göstergesi belirsiz alanlara işaret.
-
----
-
-## T55 — Heatmap: Coverage Complete
-**Adımlar:** Yeterli alan tarayınca.
-
-**Beklenen:**
-- ✅ "Ready Banner" göster: "Coverage looks good"
-- ✅ Tamamlama opsiyonu.
-
----
-
-## T56 — Heatmap: Session kaydetme
-**Adımlar:** Session bitirme.
-
-**Beklenen:**
-- ✅ Session Hive'a (encrypted) kaydedilir.
-- ✅ Geri dönünce listede görsün.
-
----
-
-## T57 — Heatmap: Session paylaşma
-**Adımlar:** Session detayında "Share" butonu.
-
-**Beklenen:**
-- ✅ Share sheet açılır (image/PDF).
-- ❌ Eğer share başarısız olursa → AppLogger.e ile log (release'de görünür)
-
-**İlgili denetim:** Kısım 11 B11.1 (debugPrint → AppLogger.e)
-
----
-
-## T58 — Heatmap: AR HUD test edilen widget'lar
-**Adımlar:** Session sırasında ekrandaki HUD elemanları.
-
-**Beklenen:**
-- ✅ Live signal tag (STD ± value)
-- ✅ Sparse region arrow
-- ✅ Recording status (REC + PTS count)
-- ✅ Reticle ortada
-
----
-
-## T59 — Heatmap: Manuel heading realign
-**Adımlar:** AR HUD'da kompas yönlendirme butonu (varsa).
-
-**Beklenen:**
-- ✅ Yön sıfırlanır.
+- ✅ Kat değişince yeni noktalar yeni kata yazılır.
 
 ---
 

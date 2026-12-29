@@ -12,6 +12,7 @@ import android.content.pm.PackageManager
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.PowerManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -135,13 +136,55 @@ class MonitoringWorker(
                 .apply()
         }
 
+        /**
+         * "Delete all my data": what was seen goes, the schedule and its
+         * notification wording stay.
+         */
+        fun wipeData(context: Context) = synchronized(eventLock) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .remove(KEY_EVENTS)
+                .remove(KEY_LAST_BSSID)
+                .remove(KEY_KNOWN_APS)
+                .remove(KEY_LAST_COUNT)
+                .remove(KEY_PROBLEM)
+                .remove(KEY_PROBLEM_SINCE)
+                .remove(KEY_WEAK)
+                .remove(KEY_LAST_RUN)
+                .commit()
+        }
+
         /** What the settings screen shows about the watch. */
         fun status(context: Context): Map<String, Any?> {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             return mapOf(
                 "lastRunAtMs" to prefs.getLong(KEY_LAST_RUN, 0L).takeIf { it > 0 },
                 "accessPointWatch" to hasBackgroundLocation(context),
+                "accessPointWatchAvailable" to accessPointWatchAvailable(context),
+                "batteryRestricted" to batteryRestricted(context),
             )
+        }
+
+        /**
+         * Whether this build has the access-point layer at all: only when the
+         * manifest declares background location, which Play grants to few
+         * apps. Older Android would not need the entry, but the privacy texts
+         * say location is not used while the app is closed, on every version.
+         */
+        private fun accessPointWatchAvailable(context: Context): Boolean {
+            val declared = context.packageManager
+                .getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
+                .requestedPermissions
+            return declared?.contains(
+                Manifest.permission.ACCESS_BACKGROUND_LOCATION,
+            ) == true
+        }
+
+        /** Android may delay or drop the checks to save battery. */
+        private fun batteryRestricted(context: Context): Boolean {
+            val power = context.getSystemService(PowerManager::class.java)
+                ?: return false
+            return !power.isIgnoringBatteryOptimizations(context.packageName)
         }
 
         /** Queued findings as a JSON array string; the queue is kept. */
@@ -167,6 +210,7 @@ class MonitoringWorker(
          * on Android 10+; before that, foreground location was enough.
          */
         fun hasBackgroundLocation(context: Context): Boolean {
+            if (!accessPointWatchAvailable(context)) return false
             val fine = ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.ACCESS_FINE_LOCATION,
@@ -191,6 +235,8 @@ class MonitoringWorker(
     }
 
     override fun doWork(): Result {
+        // A Wi-Fi scan takes the radio off the channel; not mid-game.
+        if (PlaySessionService.isRunning()) return Result.success()
         try {
             checkConnection()
         } catch (e: Exception) {

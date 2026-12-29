@@ -102,12 +102,6 @@ abstract class AppLocalizations {
     Locale('tr'),
   ];
 
-  /// The name of the application.
-  ///
-  /// In en, this message translates to:
-  /// **'Torcav'**
-  String get appName;
-
   /// Device or OS label for deviceTypeRouterGateway
   ///
   /// In en, this message translates to:
@@ -135,7 +129,7 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypeMobileDevice
   ///
   /// In en, this message translates to:
-  /// **'Mobile device'**
+  /// **'Phone'**
   String get deviceTypeMobileDevice;
 
   /// Device or OS label for deviceTypeTablet
@@ -147,7 +141,7 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypeSmartTV
   ///
   /// In en, this message translates to:
-  /// **'Smart TV'**
+  /// **'TV'**
   String get deviceTypeSmartTV;
 
   /// Device or OS label for deviceTypeNASStorage
@@ -234,16 +228,16 @@ abstract class AppLocalizations {
   /// **'Compare with previous scan'**
   String get compareWithPreviousScan;
 
-  /// Label for networksCount
+  /// No description provided for @networksCount.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{no networks} =1{1 network} other{{count} networks}}'**
+  /// **'{count} networks'**
   String networksCount(int count);
 
-  /// Count of filtered results.
+  /// No description provided for @filteredNetworksCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} OF {total} NETWORKS'**
+  /// **'{count} of {total} networks'**
   String filteredNetworksCount(int count, int total);
 
   /// Dashboard tooltip.
@@ -258,29 +252,11 @@ abstract class AppLocalizations {
   /// **'Measurements'**
   String get livePulse;
 
-  /// Live indicator label
-  ///
-  /// In en, this message translates to:
-  /// **'Live'**
-  String get liveLabel;
-
   /// Dashboard logs label.
   ///
   /// In en, this message translates to:
   /// **'Network logs'**
   String get networkLogs;
-
-  /// Status connected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected'**
-  String get connectedStatusCaps;
-
-  /// Status disconnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnected'**
-  String get disconnectedStatusCaps;
 
   /// IP label.
   ///
@@ -294,16 +270,10 @@ abstract class AppLocalizations {
   /// **'Gateway'**
   String get gatewayLabel;
 
-  /// Snapshot section title.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest network snapshot'**
-  String get latestSnapshotTitle;
-
   /// Label for noSnapshotAvailable
   ///
   /// In en, this message translates to:
-  /// **'No scan snapshot is available yet. Run a Wi-Fi scan first.'**
+  /// **'No scan yet. Open Nearby networks first.'**
   String get noSnapshotAvailable;
 
   /// Comparison page title.
@@ -363,7 +333,7 @@ abstract class AppLocalizations {
   /// Initiating Spectrum Scan
   ///
   /// In en, this message translates to:
-  /// **'Initiating spectrum scan...'**
+  /// **'Looking at nearby networks...'**
   String get initiatingSpectrumScan;
 
   /// Text shown during wifi scan instead of broadcasting probes.
@@ -387,7 +357,7 @@ abstract class AppLocalizations {
   /// Search Ssid Bssid Vendor
   ///
   /// In en, this message translates to:
-  /// **'Search SSID, BSSID or Vendor...'**
+  /// **'Search networks'**
   String get searchSsidBssidVendor;
 
   /// Sort Prefix
@@ -455,24 +425,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} OPEN'**
   String openCount(int count);
-
-  /// Avg Signal Label
-  ///
-  /// In en, this message translates to:
-  /// **'Avg signal'**
-  String get avgSignalLabel;
-
-  /// Not Available
-  ///
-  /// In en, this message translates to:
-  /// **'N/A'**
-  String get notAvailable;
-
-  /// Dbm Caps
-  ///
-  /// In en, this message translates to:
-  /// **'dBm'**
-  String get dbmCaps;
 
   /// Interface Label
   ///
@@ -543,7 +495,7 @@ abstract class AppLocalizations {
   /// Device or OS label for deviceTypePrinterIoT
   ///
   /// In en, this message translates to:
-  /// **'Printer/IoT'**
+  /// **'Printer or smart home device'**
   String get deviceTypePrinterIoT;
 
   /// Label for vendorAndroidRestricted
@@ -576,12 +528,6 @@ abstract class AppLocalizations {
   /// **'Save report'**
   String get saveReportDialog;
 
-  /// Saved Toast
-  ///
-  /// In en, this message translates to:
-  /// **'Report saved to {path}'**
-  String savedToast(String path);
-
   /// Error Label
   ///
   /// In en, this message translates to:
@@ -600,28 +546,16 @@ abstract class AppLocalizations {
   /// **'Scanning...'**
   String get scanning;
 
-  /// Shield Active
-  ///
-  /// In en, this message translates to:
-  /// **'Shield active'**
-  String get shieldActive;
-
-  /// Status text when threats are detected
-  ///
-  /// In en, this message translates to:
-  /// **'Threats detected'**
-  String get threatsDetected;
-
   /// Intelligence Report Title
   ///
   /// In en, this message translates to:
-  /// **'Intelligence report'**
+  /// **'Scan summary'**
   String get intelligenceReportTitle;
 
   /// Discovered Endpoints Title
   ///
   /// In en, this message translates to:
-  /// **'Discovered endpoints'**
+  /// **'Devices found'**
   String get discoveredEndpointsTitle;
 
   /// New Device Found
@@ -696,36 +630,6 @@ abstract class AppLocalizations {
   /// **'Analyzing...'**
   String get analyzing;
 
-  /// Traffic Label
-  ///
-  /// In en, this message translates to:
-  /// **'Traffic'**
-  String get trafficLabel;
-
-  /// Normal Speed
-  ///
-  /// In en, this message translates to:
-  /// **'Normal'**
-  String get normalSpeed;
-
-  /// Fast Speed
-  ///
-  /// In en, this message translates to:
-  /// **'Fast'**
-  String get fastSpeed;
-
-  /// Overdrive Speed
-  ///
-  /// In en, this message translates to:
-  /// **'Overdrive'**
-  String get overdriveSpeed;
-
-  /// No Topology Data
-  ///
-  /// In en, this message translates to:
-  /// **'No topology data'**
-  String get noTopologyData;
-
   /// Run Scan First
   ///
   /// In en, this message translates to:
@@ -749,78 +653,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gateway'**
   String get gatewayDevice;
-
-  /// Mobile Device
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile'**
-  String get mobileDevice;
-
-  /// Device Label
-  ///
-  /// In en, this message translates to:
-  /// **'Device'**
-  String get deviceLabel;
-
-  /// Iot Device
-  ///
-  /// In en, this message translates to:
-  /// **'IoT'**
-  String get iotDevice;
-
-  /// Analyzing Node
-  ///
-  /// In en, this message translates to:
-  /// **'Analyzing node'**
-  String get analyzingNode;
-
-  /// Title for the topology information sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Topology guide'**
-  String get topologyGuideTitle;
-
-  /// Description for the topology information sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Understand your network structure and device connectivity.'**
-  String get topologyGuideDesc;
-
-  /// Gateway title
-  ///
-  /// In en, this message translates to:
-  /// **'The gateway'**
-  String get gatewayTitle;
-
-  /// Gateway description
-  ///
-  /// In en, this message translates to:
-  /// **'The central brain of your network. All external traffic flows through this node.'**
-  String get gatewayDesc;
-
-  /// Device layers title
-  ///
-  /// In en, this message translates to:
-  /// **'Device layers'**
-  String get deviceLayersTitle;
-
-  /// Device layers description
-  ///
-  /// In en, this message translates to:
-  /// **'Devices are categorized by their role: Core (Routers/APs), Mobile, and IoT/Peripheral.'**
-  String get deviceLayersDesc;
-
-  /// Pathways title
-  ///
-  /// In en, this message translates to:
-  /// **'Pathways'**
-  String get pathwaysTitle;
-
-  /// Pathways description
-  ///
-  /// In en, this message translates to:
-  /// **'Modern networks mix wired (Ethernet) and wireless (Wi-Fi) connections. Solid lines indicate high-speed wired links, while dashed lines show wireless segments.'**
-  String get pathwaysDesc;
 
   /// Action to ping a device
   ///
@@ -851,66 +683,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme'**
   String get theme;
-
-  /// Label for the background selection setting.
-  ///
-  /// In en, this message translates to:
-  /// **'Background style'**
-  String get settingsBackgroundStyle;
-
-  /// Label for the new shader-based background.
-  ///
-  /// In en, this message translates to:
-  /// **'Neomorphic (high performance)'**
-  String get backgroundNeomorphic;
-
-  /// Label for the original particle grid background.
-  ///
-  /// In en, this message translates to:
-  /// **'Classic grid'**
-  String get backgroundClassic;
-
-  /// Label for the aurora mesh shader background.
-  ///
-  /// In en, this message translates to:
-  /// **'Aurora mesh (experimental)'**
-  String get backgroundAuroraMesh;
-
-  /// Label for the holographic sphere background.
-  ///
-  /// In en, this message translates to:
-  /// **'Holographic sphere (3D)'**
-  String get backgroundHoloSphere;
-
-  /// Label for the neural pulse background.
-  ///
-  /// In en, this message translates to:
-  /// **'Neural pulse (animated)'**
-  String get backgroundNeuralPulse;
-
-  /// Label for the Aegis Shield background (default).
-  ///
-  /// In en, this message translates to:
-  /// **'Aegis shield'**
-  String get backgroundAegisShield;
-
-  /// Label for the Signal Topography background.
-  ///
-  /// In en, this message translates to:
-  /// **'Signal topography'**
-  String get backgroundSignalTopography;
-
-  /// Label for the Quantum Mesh background.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantum mesh'**
-  String get backgroundQuantumMesh;
-
-  /// Settings Scan Behavior
-  ///
-  /// In en, this message translates to:
-  /// **'Scan behavior'**
-  String get settingsScanBehavior;
 
   /// Settings Default Scan Passes
   ///
@@ -978,52 +750,28 @@ abstract class AppLocalizations {
   /// **'Light'**
   String get lightTheme;
 
-  /// System Theme
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get systemTheme;
-
-  /// Section Status
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get sectionStatus;
-
-  /// Reports Subtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Network scan & security intelligence'**
-  String get reportsSubtitle;
-
-  /// Export Options Title
-  ///
-  /// In en, this message translates to:
-  /// **'Export options'**
-  String get exportOptionsTitle;
-
   /// Export Json
   ///
   /// In en, this message translates to:
-  /// **'Export JSON'**
+  /// **'Send as JSON'**
   String get exportJson;
 
   /// Export Html
   ///
   /// In en, this message translates to:
-  /// **'Export HTML'**
+  /// **'Send as a web page (HTML)'**
   String get exportHtml;
 
   /// Export Pdf
   ///
   /// In en, this message translates to:
-  /// **'Export PDF'**
+  /// **'Send as PDF'**
   String get exportPdf;
 
   /// Print Pdf
   ///
   /// In en, this message translates to:
-  /// **'Print PDF'**
+  /// **'Print'**
   String get printPdf;
 
   /// Nav Wifi
@@ -1035,7 +783,7 @@ abstract class AppLocalizations {
   /// Backend Label
   ///
   /// In en, this message translates to:
-  /// **'Backend'**
+  /// **'Method'**
   String get backendLabel;
 
   /// Defense Title
@@ -1077,14 +825,8 @@ abstract class AppLocalizations {
   /// Section title for DNS benchmark
   ///
   /// In en, this message translates to:
-  /// **'Performance benchmark'**
+  /// **'Which is fastest?'**
   String get dnsPerformanceBenchmark;
-
-  /// Badge for recommended provider
-  ///
-  /// In en, this message translates to:
-  /// **'Recommended'**
-  String get dnsRecommended;
 
   /// Formatted latency value
   ///
@@ -1134,12 +876,6 @@ abstract class AppLocalizations {
   /// **'OS detect'**
   String get osDetectAction;
 
-  /// Action to scan ports on a device
-  ///
-  /// In en, this message translates to:
-  /// **'Port scan'**
-  String get portScanAction;
-
   /// Label for latencyLabel
   ///
   /// In en, this message translates to:
@@ -1151,48 +887,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hostname'**
   String get hostnameLabel;
-
-  /// Label for filterAll
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get filterAll;
-
-  /// Label for filterCore
-  ///
-  /// In en, this message translates to:
-  /// **'Core'**
-  String get filterCore;
-
-  /// Label for filterMobile
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile'**
-  String get filterMobile;
-
-  /// Label for filterIot
-  ///
-  /// In en, this message translates to:
-  /// **'IoT'**
-  String get filterIot;
-
-  /// Label for filterOther
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get filterOther;
-
-  /// Auth Local System
-  ///
-  /// In en, this message translates to:
-  /// **'Auth local system'**
-  String get authLocalSystem;
-
-  /// Remote Node Id Label
-  ///
-  /// In en, this message translates to:
-  /// **'REMOTE_NODE_ID: {id}'**
-  String remoteNodeIdLabel(String id);
 
   /// Label for the log ID in security timeline.
   ///
@@ -1206,35 +900,11 @@ abstract class AppLocalizations {
   /// **'TARGET: {target}'**
   String targetLabel(String target);
 
-  /// Label for pending DNS status.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get dnsStatusPending;
-
-  /// Label for not assessed DNS status.
-  ///
-  /// In en, this message translates to:
-  /// **'Not assessed'**
-  String get dnsStatusNotAssessed;
-
   /// Label for inconsistent DNS status.
   ///
   /// In en, this message translates to:
   /// **'Inconsistent'**
   String get dnsStatusInconsistent;
-
-  /// Label for enabled status.
-  ///
-  /// In en, this message translates to:
-  /// **'Enabled'**
-  String get dnsStatusEnabled;
-
-  /// Label for disabled status.
-  ///
-  /// In en, this message translates to:
-  /// **'Disabled'**
-  String get dnsStatusDisabled;
 
   /// N/A in capital letters.
   ///
@@ -1545,19 +1215,19 @@ abstract class AppLocalizations {
   /// Label for custom port range scanning mode
   ///
   /// In en, this message translates to:
-  /// **'Custom range'**
+  /// **'Range'**
   String get portScanCustomRange;
 
   /// Label for all ports scanning mode
   ///
   /// In en, this message translates to:
-  /// **'All ports'**
+  /// **'All'**
   String get portScanAllPorts;
 
   /// Warning message for full port scan
   ///
   /// In en, this message translates to:
-  /// **'Scanning all 65,535 ports will take considerable time.'**
+  /// **'Checking all 65,535 ports takes a long time.'**
   String get portScanFullScanWarning;
 
   /// Label for start port input
@@ -1575,7 +1245,7 @@ abstract class AppLocalizations {
   /// Warning for large port range
   ///
   /// In en, this message translates to:
-  /// **'Scanning too many ports might be slow'**
+  /// **'Checking more than 1000 ports can be slow.'**
   String get portScanTooManyPorts;
 
   /// Message shown while scanning ports
@@ -1595,12 +1265,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Found {count} open services so far.'**
   String portScanFoundCount(int count);
-
-  /// Message shown when no ports have been scanned yet
-  ///
-  /// In en, this message translates to:
-  /// **'No ports probed yet. Run a port scan to discover open services.'**
-  String get portScanNoPortsProbed;
 
   /// Capabilities Label
   ///
@@ -1635,7 +1299,7 @@ abstract class AppLocalizations {
   /// Tag Wps Desc
   ///
   /// In en, this message translates to:
-  /// **'WPS (Wi-Fi Protected Setup) has known security vulnerabilities. It can allow attackers to brute-force the PIN and gain access.'**
+  /// **'WPS (Wi-Fi Protected Setup) is on. If the router allows the PIN method, the PIN can be guessed by trying; push-button WPS is far less exposed.'**
   String get tagWpsDesc;
 
   /// Tag Pmf Desc
@@ -1668,40 +1332,16 @@ abstract class AppLocalizations {
   /// **'Network capability flag from the beacon frame.'**
   String get tagUnknownDesc;
 
-  /// Scan Profile Label
-  ///
-  /// In en, this message translates to:
-  /// **'Scan profile'**
-  String get scanProfileLabel;
-
-  /// Info Scan Profile Fast Desc
-  ///
-  /// In en, this message translates to:
-  /// **'Fast: Quick ping sweep — finds devices in seconds.'**
-  String get infoScanProfileFastDesc;
-
-  /// Info Scan Profile Balanced Desc
-  ///
-  /// In en, this message translates to:
-  /// **'Balanced: Ping + common ports — finds more detail.'**
-  String get infoScanProfileBalancedDesc;
-
-  /// Info Scan Profile Aggressive Desc
-  ///
-  /// In en, this message translates to:
-  /// **'Aggressive: Full port scan — most thorough but slowest.'**
-  String get infoScanProfileAggressiveDesc;
-
   /// Active Node Recon
   ///
   /// In en, this message translates to:
-  /// **'Active node reconnaissance'**
+  /// **'Looking for devices…'**
   String get activeNodeRecon;
 
   /// Interrogating Subnet
   ///
   /// In en, this message translates to:
-  /// **'Interrogating subnet for responsive hosts...'**
+  /// **'Asking each address on your network who\'s there.'**
   String get interrogatingSubnet;
 
   /// Nodes Label
@@ -1709,18 +1349,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nodes'**
   String get nodesLabel;
-
-  /// Live scan elapsed time label
-  ///
-  /// In en, this message translates to:
-  /// **'Elapsed'**
-  String get scanElapsedLabel;
-
-  /// Live scan discovery rate label
-  ///
-  /// In en, this message translates to:
-  /// **'Rate'**
-  String get scanRateLabel;
 
   /// Risk Avg Label
   ///
@@ -1821,7 +1449,7 @@ abstract class AppLocalizations {
   /// Security Summary Critical
   ///
   /// In en, this message translates to:
-  /// **'Warning: This network is not secure. Anyone nearby may be able to see your internet traffic. Use a VPN or switch networks.'**
+  /// **'Warning: This network is not secure. People nearby may see which sites you connect to and anything not protected by HTTPS. Use a VPN or switch networks.'**
   String get securitySummaryCritical;
 
   /// Risk Factor No Encryption
@@ -1890,10 +1518,10 @@ abstract class AppLocalizations {
   /// **'Waiting for data...'**
   String get waitingForData;
 
-  /// Signal Monitoring Title
+  /// No description provided for @signalMonitoringTitle.
   ///
   /// In en, this message translates to:
-  /// **'SIGNAL MONITORING: {ssid}'**
+  /// **'Signal: {ssid}'**
   String signalMonitoringTitle(String ssid);
 
   /// Heatmap Tooltip
@@ -1920,16 +1548,10 @@ abstract class AppLocalizations {
   /// **'Freq'**
   String get frequencyCaps;
 
-  /// Error Prefix
+  /// No description provided for @bandChannels.
   ///
   /// In en, this message translates to:
-  /// **'Error: {message}'**
-  String errorPrefix(String message);
-
-  /// Band Channels
-  ///
-  /// In en, this message translates to:
-  /// **'{band} CHANNELS'**
+  /// **'{band} channels'**
   String bandChannels(String band);
 
   /// Recommended Channel
@@ -1937,12 +1559,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recommended channel'**
   String get recommendedChannel;
-
-  /// Channel Info
-  ///
-  /// In en, this message translates to:
-  /// **'Channel {ch} · {freq} MHz'**
-  String channelInfo(int ch, int freq);
 
   /// Risk factor for fingerprint drift
   ///
@@ -2009,12 +1625,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Channel bonding combines 2 or more adjacent channels to increase bandwidth (40 MHz = 2×, 80 MHz = 4×, 160 MHz = 8×). Wider channels deliver faster speeds but may interfere with more neighboring networks.'**
   String get channelBondingDesc;
-
-  /// Spectrum Optimization Caps
-  ///
-  /// In en, this message translates to:
-  /// **'Spectrum optimization'**
-  String get spectrumOptimizationCaps;
 
   /// Quality Excellent
   ///
@@ -2121,50 +1731,8 @@ abstract class AppLocalizations {
   /// Nav Operations
   ///
   /// In en, this message translates to:
-  /// **'Tools'**
+  /// **'Solve'**
   String get navOperations;
-
-  /// Nav Lan
-  ///
-  /// In en, this message translates to:
-  /// **'LAN'**
-  String get navLan;
-
-  /// System Status
-  ///
-  /// In en, this message translates to:
-  /// **'System status'**
-  String get systemStatus;
-
-  /// Interface Theme
-  ///
-  /// In en, this message translates to:
-  /// **'Interface theme'**
-  String get interfaceTheme;
-
-  /// Phase Ping
-  ///
-  /// In en, this message translates to:
-  /// **'Phase: ping'**
-  String get phasePing;
-
-  /// Phase Download
-  ///
-  /// In en, this message translates to:
-  /// **'Phase: download'**
-  String get phaseDownload;
-
-  /// Phase Upload
-  ///
-  /// In en, this message translates to:
-  /// **'Phase: upload'**
-  String get phaseUpload;
-
-  /// Phase Done
-  ///
-  /// In en, this message translates to:
-  /// **'Phase: done'**
-  String get phaseDone;
 
   /// Loading
   ///
@@ -2172,41 +1740,11 @@ abstract class AppLocalizations {
   /// **'Loading...'**
   String get loading;
 
-  /// Profile Title
-  ///
-  /// In en, this message translates to:
-  /// **'Profile hub'**
-  String get profileTitle;
-
-  /// Active Session Label
-  ///
-  /// In en, this message translates to:
-  /// **'Active session'**
-  String get activeSessionLabel;
-
-  /// Network Status Label
-  ///
-  /// In en, this message translates to:
-  /// **'Network status'**
-  String get networkStatusLabel;
-
   /// Ssid
   ///
   /// In en, this message translates to:
   /// **'SSID'**
   String get ssid;
-
-  /// Last Scan Title
-  ///
-  /// In en, this message translates to:
-  /// **'Last scan'**
-  String get lastScanTitle;
-
-  /// Last Snapshot
-  ///
-  /// In en, this message translates to:
-  /// **'Last snapshot'**
-  String get lastSnapshot;
 
   /// Explanation of channel interference
   ///
@@ -2277,25 +1815,19 @@ abstract class AppLocalizations {
   /// Status label for secure DNS
   ///
   /// In en, this message translates to:
-  /// **'Secure'**
+  /// **'No problem found with your DNS'**
   String get dnsSecure;
 
   /// Status label for DNS with warning
   ///
   /// In en, this message translates to:
-  /// **'Warning'**
+  /// **'Something about your DNS needs a look'**
   String get dnsWarning;
-
-  /// Status label for DNS leak detected
-  ///
-  /// In en, this message translates to:
-  /// **'Leak detected'**
-  String get dnsLeakDetected;
 
   /// Status label for hijacked DNS
   ///
   /// In en, this message translates to:
-  /// **'Hijacked'**
+  /// **'Your DNS answers are being altered'**
   String get dnsHijacked;
 
   /// Last check time for DNS test
@@ -2307,7 +1839,7 @@ abstract class AppLocalizations {
   /// Button label for running DNS test
   ///
   /// In en, this message translates to:
-  /// **'Test now'**
+  /// **'Start the test'**
   String get dnsTestNow;
 
   /// Button label when DNS test is running
@@ -2325,50 +1857,14 @@ abstract class AppLocalizations {
   /// Label for ISP provider in DNS test
   ///
   /// In en, this message translates to:
-  /// **'ISP provider'**
+  /// **'Resolver'**
   String get dnsIspProvider;
-
-  /// Idle phase label
-  ///
-  /// In en, this message translates to:
-  /// **'Ready'**
-  String get phaseIdle;
-
-  /// Performance page title
-  ///
-  /// In en, this message translates to:
-  /// **'Speed test'**
-  String get performanceTitle;
 
   /// Jitter stat label
   ///
   /// In en, this message translates to:
   /// **'Jitter'**
   String get jitterLabel;
-
-  /// Interpretation section header
-  ///
-  /// In en, this message translates to:
-  /// **'What this means'**
-  String get whatThisMeans;
-
-  /// Channel recommendation card header
-  ///
-  /// In en, this message translates to:
-  /// **'Channel Recommendation'**
-  String get channelRecommendation;
-
-  /// Channel switch recommendation
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to Channel {channel}'**
-  String switchToChannel(int channel);
-
-  /// Channel congestion hint
-  ///
-  /// In en, this message translates to:
-  /// **'Your current channel is congested. Switching may improve speed.'**
-  String get channelCongestionHint;
 
   /// Evil twin alert title
   ///
@@ -2391,44 +1887,8 @@ abstract class AppLocalizations {
   /// WPS warning body
   ///
   /// In en, this message translates to:
-  /// **'One or more nearby networks have WPS active. This can be exploited to gain unauthorized access.'**
+  /// **'Some nearby networks have WPS on. With the PIN method enabled the password can be bypassed; if it is your router, turn it off.'**
   String get wpsWarningBody;
-
-  /// Label for heatmapTutorialTitle
-  ///
-  /// In en, this message translates to:
-  /// **'How to read the heatmap'**
-  String get heatmapTutorialTitle;
-
-  /// Label for heatmapTutorialStep1
-  ///
-  /// In en, this message translates to:
-  /// **'Start a new survey. The app collects signal samples automatically as you walk.'**
-  String get heatmapTutorialStep1;
-
-  /// Label for heatmapTutorialStep2
-  ///
-  /// In en, this message translates to:
-  /// **'Walk each room and pass through corridor and corner transitions. That builds the survey trail.'**
-  String get heatmapTutorialStep2;
-
-  /// Label for heatmapTutorialStep3
-  ///
-  /// In en, this message translates to:
-  /// **'If the outline is weak, switch to AR and face the walls. That pass is used to build the home plan.'**
-  String get heatmapTutorialStep3;
-
-  /// Label for heatmapTutorialStep4
-  ///
-  /// In en, this message translates to:
-  /// **'Finish and open the result. The screen will then show the plan, signal, and weak zones together.'**
-  String get heatmapTutorialStep4;
-
-  /// Dismiss tutorial button
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get gotIt;
 
   /// Speed test history section header
   ///
@@ -2469,7 +1929,7 @@ abstract class AppLocalizations {
   /// Shown when no network is connected
   ///
   /// In en, this message translates to:
-  /// **'Not connected to a Wi-Fi network. Connect first to run tests.'**
+  /// **'No scan to test yet. With Wi-Fi and location permission on, scan nearby networks and then run the tests here.'**
   String get vulnLabNoNetwork;
 
   /// Shown when no vulnerabilities are found
@@ -2481,7 +1941,7 @@ abstract class AppLocalizations {
   /// Count of vulnerabilities found
   ///
   /// In en, this message translates to:
-  /// **'{count} issue(s) found'**
+  /// **'{count, plural, =1{1 issue found} other{{count} issues found}}'**
   String vulnLabFoundCount(int count);
 
   /// Button to trust a network baseline
@@ -2501,12 +1961,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trusted baselines'**
   String get trustedBaselineBadge;
-
-  /// Title for the DNS diagnostic evidence section
-  ///
-  /// In en, this message translates to:
-  /// **'DNS evidence'**
-  String get dnsEvidenceTitle;
 
   /// Dns protocol
   ///
@@ -2562,18 +2016,6 @@ abstract class AppLocalizations {
   /// **'When your network provider or a malicious actor redirects your DNS queries to rogue servers. This allows them to monitor your activity or block certain websites.'**
   String get dnsInfoHijackingDesc;
 
-  /// Dns info leak title
-  ///
-  /// In en, this message translates to:
-  /// **'DNS leak'**
-  String get dnsInfoLeakTitle;
-
-  /// Dns info leak desc
-  ///
-  /// In en, this message translates to:
-  /// **'Even when using a VPN, your queries might bypass the secure tunnel and go to your ISP\'s servers. This \'leaks\' your browsing history to the network provider.'**
-  String get dnsInfoLeakDesc;
-
   /// Dns info encrypted title
   ///
   /// In en, this message translates to:
@@ -2597,18 +2039,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'DNS Security Extensions add cryptographic signatures to your queries. This prevents \'spoofing\' where a server sends you fake IP addresses for legitimate sites.'**
   String get dnsInfoDnssecDesc;
-
-  /// Dns info latency title
-  ///
-  /// In en, this message translates to:
-  /// **'DNS latency (RTT)'**
-  String get dnsInfoLatencyTitle;
-
-  /// Dns info latency desc
-  ///
-  /// In en, this message translates to:
-  /// **'Round Trip Time (RTT) measures how long it takes for a query to travel to the server and back. Lower latency means faster web browsing and better performance.'**
-  String get dnsInfoLatencyDesc;
 
   /// Dns info resolver drift title
   ///
@@ -2661,13 +2091,13 @@ abstract class AppLocalizations {
   /// Dns ready status
   ///
   /// In en, this message translates to:
-  /// **'Ready for assessment'**
+  /// **'Is your DNS sound?'**
   String get dnsReadyStatus;
 
   /// Dns idle description
   ///
   /// In en, this message translates to:
-  /// **'Run a scan to verify DNS integrity and performance.'**
+  /// **'Checks who looks up site names for you, whether answers are tampered with, and which one is fastest.'**
   String get dnsIdleDescription;
 
   /// Title for network security info
@@ -2682,16 +2112,10 @@ abstract class AppLocalizations {
   /// **'Monitors the integrity of connected networks, detects rogue access points, and manages your trusted Wi-Fi profiles to protect against Evil Twin attacks.'**
   String get netSecInfoDesc;
 
-  /// Operations Hub subtitle for the Spectrum Optimization card
-  ///
-  /// In en, this message translates to:
-  /// **'Channel rating · interference'**
-  String get spectrumOptimizationOpsSubtitle;
-
   /// Title of the about-spectrum expandable info panel
   ///
   /// In en, this message translates to:
-  /// **'What is Spectrum Optimization?'**
+  /// **'What is a channel?'**
   String get aboutSpectrumTitle;
 
   /// Header for the 'What is it' subsection
@@ -2733,7 +2157,7 @@ abstract class AppLocalizations {
   /// Header above the per-band spectrum bar chart
   ///
   /// In en, this message translates to:
-  /// **'Channel spectrum'**
+  /// **'How quiet each channel is'**
   String get bandSpectrumTitle;
 
   /// Title of the Channel Spectrum info sheet
@@ -2747,18 +2171,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each bar is one channel. Taller and greener bars are quieter; shorter red bars are crowded. Tap a bar to see the score (0-10). The score drops by 2 for every Wi-Fi network sharing the channel (Co-channel Interference) and by smaller amounts for networks on neighboring 2.4 GHz channels (Adjacent Channel Interference). Strong nearby networks penalise more than weak distant ones.'**
   String get bandSpectrumInfoBody;
-
-  /// Title of the recommendation info sheet
-  ///
-  /// In en, this message translates to:
-  /// **'How is the Recommendation Made?'**
-  String get recommendationInfoTitle;
-
-  /// Body of the recommendation info sheet
-  ///
-  /// In en, this message translates to:
-  /// **'We start every channel at 10 points, then subtract for each interfering network. Co-channel networks take 2 points each (×signal strength). Adjacent 2.4 GHz networks take 0.2-1.5 points based on distance. DFS channels lose 0.5 points (radar-shared). The channel with the highest remaining score wins. If two channels tie, the lower-numbered one is preferred.'**
-  String get recommendationInfoBody;
 
   /// Title of the consistent best channel info sheet
   ///
@@ -2801,12 +2213,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How do I change my Wi-Fi channel?'**
   String get howToChangeChannelTitle;
-
-  /// Subtitle of the router admin guide section
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step guide for your router'**
-  String get howToChangeChannelSubtitle;
 
   /// Connected SSID label in router guide
   ///
@@ -2931,7 +2337,7 @@ abstract class AppLocalizations {
   /// Safety/risk section body
   ///
   /// In en, this message translates to:
-  /// **'Yes — completely safe. Changing the channel has no security or performance side-effects beyond a 5-10 second pause while the router restarts the radio. Your network name (SSID), password, port-forwarding rules, parental controls and every other setting stay exactly the same. Connected devices reconnect automatically. If anything seems worse afterwards, you can return to Auto in the same menu and the router will pick a channel itself.'**
+  /// **'Usually, yes. The connection drops briefly while the router restarts its radio and devices reconnect by themselves; your network name and password stay. On 2.4 GHz pick 1, 6 or 11. On 5 GHz, 52–144 are radar channels: if the router detects radar it may stop broadcasting for minutes. Some channels may not suit your country or older devices. If anything gets worse, go back to Auto in the same menu.'**
   String get guideRisksBody;
 
   /// Shown when no Wi-Fi is connected
@@ -2946,28 +2352,22 @@ abstract class AppLocalizations {
   /// **'On now'**
   String get currentChannelLabel;
 
-  /// Banner text — current channel
+  /// No description provided for @currentChannelBannerYouAreOn.
   ///
   /// In en, this message translates to:
-  /// **'Currently on {channel}'**
+  /// **'Now on {channel}'**
   String currentChannelBannerYouAreOn(String channel);
-
-  /// Banner suggestion when current and recommended differ
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to {channel} for +{delta} points'**
-  String currentChannelBannerSwitchTo(String channel, String delta);
 
   /// Banner when current = recommended
   ///
   /// In en, this message translates to:
-  /// **'You\'re already on the recommended channel'**
+  /// **'It\'s already the quietest one here'**
   String get currentChannelBannerOptimal;
 
   /// Header for the spectrum analyzer overlap chart
   ///
   /// In en, this message translates to:
-  /// **'Network overlap'**
+  /// **'Who is on which channel?'**
   String get spectrumOverlapTitle;
 
   /// Info sheet title
@@ -3216,23 +2616,11 @@ abstract class AppLocalizations {
   /// **'Dual band'**
   String get dualBandSiblingLabel;
 
-  /// Banner copy on a band tab when the user is connected to a different band of the same router. {band} is e.g. '2.4 GHz', {channel} is e.g. 'CH 6 · 8.2/10'.
+  /// No description provided for @dualBandSiblingBanner.
   ///
   /// In en, this message translates to:
-  /// **'Your router\'s {band} radio: {channel}'**
+  /// **'Your modem\'s {band} signal: {channel}'**
   String dualBandSiblingBanner(String band, String channel);
-
-  /// Confirmation button label that closes an info bottom sheet (Topology legend)
-  ///
-  /// In en, this message translates to:
-  /// **'Acknowledged'**
-  String get acknowledgedLabel;
-
-  /// Label for speedDoctorTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Speed Doctor'**
-  String get speedDoctorTitle;
 
   /// Speed Doctor subtitle
   ///
@@ -3249,62 +2637,20 @@ abstract class AppLocalizations {
   /// Ping Stabilizer feature title
   ///
   /// In en, this message translates to:
-  /// **'Ping stabilizer'**
+  /// **'Fast DNS and ping monitor'**
   String get pingStabilizerTitle;
-
-  /// Operations Hub subtitle for Ping Stabilizer
-  ///
-  /// In en, this message translates to:
-  /// **'On-device latency tunnel'**
-  String get pingStabilizerSubtitle;
 
   /// Hint shown on the inactive Ping Stabilizer toggle card
   ///
   /// In en, this message translates to:
-  /// **'Tap to stabilize'**
+  /// **'Off'**
   String get pingStabilizerToggleHint;
 
   /// Drawer entry label for Ping Stabilizer
   ///
   /// In en, this message translates to:
-  /// **'Ping stabilizer'**
+  /// **'Fast DNS and ping'**
   String get pingStabilizerDrawerLabel;
-
-  /// Button label to finish onboarding.
-  ///
-  /// In en, this message translates to:
-  /// **'Start scanning'**
-  String get onboardingStartScanning;
-
-  /// Button label for next slide.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get onboardingNext;
-
-  /// Welcome title.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to Torcav'**
-  String get onboardingWelcomeTitle;
-
-  /// Welcome body text.
-  ///
-  /// In en, this message translates to:
-  /// **'A cyberpunk Wi-Fi analyzer that helps you understand your wireless environment, find the best channel, and detect security threats.'**
-  String get onboardingWelcomeBody;
-
-  /// Location permission title.
-  ///
-  /// In en, this message translates to:
-  /// **'Location permission'**
-  String get onboardingLocationTitle;
-
-  /// Location permission explanation.
-  ///
-  /// In en, this message translates to:
-  /// **'Android requires Location permission to scan for Wi-Fi networks. To show signal heatmaps, we also use activity sensors. All data stays on your device and is never uploaded. Your location is only used to read nearby Wi-Fi signals.'**
-  String get onboardingLocationBody;
 
   /// Button to request location permission in onboarding.
   ///
@@ -3324,142 +2670,10 @@ abstract class AppLocalizations {
   /// **'Please accept all terms above to continue'**
   String get onboardingAcceptAllHint;
 
-  /// Onboarding notifications page key: onboardingNotificationsTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Security alerts'**
-  String get onboardingNotificationsTitle;
-
-  /// Onboarding notifications page key: onboardingNotificationsBody
-  ///
-  /// In en, this message translates to:
-  /// **'Get notified the moment Torcav detects a security event on your network — evil-twin access points, open ports, DNS hijacking. All notifications are generated on-device; nothing is sent to a server.'**
-  String get onboardingNotificationsBody;
-
-  /// Onboarding notifications page key: onboardingNotificationsEnable
-  ///
-  /// In en, this message translates to:
-  /// **'Enable notifications'**
-  String get onboardingNotificationsEnable;
-
-  /// Onboarding notifications page key: onboardingNotificationsSkip
-  ///
-  /// In en, this message translates to:
-  /// **'Skip for now'**
-  String get onboardingNotificationsSkip;
-
-  /// Tour section title.
-  ///
-  /// In en, this message translates to:
-  /// **'Three tabs'**
-  String get onboardingTourTitle;
-
-  /// Dashboard label in tour.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get onboardingTourDashboardLabel;
-
-  /// Dashboard description in tour.
-  ///
-  /// In en, this message translates to:
-  /// **'Is your connection OK — and what to do if not'**
-  String get onboardingTourDashboardDesc;
-
-  /// Discovery label in tour.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices'**
-  String get onboardingTourDiscoveryLabel;
-
-  /// Discovery description in tour.
-  ///
-  /// In en, this message translates to:
-  /// **'Who\'s on your network; share Wi-Fi with guests'**
-  String get onboardingTourDiscoveryDesc;
-
-  /// Operations label in tour.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get onboardingTourOperationsLabel;
-
-  /// Operations description in tour.
-  ///
-  /// In en, this message translates to:
-  /// **'Speed test, coverage, security and expert tools'**
-  String get onboardingTourOperationsDesc;
-
-  /// Network context question.
-  ///
-  /// In en, this message translates to:
-  /// **'Where will you use Torcav?'**
-  String get onboardingContextTitle;
-
-  /// Context explanation.
-  ///
-  /// In en, this message translates to:
-  /// **'This shapes how strict the security score is when we can\'t tell on our own. You can change it any time, and it can be overridden per network later.'**
-  String get onboardingContextBody;
-
-  /// Home context title.
-  ///
-  /// In en, this message translates to:
-  /// **'Mostly my own home / office'**
-  String get onboardingContextHomeTitle;
-
-  /// Home context description.
-  ///
-  /// In en, this message translates to:
-  /// **'Strict scoring. Any unexpected change in encryption or new devices on the LAN gets flagged loudly.'**
-  String get onboardingContextHomeBody;
-
-  /// Public context title.
-  ///
-  /// In en, this message translates to:
-  /// **'Mostly cafés / hotels / airports'**
-  String get onboardingContextPublicTitle;
-
-  /// Public context description.
-  ///
-  /// In en, this message translates to:
-  /// **'Relaxed scoring on encryption (these networks are often open) but heightened sensitivity to lure SSIDs and evil-twin patterns. Active LAN scanning is suppressed by default.'**
-  String get onboardingContextPublicBody;
-
-  /// Guest context title.
-  ///
-  /// In en, this message translates to:
-  /// **'Mostly guest / shared networks'**
-  String get onboardingContextGuestTitle;
-
-  /// Guest context description.
-  ///
-  /// In en, this message translates to:
-  /// **'Same Wi-Fi as friends, family, or coworkers. Drift is expected; we don\'t alert on every new device.'**
-  String get onboardingContextGuestBody;
-
-  /// Unknown context title.
-  ///
-  /// In en, this message translates to:
-  /// **'Not sure yet'**
-  String get onboardingContextUnknownTitle;
-
-  /// Unknown context description.
-  ///
-  /// In en, this message translates to:
-  /// **'No strong default. We\'ll guess from each network\'s fingerprint and let you correct it.'**
-  String get onboardingContextUnknownBody;
-
-  /// Completion title.
-  ///
-  /// In en, this message translates to:
-  /// **'All set'**
-  String get onboardingDoneTitle;
-
   /// Completion body text.
   ///
   /// In en, this message translates to:
-  /// **'Torcav is a privacy-first network assistant. It provides safe network diagnostics and hardening tools for networks you own or are authorized to assess. No data is collected or transmitted externally.'**
+  /// **'Torcav looks at your own network and never changes anything on it. Your results stay on this phone: no account, no cloud, no analytics. Tests you start connect only to the services named in the privacy policy (for example the speed test server).'**
   String get onboardingDoneBody;
 
   /// Acceptance prefix.
@@ -3486,12 +2700,6 @@ abstract class AppLocalizations {
   /// **'Privacy policy'**
   String get onboardingPrivacyLink;
 
-  /// Acceptance suffix.
-  ///
-  /// In en, this message translates to:
-  /// **'.'**
-  String get onboardingAcceptSuffix;
-
   /// Permission confirmation checkbox.
   ///
   /// In en, this message translates to:
@@ -3510,29 +2718,11 @@ abstract class AppLocalizations {
   /// **'Torcav'**
   String get appTitle;
 
-  /// SSID label.
-  ///
-  /// In en, this message translates to:
-  /// **'SSID'**
-  String get ssidLabel;
-
-  /// Empty state for security findings.
-  ///
-  /// In en, this message translates to:
-  /// **'No security findings detected.'**
-  String get noSecurityFindings;
-
   /// Button to reset network context.
   ///
   /// In en, this message translates to:
-  /// **'Reset to inferred'**
+  /// **'Go back to the automatic choice'**
   String get resetToInferred;
-
-  /// Question on the speed doctor tile.
-  ///
-  /// In en, this message translates to:
-  /// **'Is internet slow?'**
-  String get internetSlowQuestion;
 
   /// Title for the security alerts sheet.
   ///
@@ -3552,16 +2742,10 @@ abstract class AppLocalizations {
   /// **'Clear all'**
   String get clearAll;
 
-  /// Information about event retention.
-  ///
-  /// In en, this message translates to:
-  /// **'Events are retained for 30 days. Swipe left to dismiss.'**
-  String get eventsRetentionInfo;
-
   /// Text shown when there are no alerts.
   ///
   /// In en, this message translates to:
-  /// **'All systems clear'**
+  /// **'No new alerts'**
   String get allSystemsClear;
 
   /// Note about heuristic detection accuracy.
@@ -3681,37 +2865,37 @@ abstract class AppLocalizations {
   /// Title for network audit consent dialog.
   ///
   /// In en, this message translates to:
-  /// **'Network audit consent'**
+  /// **'Find devices on your network'**
   String get networkAuditConsentTitle;
 
   /// Description for network audit consent dialog.
   ///
   /// In en, this message translates to:
-  /// **'Active network scanning generates traffic to identify devices and services. This may be flagged by network security systems.'**
+  /// **'Torcav briefly contacts each address on your local network to see which devices answer. Some routers or security tools may notice this traffic.'**
   String get networkAuditConsentDesc;
 
   /// Consent point: scan nodes.
   ///
   /// In en, this message translates to:
-  /// **'Scan local network for active nodes'**
+  /// **'Lists the devices that answer on your Wi-Fi'**
   String get consentScanNodes;
 
   /// Consent point: fingerprint.
   ///
   /// In en, this message translates to:
-  /// **'Fingerprint open services and OS'**
+  /// **'Guesses each device\'s type from what it reveals about itself'**
   String get consentFingerprint;
 
   /// Consent point: identify vulnerabilities.
   ///
   /// In en, this message translates to:
-  /// **'Identify potential vulnerabilities'**
+  /// **'Points out devices with services that shouldn\'t be open'**
   String get consentIdentifyVulns;
 
   /// Consent point: confirm authorization.
   ///
   /// In en, this message translates to:
-  /// **'Confirm you have authorization for this network'**
+  /// **'Only scan networks that are yours or that you may check'**
   String get consentConfirmAuth;
 
   /// Action label for consent dialog.
@@ -3738,28 +2922,16 @@ abstract class AppLocalizations {
   /// **'Vendor unavailable: Android does not expose this device\'s LAN MAC address to apps.'**
   String get vendorUnavailableAndroid;
 
-  /// Long description for Speed Doctor.
+  /// No description provided for @speedDoctorDataCostKnown.
   ///
   /// In en, this message translates to:
-  /// **'Runs signal, channel, speed and DNS probes in ~30 seconds and tells you which link in the chain is the bottleneck.'**
-  String get speedDoctorLongDesc;
-
-  /// Button to start speed doctor.
-  ///
-  /// In en, this message translates to:
-  /// **'Start diagnosis'**
-  String get startDiagnosis;
-
-  /// Data cost of a diagnosis, estimated from the user's own last measurement.
-  ///
-  /// In en, this message translates to:
-  /// **'This diagnosis uses about {megabytes} MB — based on your last measured speed. Prefer Wi-Fi so it does not come out of a mobile allowance.'**
+  /// **'Uses about {megabytes} MB of data.'**
   String speedDoctorDataCostKnown(int megabytes);
 
-  /// Data cost of a diagnosis before the user has any measurement to base it on.
+  /// No description provided for @speedDoctorDataCostUnknown.
   ///
   /// In en, this message translates to:
-  /// **'This diagnosis runs 10 s of download and 10 s of upload; the data it uses scales with your link speed — about {megabytes} MB on a 100 Mbps connection. Prefer Wi-Fi so it does not come out of a mobile allowance.'**
+  /// **'Uses data: about {megabytes} MB on a 100 Mbps line.'**
   String speedDoctorDataCostUnknown(int megabytes);
 
   /// Evidence section header.
@@ -3777,7 +2949,7 @@ abstract class AppLocalizations {
   /// About section title.
   ///
   /// In en, this message translates to:
-  /// **'About speed Doctor'**
+  /// **'About this check'**
   String get aboutSpeedDoctorTitle;
 
   /// Label for sdAboutWhatTitle
@@ -3933,13 +3105,13 @@ abstract class AppLocalizations {
   /// Label for backgroundMonitoringLabel
   ///
   /// In en, this message translates to:
-  /// **'Background monitoring'**
+  /// **'Watch while the app is closed'**
   String get backgroundMonitoringLabel;
 
   /// Label for backgroundMonitoringDesc
   ///
   /// In en, this message translates to:
-  /// **'While the app is closed, checks your connection about every 30 minutes: you get a notification if Wi-Fi loses the internet or the modem\'s DNS stops answering. Android may delay checks to save battery.'**
+  /// **'Checks about every 30 minutes and notifies you if the internet drops. Android may delay it to save battery.'**
   String get backgroundMonitoringDesc;
 
   /// Label for portScanTimeoutLabel
@@ -3951,68 +3123,26 @@ abstract class AppLocalizations {
   /// Label for privacyAndDataLabel
   ///
   /// In en, this message translates to:
-  /// **'Privacy & data'**
+  /// **'Your data'**
   String get privacyAndDataLabel;
 
   /// Label for dataRetentionLabel
   ///
   /// In en, this message translates to:
-  /// **'Data retention'**
+  /// **'Keep history'**
   String get dataRetentionLabel;
-
-  /// Label for scanHistoryRetentionLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Scan history'**
-  String get scanHistoryRetentionLabel;
-
-  /// Label for speedTestsRetentionLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Speed tests'**
-  String get speedTestsRetentionLabel;
-
-  /// Label for securityEventsRetentionLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Security events'**
-  String get securityEventsRetentionLabel;
 
   /// Label for replayOnboardingLabel
   ///
   /// In en, this message translates to:
-  /// **'Replay onboarding'**
+  /// **'Show the introduction again'**
   String get replayOnboardingLabel;
-
-  /// Label for replayOnboardingDesc
-  ///
-  /// In en, this message translates to:
-  /// **'View the welcome tour again.'**
-  String get replayOnboardingDesc;
 
   /// Label for wipeAllDataLabel
   ///
   /// In en, this message translates to:
-  /// **'Wipe all local data'**
+  /// **'Delete all my data'**
   String get wipeAllDataLabel;
-
-  /// Label for wipeAllDataDesc
-  ///
-  /// In en, this message translates to:
-  /// **'Deletes all scan history, speed tests, security events and channel ratings from this device.'**
-  String get wipeAllDataDesc;
-
-  /// Label for aboutLabel
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get aboutLabel;
-
-  /// Label for legalDisclaimerTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Legal disclaimer'**
-  String get legalDisclaimerTitle;
 
   /// Label for legalDisclaimerBody
   ///
@@ -4074,22 +3204,10 @@ abstract class AppLocalizations {
   /// **'Delete all saved Wi-Fi scan sessions? This cannot be undone.'**
   String get clearWifiHistoryBody;
 
-  /// Label for transparentSignalAnalysisTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Transparent signal analysis'**
-  String get transparentSignalAnalysisTitle;
-
-  /// Label for transparentSignalAnalysisDesc
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced spectrum analysis for security auditing. Local processing only.'**
-  String get transparentSignalAnalysisDesc;
-
   /// Label for cachedResultsWarning
   ///
   /// In en, this message translates to:
-  /// **'Showing cached results — Android limits scan frequency. Wait ~30 s and refresh for live data.'**
+  /// **'This list is a little old. Android limits how often apps can scan; refresh in 30 seconds.'**
   String get cachedResultsWarning;
 
   /// Label for enableDeepScanBodyWifi
@@ -4121,18 +3239,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto'**
   String get autoLabel;
-
-  /// Label for lightLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get lightLabel;
-
-  /// Label for darkLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get darkLabel;
 
   /// Label for dismissLabel
   ///
@@ -4182,18 +3288,6 @@ abstract class AppLocalizations {
   /// **'Could not reach DNS test servers. Check your connection.'**
   String get dnsTestFailedDesc;
 
-  /// Label for dnsLeakDetectedTitle
-  ///
-  /// In en, this message translates to:
-  /// **'DNS leak detected'**
-  String get dnsLeakDetectedTitle;
-
-  /// Label for dnsLeakDetectedDesc
-  ///
-  /// In en, this message translates to:
-  /// **'Your DNS queries are leaking outside the expected resolver, potentially exposing your browsing activity to your ISP or third parties.'**
-  String get dnsLeakDetectedDesc;
-
   /// Label for dnsHijackingDetectedTitle
   ///
   /// In en, this message translates to:
@@ -4230,12 +3324,6 @@ abstract class AppLocalizations {
   /// **'Retry when connected to the internet.'**
   String get retryInternetConnection;
 
-  /// Label for dnsLeakRecommendation
-  ///
-  /// In en, this message translates to:
-  /// **'Configure a trusted DNS resolver (e.g. 1.1.1.1 or 9.9.9.9) and enable DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT).'**
-  String get dnsLeakRecommendation;
-
   /// Label for dnsHijackingRecommendation
   ///
   /// In en, this message translates to:
@@ -4251,7 +3339,7 @@ abstract class AppLocalizations {
   /// Label for openNetworksNearbyTitle
   ///
   /// In en, this message translates to:
-  /// **'{count} Open Network(s) Nearby'**
+  /// **'{count, plural, =1{1 open network nearby} other{{count} open networks nearby}}'**
   String openNetworksNearbyTitle(int count);
 
   /// Label for openNetworksNearbyDesc
@@ -4263,13 +3351,13 @@ abstract class AppLocalizations {
   /// Label for wpsEnabledNearbyTitle
   ///
   /// In en, this message translates to:
-  /// **'{count} Network(s) with WPS Enabled'**
+  /// **'{count, plural, =1{1 network with WPS on} other{{count} networks with WPS on}}'**
   String wpsEnabledNearbyTitle(int count);
 
   /// Label for wpsEnabledNearbyDesc
   ///
   /// In en, this message translates to:
-  /// **'WPS is enabled on {count} nearby network(s). WPS PIN can be brute-forced, bypassing the Wi-Fi password entirely.'**
+  /// **'WPS is on for {count} nearby network(s). Where the router allows the PIN method, the PIN can be guessed and the password bypassed.'**
   String wpsEnabledNearbyDesc(int count);
 
   /// Label for wpsRecommendation
@@ -4299,25 +3387,25 @@ abstract class AppLocalizations {
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentTitle
   ///
   /// In en, this message translates to:
-  /// **'Activate ping stabilizer'**
+  /// **'Turn on Fast DNS'**
   String get pingStabilizerConsentTitle;
 
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentDesc
   ///
   /// In en, this message translates to:
-  /// **'A local on-device VPN tunnel will be set up to measure your jitter and route DNS for stable gaming/streaming.'**
+  /// **'A local VPN connection is set up on your phone. The system\'s DNS lookups go through it to the DNS server you choose, and Torcav measures latency with small DNS queries. It does not speed up or prioritise game or call traffic.'**
   String get pingStabilizerConsentDesc;
 
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentRouting
   ///
   /// In en, this message translates to:
-  /// **'Traffic stays on your device. Nothing is sent to a remote server.'**
+  /// **'Your DNS lookups go to the server you choose (e.g. Cloudflare 1.1.1.1), which sees the names you look up and your IP address. Torcav has no server of its own and logs nothing.'**
   String get pingStabilizerConsentRouting;
 
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentDns
   ///
   /// In en, this message translates to:
-  /// **'Only DNS queries are redirected; other packets pass through unchanged.'**
+  /// **'Only DNS lookups enter the tunnel; web, game and call traffic stays out of it and takes its normal path.'**
   String get pingStabilizerConsentDns;
 
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentControl
@@ -4329,7 +3417,7 @@ abstract class AppLocalizations {
   /// Ping stabilizer prominent disclosure: pingStabilizerConsentAction
   ///
   /// In en, this message translates to:
-  /// **'Start stabilizer'**
+  /// **'Start'**
   String get pingStabilizerConsentAction;
 
   /// Label for appTitleLong
@@ -4431,7 +3519,7 @@ abstract class AppLocalizations {
   /// Label for privacyIntro
   ///
   /// In en, this message translates to:
-  /// **'Torcav is built on the principle of \"Privacy by Default\". Almost every byte stays on your device — no accounts, no cloud sync, no analytics, no advertising. A handful of features connect to public technical endpoints (Cloudflare, Google\'s captive-portal probe, public DNS resolvers) — those see only your IP, never any Torcav-internal identifier. You can wipe every persisted record with one tap.'**
+  /// **'Torcav is built on the principle of \"Privacy by Default\". Almost every byte stays on your device — no accounts, no cloud sync, no analytics, no advertising. A handful of features connect to public technical endpoints (Cloudflare, Google\'s captive-portal probe, public DNS resolvers, Google\'s STUN servers) — those see only your IP, never any Torcav-internal identifier. You can wipe every persisted record with one tap.'**
   String get privacyIntro;
 
   /// Label for privacyViewFullGithub
@@ -4503,7 +3591,7 @@ abstract class AppLocalizations {
   /// Label for privacyLocationBody
   ///
   /// In en, this message translates to:
-  /// **'Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement. Only if you turn on the optional access-point watch does it ask for “all the time”, so the background check can see which access point you are on.'**
+  /// **'Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement. Location is not used while the app is closed.'**
   String get privacyLocationBody;
 
   /// Label for privacySensorsTitle
@@ -4515,7 +3603,7 @@ abstract class AppLocalizations {
   /// Label for privacySensorsBody
   ///
   /// In en, this message translates to:
-  /// **'Activity recognition + IMU/barometer are used during heatmap surveys to map signal strength to your relative path (origin = scan start). GPS is not used.'**
+  /// **'The signal map uses the motion sensors and the compass to follow how you walk through your home. Neither the camera nor GPS is used.'**
   String get privacySensorsBody;
 
   /// Label for privacyAiTitle
@@ -4545,7 +3633,7 @@ abstract class AppLocalizations {
   /// Label for privacyCloudflareBody
   ///
   /// In en, this message translates to:
-  /// **'Speed Doctor and the speed test page run 10 seconds of download and 10 seconds of upload against speed.cloudflare.com; the data used scales with your link speed (about 250 MB on 100 Mbps, several times that on a gigabit line). Cloudflare sees your IP — no Torcav identifier or telemetry is attached.'**
+  /// **'“Measure and improve” and the speed test page run 10 seconds of download and 10 seconds of upload against speed.cloudflare.com; the data used scales with your link speed (about 250 MB on 100 Mbps, several times that on a gigabit line). Cloudflare sees your IP — no Torcav identifier or telemetry is attached.'**
   String get privacyCloudflareBody;
 
   /// Label for privacyDnsProbesTitle
@@ -4557,7 +3645,7 @@ abstract class AppLocalizations {
   /// Label for privacyDnsProbesBody
   ///
   /// In en, this message translates to:
-  /// **'1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are queried for DNS benchmark and leak detection; the background check asks 1.1.1.1 only when your modem\'s DNS does not answer. They see standard DNS queries for well-known names such as google.com and cloudflare.com (no user identifiers).'**
+  /// **'For the DNS comparison, 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are asked for google.com (no user identifiers). The DNS test also asks your resolver for: google.com and cloudflare.com, whoami.akamai.net (which resolver answers), dnssec-failed.org, which is signed wrongly on purpose (DNSSEC test), and a random name that cannot exist (hijack test). The background check asks 1.1.1.1 only when your modem\'s DNS does not answer. With Fast DNS on, your lookups go to the server you chose; latency is measured with cloudflare.com queries.'**
   String get privacyDnsProbesBody;
 
   /// Label for privacyCaptivePortalTitle
@@ -4677,7 +3765,7 @@ abstract class AppLocalizations {
   /// Label for privacyEffectiveDate
   ///
   /// In en, this message translates to:
-  /// **'Effective 2026-05-08 • version 1.0'**
+  /// **'Effective 2026-12-30 • version 1.0'**
   String get privacyEffectiveDate;
 
   /// Label for hardeningTitle
@@ -4797,7 +3885,7 @@ abstract class AppLocalizations {
   /// Label for hardeningDisableWpsBody
   ///
   /// In en, this message translates to:
-  /// **'WPS lets attackers bypass your Wi-Fi password in hours. Turn it off.'**
+  /// **'If WPS\'s PIN method is on, an attacker can guess the PIN and reach your password. Turn it off.'**
   String get hardeningDisableWpsBody;
 
   /// Label for hardeningEnablePmfTitle
@@ -4935,7 +4023,7 @@ abstract class AppLocalizations {
   /// Label for exportLocalDataTitle
   ///
   /// In en, this message translates to:
-  /// **'Export local data'**
+  /// **'Everything stored on the phone'**
   String get exportLocalDataTitle;
 
   /// Label for exportLocalDataDesc
@@ -5142,12 +4230,6 @@ abstract class AppLocalizations {
   /// **'Jitter alarm threshold: {ms} ms'**
   String jitterThresholdLabel(String ms);
 
-  /// Label for heatmapSettingsTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Heatmap settings'**
-  String get heatmapSettingsTitle;
-
   /// Label for dnsLabel
   ///
   /// In en, this message translates to:
@@ -5187,13 +4269,13 @@ abstract class AppLocalizations {
   /// Label for howPingStabilizerWorksTitle
   ///
   /// In en, this message translates to:
-  /// **'How Ping Stabilizer works'**
+  /// **'How Fast DNS works'**
   String get howPingStabilizerWorksTitle;
 
   /// Label for stabilizerExplainerSubtitle
   ///
   /// In en, this message translates to:
-  /// **'On-device, no remote servers, free.'**
+  /// **'Runs on your device; it only changes DNS and watches your connection.'**
   String get stabilizerExplainerSubtitle;
 
   /// Label for whatItDoesTitle
@@ -5205,25 +4287,25 @@ abstract class AppLocalizations {
   /// Label for whatItDoesBullet1
   ///
   /// In en, this message translates to:
-  /// **'Establishes a local VPN tunnel on your device — no traffic leaves through any third-party server.'**
+  /// **'Sets up a local VPN connection on your phone. Only the system\'s DNS lookups enter it; other traffic does not, and nothing passes through a Torcav server.'**
   String get whatItDoesBullet1;
 
   /// Label for whatItDoesBullet2
   ///
   /// In en, this message translates to:
-  /// **'Routes DNS queries to the fastest resolver (1.1.1.1, 8.8.8.8, 9.9.9.9, …) measured live.'**
+  /// **'Sends DNS lookups to the server you choose. With auto selection on (the default) it measures the servers regularly and switches when one is clearly faster.'**
   String get whatItDoesBullet2;
 
   /// Label for whatItDoesBullet3
   ///
   /// In en, this message translates to:
-  /// **'Watches latency / jitter every second and warns you when a spike persists, with what you can do about it.'**
+  /// **'Watches latency, jitter and packet loss; when a problem lasts more than a few seconds it warns you and tells you what you can do. The warning goes away by itself once the problem is over.'**
   String get whatItDoesBullet3;
 
   /// Label for whatItDoesBullet4
   ///
   /// In en, this message translates to:
-  /// **'Uses an EWMA filter (recent samples weighted heavier) so it reacts to real degradation, not single-packet noise.'**
+  /// **'Jitter is the smoothed average change in latency between successive measurements (the RFC 3550 method call apps use). Measurements are small queries to the selected DNS server, so your latency to a game server can differ.'**
   String get whatItDoesBullet4;
 
   /// Label for whatItDoesNotTitle
@@ -5265,7 +4347,7 @@ abstract class AppLocalizations {
   /// Label for risksBullet2
   ///
   /// In en, this message translates to:
-  /// **'Only one VPN can run at a time. If you have another VPN app connected, this will refuse to start.'**
+  /// **'Android runs one VPN at a time. If another VPN is on (a work VPN, an ad blocker…), Torcav warns you first; if you start anyway, that VPN disconnects. If another VPN is turned on later, Fast DNS stops.'**
   String get risksBullet2;
 
   /// Label for risksBullet3
@@ -5283,62 +4365,14 @@ abstract class AppLocalizations {
   /// Label for risksBullet5
   ///
   /// In en, this message translates to:
-  /// **'DNS auto-switch will change which resolver answers your queries while the tunnel is on. That switch reverts when you stop the stabilizer.'**
+  /// **'Auto switching changes which server answers your lookups while the tunnel is on. When Fast DNS stops, the phone goes back to its own DNS setting.'**
   String get risksBullet5;
 
   /// Label for risksBullet6
   ///
   /// In en, this message translates to:
-  /// **'Battery use is small (~3-5%/hr in our tests) but non-zero — turn it off when you\'re done playing.'**
+  /// **'While running it sends one small DNS query a second (about 0.6 MB an hour); with the screen off and no call, one every 10 seconds. On mobile data it can drain the battery somewhat faster; turn it off when you are done.'**
   String get risksBullet6;
-
-  /// Label for shieldIntegrityLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Shield integrity'**
-  String get shieldIntegrityLabel;
-
-  /// Label for activeThreatsLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Active threats'**
-  String get activeThreatsLabel;
-
-  /// Label for shieldStatusOptimal
-  ///
-  /// In en, this message translates to:
-  /// **'Optimal'**
-  String get shieldStatusOptimal;
-
-  /// Label for shieldStatusWarning
-  ///
-  /// In en, this message translates to:
-  /// **'Warning'**
-  String get shieldStatusWarning;
-
-  /// Label for shieldStatusCritical
-  ///
-  /// In en, this message translates to:
-  /// **'Critical'**
-  String get shieldStatusCritical;
-
-  /// Label for securityScoreLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Security score'**
-  String get securityScoreLabel;
-
-  /// Label for systemStatusLabel
-  ///
-  /// In en, this message translates to:
-  /// **'System status'**
-  String get systemStatusLabel;
-
-  /// Label for scanningAllCaps
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning'**
-  String get scanningAllCaps;
 
   /// Label for bssidLabel
   ///
@@ -5895,7 +4929,7 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_open_network_desc
   ///
   /// In en, this message translates to:
-  /// **'No encryption detected. All traffic can be sniffed in plaintext.'**
+  /// **'No encryption. People nearby can see which sites you connect to and read anything not protected by HTTPS.'**
   String get rule_wifi_open_network_desc;
 
   /// Label for rule_wifi_open_network_rec
@@ -5985,13 +5019,13 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_wps_enabled_desc
   ///
   /// In en, this message translates to:
-  /// **'Wi-Fi Protected Setup (WPS) is enabled. The WPS PIN mode can be brute-forced in hours, bypassing any password.'**
+  /// **'WPS is on. If the router allows the WPS PIN method, the PIN can be guessed and the password bypassed; push-button WPS is much less exposed. The scan cannot tell which method is enabled.'**
   String get rule_wifi_wps_enabled_desc;
 
   /// Label for rule_wifi_wps_enabled_rec
   ///
   /// In en, this message translates to:
-  /// **'Disable WPS in your router admin panel. Use WPA2/WPA3 passphrase only.'**
+  /// **'Turn WPS off in your router settings; the password is enough to connect new devices.'**
   String get rule_wifi_wps_enabled_rec;
 
   /// Label for rule_wifi_pmf_not_enforced_title
@@ -6021,13 +5055,13 @@ abstract class AppLocalizations {
   /// Label for rule_wifi_suspicious_sibling_ap_desc
   ///
   /// In en, this message translates to:
-  /// **'A nearby access point shares this SSID but its fingerprint doesn\'t match — that\'s the pattern an attacker uses to impersonate a real Wi-Fi.'**
+  /// **'A nearby access point uses this network\'s name with much weaker or no encryption. That is what an imitation looks like.'**
   String get rule_wifi_suspicious_sibling_ap_desc;
 
   /// Label for rule_wifi_suspicious_sibling_ap_rec
   ///
   /// In en, this message translates to:
-  /// **'Don\'t enter passwords on this network until you\'ve verified the BSSID on the back of your router.'**
+  /// **'Check which one you are on before entering passwords.'**
   String get rule_wifi_suspicious_sibling_ap_rec;
 
   /// Label for rule_wifi_suspicious_ssid_title
@@ -6093,13 +5127,13 @@ abstract class AppLocalizations {
   /// Label for rule_trusted_baseline_drift_desc
   ///
   /// In en, this message translates to:
-  /// **'This access point no longer matches the fingerprint you previously trusted.'**
+  /// **'This access point\'s security settings are weaker than when you trusted it.'**
   String get rule_trusted_baseline_drift_desc;
 
   /// Label for rule_trusted_baseline_drift_rec
   ///
   /// In en, this message translates to:
-  /// **'Re-validate the router configuration and only re-trust if the change was intentional.'**
+  /// **'Check the router settings; if you did not make this change, do not trust the network again.'**
   String get rule_trusted_baseline_drift_rec;
 
   /// Label for rule_hardware_vulnerability_title
@@ -6132,12 +5166,6 @@ abstract class AppLocalizations {
   /// **'We don\'t have a fresh Wi-Fi scan that includes \"{ssid}\" right now, so the live signal breakdown isn\'t available. Run a new Wi-Fi scan from the Discovery tab and reopen this alert to see the full evidence.'**
   String noLiveScanDesc(String ssid);
 
-  /// Label for outOf100Label
-  ///
-  /// In en, this message translates to:
-  /// **'/100'**
-  String get outOf100Label;
-
   /// Label for networkLabel
   ///
   /// In en, this message translates to:
@@ -6159,31 +5187,31 @@ abstract class AppLocalizations {
   /// Label for networkContextTitle
   ///
   /// In en, this message translates to:
-  /// **'Network context'**
+  /// **'What kind of network is this?'**
   String get networkContextTitle;
 
   /// Label for networkContextHomeDesc
   ///
   /// In en, this message translates to:
-  /// **'Your home, office, or known router. Strict standards apply.'**
+  /// **'Your own modem or one you know. I only compare your plan\'s speed here.'**
   String get networkContextHomeDesc;
 
   /// Label for networkContextPublicDesc
   ///
   /// In en, this message translates to:
-  /// **'Café, hotel, airport, or open hotspot. VPN/HTTPS strongly advised.'**
+  /// **'Café, hotel, airport. Security warnings are stricter here.'**
   String get networkContextPublicDesc;
 
   /// Label for networkContextGuestDesc
   ///
   /// In en, this message translates to:
-  /// **'Guest segment of a known network. Natural drift expected.'**
+  /// **'A network someone set up for guests.'**
   String get networkContextGuestDesc;
 
   /// Label for networkContextUnknownDesc
   ///
   /// In en, this message translates to:
-  /// **'Let Torcav infer the context from passive signals.'**
+  /// **'Leave it to me to decide.'**
   String get networkContextUnknownDesc;
 
   /// Label for scanVia
@@ -6264,16 +5292,10 @@ abstract class AppLocalizations {
   /// **'DNS hijacking'**
   String get dnsHijacking;
 
-  /// Label for networksWithCount
-  ///
-  /// In en, this message translates to:
-  /// **'Networks ({count})'**
-  String networksWithCount(int count);
-
   /// Label for signalStability
   ///
   /// In en, this message translates to:
-  /// **'Stability {stability}'**
+  /// **'Signal swing ±{stability} dB'**
   String signalStability(String stability);
 
   /// Label for metricSignal
@@ -6293,12 +5315,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Channels'**
   String get metricChannels;
-
-  /// Label for metricNewDevices
-  ///
-  /// In en, this message translates to:
-  /// **'New devices'**
-  String get metricNewDevices;
 
   /// Label for metricThreats
   ///
@@ -6348,12 +5364,6 @@ abstract class AppLocalizations {
   /// **'Security checklist'**
   String get hardenRouterSubtitle;
 
-  /// Label for packetLossLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Packet loss'**
-  String get packetLossLabel;
-
   /// Label for loadedLatencyLabel
   ///
   /// In en, this message translates to:
@@ -6378,83 +5388,11 @@ abstract class AppLocalizations {
   /// **'Why it matters'**
   String get whyItMattersSection;
 
-  /// Label for covShort
-  ///
-  /// In en, this message translates to:
-  /// **'COV'**
-  String get covShort;
-
-  /// Label for sigShort
-  ///
-  /// In en, this message translates to:
-  /// **'SIG'**
-  String get sigShort;
-
-  /// Label for motShort
-  ///
-  /// In en, this message translates to:
-  /// **'MOT'**
-  String get motShort;
-
-  /// Label for wifiShort
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi'**
-  String get wifiShort;
-
-  /// Label for camShort
-  ///
-  /// In en, this message translates to:
-  /// **'CAM'**
-  String get camShort;
-
-  /// Label for discardSurveyTooltip
-  ///
-  /// In en, this message translates to:
-  /// **'Discard survey'**
-  String get discardSurveyTooltip;
-
-  /// Label for finishReviewTooltip
-  ///
-  /// In en, this message translates to:
-  /// **'Finish & review'**
-  String get finishReviewTooltip;
-
-  /// Label for noDataAtLocation
-  ///
-  /// In en, this message translates to:
-  /// **'No data at this location'**
-  String get noDataAtLocation;
-
   /// Label for rssiLabel
   ///
   /// In en, this message translates to:
   /// **'RSSI'**
   String get rssiLabel;
-
-  /// Label for statusLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get statusLabel;
-
-  /// Label for floorLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Floor'**
-  String get floorLabel;
-
-  /// Label for positionLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Position'**
-  String get positionLabel;
-
-  /// Label for samplesLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Samples'**
-  String get samplesLabel;
 
   /// Label for capturedLabel
   ///
@@ -6465,19 +5403,13 @@ abstract class AppLocalizations {
   /// Label for heatmapPermissionsTitle
   ///
   /// In en, this message translates to:
-  /// **'Heatmap permissions'**
+  /// **'Location permission for the map'**
   String get heatmapPermissionsTitle;
-
-  /// Label for realignCompassTooltip
-  ///
-  /// In en, this message translates to:
-  /// **'Realign compass'**
-  String get realignCompassTooltip;
 
   /// Label for exportCsvLabel
   ///
   /// In en, this message translates to:
-  /// **'Export CSV'**
+  /// **'Send as a table (CSV)'**
   String get exportCsvLabel;
 
   /// Label for setDeviceType
@@ -6513,13 +5445,13 @@ abstract class AppLocalizations {
   /// Label for scanPortsCaps
   ///
   /// In en, this message translates to:
-  /// **'Scan ports'**
+  /// **'Check for open ports'**
   String get scanPortsCaps;
 
   /// Label for noOpenPortsFound
   ///
   /// In en, this message translates to:
-  /// **'No open ports found'**
+  /// **'I found no open ports'**
   String get noOpenPortsFound;
 
   /// Label for criticalCaps
@@ -6635,24 +5567,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Healthy'**
   String get categoryHealthy;
-
-  /// Label for severityHigh
-  ///
-  /// In en, this message translates to:
-  /// **'High'**
-  String get severityHigh;
-
-  /// Label for severityMed
-  ///
-  /// In en, this message translates to:
-  /// **'Med'**
-  String get severityMed;
-
-  /// Label for severityLow
-  ///
-  /// In en, this message translates to:
-  /// **'Low'**
-  String get severityLow;
 
   /// Label for speedDoctorActionMoveCloser
   ///
@@ -6777,13 +5691,13 @@ abstract class AppLocalizations {
   /// Label for primaryCauseIspSlowTitle
   ///
   /// In en, this message translates to:
-  /// **'ISP throughput limit'**
+  /// **'Your line looks slow'**
   String get primaryCauseIspSlowTitle;
 
   /// Label for primaryCauseIspSlowDesc
   ///
   /// In en, this message translates to:
-  /// **'Your Wi-Fi link is healthy but the download speed is low. The bottleneck is most likely your internet plan or upstream provider.'**
+  /// **'Your Wi-Fi link looks healthy but the download is low. The bottleneck is most likely the line or the provider.'**
   String get primaryCauseIspSlowDesc;
 
   /// Label for primaryCauseSlowDnsTitle
@@ -6807,7 +5721,7 @@ abstract class AppLocalizations {
   /// Label for primaryCauseHealthyDesc
   ///
   /// In en, this message translates to:
-  /// **'No bottleneck reached an alert threshold. Your link looks fine right now.'**
+  /// **'Nothing was found that slows your connection down.'**
   String get primaryCauseHealthyDesc;
 
   /// Label for diagStepReadingSignal
@@ -6858,29 +5772,11 @@ abstract class AppLocalizations {
   /// **'Idle'**
   String get idle;
 
-  /// Label for surveyComplete
-  ///
-  /// In en, this message translates to:
-  /// **'Survey complete'**
-  String get surveyComplete;
-
   /// Label for coverage
   ///
   /// In en, this message translates to:
   /// **'Coverage'**
   String get coverage;
-
-  /// Label for blindSpots
-  ///
-  /// In en, this message translates to:
-  /// **'Blind spots'**
-  String get blindSpots;
-
-  /// Label for saveAndFinish
-  ///
-  /// In en, this message translates to:
-  /// **'Save & finish'**
-  String get saveAndFinish;
 
   /// Label for diagStepFinalizing
   ///
@@ -7005,43 +5901,25 @@ abstract class AppLocalizations {
   /// Label for heatmapPageTitle
   ///
   /// In en, this message translates to:
-  /// **'Home plan + Wi-Fi heatmap'**
+  /// **'Signal map'**
   String get heatmapPageTitle;
-
-  /// Label for heatmapPageSubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'Outline, coverage, and weak zones'**
-  String get heatmapPageSubtitle;
 
   /// Label for heatmapHistoryTooltip
   ///
   /// In en, this message translates to:
-  /// **'Open saved surveys'**
+  /// **'Earlier walks'**
   String get heatmapHistoryTooltip;
-
-  /// Label for heatmapThemeToggleTooltip
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle view (Blueprint / Neon)'**
-  String get heatmapThemeToggleTooltip;
-
-  /// Label for heatmapSamplesShort
-  ///
-  /// In en, this message translates to:
-  /// **'samples'**
-  String get heatmapSamplesShort;
 
   /// Label for heatmapRestartSurvey
   ///
   /// In en, this message translates to:
-  /// **'Restart survey'**
+  /// **'Walk again'**
   String get heatmapRestartSurvey;
 
   /// Label for heatmapRenameSurvey
   ///
   /// In en, this message translates to:
-  /// **'Rename survey'**
+  /// **'Rename'**
   String get heatmapRenameSurvey;
 
   /// Label for heatmapShareHeatmap
@@ -7053,7 +5931,7 @@ abstract class AppLocalizations {
   /// Label for heatmapRenameDialogTitle
   ///
   /// In en, this message translates to:
-  /// **'Rename survey'**
+  /// **'Rename'**
   String get heatmapRenameDialogTitle;
 
   /// Label for heatmapSave
@@ -7065,7 +5943,7 @@ abstract class AppLocalizations {
   /// Label for heatmapShareSubject
   ///
   /// In en, this message translates to:
-  /// **'My Torcav AR Wi-Fi scan'**
+  /// **'My Torcav signal map'**
   String get heatmapShareSubject;
 
   /// Label for heatmapShareText
@@ -7074,137 +5952,47 @@ abstract class AppLocalizations {
   /// **'I just mapped my home Wi-Fi with Torcav! Check out the dead zones. Find out why your internet is slow and download Torcav today: torcav.com'**
   String get heatmapShareText;
 
-  /// Label for heatmapSamplesLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Samples'**
-  String get heatmapSamplesLabel;
-
-  /// Label for heatmapAvgSignalLabel
-  ///
-  /// In en, this message translates to:
-  /// **'Avg signal'**
-  String get heatmapAvgSignalLabel;
-
-  /// Label for heatmapNotAvailable
-  ///
-  /// In en, this message translates to:
-  /// **'Not ready'**
-  String get heatmapNotAvailable;
-
   /// Label for heatmapNoSurveyYetTitle
   ///
   /// In en, this message translates to:
-  /// **'Start a survey'**
+  /// **'Walk your home and I\'ll show where it\'s weak'**
   String get heatmapNoSurveyYetTitle;
 
   /// Label for heatmapNoSurveyYetBody
   ///
   /// In en, this message translates to:
-  /// **'Start a walkthrough first. The result view will then show the outline and heatmap together.'**
+  /// **'Hold your phone and walk through the rooms. At the end you see the weak spots on a map and read what you can do.'**
   String get heatmapNoSurveyYetBody;
-
-  /// Label for heatmapWalkToBeginTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Start walking'**
-  String get heatmapWalkToBeginTitle;
-
-  /// Label for heatmapWalkToBeginBody
-  ///
-  /// In en, this message translates to:
-  /// **'The trail and signal points appear as you take a few steps in each room.'**
-  String get heatmapWalkToBeginBody;
 
   /// Label for heatmapStartSurvey
   ///
   /// In en, this message translates to:
-  /// **'Start survey'**
+  /// **'Start walking'**
   String get heatmapStartSurvey;
-
-  /// Label for heatmapNewSurveyDialogTitle
-  ///
-  /// In en, this message translates to:
-  /// **'New survey'**
-  String get heatmapNewSurveyDialogTitle;
-
-  /// Label for heatmapDefaultSessionName
-  ///
-  /// In en, this message translates to:
-  /// **'Survey {time}'**
-  String heatmapDefaultSessionName(String time);
 
   /// Label for heatmapSessionNameField
   ///
   /// In en, this message translates to:
-  /// **'Survey name'**
+  /// **'Name'**
   String get heatmapSessionNameField;
-
-  /// Label for heatmapNewSurveyHint
-  ///
-  /// In en, this message translates to:
-  /// **'Once the survey starts, signal samples are added automatically as you move. Switch to AR if you want a stronger room outline.'**
-  String get heatmapNewSurveyHint;
 
   /// Label for heatmapSavedSurveysTitle
   ///
   /// In en, this message translates to:
-  /// **'Saved surveys'**
+  /// **'Earlier walks'**
   String get heatmapSavedSurveysTitle;
 
   /// Label for heatmapNoSavedSurveys
   ///
   /// In en, this message translates to:
-  /// **'No saved surveys yet.'**
+  /// **'No saved walks yet.'**
   String get heatmapNoSavedSurveys;
-
-  /// Label for heatmapSavedSurveySubtitle
-  ///
-  /// In en, this message translates to:
-  /// **'{samples} samples · {weak} weak zones · {timestamp}'**
-  String heatmapSavedSurveySubtitle(int samples, int weak, String timestamp);
 
   /// Label for heatmapDeleteSurveyTooltip
   ///
   /// In en, this message translates to:
-  /// **'Delete survey'**
+  /// **'Delete this walk'**
   String get heatmapDeleteSurveyTooltip;
-
-  /// Label for channelShort
-  ///
-  /// In en, this message translates to:
-  /// **'CH {channel}'**
-  String channelShort(int channel);
-
-  /// Label for langEnglish
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get langEnglish;
-
-  /// Label for langTurkish
-  ///
-  /// In en, this message translates to:
-  /// **'Türkçe'**
-  String get langTurkish;
-
-  /// Label for langKurdish
-  ///
-  /// In en, this message translates to:
-  /// **'Kurdî'**
-  String get langKurdish;
-
-  /// Label for langGerman
-  ///
-  /// In en, this message translates to:
-  /// **'Deutsch'**
-  String get langGerman;
-
-  /// Label for startNowCaps
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get startNowCaps;
 
   /// Section title for fix instructions in evidence card
   ///
@@ -7215,32 +6003,14 @@ abstract class AppLocalizations {
   /// Title of dialog when user tries to exit an active survey
   ///
   /// In en, this message translates to:
-  /// **'End survey?'**
+  /// **'Leave the walk?'**
   String get endSurveyDialogTitle;
 
   /// Body of end survey dialog when recording
   ///
   /// In en, this message translates to:
-  /// **'Your current survey data will be lost if you discard it. Save or Discard?'**
+  /// **'If you leave, this walk is deleted. Tap “Finish” to keep it.'**
   String get endSurveyDialogBody;
-
-  /// Body of end survey dialog when reviewing
-  ///
-  /// In en, this message translates to:
-  /// **'Exit session review?'**
-  String get endSurveyReviewBody;
-
-  /// Button label to discard a survey
-  ///
-  /// In en, this message translates to:
-  /// **'Discard'**
-  String get discardAction;
-
-  /// Button label to exit review
-  ///
-  /// In en, this message translates to:
-  /// **'Exit'**
-  String get exitAction;
 
   /// Button label to continue with an action
   ///
@@ -7248,29 +6018,11 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get continueAction;
 
-  /// Title of confirm discard dialog in HUD
-  ///
-  /// In en, this message translates to:
-  /// **'Discard survey?'**
-  String get discardSurveyDialogTitle;
-
-  /// Body text of discard survey confirmation dialog
-  ///
-  /// In en, this message translates to:
-  /// **'All recorded data for this session will be permanently deleted.'**
-  String get discardSurveyDialogBody;
-
   /// Label for the auto-sampling distance slider in heatmap settings
   ///
   /// In en, this message translates to:
   /// **'Auto-sampling Distance'**
   String get autoSamplingDistance;
-
-  /// Label for the appearance section in heatmap settings
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get appearanceLabel;
 
   /// Button label to clear channel scan history
   ///
@@ -7281,14 +6033,8 @@ abstract class AppLocalizations {
   /// Title of data usage warning dialog before speed test
   ///
   /// In en, this message translates to:
-  /// **'Data usage warning'**
+  /// **'This uses mobile data'**
   String get dataUsageWarningTitle;
-
-  /// Body of data usage warning dialog
-  ///
-  /// In en, this message translates to:
-  /// **'This speed test downloads ~300–500 MB of data. If you are on a mobile/metered connection this may incur charges or consume your data allowance.'**
-  String get dataUsageWarningBody;
 
   /// Interpretation card title for excellent latency
   ///
@@ -7335,7 +6081,7 @@ abstract class AppLocalizations {
   /// Interpretation body for high latency
   ///
   /// In en, this message translates to:
-  /// **'Noticeable lag. Video calls and gaming may feel sluggish. Try moving closer to your router.'**
+  /// **'Noticeable delay. Calls and games may feel sluggish. Try again closer to the router.'**
   String get latencyHighBody;
 
   /// Interpretation card title for stable jitter
@@ -7371,7 +6117,7 @@ abstract class AppLocalizations {
   /// Interpretation body for good jitter
   ///
   /// In en, this message translates to:
-  /// **'Stable enough for calls and streaming. Minor variation is normal on Wi-Fi.'**
+  /// **'Stable enough for calls and streaming. A little variation is normal.'**
   String get jitterGoodBody;
 
   /// Interpretation body for moderate jitter
@@ -7431,7 +6177,7 @@ abstract class AppLocalizations {
   /// Interpretation body for slow download
   ///
   /// In en, this message translates to:
-  /// **'Very limited. Consider moving closer to your router or checking for interference.'**
+  /// **'Very limited. Measure again closer to the router; if it stays like this, let\'s find the cause.'**
   String get downloadSlowBody;
 
   /// Interpretation card title for fast upload
@@ -7485,25 +6231,25 @@ abstract class AppLocalizations {
   /// Interpretation card title for zero packet loss
   ///
   /// In en, this message translates to:
-  /// **'Packet loss: 0% — perfect'**
+  /// **'No unanswered pings'**
   String get packetLossPerfectTitle;
 
   /// Interpretation card title for minimal packet loss
   ///
   /// In en, this message translates to:
-  /// **'Packet Loss: {pct}% — Minimal'**
+  /// **'Unanswered pings: {pct}% — few'**
   String packetLossMinimalTitle(String pct);
 
   /// Interpretation card title for high packet loss
   ///
   /// In en, this message translates to:
-  /// **'Packet Loss: {pct}% — High'**
+  /// **'Unanswered pings: {pct}% — high'**
   String packetLossHighTitle(String pct);
 
   /// Interpretation body for zero packet loss
   ///
   /// In en, this message translates to:
-  /// **'Solid connection. No data packets were lost during the assessment.'**
+  /// **'Every short request sent during the test was answered.'**
   String get packetLossPerfectBody;
 
   /// Interpretation body for minimal packet loss
@@ -7515,7 +6261,7 @@ abstract class AppLocalizations {
   /// Interpretation body for high packet loss
   ///
   /// In en, this message translates to:
-  /// **'Data is being dropped. This causes stuttering in calls and gaming. Check for Wi-Fi interference.'**
+  /// **'Some requests went unanswered. Calls and games may stutter.'**
   String get packetLossHighBody;
 
   /// Loaded latency title for excellent grade
@@ -7671,19 +6417,19 @@ abstract class AppLocalizations {
   /// Title of wipe all data confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'Wipe all data'**
+  /// **'Delete everything?'**
   String get wipeAllDialogTitle;
 
   /// Body of wipe all data confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'This will permanently delete all local scan history, speed test records, security events, channel ratings and in-memory snapshots. This action cannot be undone.'**
+  /// **'Scans, speed tests and alerts are permanently deleted from this phone. This can\'t be undone.'**
   String get wipeAllDialogBody;
 
   /// Confirm button label for wipe all data dialog
   ///
   /// In en, this message translates to:
-  /// **'Wipe all'**
+  /// **'Delete'**
   String get wipeAllAction;
 
   /// Snackbar message shown after all data is wiped
@@ -7695,7 +6441,7 @@ abstract class AppLocalizations {
   /// Label for system default language option in settings
   ///
   /// In en, this message translates to:
-  /// **'System default'**
+  /// **'Same as phone'**
   String get systemDefault;
 
   /// Display value for port scan timeout slider
@@ -7703,150 +6449,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{ms} ms'**
   String portScanTimeoutMs(int ms);
-
-  /// Section header for the legend panel in topology info sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Legend & nodes'**
-  String get legendAndNodes;
-
-  /// Legend tile label for gateway/router node
-  ///
-  /// In en, this message translates to:
-  /// **'Gateway'**
-  String get legendGateway;
-
-  /// Legend tile description for gateway node
-  ///
-  /// In en, this message translates to:
-  /// **'Central network entry point'**
-  String get legendGatewayDesc;
-
-  /// Legend tile label for access point node
-  ///
-  /// In en, this message translates to:
-  /// **'Access point'**
-  String get legendAccessPoint;
-
-  /// Legend tile description for access point node
-  ///
-  /// In en, this message translates to:
-  /// **'WiFi signal distributor'**
-  String get legendAccessPointDesc;
-
-  /// Legend tile label for mobile device node
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile'**
-  String get legendMobile;
-
-  /// Legend tile description for mobile device node
-  ///
-  /// In en, this message translates to:
-  /// **'Personal handheld devices'**
-  String get legendMobileDesc;
-
-  /// Legend tile label for IoT device node
-  ///
-  /// In en, this message translates to:
-  /// **'IoT'**
-  String get legendIot;
-
-  /// Legend tile description for IoT device node
-  ///
-  /// In en, this message translates to:
-  /// **'Smart home & sensors'**
-  String get legendIotDesc;
-
-  /// Legend tile label for generic device node
-  ///
-  /// In en, this message translates to:
-  /// **'Device'**
-  String get legendDevice;
-
-  /// Legend tile description for generic device node
-  ///
-  /// In en, this message translates to:
-  /// **'Computers, TVs, etc.'**
-  String get legendDeviceDesc;
-
-  /// Survey pilot card label for idle stage
-  ///
-  /// In en, this message translates to:
-  /// **'Standby'**
-  String get surveyStageStandby;
-
-  /// Survey pilot card label for calibration stage
-  ///
-  /// In en, this message translates to:
-  /// **'Initializing'**
-  String get surveyStageInitializing;
-
-  /// Survey pilot card label for coverage sweep stage
-  ///
-  /// In en, this message translates to:
-  /// **'Sweep rooms'**
-  String get surveyStageSweepRooms;
-
-  /// Survey pilot card label for weak zone review stage
-  ///
-  /// In en, this message translates to:
-  /// **'Weak zone'**
-  String get surveyStageWeakZone;
-
-  /// Survey pilot card label for wrap up stage
-  ///
-  /// In en, this message translates to:
-  /// **'Wrap up'**
-  String get surveyStageWrapUp;
-
-  /// Survey pilot card label for review stage
-  ///
-  /// In en, this message translates to:
-  /// **'Review'**
-  String get surveyStageReview;
-
-  /// Section header for connection types in topology info sheet
-  ///
-  /// In en, this message translates to:
-  /// **'Connection types'**
-  String get connectionTypesHeader;
-
-  /// Connection type label for solid blue line
-  ///
-  /// In en, this message translates to:
-  /// **'Solid line (blue)'**
-  String get connTypeSolidLineLabel;
-
-  /// Connection type description for solid blue line
-  ///
-  /// In en, this message translates to:
-  /// **'High-speed wired Ethernet connection'**
-  String get connTypeSolidLineDesc;
-
-  /// Connection type label for glowing gradient
-  ///
-  /// In en, this message translates to:
-  /// **'Glowing gradient (cyan)'**
-  String get connTypeGradientLabel;
-
-  /// Connection type description for glowing gradient
-  ///
-  /// In en, this message translates to:
-  /// **'Wireless WiFi connection'**
-  String get connTypeGradientDesc;
-
-  /// Connection type label for pulsing data point
-  ///
-  /// In en, this message translates to:
-  /// **'Pulsing data point'**
-  String get connTypePulsingLabel;
-
-  /// Connection type description for pulsing data point
-  ///
-  /// In en, this message translates to:
-  /// **'Active traffic detected on the link'**
-  String get connTypePulsingDesc;
 
   /// Center label on speedometer arc during upload phase
   ///
@@ -7863,13 +6465,13 @@ abstract class AppLocalizations {
   /// Semantics label for speedometer when idle
   ///
   /// In en, this message translates to:
-  /// **'Speed test gauge. Tap to start.'**
+  /// **'Start the speed test'**
   String get speedTestSemanticsIdle;
 
   /// Semantics label for speedometer while running
   ///
   /// In en, this message translates to:
-  /// **'Speed test running — {mbps} Mbps download. Tap to stop.'**
+  /// **'Speed test running, {mbps} Mbps right now'**
   String speedTestSemanticsRunning(String mbps);
 
   /// Semantics label for speedometer after completion
@@ -7878,143 +6480,11 @@ abstract class AppLocalizations {
   /// **'Speed test complete — {dl} Mbps download, {ul} Mbps upload.'**
   String speedTestSemanticsComplete(String dl, String ul);
 
-  /// Banner title when measurement is locked due to no Wi-Fi
-  ///
-  /// In en, this message translates to:
-  /// **'Measurement locked'**
-  String get measurementLockedTitle;
-
   /// Banner body when no Wi-Fi is connected
   ///
   /// In en, this message translates to:
-  /// **'Connect to a Wi-Fi network to lock the survey target.'**
+  /// **'Connect to Wi-Fi and allow location access.'**
   String get measurementLockNoWifi;
-
-  /// Banner body when disconnected from survey BSSID
-  ///
-  /// In en, this message translates to:
-  /// **'Reconnect to {bssid} to resume sampling.'**
-  String measurementLockReconnect(String bssid);
-
-  /// Banner title when RSSI signal is stale
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for fresh signal'**
-  String get waitingForSignalTitle;
-
-  /// Banner body when RSSI signal is stale
-  ///
-  /// In en, this message translates to:
-  /// **'RSSI is older than 3 seconds. Walk briefly or hold position for a new scan.'**
-  String get waitingForSignalBody;
-
-  /// Banner title when signal is below threshold
-  ///
-  /// In en, this message translates to:
-  /// **'Signal dropped'**
-  String get signalDroppedTitle;
-
-  /// Banner body when signal is below threshold
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi signal is below -85dBm. Move closer to the Access Point.'**
-  String get signalDroppedBody;
-
-  /// Banner title when compass drift is detected
-  ///
-  /// In en, this message translates to:
-  /// **'Compass drift detected'**
-  String get compassDriftTitle;
-
-  /// Banner body for magnetic interference / compass drift
-  ///
-  /// In en, this message translates to:
-  /// **'Magnetic interference found. Walk in a figure-8 or tap Realign.'**
-  String get measurementLockMagnetic;
-
-  /// Banner title when AR origin not yet placed
-  ///
-  /// In en, this message translates to:
-  /// **'Place survey origin'**
-  String get placeSurveyOriginTitle;
-
-  /// Banner body when AR origin not placed
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a detected plane to anchor the AR survey before recording points.'**
-  String get measurementLockAnchor;
-
-  /// Banner title when motion tracking is lost
-  ///
-  /// In en, this message translates to:
-  /// **'Tracking lost'**
-  String get trackingLostTitle;
-
-  /// Banner body when motion tracking is lost
-  ///
-  /// In en, this message translates to:
-  /// **'Motion tracking is unavailable. Move slowly until tracking returns.'**
-  String get measurementLockTracking;
-
-  /// Label shown on the ready banner to finish the scan
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to finish scan'**
-  String get readyBannerTapFinish;
-
-  /// SSID chip lock state label
-  ///
-  /// In en, this message translates to:
-  /// **'Lock'**
-  String get ssidChipLock;
-
-  /// SSID chip hold state label
-  ///
-  /// In en, this message translates to:
-  /// **'Hold'**
-  String get ssidChipHold;
-
-  /// Guidance pill stage label for idle
-  ///
-  /// In en, this message translates to:
-  /// **'Idle'**
-  String get guidanceStageIdle;
-
-  /// Guidance pill stage label for initializing
-  ///
-  /// In en, this message translates to:
-  /// **'Initializing'**
-  String get guidanceStageInitializing;
-
-  /// Guidance pill stage label for coverage sweep
-  ///
-  /// In en, this message translates to:
-  /// **'Mapping signal'**
-  String get guidanceStageMappingSignal;
-
-  /// Guidance pill stage label for weak zone review
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning weak zones'**
-  String get guidanceStageScanningWeakZones;
-
-  /// Guidance pill stage label for wrap up
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to Finish'**
-  String get guidanceStageReadyToFinish;
-
-  /// Guidance pill stage label for review
-  ///
-  /// In en, this message translates to:
-  /// **'Reviewing'**
-  String get guidanceStageReviewing;
-
-  /// Hint shown when user taps empty area in signal probe overlay
-  ///
-  /// In en, this message translates to:
-  /// **'Try tapping closer to a captured signal point.'**
-  String get signalProbeHint;
 
   /// Security type label for open (unencrypted) Wi-Fi networks
   ///
@@ -8022,28 +6492,16 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get wifiSecurityOpen;
 
-  /// Body text explaining permissions needed for new heatmap session
-  ///
-  /// In en, this message translates to:
-  /// **'To generate accurate heatmaps and map your network coverage, Torcav requires access to certain device features:'**
-  String get newSessionPermissionsBody;
-
   /// Permission item: location access for heatmap
   ///
   /// In en, this message translates to:
-  /// **'Location (to map signal to coordinates)'**
+  /// **'Location: Android only says which Wi-Fi access point you are on with this permission.'**
   String get newSessionPermLocation;
-
-  /// Permission item: camera for heatmap
-  ///
-  /// In en, this message translates to:
-  /// **'Camera (optional, for visual mapping features)'**
-  String get newSessionPermCamera;
 
   /// Description for MAC address masking toggle in reports page
   ///
   /// In en, this message translates to:
-  /// **'Masks last 3 octets (XX:XX:XX) before export'**
+  /// **'Hides the last part of access-point addresses (XX:XX:XX) before sharing.'**
   String get reportsMacMaskDesc;
 
   /// Subject/name used when sharing a scan report
@@ -8069,54 +6527,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export failed: {error}'**
   String exportFailedError(String error);
-
-  /// Speedometer idle state label prompting to start test
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to start'**
-  String get tapToStart;
-
-  /// Speedometer running state label prompting to stop test
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to stop'**
-  String get tapToStop;
-
-  /// SSID chip fallback label when no SSID is known
-  ///
-  /// In en, this message translates to:
-  /// **'Live Wi-Fi'**
-  String get liveWifi;
-
-  /// Title for the signal probe overlay
-  ///
-  /// In en, this message translates to:
-  /// **'Signal probe'**
-  String get signalProbeTitle;
-
-  /// Signal status: optimal
-  ///
-  /// In en, this message translates to:
-  /// **'Optimal'**
-  String get statusOptimal;
-
-  /// Signal status: fair
-  ///
-  /// In en, this message translates to:
-  /// **'Fair'**
-  String get statusFair;
-
-  /// Signal status: critical
-  ///
-  /// In en, this message translates to:
-  /// **'Critical'**
-  String get statusCritical;
-
-  /// Label for daysCount
-  ///
-  /// In en, this message translates to:
-  /// **'{count}d'**
-  String daysCount(int count);
 
   /// Label for secondsCount
   ///
@@ -8169,25 +6579,25 @@ abstract class AppLocalizations {
   /// Label for sdWeakSignalHowToFix1
   ///
   /// In en, this message translates to:
-  /// **'Move closer to the router or to a less obstructed spot.'**
+  /// **'Move closer to the router, or to a spot with fewer walls in between.'**
   String get sdWeakSignalHowToFix1;
 
   /// Label for sdWeakSignalHowToFix2
   ///
   /// In en, this message translates to:
-  /// **'Add a mesh node / Wi-Fi extender in this area.'**
+  /// **'If a room you use a lot is far away, put a mesh unit or Wi-Fi extender there.'**
   String get sdWeakSignalHowToFix2;
 
   /// Label for sdWeakSignalHowToFix3
   ///
   /// In en, this message translates to:
-  /// **'If your router supports 5 GHz or 6 GHz on this SSID, use that band when you are in line-of-sight of it.'**
+  /// **'Use the 5 GHz network near the router; farther away, 2.4 GHz gets through walls better.'**
   String get sdWeakSignalHowToFix3;
 
   /// Label for sdWeakSignalHowToFix4
   ///
   /// In en, this message translates to:
-  /// **'Check that the router is not buried inside a cabinet, behind a TV, or next to a microwave.'**
+  /// **'Take the router out of the cabinet, from behind the TV, away from the microwave.'**
   String get sdWeakSignalHowToFix4;
 
   /// Label for sdWeakSignalEstimate
@@ -8211,25 +6621,25 @@ abstract class AppLocalizations {
   /// Label for sdCrowdedChannelHowToFix1
   ///
   /// In en, this message translates to:
-  /// **'Open the router admin page and switch the Wi-Fi channel manually (Channel Rating in the app suggests the cleanest one).'**
+  /// **'Open the Wi-Fi settings on your router\'s page and change the channel.'**
   String get sdCrowdedChannelHowToFix1;
 
   /// Label for sdCrowdedChannelHowToFix2
   ///
   /// In en, this message translates to:
-  /// **'On 2.4 GHz, prefer channels 1 / 6 / 11 — they do not overlap.'**
+  /// **'On 2.4 GHz pick only 1, 6 or 11; those don\'t overlap each other.'**
   String get sdCrowdedChannelHowToFix2;
 
   /// Label for sdCrowdedChannelHowToFix3
   ///
   /// In en, this message translates to:
-  /// **'If your router supports 5 GHz or 6 GHz, move the device to that band: there are far more clean channels available.'**
+  /// **'If your router has 5 GHz, connect your phone to it; there are many more free channels there.'**
   String get sdCrowdedChannelHowToFix3;
 
   /// Label for sdCrowdedChannelHowToFix4
   ///
   /// In en, this message translates to:
-  /// **'For dual-band routers, give each band its own SSID so devices stop flipping back to a crowded 2.4 GHz channel.'**
+  /// **'Give 2.4 and 5 GHz different names so your devices don\'t drift back to the crowded one.'**
   String get sdCrowdedChannelHowToFix4;
 
   /// Label for sdCrowdedChannelEstimate
@@ -8253,25 +6663,25 @@ abstract class AppLocalizations {
   /// Label for sdBufferbloatHowToFix1
   ///
   /// In en, this message translates to:
-  /// **'Enable QoS / SQM (sometimes called \"Smart Queue Management\" or \"Adaptive QoS\") in your router admin page.'**
+  /// **'On your router\'s page, turn on QoS, SQM or \"smart queue\".'**
   String get sdBufferbloatHowToFix1;
 
   /// Label for sdBufferbloatHowToFix2
   ///
   /// In en, this message translates to:
-  /// **'Update the router firmware — modern firmware ships better queue discipline by default.'**
+  /// **'Update the router\'s software; newer versions can handle busy moments better.'**
   String get sdBufferbloatHowToFix2;
 
   /// Label for sdBufferbloatHowToFix3
   ///
   /// In en, this message translates to:
-  /// **'If the router is many years old and lacks SQM, replacing it with a recent model is often the only real fix.'**
+  /// **'If the router is old and has no such setting, a newer router is usually the lasting fix.'**
   String get sdBufferbloatHowToFix3;
 
   /// Label for sdBufferbloatHowToFix4
   ///
   /// In en, this message translates to:
-  /// **'Cap upload bandwidth in the router slightly below your real plan (e.g. 90%) so the queue lives on the router, not at the ISP.'**
+  /// **'Cap upload on the router at about 90% of your plan, so big uploads don\'t clog the line.'**
   String get sdBufferbloatHowToFix4;
 
   /// Label for sdBufferbloatEstimate
@@ -8283,43 +6693,43 @@ abstract class AppLocalizations {
   /// Label for sdIspSlowWhatIs
   ///
   /// In en, this message translates to:
-  /// **'Your Wi-Fi link is healthy and the radio could carry far more than what is actually flowing through it. The bottleneck sits upstream of the router.'**
+  /// **'Your Wi-Fi looks healthy and could carry far more than is arriving. The bottleneck is most likely before the router, on the provider\'s side.'**
   String get sdIspSlowWhatIs;
 
   /// Label for sdIspSlowWhyItMatters
   ///
   /// In en, this message translates to:
-  /// **'No amount of router or Wi-Fi tuning will help — the link from your ISP to the router is the ceiling. Treat this as data for a plan-upgrade or support call, not as a Wi-Fi problem.'**
+  /// **'No Wi-Fi or router setting closes this gap. If it\'s slow over a cable too, open a ticket with your provider or review your plan.'**
   String get sdIspSlowWhyItMatters;
 
   /// Label for sdIspSlowHowToFix1
   ///
   /// In en, this message translates to:
-  /// **'Re-run the test with a wired Ethernet cable to confirm the radio is not at fault.'**
+  /// **'Test again with the phone right next to the router — or with a cable if you have one — to rule out Wi-Fi.'**
   String get sdIspSlowHowToFix1;
 
   /// Label for sdIspSlowHowToFix2
   ///
   /// In en, this message translates to:
-  /// **'Check the ISP plan you are paying for — the test result should match it within ~80% on a good day.'**
+  /// **'Measure at different times, evenings included. Slow only in the evening usually means a busy line.'**
   String get sdIspSlowHowToFix2;
 
   /// Label for sdIspSlowHowToFix3
   ///
   /// In en, this message translates to:
-  /// **'Try at different times of day. If only evenings are slow, the ISP segment may be congested.'**
+  /// **'Collect a few results on different days: a single test is easy for a provider to wave away.'**
   String get sdIspSlowHowToFix3;
 
   /// Label for sdIspSlowHowToFix4
   ///
   /// In en, this message translates to:
-  /// **'If the result is consistently far below your plan, contact the ISP with the speed test output.'**
+  /// **'If it stays well below your plan, send your provider the speed report.'**
   String get sdIspSlowHowToFix4;
 
   /// Label for sdIspSlowEstimate
   ///
   /// In en, this message translates to:
-  /// **'Your Wi-Fi can carry up to ~{phy} Mbps; you are currently getting {download} Mbps. The gap is upstream of the router.'**
+  /// **'Your Wi-Fi can carry about {phy} Mbps; you\'re getting {download} Mbps. The gap is most likely before the router.'**
   String sdIspSlowEstimate(String phy, String download);
 
   /// Label for sdSlowDnsWhatIs
@@ -8337,19 +6747,13 @@ abstract class AppLocalizations {
   /// Label for sdSlowDnsHowToFix1
   ///
   /// In en, this message translates to:
-  /// **'Switch your device or router DNS to a fast public resolver — 1.1.1.1 (Cloudflare), 8.8.8.8 (Google), or 9.9.9.9 (Quad9).'**
+  /// **'Switch this phone to a faster DNS.'**
   String get sdSlowDnsHowToFix1;
-
-  /// Label for sdSlowDnsHowToFix2
-  ///
-  /// In en, this message translates to:
-  /// **'Enable DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT) in your OS or browser to also encrypt the lookups.'**
-  String get sdSlowDnsHowToFix2;
 
   /// Label for sdSlowDnsHowToFix3
   ///
   /// In en, this message translates to:
-  /// **'If your ISP\'s DNS is slow, set the resolver on the router so the whole household benefits, not just one device.'**
+  /// **'To speed up the whole home, make the same change on the router: 1.1.1.1, 8.8.8.8 or 9.9.9.9.'**
   String get sdSlowDnsHowToFix3;
 
   /// Label for sdSlowDnsEstimate
@@ -8361,7 +6765,7 @@ abstract class AppLocalizations {
   /// Label for sdHealthyWhatIs
   ///
   /// In en, this message translates to:
-  /// **'Speed Doctor checks five things: signal strength, channel congestion, speed-under-load (bufferbloat), download throughput vs Wi-Fi capacity, and DNS resolution time.'**
+  /// **'Five things are checked: signal strength, channel congestion, speed under load (bufferbloat), download throughput vs Wi-Fi capacity, and DNS resolution time.'**
   String get sdHealthyWhatIs;
 
   /// Label for sdHealthyWhyItMatters
@@ -8552,14 +6956,8 @@ abstract class AppLocalizations {
   /// Label for stabilizerPacketLossTitle
   ///
   /// In en, this message translates to:
-  /// **'Persistent packet loss'**
+  /// **'Repeated packet loss'**
   String get stabilizerPacketLossTitle;
-
-  /// Label for stabilizerJitterSpikeBody
-  ///
-  /// In en, this message translates to:
-  /// **'Jitter exceeded {threshold} ms for {window} samples. The cause is on the network path, not this device: move closer to the router, prefer 5 GHz or cable, and pause large downloads.'**
-  String stabilizerJitterSpikeBody(String threshold, int window);
 
   /// Label for stabilizerFasterDnsBody
   ///
@@ -8570,13 +6968,13 @@ abstract class AppLocalizations {
   /// Label for stabilizerPacketLossBody
   ///
   /// In en, this message translates to:
-  /// **'Packet loss is {loss}%. Moving to a stronger network (closer to the router, or cellular) usually helps.'**
+  /// **'{loss}% of measurements in the last minute went unanswered, and it keeps happening. If the Wi-Fi signal is weak, moving closer to the router or switching to mobile data usually helps.'**
   String stabilizerPacketLossBody(String loss);
 
   /// Label for connCompareTitle
   ///
   /// In en, this message translates to:
-  /// **'Connection comparison'**
+  /// **'Wi-Fi or mobile data?'**
   String get connCompareTitle;
 
   /// Label for connCompareCellular
@@ -8627,12 +7025,6 @@ abstract class AppLocalizations {
   /// **'Connections look comparable'**
   String get connCompareEven;
 
-  /// Label for connCompareInUse
-  ///
-  /// In en, this message translates to:
-  /// **'in use for data'**
-  String get connCompareInUse;
-
   /// Label for stabilizerNativeJitterBody
   ///
   /// In en, this message translates to:
@@ -8654,19 +7046,19 @@ abstract class AppLocalizations {
   /// Label for stabilizerAlertChannelName
   ///
   /// In en, this message translates to:
-  /// **'Stabilizer alerts'**
+  /// **'Fast DNS and ping alerts'**
   String get stabilizerAlertChannelName;
 
   /// Label for stabilizerAlertChannelDesc
   ///
   /// In en, this message translates to:
-  /// **'Jitter, packet-loss and DNS recommendations from the ping stabilizer.'**
+  /// **'Latency, jitter, packet-loss and DNS notices from Fast DNS.'**
   String get stabilizerAlertChannelDesc;
 
   /// Label for stabilizerHudChannelDesc
   ///
   /// In en, this message translates to:
-  /// **'Persistent notification while the on-device ping stabilizer tunnel is active.'**
+  /// **'Persistent notification while Fast DNS is on.'**
   String get stabilizerHudChannelDesc;
 
   /// Label for stabilizerHudMeasuring
@@ -8710,12 +7102,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Probing STUN & media path...'**
   String get callHealthTesting;
-
-  /// Label for MOS score metric
-  ///
-  /// In en, this message translates to:
-  /// **'MOS quality score'**
-  String get callHealthScoreLabel;
 
   /// Rating label for excellent MOS
   ///
@@ -8777,29 +7163,17 @@ abstract class AppLocalizations {
   /// **'UDP blocked (firewall drop)'**
   String get callHealthNatBlocked;
 
-  /// Label for batteryOptimizationTitle
+  /// No description provided for @bgBatteryHint.
   ///
   /// In en, this message translates to:
-  /// **'Allow background operation'**
-  String get batteryOptimizationTitle;
+  /// **'If alerts arrive late: open Battery on the next page and lift the restriction.'**
+  String get bgBatteryHint;
 
-  /// Label for batteryOptimizationBody
+  /// No description provided for @bgBatteryOpen.
   ///
   /// In en, this message translates to:
-  /// **'To keep alerts working while the app is closed, Torcav needs to be excluded from battery optimization. Android may otherwise silence monitoring on this device.'**
-  String get batteryOptimizationBody;
-
-  /// Label for batteryOptimizationAction
-  ///
-  /// In en, this message translates to:
-  /// **'Allow'**
-  String get batteryOptimizationAction;
-
-  /// Label for batteryOptimizationLater
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get batteryOptimizationLater;
+  /// **'Open settings'**
+  String get bgBatteryOpen;
 
   /// Label for backgroundMonitoringNotifWarning
   ///
@@ -8945,10 +7319,10 @@ abstract class AppLocalizations {
   /// **'Re-run the scan once your connection is stable.'**
   String get rule_dns_check_unavailable_rec;
 
-  /// Label for channelWithRating
+  /// No description provided for @channelWithRating.
   ///
   /// In en, this message translates to:
-  /// **'CH {channel} ({rating})'**
+  /// **'channel {channel} ({rating}/10)'**
   String channelWithRating(int channel, String rating);
 
   /// Label for lanDiscoveryEvidence
@@ -9028,18 +7402,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Security check failed.'**
   String get securityErrorMessage;
-
-  /// No description provided for @recommendedActionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recommended actions'**
-  String get recommendedActionsTitle;
-
-  /// No description provided for @ptsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'pts'**
-  String get ptsLabel;
 
   /// No description provided for @hardenRouterTaskTitle.
   ///
@@ -9130,114 +7492,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speed'**
   String get speedHubTitle;
-
-  /// No description provided for @speedHubCompareSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Paying vs getting · Wi-Fi/mobile comparison'**
-  String get speedHubCompareSection;
-
-  /// No description provided for @speedModeQuickTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick test'**
-  String get speedModeQuickTest;
-
-  /// No description provided for @speedModeDiagnose.
-  ///
-  /// In en, this message translates to:
-  /// **'Diagnose'**
-  String get speedModeDiagnose;
-
-  /// No description provided for @opsGroupSecurity.
-  ///
-  /// In en, this message translates to:
-  /// **'Is my network safe?'**
-  String get opsGroupSecurity;
-
-  /// No description provided for @opsGroupSpeed.
-  ///
-  /// In en, this message translates to:
-  /// **'Am I getting the speed?'**
-  String get opsGroupSpeed;
-
-  /// Operations row status: number of unread security alerts.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} open alerts'**
-  String opsStatusAlerts(int count);
-
-  /// Operations row status when nothing needs attention.
-  ///
-  /// In en, this message translates to:
-  /// **'No open alerts'**
-  String get opsStatusNoAlerts;
-
-  /// Operations row status: when the last speed test ran and what it measured.
-  ///
-  /// In en, this message translates to:
-  /// **'{ago} · ↓ {mbps} Mbps'**
-  String opsStatusLastSpeed(String ago, String mbps);
-
-  /// Operations row status before the tool has ever been used.
-  ///
-  /// In en, this message translates to:
-  /// **'Not run yet'**
-  String get opsStatusNeverRun;
-
-  /// No description provided for @opsGroupCoverage.
-  ///
-  /// In en, this message translates to:
-  /// **'How\'s my coverage?'**
-  String get opsGroupCoverage;
-
-  /// No description provided for @opsGroupReports.
-  ///
-  /// In en, this message translates to:
-  /// **'I need evidence'**
-  String get opsGroupReports;
-
-  /// Operations group holding the app-level destinations (profile, settings).
-  ///
-  /// In en, this message translates to:
-  /// **'App'**
-  String get opsGroupApp;
-
-  /// Operations row subtitle for the profile hub.
-  ///
-  /// In en, this message translates to:
-  /// **'Device, network and permission state'**
-  String get opsProfileSubtitle;
-
-  /// Operations row subtitle for settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme, retention and privacy'**
-  String get opsSettingsSubtitle;
-
-  /// No description provided for @opsSpeedSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Speed test & slow-internet diagnosis'**
-  String get opsSpeedSubtitle;
-
-  /// No description provided for @opsSecuritySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Threats, encryption & deep audit'**
-  String get opsSecuritySubtitle;
-
-  /// No description provided for @opsHeatmapSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Map coverage, find dead zones'**
-  String get opsHeatmapSubtitle;
-
-  /// No description provided for @opsReportsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Export a network health report'**
-  String get opsReportsSubtitle;
 
   /// No description provided for @breachMonitorTitle.
   ///
@@ -9398,7 +7652,7 @@ abstract class AppLocalizations {
   /// No description provided for @dnsInfoDohDesc.
   ///
   /// In en, this message translates to:
-  /// **'DoH encrypts the DNS queries that reveal which sites you visit, hiding them inside ordinary HTTPS web traffic. This stops your internet provider or an attacker on the network from seeing your queries or redirecting you to a fake site. \'Reachable\' means this network allows DoH.'**
+  /// **'DoH encrypts DNS lookups inside ordinary HTTPS traffic. \"Reachable\" only means this network lets DoH through, not that your phone uses it. To encrypt your phone\'s lookups, turn on Private DNS in Android settings.'**
   String get dnsInfoDohDesc;
 
   /// No description provided for @dnsInfoDotTitle.
@@ -9413,47 +7667,11 @@ abstract class AppLocalizations {
   /// **'DoT also encrypts your DNS queries, but over a separate encrypted channel on port 853. The goal is the same: keeping DNS lookups private. Some networks block port 853 — then you see \'Blocked\' and your device may fall back to unencrypted DNS.'**
   String get dnsInfoDotDesc;
 
-  /// Header of the collapsed dashboard section holding pro-depth widgets.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced metrics'**
-  String get dashAdvancedMetrics;
-
-  /// Dashboard section holding the actionable cards (tasks, stabilizer, channel advice).
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get dashSectionTools;
-
-  /// No description provided for @dashHeroOtherIssues.
-  ///
-  /// In en, this message translates to:
-  /// **'Other findings'**
-  String get dashHeroOtherIssues;
-
-  /// No description provided for @dashSignalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Signal'**
-  String get dashSignalLabel;
-
   /// Connection bar title when connected but Android hides the SSID (no location permission).
   ///
   /// In en, this message translates to:
   /// **'Network name hidden'**
   String get dashSsidHidden;
-
-  /// Tappable hint under the connection bar title asking for location permission.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow location access to see the network name'**
-  String get dashGrantLocationHint;
-
-  /// Title of the bottom sheet opened by tapping the dashboard connection bar.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection details'**
-  String get dashConnDetailTitle;
 
   /// Helper line in the connection detail sheet.
   ///
@@ -9467,40 +7685,16 @@ abstract class AppLocalizations {
   /// **'{label} copied'**
   String dashValueCopied(String label);
 
-  /// Overline above the hero card's single action button.
-  ///
-  /// In en, this message translates to:
-  /// **'Best next move'**
-  String get dashHeroTopAction;
-
-  /// Text link on the hero card opening the full Speed Doctor run.
-  ///
-  /// In en, this message translates to:
-  /// **'See full diagnosis'**
-  String get dashHeroSeeFullDiagnosis;
-
-  /// Hero card body shown when the device has no Wi-Fi connection.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect to Wi-Fi and I\'ll analyze your network and summarize its health.'**
-  String get dashHeroDisconnectedHint;
-
-  /// Title of the ISP plan speed comparison card.
-  ///
-  /// In en, this message translates to:
-  /// **'Paying vs getting'**
-  String get planSpeedTitle;
-
   /// Button that opens the plan-speed input sheet.
   ///
   /// In en, this message translates to:
-  /// **'Enter plan speed'**
+  /// **'Enter my plan\'s speed'**
   String get planSpeedEnterCta;
 
   /// Helper text in the plan-speed input sheet.
   ///
   /// In en, this message translates to:
-  /// **'The download speed your internet plan promises (Mbps). You\'ll find it on your ISP contract or invoice.'**
+  /// **'The download speed of your internet plan. It\'s on your bill or in your provider\'s app.'**
   String get planSpeedSheetHint;
 
   /// Label over the declared plan speed value.
@@ -9515,47 +7709,11 @@ abstract class AppLocalizations {
   /// **'Average'**
   String get planSpeedMeasuredLabel;
 
-  /// Shown when a plan is set but no speed tests exist.
-  ///
-  /// In en, this message translates to:
-  /// **'No measurements yet — run a speed test below.'**
-  String get planSpeedNoData;
-
-  /// Caption under the measured value.
-  ///
-  /// In en, this message translates to:
-  /// **'average of {count} tests'**
-  String planSpeedSamples(int count);
-
   /// Caption under the ratio bar.
   ///
   /// In en, this message translates to:
   /// **'{percent}% of your plan'**
   String planSpeedPercentOfPlan(int percent);
-
-  /// Verdict when measured speed is >=80% of plan.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re getting what you pay for.'**
-  String get planSpeedVerdictDelivering;
-
-  /// Verdict when measured speed is 50-80% of plan.
-  ///
-  /// In en, this message translates to:
-  /// **'Somewhat below your plan — worth watching.'**
-  String get planSpeedVerdictAcceptable;
-
-  /// Verdict when measured speed is <50% of plan.
-  ///
-  /// In en, this message translates to:
-  /// **'Well below what you pay for.'**
-  String get planSpeedVerdictUnder;
-
-  /// Button that shares the plain-text ISP evidence.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepare ISP report'**
-  String get planSpeedReportCta;
 
   /// First line of the shared ISP evidence text.
   ///
@@ -9584,19 +7742,19 @@ abstract class AppLocalizations {
   /// Honesty footer of the ISP evidence text.
   ///
   /// In en, this message translates to:
-  /// **'Note: measured over Wi-Fi with the Torcav app. Individual results vary with time of day and in-home conditions; the average over multiple tests is the meaningful figure.'**
+  /// **'Note: these measurements were taken on this phone with Torcav over the home Wi-Fi. Single results vary with the time of day and Wi-Fi conditions indoors. This report records the measured speed; it does not guarantee any legal outcome.'**
   String get ispEvidenceDisclaimer;
 
   /// Settings toggle for the background speed probe.
   ///
   /// In en, this message translates to:
-  /// **'Scheduled speed measurements'**
+  /// **'Measure speed twice a day'**
   String get scheduledSpeedTestLabel;
 
   /// Subtitle explaining the background speed probe's behavior and cost.
   ///
   /// In en, this message translates to:
-  /// **'Measures download speed about twice a day, only on Wi-Fi and never on mobile data. It stops once the speed settles, using from a few MB up to 100 MB per run depending on your line. Builds the paying-vs-getting trend automatically.'**
+  /// **'Only on Wi-Fi, at most 100 MB per test. Never uses mobile data.'**
   String get scheduledSpeedTestDesc;
 
   /// Task title for the dashboard action list
@@ -9638,18 +7796,6 @@ abstract class AppLocalizations {
   /// Tooltip / screen-reader label for an icon-only button
   ///
   /// In en, this message translates to:
-  /// **'Open menu'**
-  String get openMenuTooltip;
-
-  /// Tooltip / screen-reader label for an icon-only button
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get closeTooltip;
-
-  /// Tooltip / screen-reader label for an icon-only button
-  ///
-  /// In en, this message translates to:
   /// **'Show password'**
   String get showPasswordTooltip;
 
@@ -9662,55 +7808,49 @@ abstract class AppLocalizations {
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'Where to put your router'**
-  String get placementTitle;
-
-  /// Router placement advice shown after a heatmap survey
-  ///
-  /// In en, this message translates to:
-  /// **'Walk around your space with the survey running so we can suggest where to place your router.'**
+  /// **'Nothing was measured on this walk'**
   String get placementNoSurvey;
 
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'Coverage looks good — under 5% of the area you walked had a weak signal.'**
+  /// **'It reaches everywhere you walked'**
   String get placementGoodCoverage;
 
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'No router move needed. Re-run the survey if you move the router or add new walls or furniture.'**
+  /// **'No need to move your router.'**
   String get placementGoodCoverageDetail;
 
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'The weak spots cluster together — try moving the router toward that area.'**
+  /// **'Move your router closer to the weak spot'**
   String get placementRelocate;
 
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'Aim for roughly halfway between where the router is now and the centre of the dead zone, away from large metal objects (TVs, microwaves, fridges).'**
+  /// **'The weak spots are together. Move the router about halfway towards them, away from the TV, microwave and fridge.'**
   String get placementRelocateDetail;
 
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'Weak spots are spread across several rooms, so moving the router alone will not fix it.'**
+  /// **'Moving the router is not enough'**
   String get placementAddMesh;
 
   /// Router placement advice shown after a heatmap survey
   ///
   /// In en, this message translates to:
-  /// **'Add a mesh node near the centre of the dead zone, in line of sight of your existing router. Two access points fix scattered weak zones in a way relocation cannot.'**
+  /// **'The weak spots are spread out. Put a mesh unit between the router and the weak area.'**
   String get placementAddMeshDetail;
 
-  /// Router placement advice shown after a heatmap survey
+  /// No description provided for @placementDeadZoneCount.
   ///
   /// In en, this message translates to:
-  /// **'{dead} of {total} measurement points were weak'**
+  /// **'{dead} of {total} measured spots were weak'**
   String placementDeadZoneCount(int dead, int total);
 
   /// Home network health report
@@ -9740,7 +7880,7 @@ abstract class AppLocalizations {
   /// Home network health report
   ///
   /// In en, this message translates to:
-  /// **'LAN exposure'**
+  /// **'Devices on the network'**
   String get healthDialLan;
 
   /// Home network health report
@@ -9755,10 +7895,10 @@ abstract class AppLocalizations {
   /// **'{dial} is the area to focus on.'**
   String healthHeadlineFocus(String dial);
 
-  /// Home network health report
+  /// No description provided for @healthHeadlineAttention.
   ///
   /// In en, this message translates to:
-  /// **'{dial} needs attention — see the steps below.'**
+  /// **'Look at this first: {dial}.'**
   String healthHeadlineAttention(String dial);
 
   /// Home network health report
@@ -9776,37 +7916,37 @@ abstract class AppLocalizations {
   /// Home network health report
   ///
   /// In en, this message translates to:
-  /// **'Open the security center and resolve the flagged findings — the router-hardening wizard walks through the common ones.'**
+  /// **'Tap Security on the Status screen; I\'ll walk you through what to do.'**
   String get healthActionSecurity;
 
   /// Home network health report
   ///
   /// In en, this message translates to:
-  /// **'Run Speed Doctor for a root-cause breakdown: bufferbloat, a crowded channel or an ISP plan limit.'**
+  /// **'Tap refresh on the Status screen and I\'ll find what slows it down.'**
   String get healthActionInternet;
 
-  /// Home network health report
+  /// No description provided for @healthActionLanRisky.
   ///
   /// In en, this message translates to:
-  /// **'The device at {ip} ({vendor}) is flagged as risky. Open its card in the network scan to see why.'**
+  /// **'The device at {ip} ({vendor}) looks risky. Tap it in the Devices tab to see why.'**
   String healthActionLanRisky(String ip, String vendor);
 
   /// Home network health report
   ///
   /// In en, this message translates to:
-  /// **'Several devices have minor exposure. Tap each CAUTION badge in the network scan to review what is open.'**
+  /// **'A few devices have an open port. The Devices tab shows which ones.'**
   String get healthActionLanCaution;
 
   /// Home network health report
   ///
   /// In en, this message translates to:
-  /// **'Share this report with whoever maintains the network so the same picture is on record.'**
+  /// **'If someone else runs the network, send them this summary.'**
   String get healthActionShare;
 
   /// Home network health report
   ///
   /// In en, this message translates to:
-  /// **'Share health report'**
+  /// **'Send the summary'**
   String get healthReportShare;
 
   /// Home network health report
@@ -9854,12 +7994,6 @@ abstract class AppLocalizations {
   /// Screen-reader summary of a chart
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{no new devices} =1{1 new device} other{{count} new devices}}'**
-  String a11yNewDevices(int count);
-
-  /// Screen-reader summary of a chart
-  ///
-  /// In en, this message translates to:
   /// **'{count, plural, =0{no recent security events} =1{1 recent security event} other{{count} recent security events}}'**
   String a11yThreatEvents(int count);
 
@@ -9874,12 +8008,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no speed test yet'**
   String get a11ySpeedSnapshotEmpty;
-
-  /// Screen-reader summary of a chart
-  ///
-  /// In en, this message translates to:
-  /// **'Speed trend: {count} tests between {min} and {max} megabits, against a {plan} megabit plan'**
-  String a11ySpeedTrendChart(int count, String min, String max, String plan);
 
   /// Screen-reader summary of a chart
   ///
@@ -9910,12 +8038,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coverage map: {count, plural, =0{no measurements yet} =1{1 measurement} other{{count} measurements}}, {weak} of them weak'**
   String a11yCoverageMap(int count, int weak);
-
-  /// Screen-reader summary of the topology graph
-  ///
-  /// In en, this message translates to:
-  /// **'Network map: {nodes, plural, =0{no devices} =1{1 device} other{{nodes} devices}}, {edges, plural, =0{no links} =1{1 link} other{{edges} links}}. The device list below carries the same information as text.'**
-  String a11yTopologyGraph(int nodes, int edges);
 
   /// User-facing failure message
   ///
@@ -10070,19 +8192,19 @@ abstract class AppLocalizations {
   /// Explainer risk bullet: side effects of intercepting resolver IPs
   ///
   /// In en, this message translates to:
-  /// **'While it runs, other apps cannot ping the intercepted resolvers (e.g. 8.8.8.8) and encrypted DNS to them (DoH/DoT) is refused, so browsers fall back to regular DNS.'**
+  /// **'If Private DNS (strict mode) is on, Fast DNS does not start: Android cannot run the two together and no app could look up addresses. If Private DNS is turned on while it runs, Fast DNS stops itself.'**
   String get risksBullet7;
 
   /// Call health advice when NAT is symmetric
   ///
   /// In en, this message translates to:
-  /// **'Your router uses symmetric NAT, which can force calls through relays. Enabling UPnP on the router, or using mobile data for the call, usually helps.'**
+  /// **'Your network (router or provider) uses symmetric NAT, so calls may be relayed. If calls give trouble, try them over mobile data.'**
   String get callHealthAdviceSymmetricNat;
 
   /// Call health advice when rating is below excellent
   ///
   /// In en, this message translates to:
-  /// **'Call quality is limited by jitter or loss on your connection. Move closer to the router, prefer 5 GHz or cable, and pause large downloads during the call.'**
+  /// **'Jitter or unanswered requests limit call quality. On Wi-Fi, move closer to the router and prefer 5 GHz; pause large downloads during the call.'**
   String get callHealthAdviceJitter;
 
   /// Warning when Hive runs in-memory because the Keystore failed
@@ -10120,18 +8242,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove name'**
   String get deviceNicknameClear;
-
-  /// Operations hub group header for guest features
-  ///
-  /// In en, this message translates to:
-  /// **'Having guests?'**
-  String get opsGroupGuests;
-
-  /// Operations hub subtitle for Wi-Fi QR sharing
-  ///
-  /// In en, this message translates to:
-  /// **'Guests join by scanning — no typing the password'**
-  String get opsWifiShareSubtitle;
 
   /// Title of the Wi-Fi QR sharing page
   ///
@@ -10262,7 +8372,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusTitleHealthy.
   ///
   /// In en, this message translates to:
-  /// **'All good'**
+  /// **'Your connection is good'**
   String get statusTitleHealthy;
 
   /// No description provided for @statusTitleDisconnected.
@@ -10298,7 +8408,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusTitleIspSlow.
   ///
   /// In en, this message translates to:
-  /// **'You may not be getting the speed you pay for'**
+  /// **'Your line is slow'**
   String get statusTitleIspSlow;
 
   /// No description provided for @statusTitleSlowDns.
@@ -10343,35 +8453,11 @@ abstract class AppLocalizations {
   /// **'Looking up web addresses (DNS) takes too long.'**
   String get statusCauseSlowDns;
 
-  /// No description provided for @statusMeasured.
-  ///
-  /// In en, this message translates to:
-  /// **'Measured: {metric}'**
-  String statusMeasured(String metric);
-
-  /// No description provided for @statusFixCta.
-  ///
-  /// In en, this message translates to:
-  /// **'How do I fix it?'**
-  String get statusFixCta;
-
-  /// No description provided for @statusFixCtaSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step guide'**
-  String get statusFixCtaSub;
-
   /// No description provided for @statusSpeedTestCta.
   ///
   /// In en, this message translates to:
   /// **'Run a speed test'**
   String get statusSpeedTestCta;
-
-  /// No description provided for @statusSpeedTestCtaSub.
-  ///
-  /// In en, this message translates to:
-  /// **'About 20 seconds'**
-  String get statusSpeedTestCtaSub;
 
   /// No description provided for @statusOtherIssues.
   ///
@@ -10385,47 +8471,11 @@ abstract class AppLocalizations {
   /// **'Hide minor issues'**
   String get statusHideOtherIssues;
 
-  /// No description provided for @statusFixShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Fix'**
-  String get statusFixShort;
-
-  /// No description provided for @statusRecheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Check again'**
-  String get statusRecheck;
-
-  /// No description provided for @statusConnectedNetwork.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected network'**
-  String get statusConnectedNetwork;
-
   /// No description provided for @statusRevealSsid.
   ///
   /// In en, this message translates to:
   /// **'Allow to see the network name'**
   String get statusRevealSsid;
-
-  /// No description provided for @statusHealthScore.
-  ///
-  /// In en, this message translates to:
-  /// **'Health score {score}/100'**
-  String statusHealthScore(int score);
-
-  /// No description provided for @statusExpertDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Expert details'**
-  String get statusExpertDetails;
-
-  /// No description provided for @tileSignal.
-  ///
-  /// In en, this message translates to:
-  /// **'Signal'**
-  String get tileSignal;
 
   /// No description provided for @tileSpeed.
   ///
@@ -10457,12 +8507,6 @@ abstract class AppLocalizations {
   /// **'Weak'**
   String get signalWeak;
 
-  /// No description provided for @signalCaptionStrong.
-  ///
-  /// In en, this message translates to:
-  /// **'Good reception'**
-  String get signalCaptionStrong;
-
   /// No description provided for @signalCaptionFair.
   ///
   /// In en, this message translates to:
@@ -10475,47 +8519,11 @@ abstract class AppLocalizations {
   /// **'Speed may drop'**
   String get signalCaptionWeak;
 
-  /// No description provided for @speedGood.
-  ///
-  /// In en, this message translates to:
-  /// **'Good'**
-  String get speedGood;
-
-  /// No description provided for @speedLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Low'**
-  String get speedLow;
-
-  /// No description provided for @speedVeryLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Very low'**
-  String get speedVeryLow;
-
   /// No description provided for @speedNotMeasured.
   ///
   /// In en, this message translates to:
   /// **'Not measured'**
   String get speedNotMeasured;
-
-  /// No description provided for @speedCaptionVsPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'{pct}% of your plan'**
-  String speedCaptionVsPlan(int pct);
-
-  /// No description provided for @speedCaptionRunTest.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to test'**
-  String get speedCaptionRunTest;
-
-  /// No description provided for @securityCaptionNoAlerts.
-  ///
-  /// In en, this message translates to:
-  /// **'No alerts'**
-  String get securityCaptionNoAlerts;
 
   /// No description provided for @securityCaptionAlerts.
   ///
@@ -10535,23 +8543,11 @@ abstract class AppLocalizations {
   /// **'Weak protection'**
   String get securityCaptionAtRisk;
 
-  /// No description provided for @securityCaptionUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'Not checked yet'**
-  String get securityCaptionUnknown;
-
   /// No description provided for @connCompareBasis.
   ///
   /// In en, this message translates to:
   /// **'Compared by signal strength, not by a speed test.'**
   String get connCompareBasis;
-
-  /// No description provided for @fixGuideLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Fix guide'**
-  String get fixGuideLabel;
 
   /// No description provided for @fixGuideTitleWeakSignal.
   ///
@@ -10583,24 +8579,6 @@ abstract class AppLocalizations {
   /// **'Speed up DNS'**
   String get fixGuideTitleSlowDns;
 
-  /// No description provided for @fixWhatHappened.
-  ///
-  /// In en, this message translates to:
-  /// **'What happened?'**
-  String get fixWhatHappened;
-
-  /// No description provided for @fixStepsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps · tap the ones you\'ve done'**
-  String get fixStepsTitle;
-
-  /// No description provided for @fixStepsProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{done} / {total} steps'**
-  String fixStepsProgress(int done, int total);
-
   /// No description provided for @fixOpenRouterPage.
   ///
   /// In en, this message translates to:
@@ -10622,7 +8600,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixOpenPlanReport.
   ///
   /// In en, this message translates to:
-  /// **'Open the provider report'**
+  /// **'See the report'**
   String get fixOpenPlanReport;
 
   /// No description provided for @fixOpenHeatmap.
@@ -10739,53 +8717,17 @@ abstract class AppLocalizations {
   /// **'Measure again'**
   String get fixTryAgain;
 
-  /// No description provided for @expertViewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expert view'**
-  String get expertViewTitle;
-
-  /// No description provided for @expertViewSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows raw values (dBm, channel, IP) and the expert tools.'**
-  String get expertViewSubtitle;
-
-  /// No description provided for @toolsExpertGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Expert tools'**
-  String get toolsExpertGroup;
-
-  /// No description provided for @toolsExpertHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn on the expert view to see more tools and raw values.'**
-  String get toolsExpertHint;
-
   /// No description provided for @toolsNearbyNetworks.
   ///
   /// In en, this message translates to:
-  /// **'Nearby Wi-Fi networks'**
+  /// **'Nearby networks'**
   String get toolsNearbyNetworks;
-
-  /// No description provided for @toolsNearbyNetworksSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Live signal, channel and security type'**
-  String get toolsNearbyNetworksSubtitle;
 
   /// No description provided for @settingsPlanSpeed.
   ///
   /// In en, this message translates to:
-  /// **'My plan speed'**
+  /// **'My plan\'s speed'**
   String get settingsPlanSpeed;
-
-  /// No description provided for @settingsPlanSpeedDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'We use it to tell you whether you get what you pay for.'**
-  String get settingsPlanSpeedDesc;
 
   /// No description provided for @settingsPlanSpeedNotSet.
   ///
@@ -10798,12 +8740,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advanced'**
   String get settingsAdvanced;
-
-  /// No description provided for @settingsAdvancedSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning, deep scan and other details'**
-  String get settingsAdvancedSubtitle;
 
   /// No description provided for @onboardingIntroTitle.
   ///
@@ -11092,6 +9028,3096 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other networks can only be read by a Wi-Fi scan, which Android allows 4 times per 2 minutes; the chart moves at that pace.'**
   String get signalGraphScanNote;
+
+  /// No description provided for @sdMetricIspPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{download} Mbps — {pct}% of your {plan} Mbps plan'**
+  String sdMetricIspPlan(String download, String pct, String plan);
+
+  /// No description provided for @sdThresholdIspPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy ≥ {healthy}% of the plan'**
+  String sdThresholdIspPlan(String healthy);
+
+  /// No description provided for @sdMetricWifiLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi link rate: {link} Mbps · plan: {plan} Mbps'**
+  String sdMetricWifiLink(String link, String plan);
+
+  /// No description provided for @sdThresholdWifiLink.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan needs a link rate of ≥ {needed} Mbps'**
+  String sdThresholdWifiLink(String needed);
+
+  /// No description provided for @primaryCauseWifiLinkLimitedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi link limits the speed'**
+  String get primaryCauseWifiLinkLimitedTitle;
+
+  /// No description provided for @primaryCauseWifiLinkLimitedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s Wi-Fi connection to the router is too slow to carry your plan. The line may be fine — the bottleneck is the Wi-Fi link.'**
+  String get primaryCauseWifiLinkLimitedDesc;
+
+  /// No description provided for @statusTitleWifiLinkLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi is slower than your plan'**
+  String get statusTitleWifiLinkLimited;
+
+  /// No description provided for @statusCauseWifiLinkLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'The line seems fine; your phone\'s Wi-Fi link can\'t carry the full speed.'**
+  String get statusCauseWifiLinkLimited;
+
+  /// No description provided for @fixGuideTitleWifiLinkLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed up the Wi-Fi link'**
+  String get fixGuideTitleWifiLinkLimited;
+
+  /// No description provided for @categoryWifiLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi link'**
+  String get categoryWifiLink;
+
+  /// No description provided for @sdWifiLinkLimitedWhatIs.
+  ///
+  /// In en, this message translates to:
+  /// **'The link rate is the speed your phone and router agreed on over the air. Real downloads reach only about 60% of it, so a 72 Mbps link tops out near 45 Mbps.'**
+  String get sdWifiLinkLimitedWhatIs;
+
+  /// No description provided for @sdWifiLinkLimitedWhyItMatters.
+  ///
+  /// In en, this message translates to:
+  /// **'If the link rate is below what your plan needs, the provider is not the bottleneck — a complaint would rightly be answered with \"your line is fine\".'**
+  String get sdWifiLinkLimitedWhyItMatters;
+
+  /// No description provided for @sdWifiLinkLimitedHowToFix1.
+  ///
+  /// In en, this message translates to:
+  /// **'If your router has a 5 GHz network (often the same name with \"5G\"), connect to it — it is usually several times faster.'**
+  String get sdWifiLinkLimitedHowToFix1;
+
+  /// No description provided for @sdWifiLinkLimitedHowToFix2.
+  ///
+  /// In en, this message translates to:
+  /// **'Test again standing next to the router; if the speed jumps, distance or walls are the limit.'**
+  String get sdWifiLinkLimitedHowToFix2;
+
+  /// No description provided for @sdWifiLinkLimitedHowToFix3.
+  ///
+  /// In en, this message translates to:
+  /// **'Older phones and 2.4 GHz-only devices cannot reach high plan speeds over Wi-Fi; a cable or a newer device may be needed.'**
+  String get sdWifiLinkLimitedHowToFix3;
+
+  /// No description provided for @sdWifiLinkLimitedHowToFix4.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if it stays slow next to the router on 5 GHz, raise it with your provider.'**
+  String get sdWifiLinkLimitedHowToFix4;
+
+  /// No description provided for @sdWifiLinkLimitedEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'With this link you can get at most ~{max} Mbps; your plan is {plan} Mbps.'**
+  String sdWifiLinkLimitedEstimate(String max, String plan);
+
+  /// No description provided for @speedTestMobileDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on mobile data. A test uses about {megabytes} MB, which comes out of your allowance. On Wi-Fi it costs nothing.'**
+  String speedTestMobileDataBody(int megabytes);
+
+  /// No description provided for @downloadVsPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download: {mbps} Mbps — {pct}% of your plan'**
+  String downloadVsPlanTitle(String mbps, int pct);
+
+  /// No description provided for @speedResultVsPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of your {plan} Mbps plan'**
+  String speedResultVsPlan(int pct, String plan);
+
+  /// No description provided for @statusCauseHealthyWithNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection is fine; there\'s one thing below worth a look.'**
+  String get statusCauseHealthyWithNote;
+
+  /// No description provided for @statusTitleOpenNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi has no password'**
+  String get statusTitleOpenNetwork;
+
+  /// No description provided for @statusCauseOpenNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection is fine, but anyone nearby can join this network and see which sites you connect to and anything not protected by HTTPS.'**
+  String get statusCauseOpenNetwork;
+
+  /// No description provided for @statusTitleOutdatedSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi uses outdated protection'**
+  String get statusTitleOutdatedSecurity;
+
+  /// No description provided for @statusCauseOutdatedSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection is fine, but the network uses old encryption (WEP/WPA) that is easy to break.'**
+  String get statusCauseOutdatedSecurity;
+
+  /// No description provided for @statusTitlePublicNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on a public network'**
+  String get statusTitlePublicNetwork;
+
+  /// No description provided for @statusCausePublicNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Others on this network may see which sites you connect to and anything not protected by HTTPS; leave banking and similar tasks for mobile data.'**
+  String get statusCausePublicNetwork;
+
+  /// No description provided for @statusTitleRouterRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'A router security setting needs fixing'**
+  String get statusTitleRouterRisk;
+
+  /// No description provided for @statusCauseRouterRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection is fine; the security check found an issue in the router\'s settings.'**
+  String get statusCauseRouterRisk;
+
+  /// No description provided for @secGuideOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Put a password on your Wi-Fi'**
+  String get secGuideOpenTitle;
+
+  /// No description provided for @secGuideOutdatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the encryption'**
+  String get secGuideOutdatedTitle;
+
+  /// No description provided for @secGuidePublicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay safe on a public network'**
+  String get secGuidePublicTitle;
+
+  /// No description provided for @secGuideRouterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the router setting'**
+  String get secGuideRouterTitle;
+
+  /// No description provided for @secGuideRouterLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your router\'s admin page (the button below). The login is usually on the label under the router.'**
+  String get secGuideRouterLogin;
+
+  /// No description provided for @secGuideOpen2.
+  ///
+  /// In en, this message translates to:
+  /// **'In the wireless (Wi-Fi) security setting choose WPA2-Personal or WPA3 and set a password of at least 12 characters.'**
+  String get secGuideOpen2;
+
+  /// No description provided for @secGuideReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Save. Your devices reconnect with the new password; then check again here.'**
+  String get secGuideReconnect;
+
+  /// No description provided for @secGuideOutdated2.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the security type from WEP or WPA to WPA2-Personal (AES) or WPA3.'**
+  String get secGuideOutdated2;
+
+  /// No description provided for @secGuideOutdated3.
+  ///
+  /// In en, this message translates to:
+  /// **'If there\'s no such option the router may be too old; ask your provider for a newer one.'**
+  String get secGuideOutdated3;
+
+  /// No description provided for @secGuidePublic1.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave banking, payments and password changes for mobile data or a network you trust.'**
+  String get secGuidePublic1;
+
+  /// No description provided for @secGuidePublic2.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t enter passwords on sites without the padlock in the address bar.'**
+  String get secGuidePublic2;
+
+  /// No description provided for @secGuidePublic3.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop your phone joining this network by itself: turn off \"Auto-connect\" for it in Wi-Fi settings.'**
+  String get secGuidePublic3;
+
+  /// No description provided for @secGuideRouter2.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the setting the security check flagged (for example, turn off WPS). The security center shows which one.'**
+  String get secGuideRouter2;
+
+  /// No description provided for @secGuideDoneRecheck.
+  ///
+  /// In en, this message translates to:
+  /// **'I did it — check again'**
+  String get secGuideDoneRecheck;
+
+  /// No description provided for @secGuideOpenSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'See all security checks'**
+  String get secGuideOpenSecurity;
+
+  /// No description provided for @statusWhatToDoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'What can I do?'**
+  String get statusWhatToDoCta;
+
+  /// No description provided for @secGuideGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get secGuideGotIt;
+
+  /// No description provided for @secGuideThisIsHome.
+  ///
+  /// In en, this message translates to:
+  /// **'This is my home network'**
+  String get secGuideThisIsHome;
+
+  /// No description provided for @ispEvidenceSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest / median / highest'**
+  String get ispEvidenceSpread;
+
+  /// No description provided for @ispEvidenceEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening (7 pm–midnight)'**
+  String get ispEvidenceEvening;
+
+  /// No description provided for @ispEvidenceDaytime.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest of the day'**
+  String get ispEvidenceDaytime;
+
+  /// No description provided for @ispEvidenceTestsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 test} other{{count} tests}}'**
+  String ispEvidenceTestsCount(int count);
+
+  /// No description provided for @ispEvidenceServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Test server: Cloudflare (speed.cloudflare.com), via the Torcav app. This is not an official measurement.'**
+  String get ispEvidenceServer;
+
+  /// No description provided for @ispEvidenceNextStepsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do'**
+  String get ispEvidenceNextStepsHeader;
+
+  /// No description provided for @ispEvidenceStepIsp.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact your provider\'s support with this report and get a ticket number.'**
+  String get ispEvidenceStepIsp;
+
+  /// No description provided for @ispEvidenceStepBtkTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Also measure from the same address with BTK\'s official speed test app and keep the result — with a cable to the router if you can.'**
+  String get ispEvidenceStepBtkTest;
+
+  /// No description provided for @ispEvidenceStepEscalate.
+  ///
+  /// In en, this message translates to:
+  /// **'If it isn\'t resolved, you can complain to BTK (via e-Devlet) and take billing disputes to the consumer arbitration committee (Tüketici Hakem Heyeti).'**
+  String get ispEvidenceStepEscalate;
+
+  /// No description provided for @ispEvidenceStepOfficialTest.
+  ///
+  /// In en, this message translates to:
+  /// **'If your country\'s telecom regulator has an official speed test, measure with it from the same address too and keep the result, with a cable to the router if you can.'**
+  String get ispEvidenceStepOfficialTest;
+
+  /// No description provided for @ispEvidenceStepRegulator.
+  ///
+  /// In en, this message translates to:
+  /// **'If it isn\'t resolved, your country\'s telecom regulator or consumer protection office can take the complaint.'**
+  String get ispEvidenceStepRegulator;
+
+  /// No description provided for @devicesIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See who\'s on your Wi-Fi'**
+  String get devicesIntroTitle;
+
+  /// No description provided for @devicesIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Torcav lists the devices that answer on your network. Nothing is changed on them.'**
+  String get devicesIntroBody;
+
+  /// No description provided for @devicesIntroCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Find devices'**
+  String get devicesIntroCta;
+
+  /// No description provided for @devicesOnNetworkCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No devices found} =1{1 device connected} other{{count} devices connected}}'**
+  String devicesOnNetworkCount(int count);
+
+  /// No description provided for @deviceThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get deviceThisPhone;
+
+  /// No description provided for @deviceRouter.
+  ///
+  /// In en, this message translates to:
+  /// **'Router'**
+  String get deviceRouter;
+
+  /// No description provided for @securityCalmChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get securityCalmChecking;
+
+  /// No description provided for @securityCalmSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network looks protected'**
+  String get securityCalmSecure;
+
+  /// No description provided for @securityCalmAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'A few things are worth a look'**
+  String get securityCalmAttention;
+
+  /// No description provided for @securityCalmCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'A security problem needs fixing'**
+  String get securityCalmCritical;
+
+  /// No description provided for @securityCalmSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Security score {score}/100 · {alerts, plural, =0{no alerts} =1{1 alert} other{{alerts} alerts}}'**
+  String securityCalmSummary(int score, int alerts);
+
+  /// No description provided for @reportsMaskIdentifiersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide device identifiers'**
+  String get reportsMaskIdentifiersTitle;
+
+  /// No description provided for @offerProbeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect evidence automatically?'**
+  String get offerProbeTitle;
+
+  /// No description provided for @offerProbeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Measures twice a day, only on Wi-Fi, never on mobile data. After a few days you have a report to show your provider.'**
+  String get offerProbeBody;
+
+  /// No description provided for @offerWatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep watch while the app is closed?'**
+  String get offerWatchTitle;
+
+  /// No description provided for @offerWatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'About every 30 minutes Torcav checks that the internet and DNS answer, and notifies you if they stop. Android may delay checks to save battery.'**
+  String get offerWatchBody;
+
+  /// No description provided for @offerTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get offerTurnOn;
+
+  /// No description provided for @measuredOnWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get measuredOnWifi;
+
+  /// No description provided for @measuredOnWifiNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi · {ssid}'**
+  String measuredOnWifiNamed(String ssid);
+
+  /// No description provided for @measuredOnMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data'**
+  String get measuredOnMobile;
+
+  /// No description provided for @measuredOnMobileNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data · {operator}'**
+  String measuredOnMobileNamed(String operator);
+
+  /// No description provided for @measuredOnEthernet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cable'**
+  String get measuredOnEthernet;
+
+  /// No description provided for @measuredOnUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection not recorded'**
+  String get measuredOnUnknown;
+
+  /// No description provided for @speedMeasuredOnMobileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured on {where} — not compared with your home plan.'**
+  String speedMeasuredOnMobileNote(String where);
+
+  /// No description provided for @speedMeasuredOnOtherNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured on {where} — not your home network, so not compared with your plan.'**
+  String speedMeasuredOnOtherNote(String where);
+
+  /// No description provided for @ispEvidenceMeasuredOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured on: {networks} (home Wi-Fi). Mobile data results are not included.'**
+  String ispEvidenceMeasuredOn(String networks);
+
+  /// No description provided for @ispEvidenceWifiLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi during the tests: median signal {dbm} dBm, link rate {linkMbps} Mbps.'**
+  String ispEvidenceWifiLink(int dbm, int linkMbps);
+
+  /// Ping stabilizer: whatItDoesNotBullet4
+  ///
+  /// In en, this message translates to:
+  /// **'It does not unblock sites: DNS is not encrypted and operator blocks still apply. For a blocked name the browser shows a \"not found\" error after a few seconds instead of the block page.'**
+  String get whatItDoesNotBullet4;
+
+  /// Ping stabilizer: risksBullet8
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare and Quad9 do not pass on your approximate location, so some services (video calls, streaming) may send you to a slightly farther server; that can add a few tens of ms. Google and OpenDNS pass it on.'**
+  String get risksBullet8;
+
+  /// Ping stabilizer: stabilizerLatencyRiseTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Latency went up'**
+  String get stabilizerLatencyRiseTitle;
+
+  /// Ping stabilizer: stabilizerLatencyRiseBody
+  ///
+  /// In en, this message translates to:
+  /// **'Latency is {latency} ms; on this network it is normally {baseline} ms. That usually means the line is busy: a large download, a backup or other devices on the network. Pausing them brings it down.'**
+  String stabilizerLatencyRiseBody(String latency, String baseline);
+
+  /// Ping stabilizer: stabilizerHudOffline
+  ///
+  /// In en, this message translates to:
+  /// **'no connection'**
+  String get stabilizerHudOffline;
+
+  /// Ping stabilizer: stabilizerHudNoResponse
+  ///
+  /// In en, this message translates to:
+  /// **'no response'**
+  String get stabilizerHudNoResponse;
+
+  /// Ping stabilizer: stabilizerNoNetwork
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get stabilizerNoNetwork;
+
+  /// Ping stabilizer: stabilizerNoResponse
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get stabilizerNoResponse;
+
+  /// Ping stabilizer: stabilizerStoppedTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Fast DNS stopped'**
+  String get stabilizerStoppedTitle;
+
+  /// Ping stabilizer: stabilizerStoppedPrivateDnsBody
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS was turned on. Android cannot run the two together; Private DNS already uses an encrypted resolver.'**
+  String get stabilizerStoppedPrivateDnsBody;
+
+  /// Ping stabilizer: stabilizerStoppedRevokedBody
+  ///
+  /// In en, this message translates to:
+  /// **'Another VPN was turned on, or the VPN was disconnected in settings.'**
+  String get stabilizerStoppedRevokedBody;
+
+  /// Ping stabilizer: stabilizerUnexpectedStopBody
+  ///
+  /// In en, this message translates to:
+  /// **'Fast DNS stopped without you turning it off. The phone may have restarted, or Android closed the app. Turn it on again if you want.'**
+  String get stabilizerUnexpectedStopBody;
+
+  /// Ping stabilizer: stabilizerPrivateDnsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS is on'**
+  String get stabilizerPrivateDnsTitle;
+
+  /// Ping stabilizer: stabilizerPrivateDnsBody
+  ///
+  /// In en, this message translates to:
+  /// **'Private DNS ({name}) is on. Android cannot run Fast DNS with it: no app would be able to look up any address. Private DNS already uses an encrypted resolver, so you do not need Fast DNS. To use it anyway, first set Private DNS to \"Automatic\" in the phone\'s settings.'**
+  String stabilizerPrivateDnsBody(String name);
+
+  /// Ping stabilizer: stabilizerOtherVpnTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Another VPN is on'**
+  String get stabilizerOtherVpnTitle;
+
+  /// Ping stabilizer: stabilizerOtherVpnBody
+  ///
+  /// In en, this message translates to:
+  /// **'Android runs one VPN at a time. Turning on Fast DNS disconnects the VPN that is on now (a work VPN, an ad blocker…), along with the protection or access it gives you.'**
+  String get stabilizerOtherVpnBody;
+
+  /// Ping stabilizer: stabilizerStartAnywayAction
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on anyway'**
+  String get stabilizerStartAnywayAction;
+
+  /// Ping stabilizer: stabilizerDnsUnreachableTitle
+  ///
+  /// In en, this message translates to:
+  /// **'DNS servers unreachable'**
+  String get stabilizerDnsUnreachableTitle;
+
+  /// Ping stabilizer: stabilizerDnsUnreachableBody
+  ///
+  /// In en, this message translates to:
+  /// **'No DNS server answered. Either you are offline or this network blocks outside DNS servers (some hotel, school and office networks do). With Fast DNS on, apps could not look up any address, so it was not started.'**
+  String get stabilizerDnsUnreachableBody;
+
+  /// Ping stabilizer: stabilizerDnsAllSlowTitle
+  ///
+  /// In en, this message translates to:
+  /// **'No DNS server is under 50 ms'**
+  String get stabilizerDnsAllSlowTitle;
+
+  /// Ping stabilizer: stabilizerDnsAllSlowBody
+  ///
+  /// In en, this message translates to:
+  /// **'The fastest is {label} at {ms} ms. That means the delay comes from the connection itself, not from DNS: a weak Wi-Fi signal, a busy line or your operator\'s international link. Fast DNS cannot fix that. Moving closer to the router, switching to 5 GHz or a cable, or pausing downloads that fill the line helps more.'**
+  String stabilizerDnsAllSlowBody(String label, String ms);
+
+  /// Ping stabilizer: stabilizerDnsAllSlowSystemFasterBody
+  ///
+  /// In en, this message translates to:
+  /// **'The fastest public DNS server takes {best} ms, but your network\'s own DNS answers in {system} ms. With Fast DNS on, lookups would get slower; leave it off.'**
+  String stabilizerDnsAllSlowSystemFasterBody(String system, String best);
+
+  /// Ping stabilizer: stabilizerDnsSystemFasterTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Your network\'s DNS is already fast'**
+  String get stabilizerDnsSystemFasterTitle;
+
+  /// Ping stabilizer: stabilizerDnsSystemFasterBody
+  ///
+  /// In en, this message translates to:
+  /// **'Your network\'s own DNS answers in {system} ms, the fastest public one in {best} ms. Here Fast DNS will not speed up lookups, so there is no DNS reason to turn it on. You can still use it to watch your ping live.'**
+  String stabilizerDnsSystemFasterBody(String system, String best);
+
+  /// Ping stabilizer: stabilizerRemeasureDns
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get stabilizerRemeasureDns;
+
+  /// Ping stabilizer: stabilizerMeasuringDns
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring DNS servers…'**
+  String get stabilizerMeasuringDns;
+
+  /// Ping stabilizer: stabilizerSystemDnsLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Your network\'s DNS'**
+  String get stabilizerSystemDnsLabel;
+
+  /// Ping stabilizer: stabilizerSystemDnsHint
+  ///
+  /// In en, this message translates to:
+  /// **'For comparison; used while Fast DNS is off'**
+  String get stabilizerSystemDnsHint;
+
+  /// Ping stabilizer: stabilizerAutoDnsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Auto: picks the fastest server and switches when a clearly faster one turns up.'**
+  String get stabilizerAutoDnsHint;
+
+  /// Ping stabilizer: privacyStunTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Call quality test (STUN)'**
+  String get privacyStunTitle;
+
+  /// Ping stabilizer: privacyStunBody
+  ///
+  /// In en, this message translates to:
+  /// **'When you start the call quality test, the app sends a few small STUN packets to stun.l.google.com and stun1.l.google.com. These servers see only your public IP address and port — the same check call apps make. The test runs only when you start it.'**
+  String get privacyStunBody;
+
+  /// Failure sentence: failureVpnPermissionDenied
+  ///
+  /// In en, this message translates to:
+  /// **'VPN permission was not given. Fast DNS only works with it; turn it on again and tap \"OK\" when Android asks.'**
+  String get failureVpnPermissionDenied;
+
+  /// Failure sentence: failureStabilizerStart
+  ///
+  /// In en, this message translates to:
+  /// **'Fast DNS could not start. Try again; if it keeps failing, restart the phone.'**
+  String get failureStabilizerStart;
+
+  /// Failure sentence: failureCallHealth
+  ///
+  /// In en, this message translates to:
+  /// **'The call quality test could not finish. Check your internet connection and try again; some networks block the STUN servers this test uses.'**
+  String get failureCallHealth;
+
+  /// Label for speedStart
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get speedStart;
+
+  /// Label for speedIdleHint
+  ///
+  /// In en, this message translates to:
+  /// **'Latency, download and upload are measured in about 20 seconds.'**
+  String get speedIdleHint;
+
+  /// Label for speedAllFigures
+  ///
+  /// In en, this message translates to:
+  /// **'All figures and what they mean'**
+  String get speedAllFigures;
+
+  /// Label for speedFindCauseCta
+  ///
+  /// In en, this message translates to:
+  /// **'Find the cause and improve it'**
+  String get speedFindCauseCta;
+
+  /// Label for speedTestAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get speedTestAgain;
+
+  /// Label for speedRibbonTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Speed during the test'**
+  String get speedRibbonTitle;
+
+  /// Label for speedRibbonPeak
+  ///
+  /// In en, this message translates to:
+  /// **'peak {mbps} Mbps'**
+  String speedRibbonPeak(String mbps);
+
+  /// Label for speedRibbonSemantics
+  ///
+  /// In en, this message translates to:
+  /// **'Speed curve of the test, peak {mbps} Mbps'**
+  String speedRibbonSemantics(String mbps);
+
+  /// Label for speedFailOfflineTitle
+  ///
+  /// In en, this message translates to:
+  /// **'The internet could not be reached'**
+  String get speedFailOfflineTitle;
+
+  /// Label for speedFailOfflineBody
+  ///
+  /// In en, this message translates to:
+  /// **'The test server did not answer. Check your connection and try again. Nothing was saved.'**
+  String get speedFailOfflineBody;
+
+  /// Label for speedFailBusyTitle
+  ///
+  /// In en, this message translates to:
+  /// **'The test server is busy'**
+  String get speedFailBusyTitle;
+
+  /// Label for speedFailBusyBody
+  ///
+  /// In en, this message translates to:
+  /// **'Your internet works, but the server did not accept the test. Try again in a few minutes.'**
+  String get speedFailBusyBody;
+
+  /// Label for deleteEntryTooltip
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this result'**
+  String get deleteEntryTooltip;
+
+  /// Label for activityFitTitle
+  ///
+  /// In en, this message translates to:
+  /// **'What is this enough for?'**
+  String get activityFitTitle;
+
+  /// Label for activityFitNote
+  ///
+  /// In en, this message translates to:
+  /// **'For one device at a time; others in the house share the same line.'**
+  String get activityFitNote;
+
+  /// Label for activityFitGood
+  ///
+  /// In en, this message translates to:
+  /// **'Fine'**
+  String get activityFitGood;
+
+  /// Label for activityFitLimited
+  ///
+  /// In en, this message translates to:
+  /// **'Borderline'**
+  String get activityFitLimited;
+
+  /// Label for activityFitPoor
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough'**
+  String get activityFitPoor;
+
+  /// Label for activityVideo4k
+  ///
+  /// In en, this message translates to:
+  /// **'4K films and series'**
+  String get activityVideo4k;
+
+  /// Label for activityVideoCall
+  ///
+  /// In en, this message translates to:
+  /// **'Video calls'**
+  String get activityVideoCall;
+
+  /// Label for activityGaming
+  ///
+  /// In en, this message translates to:
+  /// **'Online games'**
+  String get activityGaming;
+
+  /// Label for activityLargeFiles
+  ///
+  /// In en, this message translates to:
+  /// **'Large downloads'**
+  String get activityLargeFiles;
+
+  /// Label for fitLimitDownload
+  ///
+  /// In en, this message translates to:
+  /// **'Download is slow'**
+  String get fitLimitDownload;
+
+  /// Label for fitLimitUpload
+  ///
+  /// In en, this message translates to:
+  /// **'Upload is slow'**
+  String get fitLimitUpload;
+
+  /// Label for fitLimitLatency
+  ///
+  /// In en, this message translates to:
+  /// **'Replies are slow when the line is busy'**
+  String get fitLimitLatency;
+
+  /// Label for fitLimitStability
+  ///
+  /// In en, this message translates to:
+  /// **'The connection is unsteady'**
+  String get fitLimitStability;
+
+  /// Label for categoryInternet
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get categoryInternet;
+
+  /// Label for primaryCauseNoInternetTitle
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get primaryCauseNoInternetTitle;
+
+  /// Label for primaryCauseNoInternetDesc
+  ///
+  /// In en, this message translates to:
+  /// **'The phone is connected to the router, but nothing beyond it answers. The problem is the router or the provider\'s line.'**
+  String get primaryCauseNoInternetDesc;
+
+  /// Label for statusTitleNoInternet
+  ///
+  /// In en, this message translates to:
+  /// **'No internet coming in'**
+  String get statusTitleNoInternet;
+
+  /// Label for statusCauseNoInternet
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re connected to the router, but it can\'t reach the internet.'**
+  String get statusCauseNoInternet;
+
+  /// Label for fixGuideTitleNoInternet
+  ///
+  /// In en, this message translates to:
+  /// **'Get the internet back'**
+  String get fixGuideTitleNoInternet;
+
+  /// Label for sdNoInternetWhatIs
+  ///
+  /// In en, this message translates to:
+  /// **'The phone is on Wi-Fi, but no address beyond the router answered.'**
+  String get sdNoInternetWhatIs;
+
+  /// Label for sdNoInternetWhyItMatters
+  ///
+  /// In en, this message translates to:
+  /// **'Until this is back, no other setting makes a difference.'**
+  String get sdNoInternetWhyItMatters;
+
+  /// Label for sdNoInternetHowToFix1
+  ///
+  /// In en, this message translates to:
+  /// **'Unplug the router, wait 30 seconds, plug it back in. It takes 2–3 minutes to settle.'**
+  String get sdNoInternetHowToFix1;
+
+  /// Label for sdNoInternetHowToFix2
+  ///
+  /// In en, this message translates to:
+  /// **'In a hotel, café or dorm, open the browser: a sign-in page may appear first.'**
+  String get sdNoInternetHowToFix2;
+
+  /// Label for sdNoInternetHowToFix3
+  ///
+  /// In en, this message translates to:
+  /// **'Try another device. If it works there, turn Wi-Fi off and on on this phone.'**
+  String get sdNoInternetHowToFix3;
+
+  /// Label for sdNoInternetHowToFix4
+  ///
+  /// In en, this message translates to:
+  /// **'If the router\'s internet (or DSL/PON) light stays off, the line is down: call your provider.'**
+  String get sdNoInternetHowToFix4;
+
+  /// Label for sdMetricDnsCurrent
+  ///
+  /// In en, this message translates to:
+  /// **'DNS in use {latency} ms · fastest {name} {best} ms'**
+  String sdMetricDnsCurrent(int latency, String name, int best);
+
+  /// Label for oneTapTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Measure and improve'**
+  String get oneTapTitle;
+
+  /// Label for oneTapStepMeasure
+  ///
+  /// In en, this message translates to:
+  /// **'Measures signal, speed and DNS (about 30 seconds)'**
+  String get oneTapStepMeasure;
+
+  /// Label for oneTapStepCause
+  ///
+  /// In en, this message translates to:
+  /// **'Names what slows it down, with the evidence'**
+  String get oneTapStepCause;
+
+  /// Label for oneTapStepFix
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you what can be done on the phone, then does it with one tap'**
+  String get oneTapStepFix;
+
+  /// Label for oneTapPreparing
+  ///
+  /// In en, this message translates to:
+  /// **'Checking what can be done…'**
+  String get oneTapPreparing;
+
+  /// Label for oneTapPlanTitle
+  ///
+  /// In en, this message translates to:
+  /// **'What Torcav will do'**
+  String get oneTapPlanTitle;
+
+  /// Label for oneTapDoneTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get oneTapDoneTitle;
+
+  /// Label for oneTapApply
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get oneTapApply;
+
+  /// Label for oneTapApplying
+  ///
+  /// In en, this message translates to:
+  /// **'Applying…'**
+  String get oneTapApplying;
+
+  /// Label for oneTapUndo
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get oneTapUndo;
+
+  /// Label for oneTapScopeNote
+  ///
+  /// In en, this message translates to:
+  /// **'Only this phone is changed; your router is not touched. Android may ask for permission. Everything can be undone.'**
+  String get oneTapScopeNote;
+
+  /// Label for oneTapItemFailed
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be turned on. If you declined the permission, you can try again.'**
+  String get oneTapItemFailed;
+
+  /// Label for oneTapNothingToDo
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection is fine and there is nothing left to do on this phone.'**
+  String get oneTapNothingToDo;
+
+  /// Label for oneTapDnsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to a faster DNS'**
+  String get oneTapDnsTitle;
+
+  /// Label for oneTapDnsBody
+  ///
+  /// In en, this message translates to:
+  /// **'Site addresses are found in {after} ms instead of {before} ms, so pages start loading sooner. This runs a local VPN on the phone; only DNS lookups pass through it.'**
+  String oneTapDnsBody(int after, int before);
+
+  /// Label for oneTapProbeTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Measure your speed twice a day'**
+  String get oneTapProbeTitle;
+
+  /// Label for oneTapWatchTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the connection while the app is closed'**
+  String get oneTapWatchTitle;
+
+  /// Label for oneTapYourStep
+  ///
+  /// In en, this message translates to:
+  /// **'The step left for you'**
+  String get oneTapYourStep;
+
+  /// Label for oneTapShowSteps
+  ///
+  /// In en, this message translates to:
+  /// **'Show the steps'**
+  String get oneTapShowSteps;
+
+  /// No description provided for @playTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Games and calls'**
+  String get playTitle;
+
+  /// No description provided for @playIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your app and start. Torcav checks your connection, keeps the Wi-Fi awake and, if you like, pauses other apps.'**
+  String get playIntro;
+
+  /// No description provided for @playPickApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an app'**
+  String get playPickApp;
+
+  /// No description provided for @playGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get playGames;
+
+  /// No description provided for @playTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls and messages'**
+  String get playTalk;
+
+  /// No description provided for @playOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get playOther;
+
+  /// No description provided for @playPauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause other apps'**
+  String get playPauseTitle;
+
+  /// No description provided for @playPauseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They stay offline until you finish. Phone, SMS and common messaging apps (WhatsApp, Telegram, Signal and the like) stay on.'**
+  String get playPauseBody;
+
+  /// No description provided for @playOtherVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'Another VPN is on. To leave it running, other apps are not paused.'**
+  String get playOtherVpn;
+
+  /// No description provided for @playKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what stays online'**
+  String get playKeepOpen;
+
+  /// No description provided for @playKeepOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone, SMS, common messaging apps and the app you start stay on. Calls inside apps like Instagram or Snapchat, and some emergency apps, are paused; add them here if you need them.'**
+  String get playKeepOpenHint;
+
+  /// No description provided for @playStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get playStart;
+
+  /// No description provided for @playChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your connection, about 10 seconds'**
+  String get playChecking;
+
+  /// No description provided for @playRunningFor.
+  ///
+  /// In en, this message translates to:
+  /// **'On for {app}'**
+  String playRunningFor(String app);
+
+  /// No description provided for @playPausedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} apps paused'**
+  String playPausedCount(String n);
+
+  /// No description provided for @playNothingPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'No app is paused'**
+  String get playNothingPaused;
+
+  /// No description provided for @playRadioAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi is kept awake'**
+  String get playRadioAwake;
+
+  /// No description provided for @playRadioNeedsWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'The small ping window must stay on screen to keep the Wi-Fi awake'**
+  String get playRadioNeedsWindow;
+
+  /// No description provided for @playNoWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone cannot show a floating window. The Wi-Fi may save power while you play.'**
+  String get playNoWindow;
+
+  /// No description provided for @playFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get playFinish;
+
+  /// No description provided for @playWifiUnsteadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi is unsteady right now'**
+  String get playWifiUnsteadyTitle;
+
+  /// No description provided for @playWifiUnsteadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Even your modem answers late. Moving closer to it helps the most.'**
+  String get playWifiUnsteadyBody;
+
+  /// No description provided for @playMoveTo5Ghz.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on 2.4 GHz. If your modem has a 5 GHz network, switch to it.'**
+  String get playMoveTo5Ghz;
+
+  /// No description provided for @playLineUnsteadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your line is unsteady right now'**
+  String get playLineUnsteadyTitle;
+
+  /// No description provided for @playLineUnsteadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your modem answers quickly; the delay starts after it. If something at home is downloading or uploading a lot, stop it.'**
+  String get playLineUnsteadyBody;
+
+  /// No description provided for @playMobileUnsteadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile connection is unsteady right now'**
+  String get playMobileUnsteadyTitle;
+
+  /// No description provided for @playMobileUnsteadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to where the signal is stronger, or use Wi-Fi if you can.'**
+  String get playMobileUnsteadyBody;
+
+  /// No description provided for @playOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The internet cannot be reached'**
+  String get playOfflineTitle;
+
+  /// No description provided for @playOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get playOfflineBody;
+
+  /// No description provided for @playMobileBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile data was measured at the same time and was steadier. If you turn Wi-Fi off, your app uses mobile data.'**
+  String get playMobileBetter;
+
+  /// No description provided for @playOpenPanel.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection settings'**
+  String get playOpenPanel;
+
+  /// No description provided for @playStartAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Start anyway'**
+  String get playStartAnyway;
+
+  /// No description provided for @playRadioGain.
+  ///
+  /// In en, this message translates to:
+  /// **'With the Wi-Fi kept awake, your modem\'s late answers went from {before} ms to {after} ms.'**
+  String playRadioGain(String before, String after);
+
+  /// No description provided for @playRadioNoGain.
+  ///
+  /// In en, this message translates to:
+  /// **'In the last check, keeping the Wi-Fi awake made no clear difference.'**
+  String get playRadioNoGain;
+
+  /// No description provided for @playStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The session could not start. Try again.'**
+  String get playStartFailed;
+
+  /// No description provided for @playConsentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens a local VPN on your phone, and Android will ask you to allow it. Only the paused apps enter it, and their connections are refused there.'**
+  String get playConsentDesc;
+
+  /// No description provided for @playConsentPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game, the apps you keep open, phone calls and SMS do not enter the VPN. No traffic is read or sent to a server.'**
+  String get playConsentPrivate;
+
+  /// No description provided for @playConsentEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and backups of paused apps stop, and their notifications may arrive late.'**
+  String get playConsentEffect;
+
+  /// No description provided for @playConsentEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'They reconnect when you finish. If you forget, the session ends by itself after the screen has been off for 10 minutes.'**
+  String get playConsentEnd;
+
+  /// No description provided for @playConsentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get playConsentAction;
+
+  /// No description provided for @playLastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last session'**
+  String get playLastTitle;
+
+  /// No description provided for @playLastLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{app} · {minutes} min'**
+  String playLastLength(String app, String minutes);
+
+  /// No description provided for @playLastPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually {ms} ms'**
+  String playLastPing(String ms);
+
+  /// No description provided for @playLastSpikes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} spikes'**
+  String playLastSpikes(String n);
+
+  /// No description provided for @playReviewCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection was calm.'**
+  String get playReviewCalm;
+
+  /// No description provided for @playReviewWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Most spikes came from the Wi-Fi. Move closer to the modem or switch to 5 GHz.'**
+  String get playReviewWifi;
+
+  /// No description provided for @playReviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi was fine; the spikes started after the modem. Other devices at home downloading or uploading is the usual cause. If it goes on, ask your provider.'**
+  String get playReviewLine;
+
+  /// No description provided for @playReviewMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'The spikes came from your mobile connection. Try where the signal is stronger, or on Wi-Fi.'**
+  String get playReviewMobile;
+
+  /// No description provided for @playReviewMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'The spikes had no single source. Next time, try close to the modem.'**
+  String get playReviewMixed;
+
+  /// No description provided for @playLimitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What it can and cannot do'**
+  String get playLimitsTitle;
+
+  /// No description provided for @playCanRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps the Wi-Fi from saving power between packets.'**
+  String get playCanRadio;
+
+  /// No description provided for @playCanPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps backups and updates on this phone from filling the line.'**
+  String get playCanPause;
+
+  /// No description provided for @playCanTell.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you whether a spike came from the Wi-Fi or the line.'**
+  String get playCanTell;
+
+  /// No description provided for @playCannotDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot shorten the distance to the game server; your lowest ping stays the same.'**
+  String get playCannotDistance;
+
+  /// No description provided for @playCannotOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot stop other devices at home from using the line.'**
+  String get playCannotOthers;
+
+  /// No description provided for @playDnsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast DNS and live view'**
+  String get playDnsSection;
+
+  /// No description provided for @playHudSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady'**
+  String get playHudSteady;
+
+  /// No description provided for @playHudWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi delay'**
+  String get playHudWifi;
+
+  /// No description provided for @playHudLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line delay'**
+  String get playHudLine;
+
+  /// No description provided for @playHudMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile delay'**
+  String get playHudMobile;
+
+  /// No description provided for @playHudUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection delay'**
+  String get playHudUnknown;
+
+  /// No description provided for @playHudBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {app}'**
+  String playHudBack(String app);
+
+  /// No description provided for @playNotifPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} apps are offline until you finish'**
+  String playNotifPaused(String n);
+
+  /// No description provided for @playEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended'**
+  String get playEndedTitle;
+
+  /// No description provided for @playEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It was left on, so Torcav ended it. All apps are back online.'**
+  String get playEndedBody;
+
+  /// No description provided for @playChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Game and call session'**
+  String get playChannelName;
+
+  /// No description provided for @playChannelDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown while a session runs.'**
+  String get playChannelDesc;
+
+  /// No description provided for @privacyPlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game and call session'**
+  String get privacyPlayTitle;
+
+  /// No description provided for @privacyPlayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The list of installed apps is read only on your phone, so you can pick an app and to decide which ones are paused. It is not sent anywhere. Pausing is a local VPN that only the paused apps enter; their traffic is not read or stored, only refused. During a session your modem is pinged once a second and a small cloudflare.com query goes to a public DNS server. Before the start, the same query is also asked about 20 times over mobile data.'**
+  String get privacyPlayBody;
+
+  /// No description provided for @playPhoneBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone is using a lot of internet right now'**
+  String get playPhoneBusyTitle;
+
+  /// No description provided for @playPhoneBusyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An app is downloading or uploading in the background. Pausing other apps frees the line.'**
+  String get playPhoneBusyBody;
+
+  /// Hero title when connected but speed was never measured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not measured yet'**
+  String get statusTitleNotMeasured;
+
+  /// No description provided for @statusCauseNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re connected, but I haven\'t measured your speed yet. Once I do, I can tell you whether it\'s good.'**
+  String get statusCauseNotMeasured;
+
+  /// No description provided for @statusCauseHealthyNoSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connection looks good right now.'**
+  String get statusCauseHealthyNoSignal;
+
+  /// Finding title: another AP with the same SSID on different hardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Same name, other device'**
+  String get ruleSameNameTitle;
+
+  /// No description provided for @ruleSameNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Another access point uses this network\'s name on different hardware. A repeater or second router looks like this; so can an imitation.'**
+  String get ruleSameNameDesc;
+
+  /// No description provided for @ruleSameNameRec.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have no repeater or second router, check which one you are on before entering passwords.'**
+  String get ruleSameNameRec;
+
+  /// No description provided for @rule_wifi_wpa3_transition_title.
+  ///
+  /// In en, this message translates to:
+  /// **'WPA2/WPA3 mixed mode'**
+  String get rule_wifi_wpa3_transition_title;
+
+  /// No description provided for @rule_wifi_wpa3_transition_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'The network offers WPA3 and still accepts WPA2, so a device can be steered to the older method.'**
+  String get rule_wifi_wpa3_transition_desc;
+
+  /// No description provided for @rule_wifi_wpa3_transition_rec.
+  ///
+  /// In en, this message translates to:
+  /// **'Once all your devices support WPA3, switch the router to WPA3 only.'**
+  String get rule_wifi_wpa3_transition_rec;
+
+  /// Security center header when the connected network was not assessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked yet'**
+  String get securityNotCheckedTitle;
+
+  /// No description provided for @securityNotCheckedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t find your network in a scan. With Wi-Fi connected and location permission and location services on, I can check it.'**
+  String get securityNotCheckedBody;
+
+  /// No description provided for @auditConnectedNotTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Your connected network was not tested: it wasn\'t found in a scan. Wi-Fi, location permission and location services need to be on.'**
+  String get auditConnectedNotTested;
+
+  /// No description provided for @auditPartialClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found by the other tests, but your network itself was not tested.'**
+  String get auditPartialClear;
+
+  /// No description provided for @dnsUndetermined.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t tell'**
+  String get dnsUndetermined;
+
+  /// No description provided for @dnsProtocolPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted (Android Private DNS)'**
+  String get dnsProtocolPrivate;
+
+  /// No description provided for @dnsProtocolPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Not encrypted'**
+  String get dnsProtocolPlain;
+
+  /// No description provided for @dnssecValidating.
+  ///
+  /// In en, this message translates to:
+  /// **'Validating'**
+  String get dnssecValidating;
+
+  /// No description provided for @dnssecNotValidating.
+  ///
+  /// In en, this message translates to:
+  /// **'Not validating'**
+  String get dnssecNotValidating;
+
+  /// No description provided for @dnsOwnerNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network\'s or operator\'s'**
+  String get dnsOwnerNetwork;
+
+  /// No description provided for @dnsOwnerPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public DNS ({name})'**
+  String dnsOwnerPublic(String name);
+
+  /// No description provided for @dnsInfoResolverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS resolver'**
+  String get dnsInfoResolverTitle;
+
+  /// No description provided for @dnsInfoResolverDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The server answering your lookups, identified by the address seen from outside. This is not a VPN leak test.'**
+  String get dnsInfoResolverDesc;
+
+  /// No description provided for @primaryCauseMobileSlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow mobile connection'**
+  String get primaryCauseMobileSlowTitle;
+
+  /// No description provided for @primaryCauseMobileSlowDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This was measured over mobile data; it says nothing about your modem or home line.'**
+  String get primaryCauseMobileSlowDesc;
+
+  /// No description provided for @statusTitleMobileSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile connection is slow'**
+  String get statusTitleMobileSlow;
+
+  /// No description provided for @statusCauseMobileSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured over mobile data, and it came out slow.'**
+  String get statusCauseMobileSlow;
+
+  /// No description provided for @fixGuideTitleMobileSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to try on mobile data'**
+  String get fixGuideTitleMobileSlow;
+
+  /// No description provided for @categoryMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data'**
+  String get categoryMobile;
+
+  /// No description provided for @sdMobileSlowWhatIs.
+  ///
+  /// In en, this message translates to:
+  /// **'The speed your phone gets over mobile data is low right now.'**
+  String get sdMobileSlowWhatIs;
+
+  /// No description provided for @sdMobileSlowWhyItMatters.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile speed varies a lot with place, time of day and how busy the cell is.'**
+  String get sdMobileSlowWhyItMatters;
+
+  /// No description provided for @sdMobileSlowHowToFix1.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again near a window or outdoors.'**
+  String get sdMobileSlowHowToFix1;
+
+  /// No description provided for @sdMobileSlowHowToFix2.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn airplane mode on and off so the phone reconnects.'**
+  String get sdMobileSlowHowToFix2;
+
+  /// No description provided for @sdMobileSlowHowToFix3.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that 4G/5G is allowed in the mobile network settings.'**
+  String get sdMobileSlowHowToFix3;
+
+  /// No description provided for @sdMobileSlowHowToFix4.
+  ///
+  /// In en, this message translates to:
+  /// **'If it stays slow at different times, contact your operator.'**
+  String get sdMobileSlowHowToFix4;
+
+  /// No description provided for @fixResultNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t measure it again'**
+  String get fixResultNotMeasured;
+
+  /// No description provided for @fixResultNotMeasuredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This run couldn\'t measure the problem, so I can\'t say whether it\'s fixed. Try again while on the same network.'**
+  String get fixResultNotMeasuredBody;
+
+  /// No description provided for @currentChannelBannerNoGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing channel wouldn\'t make a clear difference'**
+  String get currentChannelBannerNoGain;
+
+  /// No description provided for @metricNewNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'New networks'**
+  String get metricNewNetworks;
+
+  /// No description provided for @a11yNewNetworks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no new Wi-Fi network nearby} =1{1 new Wi-Fi network nearby} other{{count} new Wi-Fi networks nearby}}'**
+  String a11yNewNetworks(int count);
+
+  /// No description provided for @ispEvidenceTitleFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Torcav — internet speed measurements'**
+  String get ispEvidenceTitleFew;
+
+  /// No description provided for @ispEvidenceDisclaimerFew.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: these measurements were taken on this phone with Torcav over the home Wi-Fi. So few measurements don\'t prove a problem; more are needed, on different days and at different times.'**
+  String get ispEvidenceDisclaimerFew;
+
+  /// No description provided for @uploadNotMeasuredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload couldn\'t be measured'**
+  String get uploadNotMeasuredTitle;
+
+  /// No description provided for @uploadNotMeasuredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The upload step gave no result; that doesn\'t mean your upload speed is zero. Measure again.'**
+  String get uploadNotMeasuredBody;
+
+  /// No description provided for @latencyHighBodyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticeable delay. Calls and games may feel sluggish. Try again where reception is better.'**
+  String get latencyHighBodyMobile;
+
+  /// No description provided for @jitterUnstableBodyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'High variation; calls may drop. On mobile data, weak reception or a busy cell can cause this.'**
+  String get jitterUnstableBodyMobile;
+
+  /// No description provided for @downloadSlowBodyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Very limited. Mobile speed depends on place and time; measure again somewhere else.'**
+  String get downloadSlowBodyMobile;
+
+  /// No description provided for @loadedLatencyPoorBodyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Delay rises a lot while the link is busy; calls may stutter during a large download.'**
+  String get loadedLatencyPoorBodyMobile;
+
+  /// No description provided for @failureCallHealthNoReply.
+  ///
+  /// In en, this message translates to:
+  /// **'The test server never answered, so call quality couldn\'t be measured. Check your internet connection; some networks block the UDP traffic this test uses.'**
+  String get failureCallHealthNoReply;
+
+  /// No description provided for @callHealthNatUndetermined.
+  ///
+  /// In en, this message translates to:
+  /// **'Undetermined'**
+  String get callHealthNatUndetermined;
+
+  /// No description provided for @trustLevelUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get trustLevelUnchecked;
+
+  /// No description provided for @trustHeadlineRouterClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Your router. No risky service on the ports checked.'**
+  String get trustHeadlineRouterClean;
+
+  /// No description provided for @trustHeadlineRouterUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your router. Its ports haven\'t been checked yet.'**
+  String get trustHeadlineRouterUnchecked;
+
+  /// No description provided for @trustHeadlineNoRiskyPorts.
+  ///
+  /// In en, this message translates to:
+  /// **'No risky service on the ports checked.'**
+  String get trustHeadlineNoRiskyPorts;
+
+  /// No description provided for @trustHeadlinePortsUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'This device\'s ports haven\'t been checked yet. Open the card to run a port scan.'**
+  String get trustHeadlinePortsUnchecked;
+
+  /// No description provided for @trustHeadlineUnfamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'This device looks unfamiliar; make sure it\'s yours.'**
+  String get trustHeadlineUnfamiliar;
+
+  /// No description provided for @trustHeadlineMultipleIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Several issues show on this device.'**
+  String get trustHeadlineMultipleIssues;
+
+  /// No description provided for @trustHeadlineSomeWeakSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'A few things worth a look; not urgent.'**
+  String get trustHeadlineSomeWeakSignals;
+
+  /// No description provided for @trustReasonExposure.
+  ///
+  /// In en, this message translates to:
+  /// **'Exposure score {score}/100: several weak points stacked on this device.'**
+  String trustReasonExposure(String score);
+
+  /// No description provided for @trustReasonUnfamiliar.
+  ///
+  /// In en, this message translates to:
+  /// **'Its vendor or name doesn\'t match your other devices.'**
+  String get trustReasonUnfamiliar;
+
+  /// No description provided for @trustReasonUnfamiliarFix.
+  ///
+  /// In en, this message translates to:
+  /// **'If you don\'t recognise it, change your Wi-Fi password and check the router\'s admin page.'**
+  String get trustReasonUnfamiliarFix;
+
+  /// No description provided for @healthHeadlinePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'What was measured looks good; some areas haven\'t been measured yet.'**
+  String get healthHeadlinePartial;
+
+  /// No description provided for @healthActionMeasureRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Run a speed test and a device scan to fill the gaps; then the report is complete.'**
+  String get healthActionMeasureRest;
+
+  /// No description provided for @healthDialNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'not measured'**
+  String get healthDialNotMeasured;
+
+  /// No description provided for @healthOverallIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}/4 areas measured'**
+  String healthOverallIncomplete(int count);
+
+  /// No description provided for @failureScanNeedsLocalNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Device scanning works only on Wi-Fi or a wired network. On mobile data, the operator\'s network is not scanned.'**
+  String get failureScanNeedsLocalNetwork;
+
+  /// No description provided for @a11yTopologyGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Network map: {devices, plural, =0{no devices} =1{1 device} other{{devices} devices}}, {networks, plural, =0{no Wi-Fi networks nearby} =1{1 Wi-Fi network nearby} other{{networks} Wi-Fi networks nearby}}. The device list carries the same information as text.'**
+  String a11yTopologyGraph(int devices, int networks);
+
+  /// No description provided for @reportShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Report shared'**
+  String get reportShared;
+
+  /// No description provided for @reportDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal notice'**
+  String get reportDisclaimerTitle;
+
+  /// No description provided for @reportDisclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This report contains observations of networks the user is authorised to access. If it shows information about other people\'s devices, consider your consent obligations (GDPR/KVKK) before sharing it.'**
+  String get reportDisclaimerBody;
+
+  /// No description provided for @onboardingLocationBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Android no longer shows the permission dialog. You can allow location in Torcav\'s settings.'**
+  String get onboardingLocationBlocked;
+
+  /// No description provided for @eventsRetentionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Events are kept for {days} days. Swipe left to dismiss.'**
+  String eventsRetentionInfo(int days);
+
+  /// No description provided for @daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String daysCount(int count);
+
+  /// No description provided for @scanSourceAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android Wi-Fi scan'**
+  String get scanSourceAndroid;
+
+  /// No description provided for @scanProfileFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get scanProfileFast;
+
+  /// No description provided for @scanProfileBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get scanProfileBalanced;
+
+  /// No description provided for @scanProfileThorough.
+  ///
+  /// In en, this message translates to:
+  /// **'Thorough'**
+  String get scanProfileThorough;
+
+  /// No description provided for @evidenceDeepScan.
+  ///
+  /// In en, this message translates to:
+  /// **'A deep scan (active probing) you started is enabled.'**
+  String get evidenceDeepScan;
+
+  /// No description provided for @evidenceWep.
+  ///
+  /// In en, this message translates to:
+  /// **'The access point {bssid} advertises WEP encryption.'**
+  String evidenceWep(String bssid);
+
+  /// No description provided for @evidenceLegacyWpa.
+  ///
+  /// In en, this message translates to:
+  /// **'The access point reports legacy WPA instead of WPA2/WPA3.'**
+  String get evidenceLegacyWpa;
+
+  /// No description provided for @evidenceSaePsk.
+  ///
+  /// In en, this message translates to:
+  /// **'The access point advertises both SAE (WPA3) and PSK (WPA2).'**
+  String get evidenceSaePsk;
+
+  /// No description provided for @evidenceHiddenSsid.
+  ///
+  /// In en, this message translates to:
+  /// **'The network broadcasts without showing its name.'**
+  String get evidenceHiddenSsid;
+
+  /// No description provided for @evidenceWeakRssi.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured signal is {dbm} dBm, well below the recommended range.'**
+  String evidenceWeakRssi(String dbm);
+
+  /// No description provided for @evidenceWps.
+  ///
+  /// In en, this message translates to:
+  /// **'The access point {bssid} advertises WPS support.'**
+  String evidenceWps(String bssid);
+
+  /// No description provided for @evidenceNoPmf.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan did not report management frame protection (PMF) for this WPA2/WPA3 network.'**
+  String get evidenceNoPmf;
+
+  /// No description provided for @evidenceLureName.
+  ///
+  /// In en, this message translates to:
+  /// **'The name \"{ssid}\" matches a pattern often used to imitate public hotspots.'**
+  String evidenceLureName(String ssid);
+
+  /// No description provided for @evidenceCrowdedChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} nearby networks were seen on channel {channel}.'**
+  String evidenceCrowdedChannel(int count, int channel);
+
+  /// No description provided for @evidenceNo5ghz.
+  ///
+  /// In en, this message translates to:
+  /// **'No 5 GHz access point with the same name was seen in this scan.'**
+  String get evidenceNo5ghz;
+
+  /// No description provided for @evidenceBaselineChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed since you trusted it: {items}. Access point: {bssid}.'**
+  String evidenceBaselineChanged(String items, String bssid);
+
+  /// No description provided for @evidenceDriftSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'encryption'**
+  String get evidenceDriftSecurity;
+
+  /// No description provided for @evidenceVulnerableHardware.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardware starting with {prefix} matches a model group with known vulnerabilities.'**
+  String evidenceVulnerableHardware(String prefix);
+
+  /// No description provided for @evidenceNxdomain.
+  ///
+  /// In en, this message translates to:
+  /// **'A domain that does not exist resolved to {ips}. This may be ISP ad redirection or a sign-in page.'**
+  String evidenceNxdomain(String ips);
+
+  /// No description provided for @evidenceDnsNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No address came back for {domain}. The network may be blocking it, or DNS may be failing.'**
+  String evidenceDnsNoAnswer(String domain);
+
+  /// No description provided for @evidenceCaptivePortal.
+  ///
+  /// In en, this message translates to:
+  /// **'The connectivity check returned HTTP {code} instead of 204: a sign-in page is redirecting traffic.'**
+  String evidenceCaptivePortal(String code);
+
+  /// No description provided for @evidenceGatewayChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway changed: {before} when trusted, {now} now. The router may have been replaced, this may be another network, or a rogue DHCP server.'**
+  String evidenceGatewayChanged(String before, String now);
+
+  /// No description provided for @evidenceDnsUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS did not answer, or timed out, during the scan.'**
+  String get evidenceDnsUnreachable;
+
+  /// No description provided for @evidenceArp.
+  ///
+  /// In en, this message translates to:
+  /// **'The gateway {ip} shares its hardware maker ID with {count} addresses. This may be ARP poisoning.'**
+  String evidenceArp(String ip, String count);
+
+  /// No description provided for @evidenceService.
+  ///
+  /// In en, this message translates to:
+  /// **'The {service} service is listening on port {port}.'**
+  String evidenceService(String service, String port);
+
+  /// No description provided for @evidenceTwin.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence {confidence}%. Compared with access point {peer}.'**
+  String evidenceTwin(String confidence, String peer);
+
+  /// No description provided for @evidenceTwinSignals.
+  ///
+  /// In en, this message translates to:
+  /// **'Signals: {list}'**
+  String evidenceTwinSignals(String list);
+
+  /// No description provided for @evidenceTwinMitigations.
+  ///
+  /// In en, this message translates to:
+  /// **'In its favour: {list}'**
+  String evidenceTwinMitigations(String list);
+
+  /// No description provided for @signalTierExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get signalTierExcellent;
+
+  /// No description provided for @signalTierGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get signalTierGood;
+
+  /// No description provided for @signalTierFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get signalTierFair;
+
+  /// No description provided for @signalTierWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak'**
+  String get signalTierWeak;
+
+  /// No description provided for @signalTierPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get signalTierPoor;
+
+  /// No description provided for @statusTitleSpeedLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your speed is low'**
+  String get statusTitleSpeedLow;
+
+  /// No description provided for @statusCauseSpeedLow.
+  ///
+  /// In en, this message translates to:
+  /// **'The last test came out slow, but I couldn\'t tell why. Another test may show it.'**
+  String get statusCauseSpeedLow;
+
+  /// No description provided for @statusCauseIspSlowPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Wi-Fi at home is fine. Only {pct}% of your plan is arriving from your provider.'**
+  String statusCauseIspSlowPlan(int pct);
+
+  /// No description provided for @statusCauseNotMeasuredStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi is strong here. I can\'t call it good or bad before checking your line.'**
+  String get statusCauseNotMeasuredStrong;
+
+  /// No description provided for @statusMeasureCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure, 20 seconds'**
+  String get statusMeasureCta;
+
+  /// No description provided for @statusCauseHealthyPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of your plan is arriving. Nothing for you to do.'**
+  String statusCauseHealthyPlan(int pct);
+
+  /// No description provided for @statusCauseHealthyPlanFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full plan is arriving. Nothing for you to do.'**
+  String get statusCauseHealthyPlanFull;
+
+  /// No description provided for @statusCauseHealthyMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'The last test got {mbps} Mbps. Nothing for you to do.'**
+  String statusCauseHealthyMeasured(String mbps);
+
+  /// No description provided for @statusLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your connection'**
+  String get statusLoading;
+
+  /// No description provided for @statusStopCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get statusStopCta;
+
+  /// No description provided for @statusRunWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking your router'**
+  String get statusRunWifi;
+
+  /// No description provided for @statusRunWifiBody.
+  ///
+  /// In en, this message translates to:
+  /// **'First, the Wi-Fi.'**
+  String get statusRunWifiBody;
+
+  /// No description provided for @statusRunLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your line'**
+  String get statusRunLine;
+
+  /// No description provided for @statusRunLineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Now measuring your way out to the internet.'**
+  String get statusRunLineBody;
+
+  /// No description provided for @statusRunDownloadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Now measuring how fast your line is.'**
+  String get statusRunDownloadBody;
+
+  /// No description provided for @statusRunUploadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring how fast you can send.'**
+  String get statusRunUploadBody;
+
+  /// No description provided for @statusRunLast.
+  ///
+  /// In en, this message translates to:
+  /// **'One last look'**
+  String get statusRunLast;
+
+  /// No description provided for @statusRunLastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying address lookups, then I\'ll tell you the result.'**
+  String get statusRunLastBody;
+
+  /// No description provided for @legSolid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine'**
+  String get legSolid;
+
+  /// No description provided for @legSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow'**
+  String get legSlow;
+
+  /// No description provided for @legCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get legCut;
+
+  /// No description provided for @legNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get legNotChecked;
+
+  /// No description provided for @legHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t tell'**
+  String get legHidden;
+
+  /// No description provided for @legCrowded.
+  ///
+  /// In en, this message translates to:
+  /// **'Crowded'**
+  String get legCrowded;
+
+  /// No description provided for @legNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get legNotConnected;
+
+  /// No description provided for @legHomeWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi at home'**
+  String get legHomeWifi;
+
+  /// No description provided for @legMobileSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile signal'**
+  String get legMobileSignal;
+
+  /// No description provided for @legProviderLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider\'s line'**
+  String get legProviderLine;
+
+  /// No description provided for @legLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking'**
+  String get legLooking;
+
+  /// No description provided for @legNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get legNext;
+
+  /// No description provided for @legMeasuring.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring'**
+  String get legMeasuring;
+
+  /// No description provided for @pathPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get pathPhone;
+
+  /// No description provided for @pathTower.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell tower'**
+  String get pathTower;
+
+  /// No description provided for @pathInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get pathInternet;
+
+  /// No description provided for @pathSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone to network: {wifi}. Line to the internet: {line}.'**
+  String pathSemantics(String wifi, String line);
+
+  /// No description provided for @rawRouterAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Router reply'**
+  String get rawRouterAnswer;
+
+  /// No description provided for @rawSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal'**
+  String get rawSignal;
+
+  /// No description provided for @rawLinkSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Link speed'**
+  String get rawLinkSpeed;
+
+  /// No description provided for @rawPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping'**
+  String get rawPing;
+
+  /// No description provided for @rawDnsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS reply'**
+  String get rawDnsAnswer;
+
+  /// No description provided for @rawMobileNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get rawMobileNetwork;
+
+  /// No description provided for @statusRowWifiSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi signal'**
+  String get statusRowWifiSignal;
+
+  /// No description provided for @statusRowNoIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'No issues'**
+  String get statusRowNoIssue;
+
+  /// No description provided for @statusRowSecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Your network is encrypted.'**
+  String get statusRowSecure;
+
+  /// No description provided for @statusRowSpeedNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'I haven\'t measured this connection yet.'**
+  String get statusRowSpeedNotMeasured;
+
+  /// No description provided for @statusRowPreviousResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous test'**
+  String get statusRowPreviousResult;
+
+  /// No description provided for @statusRowSpeedVsPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is {plan} Mbps · {when}'**
+  String statusRowSpeedVsPlan(String plan, String when);
+
+  /// No description provided for @solveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s wrong?'**
+  String get solveTitle;
+
+  /// No description provided for @solveSlowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The internet is slow'**
+  String get solveSlowTitle;
+
+  /// No description provided for @solveSlowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll measure and tell you whether it\'s the Wi-Fi or the line. 20 seconds.'**
+  String get solveSlowBody;
+
+  /// No description provided for @solveRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One room has no signal'**
+  String get solveRoomTitle;
+
+  /// No description provided for @solveRoomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk around and I\'ll map the signal'**
+  String get solveRoomBody;
+
+  /// No description provided for @solveLagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Games or calls stutter'**
+  String get solveLagTitle;
+
+  /// No description provided for @solveLagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I can pause the other apps on this phone'**
+  String get solveLagBody;
+
+  /// No description provided for @solveStrangerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is a stranger on my Wi-Fi?'**
+  String get solveStrangerTitle;
+
+  /// No description provided for @solveStrangerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll list the devices and set aside the unknown ones'**
+  String get solveStrangerBody;
+
+  /// No description provided for @solveProviderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m calling my provider'**
+  String get solveProviderTitle;
+
+  /// No description provided for @solveProviderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll turn your results into a report you can send'**
+  String get solveProviderBody;
+
+  /// No description provided for @solveGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a guest my Wi-Fi'**
+  String get solveGuestTitle;
+
+  /// No description provided for @solveGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll make a code they scan to join'**
+  String get solveGuestBody;
+
+  /// No description provided for @solveToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring tools'**
+  String get solveToolsTitle;
+
+  /// No description provided for @solveSignalGraphNeedsWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to Wi-Fi first to see the signal graph.'**
+  String get solveSignalGraphNeedsWifi;
+
+  /// No description provided for @toolSpeedHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed test and history'**
+  String get toolSpeedHistory;
+
+  /// No description provided for @toolRawData.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw data'**
+  String get toolRawData;
+
+  /// No description provided for @toolChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels'**
+  String get toolChannels;
+
+  /// No description provided for @toolSignalGraph.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal graph'**
+  String get toolSignalGraph;
+
+  /// No description provided for @toolDnsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS test'**
+  String get toolDnsTest;
+
+  /// No description provided for @toolNetworkMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Network map'**
+  String get toolNetworkMap;
+
+  /// No description provided for @devicesUnknownCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{I don\'t recognise 1 device} other{I don\'t recognise {count} devices}}'**
+  String devicesUnknownCount(int count);
+
+  /// No description provided for @devicesScannedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{ssid}, scanned {ago}'**
+  String devicesScannedOn(String ssid, String ago);
+
+  /// No description provided for @devicesScannedAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned {ago}'**
+  String devicesScannedAgo(String ago);
+
+  /// No description provided for @devicesStillLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Still looking, the list may grow.'**
+  String get devicesStillLooking;
+
+  /// No description provided for @devicesLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for devices'**
+  String get devicesLooking;
+
+  /// No description provided for @devicesCouldNotLook.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t look for devices'**
+  String get devicesCouldNotLook;
+
+  /// No description provided for @devicesRescan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get devicesRescan;
+
+  /// No description provided for @devicesKnownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices you know'**
+  String get devicesKnownTitle;
+
+  /// No description provided for @devicesStrangerAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is still one you can\'t place, change your Wi-Fi password on the router. Whoever doesn\'t know it can\'t rejoin.'**
+  String get devicesStrangerAdvice;
+
+  /// No description provided for @deviceAskCta.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get deviceAskCta;
+
+  /// No description provided for @deviceAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is {name}?'**
+  String deviceAskTitle(String name);
+
+  /// No description provided for @deviceAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one and I won\'t ask again.'**
+  String get deviceAskBody;
+
+  /// No description provided for @deviceAskOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Let me type it'**
+  String get deviceAskOther;
+
+  /// No description provided for @deviceChangeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Change its kind'**
+  String get deviceChangeKind;
+
+  /// No description provided for @deviceSavedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as {kind}'**
+  String deviceSavedAs(String kind);
+
+  /// No description provided for @deviceFindShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Find it'**
+  String get deviceFindShort;
+
+  /// No description provided for @deviceFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find out which one it is'**
+  String get deviceFindTitle;
+
+  /// No description provided for @deviceFindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off Wi-Fi on the device you suspect, then scan again. The one that disappears is it.'**
+  String get deviceFindBody;
+
+  /// No description provided for @deviceFindCta.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s off, scan again'**
+  String get deviceFindCta;
+
+  /// No description provided for @deviceFindGone.
+  ///
+  /// In en, this message translates to:
+  /// **'{ip} no longer answers. It was most likely the device you turned off.'**
+  String deviceFindGone(String ip);
+
+  /// No description provided for @deviceFindStill.
+  ///
+  /// In en, this message translates to:
+  /// **'{ip} is still connected. Try another device.'**
+  String deviceFindStill(String ip);
+
+  /// No description provided for @deviceNeedsLook.
+  ///
+  /// In en, this message translates to:
+  /// **'It has an open door, tap to see'**
+  String get deviceNeedsLook;
+
+  /// No description provided for @devicePortsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open door check'**
+  String get devicePortsTitle;
+
+  /// No description provided for @devicePortsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at the services this device leaves open to the network. Changes nothing on it.'**
+  String get devicePortsBody;
+
+  /// No description provided for @deviceTypeComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer'**
+  String get deviceTypeComputer;
+
+  /// No description provided for @deviceTypePrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer'**
+  String get deviceTypePrinter;
+
+  /// No description provided for @deviceTypeSmartHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart home'**
+  String get deviceTypeSmartHome;
+
+  /// No description provided for @guideStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try these'**
+  String get guideStepsTitle;
+
+  /// No description provided for @guidePatternAll.
+  ///
+  /// In en, this message translates to:
+  /// **'None of your last {count} tests came close to your plan'**
+  String guidePatternAll(int count);
+
+  /// No description provided for @guidePatternSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{short} of your last {count} tests were clearly below your plan'**
+  String guidePatternSome(int count, int short);
+
+  /// No description provided for @guidePatternBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest {best}, median {median} Mbps.'**
+  String guidePatternBody(String best, String median);
+
+  /// No description provided for @guidePlanLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: {plan} Mbps'**
+  String guidePlanLine(String plan);
+
+  /// No description provided for @guidePlanBarsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests from oldest to newest: {values} Mbps. Plan: {plan} Mbps.'**
+  String guidePlanBarsSemantics(String values, String plan);
+
+  /// No description provided for @onboardingTourOperationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve'**
+  String get onboardingTourOperationsLabel;
+
+  /// No description provided for @onboardingTourOperationsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what\'s wrong, we\'ll take it from there'**
+  String get onboardingTourOperationsDesc;
+
+  /// No description provided for @onboardingTourDiscoveryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is on your Wi-Fi'**
+  String get onboardingTourDiscoveryDesc;
+
+  /// No description provided for @statusRowMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured: {when}'**
+  String statusRowMeasured(String when);
+
+  /// No description provided for @legWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get legWifi;
+
+  /// No description provided for @deviceNameless.
+  ///
+  /// In en, this message translates to:
+  /// **'Unnamed device'**
+  String get deviceNameless;
+
+  /// No description provided for @providerNoPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What speed do you pay for?'**
+  String get providerNoPlanTitle;
+
+  /// No description provided for @providerNoPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s on your bill or in your provider\'s app. I compare your tests with it.'**
+  String get providerNoPlanBody;
+
+  /// No description provided for @providerNoTestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I need to measure first'**
+  String get providerNoTestsTitle;
+
+  /// No description provided for @providerNoTestsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure a few times while on your home Wi-Fi. I\'ll put the report together.'**
+  String get providerNoTestsBody;
+
+  /// No description provided for @providerUnderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re not getting the speed you pay for'**
+  String get providerUnderTitle;
+
+  /// No description provided for @providerBelowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a bit below your plan'**
+  String get providerBelowTitle;
+
+  /// No description provided for @providerGoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re getting what you pay for'**
+  String get providerGoodTitle;
+
+  /// No description provided for @providerAverageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tests average {average} Mbps; your plan is {plan} Mbps.'**
+  String providerAverageBody(String average, String plan);
+
+  /// No description provided for @providerTestsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of tests'**
+  String get providerTestsRow;
+
+  /// No description provided for @providerMoreTests.
+  ///
+  /// In en, this message translates to:
+  /// **'{target} tests are more convincing. Measure on different days, evenings too.'**
+  String providerMoreTests(int target);
+
+  /// No description provided for @providerShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the report'**
+  String get providerShare;
+
+  /// No description provided for @providerMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure now'**
+  String get providerMeasure;
+
+  /// No description provided for @providerMeasureAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure once more'**
+  String get providerMeasureAgain;
+
+  /// No description provided for @dataRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scans, speed tests and alerts are deleted from the phone after this long.'**
+  String get dataRetentionBody;
+
+  /// No description provided for @scanTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Network to scan'**
+  String get scanTargetLabel;
+
+  /// No description provided for @dnsTestAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Test again'**
+  String get dnsTestAgain;
+
+  /// No description provided for @dnsFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'fastest'**
+  String get dnsFastest;
+
+  /// No description provided for @channelStay.
+  ///
+  /// In en, this message translates to:
+  /// **'No need to change your channel'**
+  String get channelStay;
+
+  /// No description provided for @channelSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Move your modem to channel {channel}'**
+  String channelSwitch(int channel);
+
+  /// No description provided for @channelSwitchWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Channel {channel} is clearly quieter ({rating}/10)'**
+  String channelSwitchWhy(int channel, String rating);
+
+  /// No description provided for @channelQuietest.
+  ///
+  /// In en, this message translates to:
+  /// **'Quietest channel on this band: {channel}'**
+  String channelQuietest(int channel);
+
+  /// No description provided for @channelsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'All channels and details'**
+  String get channelsMore;
+
+  /// No description provided for @reportsScanSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Wi-Fi scan'**
+  String get reportsScanSection;
+
+  /// No description provided for @walkStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start walking'**
+  String get walkStartTitle;
+
+  /// No description provided for @walkStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone in front of you and go slowly.'**
+  String get walkStartBody;
+
+  /// No description provided for @walkSweepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Go into the other rooms too'**
+  String get walkSweepTitle;
+
+  /// No description provided for @walkWeakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The signal is weak here'**
+  String get walkWeakTitle;
+
+  /// No description provided for @walkWeakBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk around it a little so I can find where it ends.'**
+  String get walkWeakBody;
+
+  /// No description provided for @walkEnoughTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have walked enough'**
+  String get walkEnoughTitle;
+
+  /// No description provided for @walkEnoughBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can finish or keep walking.'**
+  String get walkEnoughBody;
+
+  /// No description provided for @walkPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording paused'**
+  String get walkPausedTitle;
+
+  /// No description provided for @walkOtherAccessPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone switched to another access point. Recording goes on when it returns to the first one.'**
+  String get walkOtherAccessPoint;
+
+  /// No description provided for @walkWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the signal'**
+  String get walkWaitingTitle;
+
+  /// No description provided for @walkWaitingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a few steps; recording goes on by itself.'**
+  String get walkWaitingBody;
+
+  /// No description provided for @walkNoSignalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'There is almost no signal here'**
+  String get walkNoSignalTitle;
+
+  /// No description provided for @walkNoSignalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I have noted it. Keep walking.'**
+  String get walkNoSignalBody;
+
+  /// No description provided for @walkSignalHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal here'**
+  String get walkSignalHere;
+
+  /// No description provided for @walkRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} spots recorded'**
+  String walkRecorded(int count);
+
+  /// No description provided for @walkMapEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The map is drawn here as you walk.'**
+  String get walkMapEmpty;
+
+  /// No description provided for @walkFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get walkFinish;
+
+  /// No description provided for @walkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get walkDone;
+
+  /// No description provided for @walkLeaveTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the walk'**
+  String get walkLeaveTooltip;
+
+  /// No description provided for @walkDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete and leave'**
+  String get walkDiscard;
+
+  /// No description provided for @walkKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep walking'**
+  String get walkKeepGoing;
+
+  /// No description provided for @walkSpotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signal here: {level}'**
+  String walkSpotTitle(String level);
+
+  /// No description provided for @heatmapTutorialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map the signal in your home'**
+  String get heatmapTutorialTitle;
+
+  /// No description provided for @heatmapNewSurveyDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New walk'**
+  String get heatmapNewSurveyDialogTitle;
+
+  /// No description provided for @heatmapNewSurveyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The signal is recorded as you walk.'**
+  String get heatmapNewSurveyHint;
+
+  /// No description provided for @surveyComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk finished'**
+  String get surveyComplete;
+
+  /// No description provided for @heatmapTutorialStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Start walking”. The signal is recorded as you walk.'**
+  String get heatmapTutorialStep1;
+
+  /// No description provided for @heatmapTutorialStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Go into every room; pass through hallways and corners too.'**
+  String get heatmapTutorialStep2;
+
+  /// No description provided for @discardSurveyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this walk'**
+  String get discardSurveyTooltip;
+
+  /// No description provided for @placementTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short to tell'**
+  String get placementTooShort;
+
+  /// No description provided for @placementTooShortDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Go into a few more rooms, then finish.'**
+  String get placementTooShortDetail;
+
+  /// No description provided for @mapFitTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the whole map'**
+  String get mapFitTooltip;
 }
 
 class _AppLocalizationsDelegate

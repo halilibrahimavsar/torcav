@@ -238,8 +238,8 @@ class SecurityLocalDataSourceImpl implements SecurityLocalDataSource {
     await db.insert('assessment_sessions', {
       'session_key': session.sessionKey,
       'created_at': session.createdAt.toIso8601String(),
-      'overall_score': session.overallScore,
-      'overall_status': session.overallStatus.name,
+      'overall_score': session.overallScore ?? -1,
+      'overall_status': session.overallStatus?.name ?? 'unknown',
       'wifi_findings_json': jsonEncode(
         session.wifiFindings.map((finding) => finding.toJson()).toList(),
       ),

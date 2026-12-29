@@ -55,7 +55,7 @@ class ArpDataSource implements ArpTableReader {
           if (isConnectedGateway &&
               (vendor == 'Unknown' ||
                   vendor == 'Android Device (MAC Restricted)')) {
-            vendor = connectedGateway!.vendor;
+            vendor = connectedGateway!.vendor ?? vendor;
           }
           final deviceType = _guessDeviceType(
             services: message.services,
@@ -80,22 +80,27 @@ class ArpDataSource implements ArpTableReader {
     }
   }
 
+  /// The router's address, and its maker when the access point's BSSID
+  /// tells. The address alone marks the router: many makers are not in the
+  /// OUI list, and the BSSID needs location access.
   Future<_GatewayIdentity?> _connectedGatewayIdentity() async {
     try {
       final gatewayIp = await _networkInfo.getWifiGatewayIP();
-      final bssid = await _networkInfo.getWifiBSSID();
-      if (gatewayIp == null ||
-          gatewayIp.isEmpty ||
-          bssid == null ||
-          bssid.isEmpty) {
-        return null;
-      }
+      if (gatewayIp == null || gatewayIp.isEmpty) return null;
+      return _GatewayIdentity(ip: gatewayIp, vendor: await _apVendor());
+    } catch (_) {
+      return null;
+    }
+  }
 
+  Future<String?> _apVendor() async {
+    try {
+      final bssid = await _networkInfo.getWifiBSSID();
+      if (bssid == null || bssid.isEmpty) return null;
       final vendor = await _ouiLookup.lookup(bssid);
-      if (vendor == 'Unknown' || vendor == 'Android Device (MAC Restricted)') {
-        return null;
-      }
-      return _GatewayIdentity(ip: gatewayIp, vendor: vendor);
+      return vendor == 'Unknown' || vendor == 'Android Device (MAC Restricted)'
+          ? null
+          : vendor;
     } catch (_) {
       return null;
     }
@@ -263,6 +268,7 @@ class ArpDataSource implements ArpTableReader {
         osGuess: '',
         latency: entry.latency,
         services: services,
+        portsChecked: profile != NetworkScanProfile.fast,
         exposureFindings: const [],
         exposureScore: (services.length * 7).toDouble().clamp(0, 100),
         deviceType: 'Unknown',
@@ -439,7 +445,7 @@ class _PingResult {
 
 class _GatewayIdentity {
   final String ip;
-  final String vendor;
+  final String? vendor;
 
   const _GatewayIdentity({required this.ip, required this.vendor});
 }

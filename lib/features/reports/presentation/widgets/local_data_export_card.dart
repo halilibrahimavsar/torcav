@@ -2,14 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
-import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import '../../domain/entities/user_data_category.dart';
 import '../../domain/services/local_data_export_service.dart';
 import '../extensions/user_data_category_extension.dart';
@@ -123,56 +122,22 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
     final scheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: scheme.surface.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: scheme.primary.withValues(alpha: 0.4)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Icon(
-                Icons.cloud_download_rounded,
-                color: scheme.primary,
-                size: 20,
-              ),
-              const SizedBox(width: 10),
-              NeonText(
-                l10n.exportLocalDataTitle,
-                style: GoogleFonts.outfit(
-                  color: scheme.primary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
-                glowColor: scheme.primary,
-                glowRadius: 5,
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
           Text(
             l10n.exportLocalDataDesc,
-            style: GoogleFonts.outfit(
+            style: context.type.bodySmall.copyWith(
               color: scheme.onSurfaceVariant,
-              fontSize: 12,
-              height: 1.3,
             ),
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<UserDataCategory?>(
             initialValue: _selected,
             isExpanded: true,
-            decoration: InputDecoration(
-              labelText: l10n.exportCategoryLabel,
-              labelStyle: GoogleFonts.outfit(fontSize: 13),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
+            decoration: InputDecoration(labelText: l10n.exportCategoryLabel),
             items: [
               DropdownMenuItem<UserDataCategory?>(
                 child: Row(
@@ -217,13 +182,7 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
           DropdownButtonFormField<ExportFormat>(
             initialValue: _format,
             isExpanded: true,
-            decoration: InputDecoration(
-              labelText: l10n.exportFormatLabel,
-              labelStyle: GoogleFonts.outfit(fontSize: 13),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
+            decoration: InputDecoration(labelText: l10n.exportFormatLabel),
             items: [
               DropdownMenuItem(
                 value: ExportFormat.json,
@@ -284,79 +243,31 @@ class _LocalDataExportCardState extends State<LocalDataExportCard> {
                     },
           ),
           const SizedBox(height: 12),
-          SwitchListTile(
+          PlainSwitchRow(
+            title: l10n.anonymizeIdentifiersLabel,
+            subtitle:
+                _supportsAnonymise
+                    ? l10n.anonymizeIdentifiersDesc
+                    : l10n.noIdentifiersToMaskDesc,
             value: _anonymize,
             onChanged:
                 !_supportsAnonymise || _busy
                     ? null
                     : (v) => setState(() => _anonymize = v),
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              l10n.anonymizeIdentifiersLabel,
-              style: GoogleFonts.outfit(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            subtitle: Text(
-              _supportsAnonymise
-                  ? l10n.anonymizeIdentifiersDesc
-                  : l10n.noIdentifiersToMaskDesc,
-              style: context.type.caption.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: _busy ? null : _export,
+            child: Text(
+              _busy ? l10n.exportingLabel : l10n.exportAsLabel(_format.label),
             ),
           ),
           const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: _busy ? null : _export,
-              icon:
-                  _busy
-                      ? SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: scheme.onPrimary,
-                        ),
-                      )
-                      : const Icon(Icons.share_rounded, size: 18),
-              label: Text(
-                _busy ? l10n.exportingLabel : l10n.exportAsLabel(_format.label),
-                style: GoogleFonts.outfit(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
+          Text(
+            l10n.exportPrivacyNote,
+            style: context.type.caption.copyWith(
+              color: scheme.onSurfaceVariant,
             ),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(
-                Icons.info_outline_rounded,
-                size: 13,
-                color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  l10n.exportPrivacyNote,
-                  style: context.type.caption.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ],
           ),
         ],
       ),

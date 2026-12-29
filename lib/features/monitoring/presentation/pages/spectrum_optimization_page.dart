@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,10 +10,12 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import '../../../wifi_scan/domain/entities/channel_rating.dart';
 import '../../../wifi_scan/domain/entities/channel_rating_sample.dart';
 import '../../../wifi_scan/domain/entities/wifi_network.dart';
 import '../../../wifi_scan/domain/repositories/channel_rating_repository.dart';
+import '../../../wifi_scan/domain/services/channel_rating_engine.dart';
 import '../../../wifi_scan/presentation/bloc/wifi_scan_bloc.dart';
 import '../../domain/router_grouping.dart';
 import '../../domain/wifi_region.dart';
@@ -138,9 +141,9 @@ class _SpectrumViewState extends State<_SpectrumView> {
         content: Text(
           context.l10n.wifiChannelQualityDroppedBody(
             ratingForConnected.channel,
-            ratingForConnected.rating.toStringAsFixed(1),
+            ratingForConnected.rating.fixed(1),
             best.channel,
-            best.rating.toStringAsFixed(1),
+            best.rating.fixed(1),
           ),
         ),
         duration: const Duration(seconds: 6),
@@ -167,7 +170,6 @@ class _SpectrumViewState extends State<_SpectrumView> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
     final region =
         _region ??
         RegionAllowlist.fromCountryCode(
@@ -204,15 +206,7 @@ class _SpectrumViewState extends State<_SpectrumView> {
         length: 4,
         child: Scaffold(
           appBar: AppBar(
-            title: Text(
-              l10n.spectrumOptimizationCaps,
-              style: GoogleFonts.outfit(
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
-            ),
-            backgroundColor: Colors.transparent,
-            elevation: 0,
+            title: Text(l10n.toolChannels),
             actions: [
               BlocBuilder<WifiScanBloc, WifiScanState>(
                 builder: (context, state) {
@@ -274,13 +268,13 @@ class _SpectrumViewState extends State<_SpectrumView> {
               ),
             ],
             bottom: TabBar(
-              indicatorColor: Theme.of(context).colorScheme.primary,
-              labelColor: Theme.of(context).colorScheme.primary,
-              unselectedLabelColor: onSurface.withValues(alpha: 0.5),
-              labelStyle: GoogleFonts.outfit(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
+              indicatorColor: Theme.of(context).colorScheme.onSurface,
+              labelColor: Theme.of(context).colorScheme.onSurface,
+              unselectedLabelColor:
+                  Theme.of(context).colorScheme.onSurfaceVariant,
+              labelStyle: context.type.section,
+              unselectedLabelStyle: context.type.body,
+              labelPadding: const EdgeInsets.symmetric(horizontal: 4),
               tabs: [
                 Tab(text: l10n.band24Ghz),
                 Tab(text: l10n.band5Ghz),

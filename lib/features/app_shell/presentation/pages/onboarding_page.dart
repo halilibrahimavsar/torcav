@@ -35,6 +35,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final _controller = PageController();
   int _page = 0;
   static const _totalPages = 4;
+  static const _locationPage = 1;
 
   bool _allAccepted = false;
   double? _planMbps;
@@ -112,22 +113,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-              child: SizedBox(
-                width: double.infinity,
-                child:
-                    last
-                        ? FilledButton(
-                          onPressed: _allAccepted ? _finish : null,
-                          child: Text(l10n.onboardingStart),
-                        )
-                        : FilledButton(
-                          onPressed: _next,
-                          child: Text(l10n.onboardingContinue),
-                        ),
+            // The location step carries its own buttons; a second filled
+            // "Continue" under "Enable location" invited skipping it.
+            if (_page != _locationPage)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                child: SizedBox(
+                  width: double.infinity,
+                  child:
+                      last
+                          ? FilledButton(
+                            onPressed: _allAccepted ? _finish : null,
+                            child: Text(l10n.onboardingStart),
+                          )
+                          : FilledButton(
+                            onPressed: _next,
+                            child: Text(l10n.onboardingContinue),
+                          ),
+                ),
               ),
-            ),
           ],
         ),
       ),

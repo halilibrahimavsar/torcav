@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 
+import 'package:torcav/core/network/network_context_type.dart';
 import '../entities/diagnosis_evidence.dart';
+import '../entities/diagnosis_inputs.dart';
 import '../entities/diagnosis_result.dart';
 import '../entities/root_cause_category.dart';
 import '../usecases/thresholds.dart';
@@ -15,6 +17,9 @@ enum FixOutcome {
 
   /// No meaningful change — or worse.
   unchanged,
+
+  /// The new run could not measure this cause, so it says nothing about it.
+  notMeasured,
 }
 
 /// Before/after view of one root cause across two diagnoses.
@@ -86,7 +91,9 @@ class FixOutcomeEvaluator {
     final sevAfter = evAfter?.severity ?? 0;
 
     final FixOutcome outcome;
-    if (sevAfter < DiagnosticThresholds.primaryCauseSeverityFloor) {
+    if (evAfter == null && !_couldMeasure(target, after.inputs)) {
+      outcome = FixOutcome.notMeasured;
+    } else if (sevAfter < DiagnosticThresholds.primaryCauseSeverityFloor) {
       outcome = FixOutcome.fixed;
     } else if (sevAfter <= sevBefore - improvementMargin) {
       outcome = FixOutcome.improved;
@@ -105,6 +112,32 @@ class FixOutcomeEvaluator {
       downloadAfterMbps: after.inputs.speedTest?.downloadMbps,
       primaryAfter: after.primaryCause,
     );
+  }
+
+  /// Whether a run with these inputs could have found [target] at all. No
+  /// evidence after a run that could not look is not a fix.
+  static bool _couldMeasure(RootCauseCategory target, DiagnosisInputs i) {
+    final speed = i.speedTest;
+    final homeSpeed = speed != null && !speed.measuredOn.isMobile;
+    final ownLine =
+        i.context != NetworkContextType.public &&
+        i.context != NetworkContextType.guest;
+    final dnsAnswered = (i.dnsBenchmark?.latencyMs ?? -1) >= 0;
+    return switch (target) {
+      RootCauseCategory.noInternet =>
+        i.internetUnreachable || speed != null || dnsAnswered,
+      RootCauseCategory.weakSignal => i.connectedNetwork != null,
+      RootCauseCategory.crowdedChannel =>
+        i.connectedNetwork != null && i.visibleNetworks.isNotEmpty,
+      RootCauseCategory.bufferbloat => homeSpeed,
+      RootCauseCategory.ispSlow => homeSpeed && ownLine,
+      RootCauseCategory.wifiLinkLimited =>
+        homeSpeed && (i.planMbps ?? 0) > 0 && (i.linkSpeedMbps ?? 0) > 0,
+      RootCauseCategory.mobileSlow =>
+        speed != null && speed.measuredOn.isMobile,
+      RootCauseCategory.slowDns => dnsAnswered,
+      RootCauseCategory.healthy => true,
+    };
   }
 
   static DiagnosisEvidence? _evidence(

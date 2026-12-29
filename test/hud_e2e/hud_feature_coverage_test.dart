@@ -6,10 +6,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/presentation/widgets/cyber_neomorphic_button.dart';
 import 'package:torcav/features/dashboard/domain/services/status_summary_builder.dart';
-import 'package:torcav/features/dashboard/presentation/widgets/status_hero_card.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
-import 'package:torcav/features/performance/presentation/widgets/speedometer_arc.dart';
+import 'package:torcav/features/performance/presentation/widgets/speed_stage/speed_dial.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/call_health_result.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/live_stats.dart';
@@ -25,9 +24,9 @@ import 'package:torcav/features/security/presentation/bloc/security_bloc.dart'
     hide SecurityEvent;
 import 'package:torcav/features/security/presentation/widgets/security_alerts.dart';
 import 'package:torcav/features/security/presentation/widgets/security_header.dart';
-import 'package:torcav/features/security/presentation/widgets/security_status_radar.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/channel_rating.dart';
 
+import '../helpers/status_field.dart';
 import '../helpers/widget_pump.dart';
 
 class _MockCallHealthCubit extends MockCubit<CallHealthState>
@@ -104,7 +103,7 @@ void main() {
             rssiHistory: const [-65, -60, -55, -52, -50],
             scoreHistory: const [70, 75, 80, 85, 88],
             channelRatings: channelRatings,
-            newDeviceCount: 3,
+            newNetworkCount: 3,
             recentEvents: recentEvents,
             lastDownloadMbps: 128.4,
             lastUploadMbps: 42.1,
@@ -152,129 +151,116 @@ void main() {
     });
   });
 
-  group('Tier 1: Feature Coverage - SpeedometerArc Gauge', () {
+  group('Tier 1: Feature Coverage - Speed dial', () {
     testWidgets('renders all gauge phases with needle, arcs, and labels', (
       tester,
     ) async {
       // 1. Idle Phase
-      await pumpAppWidget(tester, const SpeedometerArc(maxSpeed: 200.0));
+      await pumpAppWidget(
+        tester,
+        const SpeedDial(
+          progress: SpeedTestProgress(phase: SpeedTestPhase.idle),
+        ),
+      );
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byIcon(Icons.speed_rounded), findsOneWidget);
+      expect(find.text('0.0'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // 2. Download Phase
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(
-          download: 145.8,
-          maxSpeed: 200.0,
-          phase: SpeedTestPhase.download,
+        const SpeedDial(
+          progress: SpeedTestProgress(
+            phase: SpeedTestPhase.download,
+            downloadMbps: 145.8,
+          ),
         ),
       );
-      await tester.pump(const Duration(milliseconds: 900));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
       expect(find.text('145.8'), findsWidgets);
-      expect(find.text('DL'), findsOneWidget);
+      expect(find.text('Download'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // 3. Upload Phase
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(
-          download: 145.8,
-          upload: 52.4,
-          maxSpeed: 200.0,
-          phase: SpeedTestPhase.upload,
+        const SpeedDial(
+          progress: SpeedTestProgress(
+            phase: SpeedTestPhase.upload,
+            downloadMbps: 145.8,
+            uploadMbps: 52.4,
+          ),
         ),
       );
-      await tester.pump(const Duration(milliseconds: 900));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
       final centerText = find.byWidgetPredicate(
         (w) => w is Text && w.data == '52.4' && (w.style?.fontSize ?? 0) >= 40,
       );
       expect(centerText, findsOneWidget);
-      expect(find.text('UL'), findsOneWidget);
+      expect(find.text('Upload'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       // 4. Done Phase
       await pumpAppWidget(
         tester,
-        const SpeedometerArc(
-          download: 145.8,
-          upload: 52.4,
-          maxSpeed: 200.0,
-          phase: SpeedTestPhase.done,
+        const SpeedDial(
+          progress: SpeedTestProgress(
+            phase: SpeedTestPhase.done,
+            downloadMbps: 145.8,
+            uploadMbps: 52.4,
+          ),
         ),
       );
-      await tester.pump(const Duration(milliseconds: 900));
-      expect(find.text('DL'), findsNothing);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      // The result stays labelled with what it measured.
+      expect(find.text('Download'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
 
-  group('Tier 1: Feature Coverage - Radar Sweeps & Security Header', () {
-    testWidgets('SecurityStatusRadar paints sweep and rings without error', (
-      tester,
-    ) async {
-      await pumpAppWidget(
-        tester,
-        const Center(
-          child: SecurityStatusRadar(
-            score: 85.0,
-            isScanning: true,
-            size: 240.0,
+  group('Tier 1: Feature Coverage - Security Header', () {
+    testWidgets(
+      'SecurityCenterBentoHeader states a verdict, score and alerts',
+      (tester) async {
+        final state = SecurityLoaded(
+          knownNetworks: const [],
+          trustedNetworkProfiles: const [],
+          recentEvents: [
+            SecurityEvent(
+              type: SecurityEventType.evilTwinDetected,
+              severity: SecurityEventSeverity.critical,
+              ssid: 'EvilTwin_Corporate',
+              bssid: 'DE:AD:BE:EF:00:01',
+              timestamp: DateTime.now(),
+              evidence: 'Cloned MAC with rogue signal strength',
+            ),
+          ],
+          overallScore: 68,
+          scanSummary: const SecurityScanSummary(
+            totalNetworks: 15,
+            openCount: 2,
+            wepCount: 1,
+            wpsCount: 4,
           ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
+        );
 
-      expect(find.byType(SecurityStatusRadar), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        await pumpAppWidget(
+          tester,
+          SecurityCenterBentoHeader(state: state),
+          surfaceSize: const Size(412, 500),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
 
-      // Transition to isScanning: false
-      await pumpAppWidget(
-        tester,
-        const Center(child: SecurityStatusRadar(score: 95.0, size: 240.0)),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('SecurityCenterBentoHeader displays radar, score and stats', (
-      tester,
-    ) async {
-      final state = SecurityLoaded(
-        knownNetworks: const [],
-        trustedNetworkProfiles: const [],
-        recentEvents: [
-          SecurityEvent(
-            type: SecurityEventType.evilTwinDetected,
-            severity: SecurityEventSeverity.critical,
-            ssid: 'EvilTwin_Corporate',
-            bssid: 'DE:AD:BE:EF:00:01',
-            timestamp: DateTime.now(),
-            evidence: 'Cloned MAC with rogue signal strength',
-          ),
-        ],
-        overallScore: 68,
-        scanSummary: const SecurityScanSummary(
-          totalNetworks: 15,
-          openCount: 2,
-          wepCount: 1,
-          wpsCount: 4,
-        ),
-      );
-
-      await pumpAppWidget(
-        tester,
-        SecurityCenterBentoHeader(state: state),
-        surfaceSize: const Size(412, 500),
-      );
-      await tester.pump(const Duration(milliseconds: 300));
-
-      expect(find.byType(SecurityStatusRadar), findsOneWidget);
-      expect(find.text('/100'), findsOneWidget);
-      expect(find.text('1'), findsOneWidget); // activeThreats count
-      expect(tester.takeException(), isNull);
-    });
+        // A critical event leads: one verdict, the score and alert count as a
+        // detail — no radar, no "shield integrity".
+        expect(find.text('A security problem needs fixing'), findsOneWidget);
+        expect(find.text('Security score 68/100 · 1 alert'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('EvilTwinAlertBanner and WpsWarningCard render accurately', (
       tester,
@@ -415,18 +401,16 @@ void main() {
           SingleChildScrollView(
             child: Column(
               children: [
-                StatusHeroCard(
-                  summary: const StatusSummaryBuilder().build(
-                    isConnected: true,
-                  ),
-                  onFix: (_) {},
-                  onSpeedTest: () {},
+                statusFieldFor(
+                  const StatusSummaryBuilder().build(isConnected: true),
                 ),
                 const SizedBox(height: 16),
-                const SpeedometerArc(
-                  download: 85.0,
-                  upload: 35.0,
-                  phase: SpeedTestPhase.download,
+                const SpeedDial(
+                  progress: SpeedTestProgress(
+                    phase: SpeedTestPhase.download,
+                    downloadMbps: 85.0,
+                    uploadMbps: 35.0,
+                  ),
                 ),
               ],
             ),

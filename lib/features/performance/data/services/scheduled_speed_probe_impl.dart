@@ -43,7 +43,19 @@ class ScheduledSpeedProbeImpl implements ScheduledSpeedProbe {
   }
 
   @override
-  Future<List<SpeedTestResult>> pending() async {
+  Future<String?> networkSignature() async {
+    if (!Platform.isAndroid) return null;
+    try {
+      return await _channel.invokeMethod<String>('networkSignature');
+    } on PlatformException {
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  @override
+  Future<List<QueuedProbe>> pending() async {
     if (!Platform.isAndroid) return const [];
     try {
       final raw = await _channel.invokeMethod<String>('peek');
@@ -72,7 +84,7 @@ class ScheduledSpeedProbeImpl implements ScheduledSpeedProbe {
 
   /// Parses the worker's JSON queue. Malformed input yields no results
   /// rather than an exception: this runs at boot and on every resume.
-  static List<SpeedTestResult> parseQueue(String? raw) {
+  static List<QueuedProbe> parseQueue(String? raw) {
     if (raw == null || raw.isEmpty) return const [];
     final Object? decoded;
     try {
@@ -84,16 +96,19 @@ class ScheduledSpeedProbeImpl implements ScheduledSpeedProbe {
     return [
       for (final entry in decoded)
         if (entry is Map && entry['recordedAtMs'] is num)
-          SpeedTestResult(
-            recordedAt: DateTime.fromMillisecondsSinceEpoch(
-              (entry['recordedAtMs'] as num).toInt(),
+          QueuedProbe(
+            SpeedTestResult(
+              recordedAt: DateTime.fromMillisecondsSinceEpoch(
+                (entry['recordedAtMs'] as num).toInt(),
+              ),
+              latencyMs: (entry['latencyMs'] as num?)?.toDouble() ?? 0,
+              jitterMs: 0,
+              downloadMbps: (entry['downloadMbps'] as num?)?.toDouble() ?? 0,
+              // The probe has no upload leg — 0 marks "not measured" and
+              // consumers (evidence text, bento) skip zero uploads.
+              uploadMbps: 0,
             ),
-            latencyMs: (entry['latencyMs'] as num?)?.toDouble() ?? 0,
-            jitterMs: 0,
-            downloadMbps: (entry['downloadMbps'] as num?)?.toDouble() ?? 0,
-            // The probe has no upload leg — 0 marks "not measured" and
-            // consumers (evidence text, bento) skip zero uploads.
-            uploadMbps: 0,
+            network: entry['network'] as String?,
           ),
     ];
   }

@@ -22,7 +22,7 @@ class ScanComparisonPage extends StatelessWidget {
         appBar: AppBar(
           title: Text(
             l10n.scanComparisonTitle,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontWeight: FontWeight.bold,
               fontSize: 15,
             ),
@@ -36,7 +36,7 @@ class ScanComparisonPage extends StatelessWidget {
             child: Text(
               l10n.comparisonNeedsTwoScans,
               textAlign: TextAlign.center,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 15,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 height: 1.5,
@@ -55,7 +55,10 @@ class ScanComparisonPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           l10n.scanComparisonTitle,
-          style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 15),
+          style: GoogleFonts.schibstedGrotesk(
+            fontWeight: FontWeight.bold,
+            fontSize: 15,
+          ),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -65,7 +68,7 @@ class ScanComparisonPage extends StatelessWidget {
               ? Center(
                 child: Text(
                   l10n.noChangesDetected,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 15,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -175,7 +178,7 @@ class _NetworkRow extends StatelessWidget {
                   network.ssid.isEmpty
                       ? context.l10n.hiddenNetworkLabel
                       : network.ssid,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: onSurface,
@@ -183,7 +186,7 @@ class _NetworkRow extends StatelessWidget {
                 ),
                 Text(
                   network.bssid,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 12,
                     color: onSurface.withValues(alpha: 0.6),
                   ),
@@ -242,7 +245,7 @@ class _ChangedRow extends StatelessWidget {
                   before.ssid.isEmpty
                       ? context.l10n.hiddenNetworkLabel
                       : before.ssid,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: onSurface,
@@ -253,7 +256,7 @@ class _ChangedRow extends StatelessWidget {
                     before.avgSignalDbm,
                     after.avgSignalDbm,
                   ),
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 12,
                     color: onSurface.withValues(alpha: 0.6),
                   ),
@@ -263,7 +266,7 @@ class _ChangedRow extends StatelessWidget {
           ),
           Text(
             deltaStr,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 13,
               fontWeight: FontWeight.bold,
               color: deltaColor,

@@ -11,6 +11,23 @@ import '../../../security/domain/entities/security_assessment.dart';
 /// starts, a word does not.
 enum StatusLevel { good, attention, problem, unknown }
 
+/// A security finding serious enough to lead the Status screen when the
+/// connection itself is healthy — otherwise "All good" would sit above a
+/// red security tile.
+enum SecurityConcern {
+  /// Own network with no password.
+  openNetwork,
+
+  /// Own network on WEP / WPA(1) — easy to break.
+  outdatedEncryption,
+
+  /// A café/hotel/guest network: nothing to fix, something to know.
+  publicNetwork,
+
+  /// Another router-side finding (WPS, known vulnerable model …).
+  routerRisk,
+}
+
 /// "Is my Wi-Fi signal OK?"
 class SignalReading extends Equatable {
   final StatusLevel level;
@@ -40,12 +57,17 @@ class SpeedReading extends Equatable {
 
   final DateTime? measuredAt;
 
+  /// Measured over mobile data: a reading of the operator's network, never
+  /// compared with the home plan.
+  final bool overMobile;
+
   const SpeedReading({
     required this.level,
     this.downloadMbps,
     this.planMbps,
     this.deliveredPct,
     this.measuredAt,
+    this.overMobile = false,
   });
 
   @override
@@ -55,6 +77,7 @@ class SpeedReading extends Equatable {
     planMbps,
     deliveredPct,
     measuredAt,
+    overMobile,
   ];
 }
 
@@ -67,14 +90,19 @@ class SecurityReading extends Equatable {
   /// The connected network's assessed status, when it was assessed.
   final SecurityStatus? status;
 
+  /// What the Status screen leads with when this reading is the headline;
+  /// null when the connection's own cause leads, or nothing is wrong.
+  final SecurityConcern? concern;
+
   const SecurityReading({
     required this.level,
     this.unreadAlerts = 0,
     this.status,
+    this.concern,
   });
 
   @override
-  List<Object?> get props => [level, unreadAlerts, status];
+  List<Object?> get props => [level, unreadAlerts, status, concern];
 }
 
 /// Everything the Status screen says, decided in one place.
@@ -101,6 +129,18 @@ class StatusSummary extends Equatable {
   /// Wi-Fi. [signal] then describes the mobile signal.
   final CellularStatus? mobile;
 
+  /// Set when the connection is healthy but a security finding leads the
+  /// hero instead of "All good".
+  final SecurityConcern? securityConcern;
+
+  /// The connection is healthy and nothing leads, yet a tile below is not
+  /// good — the hero then says so instead of a flat "All good".
+  final bool needsLook;
+
+  /// Connected with no cause and no finding, but the speed was never
+  /// measured on this connection: there is nothing to call good yet.
+  final bool notMeasured;
+
   const StatusSummary({
     required this.isConnected,
     required this.overall,
@@ -111,6 +151,9 @@ class StatusSummary extends Equatable {
     this.causeEvidence,
     this.otherIssues = const [],
     this.mobile,
+    this.securityConcern,
+    this.needsLook = false,
+    this.notMeasured = false,
   });
 
   bool get onMobileData => !isConnected && (mobile?.mobileDataActive ?? false);
@@ -126,5 +169,8 @@ class StatusSummary extends Equatable {
     signal,
     speed,
     security,
+    securityConcern,
+    needsLook,
+    notMeasured,
   ];
 }

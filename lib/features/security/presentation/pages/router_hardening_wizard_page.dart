@@ -117,7 +117,10 @@ class _RouterHardeningWizardPageState extends State<RouterHardeningWizardPage> {
         elevation: 0,
         title: Text(
           context.l10n.hardeningTitle,
-          style: GoogleFonts.outfit(fontWeight: FontWeight.w900, fontSize: 16),
+          style: GoogleFonts.schibstedGrotesk(
+            fontWeight: FontWeight.w900,
+            fontSize: 16,
+          ),
         ),
         centerTitle: true,
       ),
@@ -156,7 +159,7 @@ class _RouterHardeningWizardPageState extends State<RouterHardeningWizardPage> {
                       ),
                       child: Text(
                         context.l10n.hardeningConnectWifiHint,
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           color: scheme.onSurfaceVariant,
                           fontSize: 13,
                           height: 1.3,
@@ -227,7 +230,7 @@ class _ProgressHeader extends StatelessWidget {
               const Spacer(),
               Text(
                 '$done / $total',
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: accent,
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
@@ -254,7 +257,7 @@ class _ProgressHeader extends StatelessWidget {
                 Expanded(
                   child: Text(
                     ssid!,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: scheme.onSurface,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -347,7 +350,7 @@ class _OpenAdminButton extends StatelessWidget {
               children: [
                 NeonText(
                   context.l10n.hardeningOpenAdmin,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: accent,
                     fontSize: 13,
                     fontWeight: FontWeight.w900,
@@ -401,7 +404,7 @@ class _OpenAdminHint extends StatelessWidget {
           Expanded(
             child: Text(
               body,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: scheme.onSurfaceVariant,
                 fontSize: 12,
                 height: 1.35,
@@ -480,7 +483,7 @@ class _CheckTile extends StatelessWidget {
                         : Center(
                           child: Text(
                             '$index',
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.schibstedGrotesk(
                               color: accent,
                               fontSize: 12,
                               fontWeight: FontWeight.w900,
@@ -491,7 +494,7 @@ class _CheckTile extends StatelessWidget {
             ),
             title: Text(
               meta.id.title(context),
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: scheme.onSurface,
                 fontSize: 12.5,
                 fontWeight: FontWeight.bold,
@@ -536,7 +539,7 @@ class _CheckTile extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       meta.id.body(context),
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: scheme.onSurface,
                         fontSize: 13,
                         height: 1.4,
@@ -686,7 +689,7 @@ class _StepRow extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: scheme.onSurface,
                 fontSize: 13,
                 height: 1.45,

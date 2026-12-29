@@ -36,7 +36,7 @@ class NetworkSecurityCard extends StatelessWidget {
               child: Center(
                 child: Text(
                   l10n.noIdentifiedNetworks,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: scheme.onSurfaceVariant,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -133,7 +133,7 @@ class NetworkCard extends StatelessWidget {
                         Flexible(
                           child: NeonText(
                             network.ssid,
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.schibstedGrotesk(
                               color: scheme.onSurface,
                               fontWeight: FontWeight.w900,
                               fontSize: 13,
@@ -248,7 +248,7 @@ class TrustedProfileCard extends StatelessWidget {
                   children: [
                     NeonText(
                       profile.ssid,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: scheme.onSurface,
                         fontWeight: FontWeight.w900,
                         fontSize: 13,

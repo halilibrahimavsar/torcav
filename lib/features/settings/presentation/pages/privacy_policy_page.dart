@@ -9,7 +9,7 @@ class PrivacyPolicyPage extends StatelessWidget {
 
   /// Public URL where the canonical privacy policy is hosted.
   static const String _privacyPolicyUrl =
-      'https://halirlnj.github.io/torcav-privacy/';
+      'https://halilibrahimavsar.github.io/torcav-privacy/';
 
   /// Contact email shown to users who want to exercise data-subject rights.
   static const String _contactEmail = 'halirlnj@gmail.com';
@@ -34,7 +34,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               centerTitle: true,
               title: Text(
                 l10n.privacyTitle,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: colorScheme.onSurface,
@@ -120,6 +120,12 @@ class PrivacyPolicyPage extends StatelessWidget {
                 ),
                 _buildPolicyCard(
                   context,
+                  icon: Icons.sports_esports_outlined,
+                  title: l10n.privacyPlayTitle,
+                  content: l10n.privacyPlayBody,
+                ),
+                _buildPolicyCard(
+                  context,
                   icon: Icons.web_rounded,
                   title: l10n.privacyCaptivePortalTitle,
                   content: l10n.privacyCaptivePortalBody,
@@ -129,6 +135,12 @@ class PrivacyPolicyPage extends StatelessWidget {
                   icon: Icons.password_rounded,
                   title: l10n.privacyBreachCheckTitle,
                   content: l10n.privacyBreachCheckBody,
+                ),
+                _buildPolicyCard(
+                  context,
+                  icon: Icons.call_rounded,
+                  title: l10n.privacyStunTitle,
+                  content: l10n.privacyStunBody,
                 ),
                 _buildPolicyCard(
                   context,
@@ -186,7 +198,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         _contactEmail,
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: colorScheme.onSurface,
@@ -240,7 +252,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 children: [
                   Text(
                     l10n.privacyViewFullGithub,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: colorScheme.primary,
@@ -249,7 +261,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     l10n.privacyFullPolicyDesc,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 12,
                       height: 1.35,
                       color: colorScheme.onSurfaceVariant,
@@ -276,7 +288,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       ),
       child: Text(
         context.l10n.privacyIntro,
-        style: GoogleFonts.outfit(
+        style: GoogleFonts.schibstedGrotesk(
           fontSize: 14,
           height: 1.6,
           color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.9),
@@ -290,7 +302,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 16),
       child: Text(
         title,
-        style: GoogleFonts.outfit(
+        style: GoogleFonts.schibstedGrotesk(
           fontSize: 12,
           fontWeight: FontWeight.w900,
           color: Theme.of(context).colorScheme.primary,
@@ -349,7 +361,7 @@ class PrivacyPolicyPage extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: colorScheme.onSurface,
@@ -358,7 +370,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   content,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 14,
                     height: 1.45,
                     color: colorScheme.onSurface.withValues(alpha: 0.7),

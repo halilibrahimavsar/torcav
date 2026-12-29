@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:torcav/core/di/injection.dart';
@@ -12,16 +13,18 @@ import 'package:torcav/core/storage/hive_storage_service.dart';
 import '../../../dashboard/presentation/pages/dashboard_page.dart';
 import '../../../monitoring/domain/services/background_findings_importer.dart';
 import '../../../performance/domain/services/scheduled_probe_importer.dart';
+import '../../../network_scan/presentation/pages/devices_page.dart';
 import '../../../network_scan/presentation/pages/lan_discovery_page.dart';
 import '../../../wifi_scan/presentation/pages/wifi_scan_page.dart';
-import 'operations_hub_page.dart';
+import '../widgets/tab_branch_container.dart';
+import 'solve_page.dart';
 import 'tab_scroll_inset.dart';
 
 /// Root shell: three tabs, each answering one question.
 ///
-/// Tabs:  Status │ Devices │ Tools
-/// Settings sit behind the gear on the Status tab; everything else is a
-/// row in Tools.
+/// Tabs:  Status │ Devices │ Solve
+/// "How am I doing?", "who is on my Wi-Fi?", "what happened?". Settings sit
+/// behind the gear on the Status tab.
 class AppShellPage extends StatefulWidget {
   final StatefulNavigationShell? navigationShell;
 
@@ -105,6 +108,8 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   }
 
   void _onTabSelected(int index) {
+    final current = widget.navigationShell?.currentIndex ?? _index.value;
+    if (index != current) HapticFeedback.selectionClick();
     if (widget.navigationShell != null) {
       widget.navigationShell!.goBranch(
         index,
@@ -125,6 +130,22 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
     final l10n = AppLocalizations.of(context)!;
     final currentIndex = widget.navigationShell?.currentIndex ?? _index.value;
 
+    return PopScope(
+      // Back on Devices or Solve returns to Status; only Status leaves the
+      // app. A back *gesture* is previewed by [TabBranchContainer].
+      canPop: currentIndex == TabBranchContainer.homeIndex,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _onTabSelected(TabBranchContainer.homeIndex);
+      },
+      child: _scaffold(context, l10n, currentIndex),
+    );
+  }
+
+  Widget _scaffold(
+    BuildContext context,
+    AppLocalizations l10n,
+    int currentIndex,
+  ) {
     return Scaffold(
       restorationId: 'app_shell_scaffold',
       backgroundColor: Colors.transparent,
@@ -135,30 +156,18 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
             physics: const NeverScrollableScrollPhysics(),
             children: [
               DashboardPage(onNavigate: _navigateTo),
-              const DiscoveryTabPage(),
-              const OperationsHubPage(),
+              const DevicesPage(),
+              const SolvePage(),
             ],
           ),
       extendBody: true,
-      bottomNavigationBar: _NeonBottomBar(
+      bottomNavigationBar: _BottomBar(
         currentIndex: currentIndex,
         onTap: _onTabSelected,
         items: [
-          _NeonBarItem(
-            icon: Icons.monitor_heart_outlined,
-            selectedIcon: Icons.monitor_heart_rounded,
-            label: l10n.navDashboard,
-          ),
-          _NeonBarItem(
-            icon: Icons.devices_outlined,
-            selectedIcon: Icons.devices_rounded,
-            label: l10n.navDiscovery,
-          ),
-          _NeonBarItem(
-            icon: Icons.grid_view_outlined,
-            selectedIcon: Icons.grid_view_rounded,
-            label: l10n.navOperations,
-          ),
+          _BarItem(icon: Icons.wifi_rounded, label: l10n.navDashboard),
+          _BarItem(icon: Icons.devices_rounded, label: l10n.navDiscovery),
+          _BarItem(icon: Icons.build_outlined, label: l10n.navOperations),
         ],
       ),
     );
@@ -188,8 +197,6 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
         context.push(AppRoutes.reports);
       case 'settings':
         context.push(AppRoutes.settings);
-      case 'profile':
-        context.push(AppRoutes.profile);
       case 'ping_stabilizer':
         context.push(AppRoutes.pingStabilizer);
       case 'router-hardening':
@@ -200,45 +207,9 @@ class _AppShellPageState extends State<AppShellPage> with RestorationMixin {
   }
 }
 
-// ── Devices Tab ──────────────────────────────────────────────────────
+// ── Tools that reuse a tab-sized view ────────────────────────────────
 
-/// "Who is on my network?" — the LAN device list, with guest Wi-Fi sharing
-/// one tap away in the app bar.
-///
-/// Nearby Wi-Fi networks used to share this tab; they answer an expert's
-/// question, not a newcomer's, and now live under Tools → expert tools.
-class DiscoveryTabPage extends StatelessWidget {
-  const DiscoveryTabPage({super.key, this.showLan = false});
-
-  /// Kept for the launcher shortcut's route (`?view=lan`); the tab now only
-  /// has the LAN view, so there is nothing to switch to.
-  final bool showLan;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        centerTitle: false,
-        titleSpacing: 20,
-        title: Text(l10n.navDiscovery),
-        actions: [
-          IconButton(
-            tooltip: l10n.wifiShareTitle,
-            icon: const Icon(Icons.qr_code_2_rounded),
-            onPressed: () => context.push(AppRoutes.wifiShare),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: const LanDiscoveryPage(),
-    );
-  }
-}
-
-/// Nearby Wi-Fi networks as a page of its own (Tools → expert tools).
+/// Nearby Wi-Fi networks as a page of its own (Solve → instruments).
 class NearbyNetworksPage extends StatelessWidget {
   const NearbyNetworksPage({super.key});
 
@@ -252,30 +223,39 @@ class NearbyNetworksPage extends StatelessWidget {
   }
 }
 
-// ── Bottom Bar ───────────────────────────────────────────────────────
-//
-// Docked, full width, on the card surface with a hairline above it. The
-// selected tab gets a soft pill behind its icon — no glow, no floating
-// glass, no sliding shuttle.
+/// The LAN scan with every control on it (Solve → instruments).
+class NetworkMapPage extends StatelessWidget {
+  const NetworkMapPage({super.key});
 
-class _NeonBarItem {
-  final IconData icon;
-  final IconData selectedIcon;
-  final String label;
-
-  const _NeonBarItem({
-    required this.icon,
-    required this.selectedIcon,
-    required this.label,
-  });
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(title: Text(l10n.toolNetworkMap)),
+      body: const LanDiscoveryPage(),
+    );
+  }
 }
 
-class _NeonBottomBar extends StatelessWidget {
+// ── Bottom Bar ───────────────────────────────────────────────────────
+//
+// Docked, full width, on the page's own ground with a hairline above it.
+// The chosen tab is simply darker and bolder: no pill, no glow.
+
+class _BarItem {
+  final IconData icon;
+  final String label;
+
+  const _BarItem({required this.icon, required this.label});
+}
+
+class _BottomBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
-  final List<_NeonBarItem> items;
+  final List<_BarItem> items;
 
-  const _NeonBottomBar({
+  const _BottomBar({
     required this.currentIndex,
     required this.onTap,
     required this.items,
@@ -292,35 +272,32 @@ class _NeonBottomBar extends StatelessWidget {
       ),
       padding: EdgeInsets.only(top: 8, bottom: 8 + bottomInset),
       child: SizedBox(
-        height: TabScrollInset.barHeight - 16,
+        height:
+            TabScrollInset.barHeight - 16 + TabScrollInset.textGrowth(context),
         child: Row(
-          children: List.generate(items.length, (index) {
-            final item = items[index];
-            final isSelected = currentIndex == index;
-            return Expanded(
-              child: _NeonBarButton(
-                icon: isSelected ? item.selectedIcon : item.icon,
-                label: item.label,
-                isSelected: isSelected,
-                onTap: () => onTap(index),
+          children: [
+            for (var i = 0; i < items.length; i++)
+              Expanded(
+                child: _BarButton(
+                  item: items[i],
+                  isSelected: currentIndex == i,
+                  onTap: () => onTap(i),
+                ),
               ),
-            );
-          }),
+          ],
         ),
       ),
     );
   }
 }
 
-class _NeonBarButton extends StatelessWidget {
-  final IconData icon;
-  final String label;
+class _BarButton extends StatelessWidget {
+  final _BarItem item;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const _NeonBarButton({
-    required this.icon,
-    required this.label,
+  const _BarButton({
+    required this.item,
     required this.isSelected,
     required this.onTap,
   });
@@ -328,10 +305,10 @@ class _NeonBarButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final color = isSelected ? scheme.primary : scheme.onSurfaceVariant;
+    final color = isSelected ? scheme.onSurface : scheme.onSurfaceVariant;
 
     return Semantics(
-      label: label,
+      label: item.label,
       selected: isSelected,
       button: true,
       excludeSemantics: true,
@@ -341,24 +318,19 @@ class _NeonBarButton extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 56,
-              height: 32,
-              decoration: BoxDecoration(
-                color: isSelected ? scheme.primaryContainer : null,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Icon(icon, color: color, size: 22),
-            ),
+            Icon(item.icon, color: color, size: 24),
             const SizedBox(height: 4),
             Text(
-              label,
+              item.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
+              textScaler: MediaQuery.textScalerOf(
+                context,
+              ).clamp(maxScaleFactor: TabScrollInset.maxLabelScale),
               style: context.type.label.copyWith(
+                fontSize: 14,
                 color: color,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
               ),
             ),
           ],

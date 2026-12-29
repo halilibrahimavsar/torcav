@@ -53,6 +53,30 @@ class ConnectivityWatcher {
   static const _channel = EventChannel('torcav/connectivity');
 
   Stream<LinkState>? _changes;
+  // Lives as long as the app: the watcher is a singleton.
+  // ignore: cancel_subscriptions
+  StreamSubscription<LinkState>? _tracking;
+  LinkState? _last;
+
+  /// The default network right now, or null when it cannot be read within
+  /// [timeout] (no native side, or no network event yet).
+  ///
+  /// Not `changes.first`: [changes] is shared, and the native side reports
+  /// the current state only to the first listener — a later `first` waits
+  /// for the *next* change and usually times out. The watcher keeps the
+  /// last state itself instead.
+  Future<LinkState?> current({
+    Duration timeout = const Duration(milliseconds: 800),
+  }) async {
+    _tracking ??= changes.listen((state) => _last = state);
+    final known = _last;
+    if (known != null) return known;
+    try {
+      return await changes.first.timeout(timeout);
+    } catch (_) {
+      return _last;
+    }
+  }
 
   Stream<LinkState> get changes =>
       _changes ??=

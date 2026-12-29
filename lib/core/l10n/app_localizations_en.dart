@@ -9,9 +9,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Torcav';
-
-  @override
   String get deviceTypeRouterGateway => 'Router/gateway';
 
   @override
@@ -24,13 +21,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceTypeLaptop => 'Laptop';
 
   @override
-  String get deviceTypeMobileDevice => 'Mobile device';
+  String get deviceTypeMobileDevice => 'Phone';
 
   @override
   String get deviceTypeTablet => 'Tablet';
 
   @override
-  String get deviceTypeSmartTV => 'Smart TV';
+  String get deviceTypeSmartTV => 'TV';
 
   @override
   String get deviceTypeNASStorage => 'NAS/storage';
@@ -77,19 +74,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String networksCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count networks',
-      one: '1 network',
-      zero: 'no networks',
-    );
-    return '$_temp0';
+    return '$count networks';
   }
 
   @override
   String filteredNetworksCount(int count, int total) {
-    return '$count OF $total NETWORKS';
+    return '$count of $total networks';
   }
 
   @override
@@ -99,16 +89,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get livePulse => 'Measurements';
 
   @override
-  String get liveLabel => 'Live';
-
-  @override
   String get networkLogs => 'Network logs';
-
-  @override
-  String get connectedStatusCaps => 'Connected';
-
-  @override
-  String get disconnectedStatusCaps => 'Disconnected';
 
   @override
   String get ipLabel => 'IP';
@@ -117,11 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gatewayLabel => 'Gateway';
 
   @override
-  String get latestSnapshotTitle => 'Latest network snapshot';
-
-  @override
-  String get noSnapshotAvailable =>
-      'No scan snapshot is available yet. Run a Wi-Fi scan first.';
+  String get noSnapshotAvailable => 'No scan yet. Open Nearby networks first.';
 
   @override
   String get scanComparisonTitle => 'Scan comparison';
@@ -161,7 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityLabel => 'Security';
 
   @override
-  String get initiatingSpectrumScan => 'Initiating spectrum scan...';
+  String get initiatingSpectrumScan => 'Looking at nearby networks...';
 
   @override
   String get broadcastingProbeRequests =>
@@ -174,7 +151,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noNetworksMatchFilter => 'No networks match your filter';
 
   @override
-  String get searchSsidBssidVendor => 'Search SSID, BSSID or Vendor...';
+  String get searchSsidBssidVendor => 'Search networks';
 
   @override
   String sortPrefix(String option) {
@@ -216,15 +193,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get avgSignalLabel => 'Avg signal';
-
-  @override
-  String get notAvailable => 'N/A';
-
-  @override
-  String get dbmCaps => 'dBm';
-
-  @override
   String get interfaceLabel => 'Interface';
 
   @override
@@ -264,7 +232,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceTypeWorkstation => 'Workstation';
 
   @override
-  String get deviceTypePrinterIoT => 'Printer/IoT';
+  String get deviceTypePrinterIoT => 'Printer or smart home device';
 
   @override
   String get vendorAndroidRestricted => 'Android device (restricted)';
@@ -284,11 +252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveReportDialog => 'Save report';
 
   @override
-  String savedToast(String path) {
-    return 'Report saved to $path';
-  }
-
-  @override
   String get errorLabel => 'Error';
 
   @override
@@ -298,16 +261,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanning => 'Scanning...';
 
   @override
-  String get shieldActive => 'Shield active';
+  String get intelligenceReportTitle => 'Scan summary';
 
   @override
-  String get threatsDetected => 'Threats detected';
-
-  @override
-  String get intelligenceReportTitle => 'Intelligence report';
-
-  @override
-  String get discoveredEndpointsTitle => 'Discovered endpoints';
+  String get discoveredEndpointsTitle => 'Devices found';
 
   @override
   String newDeviceFound(String ip) {
@@ -350,21 +307,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analyzing => 'Analyzing...';
 
   @override
-  String get trafficLabel => 'Traffic';
-
-  @override
-  String get normalSpeed => 'Normal';
-
-  @override
-  String get fastSpeed => 'Fast';
-
-  @override
-  String get overdriveSpeed => 'Overdrive';
-
-  @override
-  String get noTopologyData => 'No topology data';
-
-  @override
   String get runScanFirst => 'Run a scan first to build the network map';
 
   @override
@@ -375,46 +317,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gatewayDevice => 'Gateway';
-
-  @override
-  String get mobileDevice => 'Mobile';
-
-  @override
-  String get deviceLabel => 'Device';
-
-  @override
-  String get iotDevice => 'IoT';
-
-  @override
-  String get analyzingNode => 'Analyzing node';
-
-  @override
-  String get topologyGuideTitle => 'Topology guide';
-
-  @override
-  String get topologyGuideDesc =>
-      'Understand your network structure and device connectivity.';
-
-  @override
-  String get gatewayTitle => 'The gateway';
-
-  @override
-  String get gatewayDesc =>
-      'The central brain of your network. All external traffic flows through this node.';
-
-  @override
-  String get deviceLayersTitle => 'Device layers';
-
-  @override
-  String get deviceLayersDesc =>
-      'Devices are categorized by their role: Core (Routers/APs), Mobile, and IoT/Peripheral.';
-
-  @override
-  String get pathwaysTitle => 'Pathways';
-
-  @override
-  String get pathwaysDesc =>
-      'Modern networks mix wired (Ethernet) and wireless (Wi-Fi) connections. Solid lines indicate high-speed wired links, while dashed lines show wireless segments.';
 
   @override
   String get pingAction => 'Test latency';
@@ -430,36 +332,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get theme => 'Theme';
-
-  @override
-  String get settingsBackgroundStyle => 'Background style';
-
-  @override
-  String get backgroundNeomorphic => 'Neomorphic (high performance)';
-
-  @override
-  String get backgroundClassic => 'Classic grid';
-
-  @override
-  String get backgroundAuroraMesh => 'Aurora mesh (experimental)';
-
-  @override
-  String get backgroundHoloSphere => 'Holographic sphere (3D)';
-
-  @override
-  String get backgroundNeuralPulse => 'Neural pulse (animated)';
-
-  @override
-  String get backgroundAegisShield => 'Aegis shield';
-
-  @override
-  String get backgroundSignalTopography => 'Signal topography';
-
-  @override
-  String get backgroundQuantumMesh => 'Quantum mesh';
-
-  @override
-  String get settingsScanBehavior => 'Scan behavior';
 
   @override
   String get settingsDefaultScanPasses => 'Default scan passes';
@@ -496,34 +368,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lightTheme => 'Light';
 
   @override
-  String get systemTheme => 'System';
+  String get exportJson => 'Send as JSON';
 
   @override
-  String get sectionStatus => 'Status';
+  String get exportHtml => 'Send as a web page (HTML)';
 
   @override
-  String get reportsSubtitle => 'Network scan & security intelligence';
+  String get exportPdf => 'Send as PDF';
 
   @override
-  String get exportOptionsTitle => 'Export options';
-
-  @override
-  String get exportJson => 'Export JSON';
-
-  @override
-  String get exportHtml => 'Export HTML';
-
-  @override
-  String get exportPdf => 'Export PDF';
-
-  @override
-  String get printPdf => 'Print PDF';
+  String get printPdf => 'Print';
 
   @override
   String get navWifi => 'Wi-Fi';
 
   @override
-  String get backendLabel => 'Backend';
+  String get backendLabel => 'Method';
 
   @override
   String get defenseTitle => 'Security center';
@@ -545,10 +405,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsSecurityTitle => 'DNS integrity';
 
   @override
-  String get dnsPerformanceBenchmark => 'Performance benchmark';
-
-  @override
-  String get dnsRecommended => 'Recommended';
+  String get dnsPerformanceBenchmark => 'Which is fastest?';
 
   @override
   String dnsResultLatency(int ms) {
@@ -577,36 +434,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get osDetectAction => 'OS detect';
 
   @override
-  String get portScanAction => 'Port scan';
-
-  @override
   String get latencyLabel => 'Latency';
 
   @override
   String get hostnameLabel => 'Hostname';
-
-  @override
-  String get filterAll => 'All';
-
-  @override
-  String get filterCore => 'Core';
-
-  @override
-  String get filterMobile => 'Mobile';
-
-  @override
-  String get filterIot => 'IoT';
-
-  @override
-  String get filterOther => 'Other';
-
-  @override
-  String get authLocalSystem => 'Auth local system';
-
-  @override
-  String remoteNodeIdLabel(String id) {
-    return 'REMOTE_NODE_ID: $id';
-  }
 
   @override
   String logIdLabel(String id) {
@@ -619,19 +450,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dnsStatusPending => 'Pending';
-
-  @override
-  String get dnsStatusNotAssessed => 'Not assessed';
-
-  @override
   String get dnsStatusInconsistent => 'Inconsistent';
-
-  @override
-  String get dnsStatusEnabled => 'Enabled';
-
-  @override
-  String get dnsStatusDisabled => 'Disabled';
 
   @override
   String get notAvailableCaps => 'N/A';
@@ -824,14 +643,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portScanCommonPorts => 'Common ports';
 
   @override
-  String get portScanCustomRange => 'Custom range';
+  String get portScanCustomRange => 'Range';
 
   @override
-  String get portScanAllPorts => 'All ports';
+  String get portScanAllPorts => 'All';
 
   @override
   String get portScanFullScanWarning =>
-      'Scanning all 65,535 ports will take considerable time.';
+      'Checking all 65,535 ports takes a long time.';
 
   @override
   String get portScanStartPort => 'Start port';
@@ -840,7 +659,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get portScanEndPort => 'End port';
 
   @override
-  String get portScanTooManyPorts => 'Scanning too many ports might be slow';
+  String get portScanTooManyPorts =>
+      'Checking more than 1000 ports can be slow.';
 
   @override
   String get portScanSearching =>
@@ -855,10 +675,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String portScanFoundCount(int count) {
     return 'Found $count open services so far.';
   }
-
-  @override
-  String get portScanNoPortsProbed =>
-      'No ports probed yet. Run a port scan to discover open services.';
 
   @override
   String get capabilitiesLabel => 'Capabilities';
@@ -880,7 +696,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tagWpsDesc =>
-      'WPS (Wi-Fi Protected Setup) has known security vulnerabilities. It can allow attackers to brute-force the PIN and gain access.';
+      'WPS (Wi-Fi Protected Setup) is on. If the router allows the PIN method, the PIN can be guessed by trying; push-button WPS is far less exposed.';
 
   @override
   String get tagPmfDesc =>
@@ -902,35 +718,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tagUnknownDesc => 'Network capability flag from the beacon frame.';
 
   @override
-  String get scanProfileLabel => 'Scan profile';
-
-  @override
-  String get infoScanProfileFastDesc =>
-      'Fast: Quick ping sweep — finds devices in seconds.';
-
-  @override
-  String get infoScanProfileBalancedDesc =>
-      'Balanced: Ping + common ports — finds more detail.';
-
-  @override
-  String get infoScanProfileAggressiveDesc =>
-      'Aggressive: Full port scan — most thorough but slowest.';
-
-  @override
-  String get activeNodeRecon => 'Active node reconnaissance';
+  String get activeNodeRecon => 'Looking for devices…';
 
   @override
   String get interrogatingSubnet =>
-      'Interrogating subnet for responsive hosts...';
+      'Asking each address on your network who\'s there.';
 
   @override
   String get nodesLabel => 'Nodes';
-
-  @override
-  String get scanElapsedLabel => 'Elapsed';
-
-  @override
-  String get scanRateLabel => 'Rate';
 
   @override
   String get riskAvgLabel => 'Risk avg';
@@ -987,7 +782,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get securitySummaryCritical =>
-      'Warning: This network is not secure. Anyone nearby may be able to see your internet traffic. Use a VPN or switch networks.';
+      'Warning: This network is not secure. People nearby may see which sites you connect to and anything not protected by HTTPS. Use a VPN or switch networks.';
 
   @override
   String get riskFactorNoEncryption => 'No encryption in use';
@@ -1025,7 +820,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String signalMonitoringTitle(String ssid) {
-    return 'SIGNAL MONITORING: $ssid';
+    return 'Signal: $ssid';
   }
 
   @override
@@ -1041,22 +836,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get frequencyCaps => 'Freq';
 
   @override
-  String errorPrefix(String message) {
-    return 'Error: $message';
-  }
-
-  @override
   String bandChannels(String band) {
-    return '$band CHANNELS';
+    return '$band channels';
   }
 
   @override
   String get recommendedChannel => 'Recommended channel';
-
-  @override
-  String channelInfo(int ch, int freq) {
-    return 'Channel $ch · $freq MHz';
-  }
 
   @override
   String get riskFactorFingerprintDrift => 'SSID fingerprint drift detected';
@@ -1092,9 +877,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get channelBondingDesc =>
       'Channel bonding combines 2 or more adjacent channels to increase bandwidth (40 MHz = 2×, 80 MHz = 4×, 160 MHz = 8×). Wider channels deliver faster speeds but may interfere with more neighboring networks.';
-
-  @override
-  String get spectrumOptimizationCaps => 'Spectrum optimization';
 
   @override
   String get qualityExcellent => 'Excellent';
@@ -1153,49 +935,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navDiscovery => 'Devices';
 
   @override
-  String get navOperations => 'Tools';
-
-  @override
-  String get navLan => 'LAN';
-
-  @override
-  String get systemStatus => 'System status';
-
-  @override
-  String get interfaceTheme => 'Interface theme';
-
-  @override
-  String get phasePing => 'Phase: ping';
-
-  @override
-  String get phaseDownload => 'Phase: download';
-
-  @override
-  String get phaseUpload => 'Phase: upload';
-
-  @override
-  String get phaseDone => 'Phase: done';
+  String get navOperations => 'Solve';
 
   @override
   String get loading => 'Loading...';
 
   @override
-  String get profileTitle => 'Profile hub';
-
-  @override
-  String get activeSessionLabel => 'Active session';
-
-  @override
-  String get networkStatusLabel => 'Network status';
-
-  @override
   String get ssid => 'SSID';
-
-  @override
-  String get lastScanTitle => 'Last scan';
-
-  @override
-  String get lastSnapshot => 'Last snapshot';
 
   @override
   String get channelInterferenceDescription =>
@@ -1246,16 +992,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsSecurityTest => 'DNS security test';
 
   @override
-  String get dnsSecure => 'Secure';
+  String get dnsSecure => 'No problem found with your DNS';
 
   @override
-  String get dnsWarning => 'Warning';
+  String get dnsWarning => 'Something about your DNS needs a look';
 
   @override
-  String get dnsLeakDetected => 'Leak detected';
-
-  @override
-  String get dnsHijacked => 'Hijacked';
+  String get dnsHijacked => 'Your DNS answers are being altered';
 
   @override
   String dnsLastCheck(String hour, String minute) {
@@ -1263,7 +1006,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dnsTestNow => 'Test now';
+  String get dnsTestNow => 'Start the test';
 
   @override
   String get dnsTesting => 'Testing...';
@@ -1272,31 +1015,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsCurrentDns => 'Current DNS';
 
   @override
-  String get dnsIspProvider => 'ISP provider';
-
-  @override
-  String get phaseIdle => 'Ready';
-
-  @override
-  String get performanceTitle => 'Speed test';
+  String get dnsIspProvider => 'Resolver';
 
   @override
   String get jitterLabel => 'Jitter';
-
-  @override
-  String get whatThisMeans => 'What this means';
-
-  @override
-  String get channelRecommendation => 'Channel Recommendation';
-
-  @override
-  String switchToChannel(int channel) {
-    return 'Switch to Channel $channel';
-  }
-
-  @override
-  String get channelCongestionHint =>
-      'Your current channel is congested. Switching may improve speed.';
 
   @override
   String get evilTwinAlertTitle => 'Critical: Evil Twin detected';
@@ -1310,29 +1032,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wpsWarningBody =>
-      'One or more nearby networks have WPS active. This can be exploited to gain unauthorized access.';
-
-  @override
-  String get heatmapTutorialTitle => 'How to read the heatmap';
-
-  @override
-  String get heatmapTutorialStep1 =>
-      'Start a new survey. The app collects signal samples automatically as you walk.';
-
-  @override
-  String get heatmapTutorialStep2 =>
-      'Walk each room and pass through corridor and corner transitions. That builds the survey trail.';
-
-  @override
-  String get heatmapTutorialStep3 =>
-      'If the outline is weak, switch to AR and face the walls. That pass is used to build the home plan.';
-
-  @override
-  String get heatmapTutorialStep4 =>
-      'Finish and open the result. The screen will then show the plan, signal, and weak zones together.';
-
-  @override
-  String get gotIt => 'Got it';
+      'Some nearby networks have WPS on. With the PIN method enabled the password can be bypassed; if it is your router, turn it off.';
 
   @override
   String get speedTestHistory => 'Test history';
@@ -1356,7 +1056,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vulnLabNoNetwork =>
-      'Not connected to a Wi-Fi network. Connect first to run tests.';
+      'No scan to test yet. With Wi-Fi and location permission on, scan nearby networks and then run the tests here.';
 
   @override
   String get vulnLabAllClear =>
@@ -1364,7 +1064,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String vulnLabFoundCount(int count) {
-    return '$count issue(s) found';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count issues found',
+      one: '1 issue found',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1375,9 +1081,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trustedBaselineBadge => 'Trusted baselines';
-
-  @override
-  String get dnsEvidenceTitle => 'DNS evidence';
 
   @override
   String get dnsProtocol => 'Protocol';
@@ -1409,13 +1112,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'When your network provider or a malicious actor redirects your DNS queries to rogue servers. This allows them to monitor your activity or block certain websites.';
 
   @override
-  String get dnsInfoLeakTitle => 'DNS leak';
-
-  @override
-  String get dnsInfoLeakDesc =>
-      'Even when using a VPN, your queries might bypass the secure tunnel and go to your ISP\'s servers. This \'leaks\' your browsing history to the network provider.';
-
-  @override
   String get dnsInfoEncryptedTitle => 'Encrypted DNS (DoH/DoT)';
 
   @override
@@ -1428,13 +1124,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dnsInfoDnssecDesc =>
       'DNS Security Extensions add cryptographic signatures to your queries. This prevents \'spoofing\' where a server sends you fake IP addresses for legitimate sites.';
-
-  @override
-  String get dnsInfoLatencyTitle => 'DNS latency (RTT)';
-
-  @override
-  String get dnsInfoLatencyDesc =>
-      'Round Trip Time (RTT) measures how long it takes for a query to travel to the server and back. Lower latency means faster web browsing and better performance.';
 
   @override
   String get dnsInfoResolverDriftTitle => 'DNS resolver drift';
@@ -1465,11 +1154,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The local IP address of your router. All your traffic passes through this point. If this changes unexpectedly, it could indicate a Man-in-the-Middle attack.';
 
   @override
-  String get dnsReadyStatus => 'Ready for assessment';
+  String get dnsReadyStatus => 'Is your DNS sound?';
 
   @override
   String get dnsIdleDescription =>
-      'Run a scan to verify DNS integrity and performance.';
+      'Checks who looks up site names for you, whether answers are tampered with, and which one is fastest.';
 
   @override
   String get netSecInfoTitle => 'Network security module';
@@ -1479,10 +1168,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Monitors the integrity of connected networks, detects rogue access points, and manages your trusted Wi-Fi profiles to protect against Evil Twin attacks.';
 
   @override
-  String get spectrumOptimizationOpsSubtitle => 'Channel rating · interference';
-
-  @override
-  String get aboutSpectrumTitle => 'What is Spectrum Optimization?';
+  String get aboutSpectrumTitle => 'What is a channel?';
 
   @override
   String get aboutSpectrumWhatHeader => 'What is it?';
@@ -1506,7 +1192,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This screen scans every Wi-Fi network within range, then scores each channel from 0 to 10 based on the number of competing networks, their signal strength and any overlap with neighbors. Pick a channel marked green (≥8): it is the least crowded right now. The History tab shows whether that channel stays clear over time.';
 
   @override
-  String get bandSpectrumTitle => 'Channel spectrum';
+  String get bandSpectrumTitle => 'How quiet each channel is';
 
   @override
   String get bandSpectrumInfoTitle => 'Channel spectrum';
@@ -1514,13 +1200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bandSpectrumInfoBody =>
       'Each bar is one channel. Taller and greener bars are quieter; shorter red bars are crowded. Tap a bar to see the score (0-10). The score drops by 2 for every Wi-Fi network sharing the channel (Co-channel Interference) and by smaller amounts for networks on neighboring 2.4 GHz channels (Adjacent Channel Interference). Strong nearby networks penalise more than weak distant ones.';
-
-  @override
-  String get recommendationInfoTitle => 'How is the Recommendation Made?';
-
-  @override
-  String get recommendationInfoBody =>
-      'We start every channel at 10 points, then subtract for each interfering network. Co-channel networks take 2 points each (×signal strength). Adjacent 2.4 GHz networks take 0.2-1.5 points based on distance. DFS channels lose 0.5 points (radar-shared). The channel with the highest remaining score wins. If two channels tie, the lower-numbered one is preferred.';
 
   @override
   String get consistentChannelInfoTitle => 'Consistent best channel';
@@ -1545,9 +1224,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToChangeChannelTitle => 'How do I change my Wi-Fi channel?';
-
-  @override
-  String get howToChangeChannelSubtitle => 'Step-by-step guide for your router';
 
   @override
   String get guideConnectedTo => 'Connected to';
@@ -1618,7 +1294,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideRisksBody =>
-      'Yes — completely safe. Changing the channel has no security or performance side-effects beyond a 5-10 second pause while the router restarts the radio. Your network name (SSID), password, port-forwarding rules, parental controls and every other setting stay exactly the same. Connected devices reconnect automatically. If anything seems worse afterwards, you can return to Auto in the same menu and the router will pick a channel itself.';
+      'Usually, yes. The connection drops briefly while the router restarts its radio and devices reconnect by themselves; your network name and password stay. On 2.4 GHz pick 1, 6 or 11. On 5 GHz, 52–144 are radar channels: if the router detects radar it may stop broadcasting for minutes. Some channels may not suit your country or older devices. If anything gets worse, go back to Auto in the same menu.';
 
   @override
   String get guideNoConnection =>
@@ -1629,20 +1305,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String currentChannelBannerYouAreOn(String channel) {
-    return 'Currently on $channel';
-  }
-
-  @override
-  String currentChannelBannerSwitchTo(String channel, String delta) {
-    return 'Switch to $channel for +$delta points';
+    return 'Now on $channel';
   }
 
   @override
   String get currentChannelBannerOptimal =>
-      'You\'re already on the recommended channel';
+      'It\'s already the quietest one here';
 
   @override
-  String get spectrumOverlapTitle => 'Network overlap';
+  String get spectrumOverlapTitle => 'Who is on which channel?';
 
   @override
   String get spectrumOverlapInfoTitle => 'Network overlap';
@@ -1789,14 +1460,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dualBandSiblingBanner(String band, String channel) {
-    return 'Your router\'s $band radio: $channel';
+    return 'Your modem\'s $band signal: $channel';
   }
-
-  @override
-  String get acknowledgedLabel => 'Acknowledged';
-
-  @override
-  String get speedDoctorTitle => 'Speed Doctor';
 
   @override
   String get speedDoctorTagline => 'Why is the internet slow?';
@@ -1805,36 +1470,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evilTwinDetailTitle => 'Evil Twin detail';
 
   @override
-  String get pingStabilizerTitle => 'Ping stabilizer';
+  String get pingStabilizerTitle => 'Fast DNS and ping monitor';
 
   @override
-  String get pingStabilizerSubtitle => 'On-device latency tunnel';
+  String get pingStabilizerToggleHint => 'Off';
 
   @override
-  String get pingStabilizerToggleHint => 'Tap to stabilize';
-
-  @override
-  String get pingStabilizerDrawerLabel => 'Ping stabilizer';
-
-  @override
-  String get onboardingStartScanning => 'Start scanning';
-
-  @override
-  String get onboardingNext => 'Next';
-
-  @override
-  String get onboardingWelcomeTitle => 'Welcome to Torcav';
-
-  @override
-  String get onboardingWelcomeBody =>
-      'A cyberpunk Wi-Fi analyzer that helps you understand your wireless environment, find the best channel, and detect security threats.';
-
-  @override
-  String get onboardingLocationTitle => 'Location permission';
-
-  @override
-  String get onboardingLocationBody =>
-      'Android requires Location permission to scan for Wi-Fi networks. To show signal heatmaps, we also use activity sensors. All data stays on your device and is never uploaded. Your location is only used to read nearby Wi-Fi signals.';
+  String get pingStabilizerDrawerLabel => 'Fast DNS and ping';
 
   @override
   String get onboardingLocationEnable => 'Enable location';
@@ -1847,83 +1489,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please accept all terms above to continue';
 
   @override
-  String get onboardingNotificationsTitle => 'Security alerts';
-
-  @override
-  String get onboardingNotificationsBody =>
-      'Get notified the moment Torcav detects a security event on your network — evil-twin access points, open ports, DNS hijacking. All notifications are generated on-device; nothing is sent to a server.';
-
-  @override
-  String get onboardingNotificationsEnable => 'Enable notifications';
-
-  @override
-  String get onboardingNotificationsSkip => 'Skip for now';
-
-  @override
-  String get onboardingTourTitle => 'Three tabs';
-
-  @override
-  String get onboardingTourDashboardLabel => 'Status';
-
-  @override
-  String get onboardingTourDashboardDesc =>
-      'Is your connection OK — and what to do if not';
-
-  @override
-  String get onboardingTourDiscoveryLabel => 'Devices';
-
-  @override
-  String get onboardingTourDiscoveryDesc =>
-      'Who\'s on your network; share Wi-Fi with guests';
-
-  @override
-  String get onboardingTourOperationsLabel => 'Tools';
-
-  @override
-  String get onboardingTourOperationsDesc =>
-      'Speed test, coverage, security and expert tools';
-
-  @override
-  String get onboardingContextTitle => 'Where will you use Torcav?';
-
-  @override
-  String get onboardingContextBody =>
-      'This shapes how strict the security score is when we can\'t tell on our own. You can change it any time, and it can be overridden per network later.';
-
-  @override
-  String get onboardingContextHomeTitle => 'Mostly my own home / office';
-
-  @override
-  String get onboardingContextHomeBody =>
-      'Strict scoring. Any unexpected change in encryption or new devices on the LAN gets flagged loudly.';
-
-  @override
-  String get onboardingContextPublicTitle => 'Mostly cafés / hotels / airports';
-
-  @override
-  String get onboardingContextPublicBody =>
-      'Relaxed scoring on encryption (these networks are often open) but heightened sensitivity to lure SSIDs and evil-twin patterns. Active LAN scanning is suppressed by default.';
-
-  @override
-  String get onboardingContextGuestTitle => 'Mostly guest / shared networks';
-
-  @override
-  String get onboardingContextGuestBody =>
-      'Same Wi-Fi as friends, family, or coworkers. Drift is expected; we don\'t alert on every new device.';
-
-  @override
-  String get onboardingContextUnknownTitle => 'Not sure yet';
-
-  @override
-  String get onboardingContextUnknownBody =>
-      'No strong default. We\'ll guess from each network\'s fingerprint and let you correct it.';
-
-  @override
-  String get onboardingDoneTitle => 'All set';
-
-  @override
   String get onboardingDoneBody =>
-      'Torcav is a privacy-first network assistant. It provides safe network diagnostics and hardening tools for networks you own or are authorized to assess. No data is collected or transmitted externally.';
+      'Torcav looks at your own network and never changes anything on it. Your results stay on this phone: no account, no cloud, no analytics. Tests you start connect only to the services named in the privacy policy (for example the speed test server).';
 
   @override
   String get onboardingAcceptPrefix => 'I have read and accept the ';
@@ -1938,9 +1505,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPrivacyLink => 'Privacy policy';
 
   @override
-  String get onboardingAcceptSuffix => '.';
-
-  @override
   String get onboardingConfirmPermission =>
       'I confirm I have permission to scan the networks I will analyze.';
 
@@ -1951,16 +1515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Torcav';
 
   @override
-  String get ssidLabel => 'SSID';
-
-  @override
-  String get noSecurityFindings => 'No security findings detected.';
-
-  @override
-  String get resetToInferred => 'Reset to inferred';
-
-  @override
-  String get internetSlowQuestion => 'Is internet slow?';
+  String get resetToInferred => 'Go back to the automatic choice';
 
   @override
   String get securityAlertsTitle => 'Security alerts';
@@ -1972,11 +1527,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearAll => 'Clear all';
 
   @override
-  String get eventsRetentionInfo =>
-      'Events are retained for 30 days. Swipe left to dismiss.';
-
-  @override
-  String get allSystemsClear => 'All systems clear';
+  String get allSystemsClear => 'No new alerts';
 
   @override
   String get heuristicDetectionNote =>
@@ -2040,24 +1591,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelLabel => 'Cancel';
 
   @override
-  String get networkAuditConsentTitle => 'Network audit consent';
+  String get networkAuditConsentTitle => 'Find devices on your network';
 
   @override
   String get networkAuditConsentDesc =>
-      'Active network scanning generates traffic to identify devices and services. This may be flagged by network security systems.';
+      'Torcav briefly contacts each address on your local network to see which devices answer. Some routers or security tools may notice this traffic.';
 
   @override
-  String get consentScanNodes => 'Scan local network for active nodes';
+  String get consentScanNodes => 'Lists the devices that answer on your Wi-Fi';
 
   @override
-  String get consentFingerprint => 'Fingerprint open services and OS';
+  String get consentFingerprint =>
+      'Guesses each device\'s type from what it reveals about itself';
 
   @override
-  String get consentIdentifyVulns => 'Identify potential vulnerabilities';
+  String get consentIdentifyVulns =>
+      'Points out devices with services that shouldn\'t be open';
 
   @override
   String get consentConfirmAuth =>
-      'Confirm you have authorization for this network';
+      'Only scan networks that are yours or that you may check';
 
   @override
   String get iUnderstand => 'I understand';
@@ -2075,20 +1628,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Vendor unavailable: Android does not expose this device\'s LAN MAC address to apps.';
 
   @override
-  String get speedDoctorLongDesc =>
-      'Runs signal, channel, speed and DNS probes in ~30 seconds and tells you which link in the chain is the bottleneck.';
-
-  @override
-  String get startDiagnosis => 'Start diagnosis';
-
-  @override
   String speedDoctorDataCostKnown(int megabytes) {
-    return 'This diagnosis uses about $megabytes MB — based on your last measured speed. Prefer Wi-Fi so it does not come out of a mobile allowance.';
+    return 'Uses about $megabytes MB of data.';
   }
 
   @override
   String speedDoctorDataCostUnknown(int megabytes) {
-    return 'This diagnosis runs 10 s of download and 10 s of upload; the data it uses scales with your link speed — about $megabytes MB on a 100 Mbps connection. Prefer Wi-Fi so it does not come out of a mobile allowance.';
+    return 'Uses data: about $megabytes MB on a 100 Mbps line.';
   }
 
   @override
@@ -2098,7 +1644,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get runAgain => 'Run again';
 
   @override
-  String get aboutSpeedDoctorTitle => 'About speed Doctor';
+  String get aboutSpeedDoctorTitle => 'About this check';
 
   @override
   String get sdAboutWhatTitle => 'What is it?';
@@ -2195,48 +1741,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Suppress active probing when connected to a public or guest network. Recommended — active scans on networks you do not own are the dominant legal risk.';
 
   @override
-  String get backgroundMonitoringLabel => 'Background monitoring';
+  String get backgroundMonitoringLabel => 'Watch while the app is closed';
 
   @override
   String get backgroundMonitoringDesc =>
-      'While the app is closed, checks your connection about every 30 minutes: you get a notification if Wi-Fi loses the internet or the modem\'s DNS stops answering. Android may delay checks to save battery.';
+      'Checks about every 30 minutes and notifies you if the internet drops. Android may delay it to save battery.';
 
   @override
   String get portScanTimeoutLabel => 'Port scan timeout';
 
   @override
-  String get privacyAndDataLabel => 'Privacy & data';
+  String get privacyAndDataLabel => 'Your data';
 
   @override
-  String get dataRetentionLabel => 'Data retention';
+  String get dataRetentionLabel => 'Keep history';
 
   @override
-  String get scanHistoryRetentionLabel => 'Scan history';
+  String get replayOnboardingLabel => 'Show the introduction again';
 
   @override
-  String get speedTestsRetentionLabel => 'Speed tests';
-
-  @override
-  String get securityEventsRetentionLabel => 'Security events';
-
-  @override
-  String get replayOnboardingLabel => 'Replay onboarding';
-
-  @override
-  String get replayOnboardingDesc => 'View the welcome tour again.';
-
-  @override
-  String get wipeAllDataLabel => 'Wipe all local data';
-
-  @override
-  String get wipeAllDataDesc =>
-      'Deletes all scan history, speed tests, security events and channel ratings from this device.';
-
-  @override
-  String get aboutLabel => 'About';
-
-  @override
-  String get legalDisclaimerTitle => 'Legal disclaimer';
+  String get wipeAllDataLabel => 'Delete all my data';
 
   @override
   String get legalDisclaimerBody =>
@@ -2273,15 +1797,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delete all saved Wi-Fi scan sessions? This cannot be undone.';
 
   @override
-  String get transparentSignalAnalysisTitle => 'Transparent signal analysis';
-
-  @override
-  String get transparentSignalAnalysisDesc =>
-      'Advanced spectrum analysis for security auditing. Local processing only.';
-
-  @override
   String get cachedResultsWarning =>
-      'Showing cached results — Android limits scan frequency. Wait ~30 s and refresh for live data.';
+      'This list is a little old. Android limits how often apps can scan; refresh in 30 seconds.';
 
   @override
   String get enableDeepScanBodyWifi =>
@@ -2299,12 +1816,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoLabel => 'Auto';
-
-  @override
-  String get lightLabel => 'Light';
-
-  @override
-  String get darkLabel => 'Dark';
 
   @override
   String get dismissLabel => 'Dismiss';
@@ -2332,13 +1843,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not reach DNS test servers. Check your connection.';
 
   @override
-  String get dnsLeakDetectedTitle => 'DNS leak detected';
-
-  @override
-  String get dnsLeakDetectedDesc =>
-      'Your DNS queries are leaking outside the expected resolver, potentially exposing your browsing activity to your ISP or third parties.';
-
-  @override
   String get dnsHijackingDetectedTitle => 'DNS hijacking detected';
 
   @override
@@ -2359,10 +1863,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retryInternetConnection => 'Retry when connected to the internet.';
 
   @override
-  String get dnsLeakRecommendation =>
-      'Configure a trusted DNS resolver (e.g. 1.1.1.1 or 9.9.9.9) and enable DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT).';
-
-  @override
   String get dnsHijackingRecommendation =>
       'Switch to a VPN immediately. Your DNS queries are being tampered with.';
 
@@ -2372,7 +1872,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String openNetworksNearbyTitle(int count) {
-    return '$count Open Network(s) Nearby';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open networks nearby',
+      one: '1 open network nearby',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2382,12 +1888,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String wpsEnabledNearbyTitle(int count) {
-    return '$count Network(s) with WPS Enabled';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count networks with WPS on',
+      one: '1 network with WPS on',
+    );
+    return '$_temp0';
   }
 
   @override
   String wpsEnabledNearbyDesc(int count) {
-    return 'WPS is enabled on $count nearby network(s). WPS PIN can be brute-forced, bypassing the Wi-Fi password entirely.';
+    return 'WPS is on for $count nearby network(s). Where the router allows the PIN method, the PIN can be guessed and the password bypassed.';
   }
 
   @override
@@ -2406,26 +1918,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Some of your data was reset to recover from a storage issue. Please reconfigure your trusted networks if needed.';
 
   @override
-  String get pingStabilizerConsentTitle => 'Activate ping stabilizer';
+  String get pingStabilizerConsentTitle => 'Turn on Fast DNS';
 
   @override
   String get pingStabilizerConsentDesc =>
-      'A local on-device VPN tunnel will be set up to measure your jitter and route DNS for stable gaming/streaming.';
+      'A local VPN connection is set up on your phone. The system\'s DNS lookups go through it to the DNS server you choose, and Torcav measures latency with small DNS queries. It does not speed up or prioritise game or call traffic.';
 
   @override
   String get pingStabilizerConsentRouting =>
-      'Traffic stays on your device. Nothing is sent to a remote server.';
+      'Your DNS lookups go to the server you choose (e.g. Cloudflare 1.1.1.1), which sees the names you look up and your IP address. Torcav has no server of its own and logs nothing.';
 
   @override
   String get pingStabilizerConsentDns =>
-      'Only DNS queries are redirected; other packets pass through unchanged.';
+      'Only DNS lookups enter the tunnel; web, game and call traffic stays out of it and takes its normal path.';
 
   @override
   String get pingStabilizerConsentControl =>
       'You can stop the tunnel at any time from this screen or the notification.';
 
   @override
-  String get pingStabilizerConsentAction => 'Start stabilizer';
+  String get pingStabilizerConsentAction => 'Start';
 
   @override
   String get appTitleLong => 'Torcav Wi-Fi analyzer';
@@ -2483,7 +1995,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Torcav is built on the principle of \"Privacy by Default\". Almost every byte stays on your device — no accounts, no cloud sync, no analytics, no advertising. A handful of features connect to public technical endpoints (Cloudflare, Google\'s captive-portal probe, public DNS resolvers) — those see only your IP, never any Torcav-internal identifier. You can wipe every persisted record with one tap.';
+      'Torcav is built on the principle of \"Privacy by Default\". Almost every byte stays on your device — no accounts, no cloud sync, no analytics, no advertising. A handful of features connect to public technical endpoints (Cloudflare, Google\'s captive-portal probe, public DNS resolvers, Google\'s STUN servers) — those see only your IP, never any Torcav-internal identifier. You can wipe every persisted record with one tap.';
 
   @override
   String get privacyViewFullGithub => 'View full policy on GitHub';
@@ -2525,14 +2037,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyLocationBody =>
-      'Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement. Only if you turn on the optional access-point watch does it ask for “all the time”, so the background check can see which access point you are on.';
+      'Android requires the location permission to enable Wi-Fi scanning. Torcav uses it strictly for that — we do not read GPS coordinates and we do not track movement. Location is not used while the app is closed.';
 
   @override
   String get privacySensorsTitle => 'Sensors & heatmap';
 
   @override
   String get privacySensorsBody =>
-      'Activity recognition + IMU/barometer are used during heatmap surveys to map signal strength to your relative path (origin = scan start). GPS is not used.';
+      'The signal map uses the motion sensors and the compass to follow how you walk through your home. Neither the camera nor GPS is used.';
 
   @override
   String get privacyAiTitle => 'AI / local classification';
@@ -2549,14 +2061,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyCloudflareBody =>
-      'Speed Doctor and the speed test page run 10 seconds of download and 10 seconds of upload against speed.cloudflare.com; the data used scales with your link speed (about 250 MB on 100 Mbps, several times that on a gigabit line). Cloudflare sees your IP — no Torcav identifier or telemetry is attached.';
+      '“Measure and improve” and the speed test page run 10 seconds of download and 10 seconds of upload against speed.cloudflare.com; the data used scales with your link speed (about 250 MB on 100 Mbps, several times that on a gigabit line). Cloudflare sees your IP — no Torcav identifier or telemetry is attached.';
 
   @override
   String get privacyDnsProbesTitle => 'Public DNS probes';
 
   @override
   String get privacyDnsProbesBody =>
-      '1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are queried for DNS benchmark and leak detection; the background check asks 1.1.1.1 only when your modem\'s DNS does not answer. They see standard DNS queries for well-known names such as google.com and cloudflare.com (no user identifiers).';
+      'For the DNS comparison, 1.1.1.1, 8.8.8.8, 9.9.9.9, OpenDNS and AdGuard are asked for google.com (no user identifiers). The DNS test also asks your resolver for: google.com and cloudflare.com, whoami.akamai.net (which resolver answers), dnssec-failed.org, which is signed wrongly on purpose (DNSSEC test), and a random name that cannot exist (hijack test). The background check asks 1.1.1.1 only when your modem\'s DNS does not answer. With Fast DNS on, your lookups go to the server you chose; latency is measured with cloudflare.com queries.';
 
   @override
   String get privacyCaptivePortalTitle => 'Captive portal probe';
@@ -2626,7 +2138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyContactLabel => 'Contact';
 
   @override
-  String get privacyEffectiveDate => 'Effective 2026-05-08 • version 1.0';
+  String get privacyEffectiveDate => 'Effective 2026-12-30 • version 1.0';
 
   @override
   String get hardeningTitle => 'Router hardening';
@@ -2699,7 +2211,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hardeningDisableWpsBody =>
-      'WPS lets attackers bypass your Wi-Fi password in hours. Turn it off.';
+      'If WPS\'s PIN method is on, an attacker can guess the PIN and reach your password. Turn it off.';
 
   @override
   String get hardeningEnablePmfTitle => 'Enable PMF / 802.11w';
@@ -2783,7 +2295,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use a trusted VPN when connecting to unknown or untrusted networks.';
 
   @override
-  String get exportLocalDataTitle => 'Export local data';
+  String get exportLocalDataTitle => 'Everything stored on the phone';
 
   @override
   String get exportLocalDataDesc =>
@@ -2899,9 +2411,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get heatmapSettingsTitle => 'Heatmap settings';
-
-  @override
   String get dnsLabel => 'DNS';
 
   @override
@@ -2920,30 +2429,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get randomizedMacDetectedLabel => 'Randomized MAC detected';
 
   @override
-  String get howPingStabilizerWorksTitle => 'How Ping Stabilizer works';
+  String get howPingStabilizerWorksTitle => 'How Fast DNS works';
 
   @override
   String get stabilizerExplainerSubtitle =>
-      'On-device, no remote servers, free.';
+      'Runs on your device; it only changes DNS and watches your connection.';
 
   @override
   String get whatItDoesTitle => 'What it does';
 
   @override
   String get whatItDoesBullet1 =>
-      'Establishes a local VPN tunnel on your device — no traffic leaves through any third-party server.';
+      'Sets up a local VPN connection on your phone. Only the system\'s DNS lookups enter it; other traffic does not, and nothing passes through a Torcav server.';
 
   @override
   String get whatItDoesBullet2 =>
-      'Routes DNS queries to the fastest resolver (1.1.1.1, 8.8.8.8, 9.9.9.9, …) measured live.';
+      'Sends DNS lookups to the server you choose. With auto selection on (the default) it measures the servers regularly and switches when one is clearly faster.';
 
   @override
   String get whatItDoesBullet3 =>
-      'Watches latency / jitter every second and warns you when a spike persists, with what you can do about it.';
+      'Watches latency, jitter and packet loss; when a problem lasts more than a few seconds it warns you and tells you what you can do. The warning goes away by itself once the problem is over.';
 
   @override
   String get whatItDoesBullet4 =>
-      'Uses an EWMA filter (recent samples weighted heavier) so it reacts to real degradation, not single-packet noise.';
+      'Jitter is the smoothed average change in latency between successive measurements (the RFC 3550 method call apps use). Measurements are small queries to the selected DNS server, so your latency to a game server can differ.';
 
   @override
   String get whatItDoesNotTitle => 'What it does NOT do';
@@ -2969,7 +2478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get risksBullet2 =>
-      'Only one VPN can run at a time. If you have another VPN app connected, this will refuse to start.';
+      'Android runs one VPN at a time. If another VPN is on (a work VPN, an ad blocker…), Torcav warns you first; if you start anyway, that VPN disconnects. If another VPN is turned on later, Fast DNS stops.';
 
   @override
   String get risksBullet3 =>
@@ -2981,35 +2490,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get risksBullet5 =>
-      'DNS auto-switch will change which resolver answers your queries while the tunnel is on. That switch reverts when you stop the stabilizer.';
+      'Auto switching changes which server answers your lookups while the tunnel is on. When Fast DNS stops, the phone goes back to its own DNS setting.';
 
   @override
   String get risksBullet6 =>
-      'Battery use is small (~3-5%/hr in our tests) but non-zero — turn it off when you\'re done playing.';
-
-  @override
-  String get shieldIntegrityLabel => 'Shield integrity';
-
-  @override
-  String get activeThreatsLabel => 'Active threats';
-
-  @override
-  String get shieldStatusOptimal => 'Optimal';
-
-  @override
-  String get shieldStatusWarning => 'Warning';
-
-  @override
-  String get shieldStatusCritical => 'Critical';
-
-  @override
-  String get securityScoreLabel => 'Security score';
-
-  @override
-  String get systemStatusLabel => 'System status';
-
-  @override
-  String get scanningAllCaps => 'Scanning';
+      'While running it sends one small DNS query a second (about 0.6 MB an hour); with the screen off and no call, one every 10 seconds. On mobile data it can drain the battery somewhat faster; turn it off when you are done.';
 
   @override
   String bssidLabel(String bssid) {
@@ -3345,7 +2830,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rule_wifi_open_network_desc =>
-      'No encryption detected. All traffic can be sniffed in plaintext.';
+      'No encryption. People nearby can see which sites you connect to and read anything not protected by HTTPS.';
 
   @override
   String get rule_wifi_open_network_rec =>
@@ -3398,11 +2883,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rule_wifi_wps_enabled_desc =>
-      'Wi-Fi Protected Setup (WPS) is enabled. The WPS PIN mode can be brute-forced in hours, bypassing any password.';
+      'WPS is on. If the router allows the WPS PIN method, the PIN can be guessed and the password bypassed; push-button WPS is much less exposed. The scan cannot tell which method is enabled.';
 
   @override
   String get rule_wifi_wps_enabled_rec =>
-      'Disable WPS in your router admin panel. Use WPA2/WPA3 passphrase only.';
+      'Turn WPS off in your router settings; the password is enough to connect new devices.';
 
   @override
   String get rule_wifi_pmf_not_enforced_title =>
@@ -3421,11 +2906,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rule_wifi_suspicious_sibling_ap_desc =>
-      'A nearby access point shares this SSID but its fingerprint doesn\'t match — that\'s the pattern an attacker uses to impersonate a real Wi-Fi.';
+      'A nearby access point uses this network\'s name with much weaker or no encryption. That is what an imitation looks like.';
 
   @override
   String get rule_wifi_suspicious_sibling_ap_rec =>
-      'Don\'t enter passwords on this network until you\'ve verified the BSSID on the back of your router.';
+      'Check which one you are on before entering passwords.';
 
   @override
   String get rule_wifi_suspicious_ssid_title => 'Suspicious network name';
@@ -3466,11 +2951,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rule_trusted_baseline_drift_desc =>
-      'This access point no longer matches the fingerprint you previously trusted.';
+      'This access point\'s security settings are weaker than when you trusted it.';
 
   @override
   String get rule_trusted_baseline_drift_rec =>
-      'Re-validate the router configuration and only re-trust if the change was intentional.';
+      'Check the router settings; if you did not make this change, do not trust the network again.';
 
   @override
   String get rule_hardware_vulnerability_title => 'Vulnerable hardware';
@@ -3492,9 +2977,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get outOf100Label => '/100';
-
-  @override
   String get networkLabel => 'Network';
 
   @override
@@ -3505,23 +2987,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Run your first scan to populate the timeline.';
 
   @override
-  String get networkContextTitle => 'Network context';
+  String get networkContextTitle => 'What kind of network is this?';
 
   @override
   String get networkContextHomeDesc =>
-      'Your home, office, or known router. Strict standards apply.';
+      'Your own modem or one you know. I only compare your plan\'s speed here.';
 
   @override
   String get networkContextPublicDesc =>
-      'Café, hotel, airport, or open hotspot. VPN/HTTPS strongly advised.';
+      'Café, hotel, airport. Security warnings are stricter here.';
 
   @override
-  String get networkContextGuestDesc =>
-      'Guest segment of a known network. Natural drift expected.';
+  String get networkContextGuestDesc => 'A network someone set up for guests.';
 
   @override
-  String get networkContextUnknownDesc =>
-      'Let Torcav infer the context from passive signals.';
+  String get networkContextUnknownDesc => 'Leave it to me to decide.';
 
   @override
   String scanVia(String backend) {
@@ -3571,13 +3051,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dnsHijacking => 'DNS hijacking';
 
   @override
-  String networksWithCount(int count) {
-    return 'Networks ($count)';
-  }
-
-  @override
   String signalStability(String stability) {
-    return 'Stability $stability';
+    return 'Signal swing ±$stability dB';
   }
 
   @override
@@ -3588,9 +3063,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get metricChannels => 'Channels';
-
-  @override
-  String get metricNewDevices => 'New devices';
 
   @override
   String get metricThreats => 'Threats';
@@ -3617,9 +3089,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hardenRouterSubtitle => 'Security checklist';
 
   @override
-  String get packetLossLabel => 'Packet loss';
-
-  @override
   String get loadedLatencyLabel => 'Loaded latency';
 
   @override
@@ -3632,55 +3101,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whyItMattersSection => 'Why it matters';
 
   @override
-  String get covShort => 'COV';
-
-  @override
-  String get sigShort => 'SIG';
-
-  @override
-  String get motShort => 'MOT';
-
-  @override
-  String get wifiShort => 'Wi-Fi';
-
-  @override
-  String get camShort => 'CAM';
-
-  @override
-  String get discardSurveyTooltip => 'Discard survey';
-
-  @override
-  String get finishReviewTooltip => 'Finish & review';
-
-  @override
-  String get noDataAtLocation => 'No data at this location';
-
-  @override
   String get rssiLabel => 'RSSI';
-
-  @override
-  String get statusLabel => 'Status';
-
-  @override
-  String get floorLabel => 'Floor';
-
-  @override
-  String get positionLabel => 'Position';
-
-  @override
-  String get samplesLabel => 'Samples';
 
   @override
   String get capturedLabel => 'Captured';
 
   @override
-  String get heatmapPermissionsTitle => 'Heatmap permissions';
+  String get heatmapPermissionsTitle => 'Location permission for the map';
 
   @override
-  String get realignCompassTooltip => 'Realign compass';
-
-  @override
-  String get exportCsvLabel => 'Export CSV';
+  String get exportCsvLabel => 'Send as a table (CSV)';
 
   @override
   String get setDeviceType => 'Set device type';
@@ -3698,10 +3128,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unknownMacRestricted => 'Unknown MAC (restricted)';
 
   @override
-  String get scanPortsCaps => 'Scan ports';
+  String get scanPortsCaps => 'Check for open ports';
 
   @override
-  String get noOpenPortsFound => 'No open ports found';
+  String get noOpenPortsFound => 'I found no open ports';
 
   @override
   String get criticalCaps => 'Critical';
@@ -3768,15 +3198,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryHealthy => 'Healthy';
 
   @override
-  String get severityHigh => 'High';
-
-  @override
-  String get severityMed => 'Med';
-
-  @override
-  String get severityLow => 'Low';
-
-  @override
   String get speedDoctorActionMoveCloser => 'Move closer to router';
 
   @override
@@ -3840,11 +3261,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Latency spikes when the link is busy. Enable QoS / SQM on your router to manage traffic spikes.';
 
   @override
-  String get primaryCauseIspSlowTitle => 'ISP throughput limit';
+  String get primaryCauseIspSlowTitle => 'Your line looks slow';
 
   @override
   String get primaryCauseIspSlowDesc =>
-      'Your Wi-Fi link is healthy but the download speed is low. The bottleneck is most likely your internet plan or upstream provider.';
+      'Your Wi-Fi link looks healthy but the download is low. The bottleneck is most likely the line or the provider.';
 
   @override
   String get primaryCauseSlowDnsTitle => 'Slow DNS';
@@ -3858,7 +3279,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get primaryCauseHealthyDesc =>
-      'No bottleneck reached an alert threshold. Your link looks fine right now.';
+      'Nothing was found that slows your connection down.';
 
   @override
   String get diagStepReadingSignal => 'Reading signal';
@@ -3885,16 +3306,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get idle => 'Idle';
 
   @override
-  String get surveyComplete => 'Survey complete';
-
-  @override
   String get coverage => 'Coverage';
-
-  @override
-  String get blindSpots => 'Blind spots';
-
-  @override
-  String get saveAndFinish => 'Save & finish';
 
   @override
   String get diagStepFinalizing => 'Finalising diagnosis';
@@ -3976,161 +3388,77 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get heatmapPageTitle => 'Home plan + Wi-Fi heatmap';
+  String get heatmapPageTitle => 'Signal map';
 
   @override
-  String get heatmapPageSubtitle => 'Outline, coverage, and weak zones';
+  String get heatmapHistoryTooltip => 'Earlier walks';
 
   @override
-  String get heatmapHistoryTooltip => 'Open saved surveys';
+  String get heatmapRestartSurvey => 'Walk again';
 
   @override
-  String get heatmapThemeToggleTooltip => 'Toggle view (Blueprint / Neon)';
-
-  @override
-  String get heatmapSamplesShort => 'samples';
-
-  @override
-  String get heatmapRestartSurvey => 'Restart survey';
-
-  @override
-  String get heatmapRenameSurvey => 'Rename survey';
+  String get heatmapRenameSurvey => 'Rename';
 
   @override
   String get heatmapShareHeatmap => 'Share heatmap';
 
   @override
-  String get heatmapRenameDialogTitle => 'Rename survey';
+  String get heatmapRenameDialogTitle => 'Rename';
 
   @override
   String get heatmapSave => 'Save';
 
   @override
-  String get heatmapShareSubject => 'My Torcav AR Wi-Fi scan';
+  String get heatmapShareSubject => 'My Torcav signal map';
 
   @override
   String get heatmapShareText =>
       'I just mapped my home Wi-Fi with Torcav! Check out the dead zones. Find out why your internet is slow and download Torcav today: torcav.com';
 
   @override
-  String get heatmapSamplesLabel => 'Samples';
-
-  @override
-  String get heatmapAvgSignalLabel => 'Avg signal';
-
-  @override
-  String get heatmapNotAvailable => 'Not ready';
-
-  @override
-  String get heatmapNoSurveyYetTitle => 'Start a survey';
+  String get heatmapNoSurveyYetTitle =>
+      'Walk your home and I\'ll show where it\'s weak';
 
   @override
   String get heatmapNoSurveyYetBody =>
-      'Start a walkthrough first. The result view will then show the outline and heatmap together.';
+      'Hold your phone and walk through the rooms. At the end you see the weak spots on a map and read what you can do.';
 
   @override
-  String get heatmapWalkToBeginTitle => 'Start walking';
+  String get heatmapStartSurvey => 'Start walking';
 
   @override
-  String get heatmapWalkToBeginBody =>
-      'The trail and signal points appear as you take a few steps in each room.';
+  String get heatmapSessionNameField => 'Name';
 
   @override
-  String get heatmapStartSurvey => 'Start survey';
+  String get heatmapSavedSurveysTitle => 'Earlier walks';
 
   @override
-  String get heatmapNewSurveyDialogTitle => 'New survey';
+  String get heatmapNoSavedSurveys => 'No saved walks yet.';
 
   @override
-  String heatmapDefaultSessionName(String time) {
-    return 'Survey $time';
-  }
-
-  @override
-  String get heatmapSessionNameField => 'Survey name';
-
-  @override
-  String get heatmapNewSurveyHint =>
-      'Once the survey starts, signal samples are added automatically as you move. Switch to AR if you want a stronger room outline.';
-
-  @override
-  String get heatmapSavedSurveysTitle => 'Saved surveys';
-
-  @override
-  String get heatmapNoSavedSurveys => 'No saved surveys yet.';
-
-  @override
-  String heatmapSavedSurveySubtitle(int samples, int weak, String timestamp) {
-    return '$samples samples · $weak weak zones · $timestamp';
-  }
-
-  @override
-  String get heatmapDeleteSurveyTooltip => 'Delete survey';
-
-  @override
-  String channelShort(int channel) {
-    return 'CH $channel';
-  }
-
-  @override
-  String get langEnglish => 'English';
-
-  @override
-  String get langTurkish => 'Türkçe';
-
-  @override
-  String get langKurdish => 'Kurdî';
-
-  @override
-  String get langGerman => 'Deutsch';
-
-  @override
-  String get startNowCaps => 'Start';
+  String get heatmapDeleteSurveyTooltip => 'Delete this walk';
 
   @override
   String get howToFixSection => 'How to fix';
 
   @override
-  String get endSurveyDialogTitle => 'End survey?';
+  String get endSurveyDialogTitle => 'Leave the walk?';
 
   @override
   String get endSurveyDialogBody =>
-      'Your current survey data will be lost if you discard it. Save or Discard?';
-
-  @override
-  String get endSurveyReviewBody => 'Exit session review?';
-
-  @override
-  String get discardAction => 'Discard';
-
-  @override
-  String get exitAction => 'Exit';
+      'If you leave, this walk is deleted. Tap “Finish” to keep it.';
 
   @override
   String get continueAction => 'Continue';
 
   @override
-  String get discardSurveyDialogTitle => 'Discard survey?';
-
-  @override
-  String get discardSurveyDialogBody =>
-      'All recorded data for this session will be permanently deleted.';
-
-  @override
   String get autoSamplingDistance => 'Auto-sampling Distance';
-
-  @override
-  String get appearanceLabel => 'Appearance';
 
   @override
   String get clearHistoryAction => 'Clear history';
 
   @override
-  String get dataUsageWarningTitle => 'Data usage warning';
-
-  @override
-  String get dataUsageWarningBody =>
-      'This speed test downloads ~300–500 MB of data. If you are on a mobile/metered connection this may incur charges or consume your data allowance.';
+  String get dataUsageWarningTitle => 'This uses mobile data';
 
   @override
   String latencyExcellentTitle(String ms) {
@@ -4166,7 +3494,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get latencyHighBody =>
-      'Noticeable lag. Video calls and gaming may feel sluggish. Try moving closer to your router.';
+      'Noticeable delay. Calls and games may feel sluggish. Try again closer to the router.';
 
   @override
   String jitterStableTitle(String ms) {
@@ -4194,7 +3522,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jitterGoodBody =>
-      'Stable enough for calls and streaming. Minor variation is normal on Wi-Fi.';
+      'Stable enough for calls and streaming. A little variation is normal.';
 
   @override
   String get jitterModerateBody =>
@@ -4240,7 +3568,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadSlowBody =>
-      'Very limited. Consider moving closer to your router or checking for interference.';
+      'Very limited. Measure again closer to the router; if it stays like this, let\'s find the cause.';
 
   @override
   String uploadFastTitle(String mbps) {
@@ -4279,21 +3607,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Very slow upload. Live video and cloud sync will struggle.';
 
   @override
-  String get packetLossPerfectTitle => 'Packet loss: 0% — perfect';
+  String get packetLossPerfectTitle => 'No unanswered pings';
 
   @override
   String packetLossMinimalTitle(String pct) {
-    return 'Packet Loss: $pct% — Minimal';
+    return 'Unanswered pings: $pct% — few';
   }
 
   @override
   String packetLossHighTitle(String pct) {
-    return 'Packet Loss: $pct% — High';
+    return 'Unanswered pings: $pct% — high';
   }
 
   @override
   String get packetLossPerfectBody =>
-      'Solid connection. No data packets were lost during the assessment.';
+      'Every short request sent during the test was answered.';
 
   @override
   String get packetLossMinimalBody =>
@@ -4301,7 +3629,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packetLossHighBody =>
-      'Data is being dropped. This causes stuttering in calls and gaming. Check for Wi-Fi interference.';
+      'Some requests went unanswered. Calls and games may stutter.';
 
   @override
   String loadedLatencyExcellentTitle(String ms) {
@@ -4402,97 +3730,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trustLevelRisky => 'Risky';
 
   @override
-  String get wipeAllDialogTitle => 'Wipe all data';
+  String get wipeAllDialogTitle => 'Delete everything?';
 
   @override
   String get wipeAllDialogBody =>
-      'This will permanently delete all local scan history, speed test records, security events, channel ratings and in-memory snapshots. This action cannot be undone.';
+      'Scans, speed tests and alerts are permanently deleted from this phone. This can\'t be undone.';
 
   @override
-  String get wipeAllAction => 'Wipe all';
+  String get wipeAllAction => 'Delete';
 
   @override
   String get allDataWiped => 'All local data wiped.';
 
   @override
-  String get systemDefault => 'System default';
+  String get systemDefault => 'Same as phone';
 
   @override
   String portScanTimeoutMs(int ms) {
     return '$ms ms';
   }
-
-  @override
-  String get legendAndNodes => 'Legend & nodes';
-
-  @override
-  String get legendGateway => 'Gateway';
-
-  @override
-  String get legendGatewayDesc => 'Central network entry point';
-
-  @override
-  String get legendAccessPoint => 'Access point';
-
-  @override
-  String get legendAccessPointDesc => 'WiFi signal distributor';
-
-  @override
-  String get legendMobile => 'Mobile';
-
-  @override
-  String get legendMobileDesc => 'Personal handheld devices';
-
-  @override
-  String get legendIot => 'IoT';
-
-  @override
-  String get legendIotDesc => 'Smart home & sensors';
-
-  @override
-  String get legendDevice => 'Device';
-
-  @override
-  String get legendDeviceDesc => 'Computers, TVs, etc.';
-
-  @override
-  String get surveyStageStandby => 'Standby';
-
-  @override
-  String get surveyStageInitializing => 'Initializing';
-
-  @override
-  String get surveyStageSweepRooms => 'Sweep rooms';
-
-  @override
-  String get surveyStageWeakZone => 'Weak zone';
-
-  @override
-  String get surveyStageWrapUp => 'Wrap up';
-
-  @override
-  String get surveyStageReview => 'Review';
-
-  @override
-  String get connectionTypesHeader => 'Connection types';
-
-  @override
-  String get connTypeSolidLineLabel => 'Solid line (blue)';
-
-  @override
-  String get connTypeSolidLineDesc => 'High-speed wired Ethernet connection';
-
-  @override
-  String get connTypeGradientLabel => 'Glowing gradient (cyan)';
-
-  @override
-  String get connTypeGradientDesc => 'Wireless WiFi connection';
-
-  @override
-  String get connTypePulsingLabel => 'Pulsing data point';
-
-  @override
-  String get connTypePulsingDesc => 'Active traffic detected on the link';
 
   @override
   String get uploadLabel => 'Upload';
@@ -4501,11 +3757,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get downloadLabel => 'Download';
 
   @override
-  String get speedTestSemanticsIdle => 'Speed test gauge. Tap to start.';
+  String get speedTestSemanticsIdle => 'Start the speed test';
 
   @override
   String speedTestSemanticsRunning(String mbps) {
-    return 'Speed test running — $mbps Mbps download. Tap to stop.';
+    return 'Speed test running, $mbps Mbps right now';
   }
 
   @override
@@ -4514,101 +3770,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get measurementLockedTitle => 'Measurement locked';
-
-  @override
   String get measurementLockNoWifi =>
-      'Connect to a Wi-Fi network to lock the survey target.';
-
-  @override
-  String measurementLockReconnect(String bssid) {
-    return 'Reconnect to $bssid to resume sampling.';
-  }
-
-  @override
-  String get waitingForSignalTitle => 'Waiting for fresh signal';
-
-  @override
-  String get waitingForSignalBody =>
-      'RSSI is older than 3 seconds. Walk briefly or hold position for a new scan.';
-
-  @override
-  String get signalDroppedTitle => 'Signal dropped';
-
-  @override
-  String get signalDroppedBody =>
-      'Wi-Fi signal is below -85dBm. Move closer to the Access Point.';
-
-  @override
-  String get compassDriftTitle => 'Compass drift detected';
-
-  @override
-  String get measurementLockMagnetic =>
-      'Magnetic interference found. Walk in a figure-8 or tap Realign.';
-
-  @override
-  String get placeSurveyOriginTitle => 'Place survey origin';
-
-  @override
-  String get measurementLockAnchor =>
-      'Tap a detected plane to anchor the AR survey before recording points.';
-
-  @override
-  String get trackingLostTitle => 'Tracking lost';
-
-  @override
-  String get measurementLockTracking =>
-      'Motion tracking is unavailable. Move slowly until tracking returns.';
-
-  @override
-  String get readyBannerTapFinish => 'Tap to finish scan';
-
-  @override
-  String get ssidChipLock => 'Lock';
-
-  @override
-  String get ssidChipHold => 'Hold';
-
-  @override
-  String get guidanceStageIdle => 'Idle';
-
-  @override
-  String get guidanceStageInitializing => 'Initializing';
-
-  @override
-  String get guidanceStageMappingSignal => 'Mapping signal';
-
-  @override
-  String get guidanceStageScanningWeakZones => 'Scanning weak zones';
-
-  @override
-  String get guidanceStageReadyToFinish => 'Ready to Finish';
-
-  @override
-  String get guidanceStageReviewing => 'Reviewing';
-
-  @override
-  String get signalProbeHint =>
-      'Try tapping closer to a captured signal point.';
+      'Connect to Wi-Fi and allow location access.';
 
   @override
   String get wifiSecurityOpen => 'Open';
 
   @override
-  String get newSessionPermissionsBody =>
-      'To generate accurate heatmaps and map your network coverage, Torcav requires access to certain device features:';
-
-  @override
   String get newSessionPermLocation =>
-      'Location (to map signal to coordinates)';
-
-  @override
-  String get newSessionPermCamera =>
-      'Camera (optional, for visual mapping features)';
+      'Location: Android only says which Wi-Fi access point you are on with this permission.';
 
   @override
   String get reportsMacMaskDesc =>
-      'Masks last 3 octets (XX:XX:XX) before export';
+      'Hides the last part of access-point addresses (XX:XX:XX) before sharing.';
 
   @override
   String get reportsShareSubject => 'Torcav scan report';
@@ -4624,32 +3798,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String exportFailedError(String error) {
     return 'Export failed: $error';
-  }
-
-  @override
-  String get tapToStart => 'Tap to start';
-
-  @override
-  String get tapToStop => 'Tap to stop';
-
-  @override
-  String get liveWifi => 'Live Wi-Fi';
-
-  @override
-  String get signalProbeTitle => 'Signal probe';
-
-  @override
-  String get statusOptimal => 'Optimal';
-
-  @override
-  String get statusFair => 'Fair';
-
-  @override
-  String get statusCritical => 'Critical';
-
-  @override
-  String daysCount(int count) {
-    return '${count}d';
   }
 
   @override
@@ -4684,19 +3832,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sdWeakSignalHowToFix1 =>
-      'Move closer to the router or to a less obstructed spot.';
+      'Move closer to the router, or to a spot with fewer walls in between.';
 
   @override
   String get sdWeakSignalHowToFix2 =>
-      'Add a mesh node / Wi-Fi extender in this area.';
+      'If a room you use a lot is far away, put a mesh unit or Wi-Fi extender there.';
 
   @override
   String get sdWeakSignalHowToFix3 =>
-      'If your router supports 5 GHz or 6 GHz on this SSID, use that band when you are in line-of-sight of it.';
+      'Use the 5 GHz network near the router; farther away, 2.4 GHz gets through walls better.';
 
   @override
   String get sdWeakSignalHowToFix4 =>
-      'Check that the router is not buried inside a cabinet, behind a TV, or next to a microwave.';
+      'Take the router out of the cabinet, from behind the TV, away from the microwave.';
 
   @override
   String sdWeakSignalEstimate(String gain) {
@@ -4713,19 +3861,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sdCrowdedChannelHowToFix1 =>
-      'Open the router admin page and switch the Wi-Fi channel manually (Channel Rating in the app suggests the cleanest one).';
+      'Open the Wi-Fi settings on your router\'s page and change the channel.';
 
   @override
   String get sdCrowdedChannelHowToFix2 =>
-      'On 2.4 GHz, prefer channels 1 / 6 / 11 — they do not overlap.';
+      'On 2.4 GHz pick only 1, 6 or 11; those don\'t overlap each other.';
 
   @override
   String get sdCrowdedChannelHowToFix3 =>
-      'If your router supports 5 GHz or 6 GHz, move the device to that band: there are far more clean channels available.';
+      'If your router has 5 GHz, connect your phone to it; there are many more free channels there.';
 
   @override
   String get sdCrowdedChannelHowToFix4 =>
-      'For dual-band routers, give each band its own SSID so devices stop flipping back to a crowded 2.4 GHz channel.';
+      'Give 2.4 and 5 GHz different names so your devices don\'t drift back to the crowded one.';
 
   @override
   String sdCrowdedChannelEstimate(String gain) {
@@ -4742,19 +3890,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sdBufferbloatHowToFix1 =>
-      'Enable QoS / SQM (sometimes called \"Smart Queue Management\" or \"Adaptive QoS\") in your router admin page.';
+      'On your router\'s page, turn on QoS, SQM or \"smart queue\".';
 
   @override
   String get sdBufferbloatHowToFix2 =>
-      'Update the router firmware — modern firmware ships better queue discipline by default.';
+      'Update the router\'s software; newer versions can handle busy moments better.';
 
   @override
   String get sdBufferbloatHowToFix3 =>
-      'If the router is many years old and lacks SQM, replacing it with a recent model is often the only real fix.';
+      'If the router is old and has no such setting, a newer router is usually the lasting fix.';
 
   @override
   String get sdBufferbloatHowToFix4 =>
-      'Cap upload bandwidth in the router slightly below your real plan (e.g. 90%) so the queue lives on the router, not at the ISP.';
+      'Cap upload on the router at about 90% of your plan, so big uploads don\'t clog the line.';
 
   @override
   String sdBufferbloatEstimate(String reduction) {
@@ -4763,31 +3911,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sdIspSlowWhatIs =>
-      'Your Wi-Fi link is healthy and the radio could carry far more than what is actually flowing through it. The bottleneck sits upstream of the router.';
+      'Your Wi-Fi looks healthy and could carry far more than is arriving. The bottleneck is most likely before the router, on the provider\'s side.';
 
   @override
   String get sdIspSlowWhyItMatters =>
-      'No amount of router or Wi-Fi tuning will help — the link from your ISP to the router is the ceiling. Treat this as data for a plan-upgrade or support call, not as a Wi-Fi problem.';
+      'No Wi-Fi or router setting closes this gap. If it\'s slow over a cable too, open a ticket with your provider or review your plan.';
 
   @override
   String get sdIspSlowHowToFix1 =>
-      'Re-run the test with a wired Ethernet cable to confirm the radio is not at fault.';
+      'Test again with the phone right next to the router — or with a cable if you have one — to rule out Wi-Fi.';
 
   @override
   String get sdIspSlowHowToFix2 =>
-      'Check the ISP plan you are paying for — the test result should match it within ~80% on a good day.';
+      'Measure at different times, evenings included. Slow only in the evening usually means a busy line.';
 
   @override
   String get sdIspSlowHowToFix3 =>
-      'Try at different times of day. If only evenings are slow, the ISP segment may be congested.';
+      'Collect a few results on different days: a single test is easy for a provider to wave away.';
 
   @override
   String get sdIspSlowHowToFix4 =>
-      'If the result is consistently far below your plan, contact the ISP with the speed test output.';
+      'If it stays well below your plan, send your provider the speed report.';
 
   @override
   String sdIspSlowEstimate(String phy, String download) {
-    return 'Your Wi-Fi can carry up to ~$phy Mbps; you are currently getting $download Mbps. The gap is upstream of the router.';
+    return 'Your Wi-Fi can carry about $phy Mbps; you\'re getting $download Mbps. The gap is most likely before the router.';
   }
 
   @override
@@ -4799,16 +3947,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Slow DNS does not lower your download speed — it adds a delay at the start of every connection. The web feels \"laggy\" even when speed tests look fine.';
 
   @override
-  String get sdSlowDnsHowToFix1 =>
-      'Switch your device or router DNS to a fast public resolver — 1.1.1.1 (Cloudflare), 8.8.8.8 (Google), or 9.9.9.9 (Quad9).';
-
-  @override
-  String get sdSlowDnsHowToFix2 =>
-      'Enable DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT) in your OS or browser to also encrypt the lookups.';
+  String get sdSlowDnsHowToFix1 => 'Switch this phone to a faster DNS.';
 
   @override
   String get sdSlowDnsHowToFix3 =>
-      'If your ISP\'s DNS is slow, set the resolver on the router so the whole household benefits, not just one device.';
+      'To speed up the whole home, make the same change on the router: 1.1.1.1, 8.8.8.8 or 9.9.9.9.';
 
   @override
   String sdSlowDnsEstimate(int reduction) {
@@ -4817,7 +3960,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sdHealthyWhatIs =>
-      'Speed Doctor checks five things: signal strength, channel congestion, speed-under-load (bufferbloat), download throughput vs Wi-Fi capacity, and DNS resolution time.';
+      'Five things are checked: signal strength, channel congestion, speed under load (bufferbloat), download throughput vs Wi-Fi capacity, and DNS resolution time.';
 
   @override
   String get sdHealthyWhyItMatters =>
@@ -4941,12 +4084,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stabilizerFasterDnsTitle => 'Faster DNS available';
 
   @override
-  String get stabilizerPacketLossTitle => 'Persistent packet loss';
-
-  @override
-  String stabilizerJitterSpikeBody(String threshold, int window) {
-    return 'Jitter exceeded $threshold ms for $window samples. The cause is on the network path, not this device: move closer to the router, prefer 5 GHz or cable, and pause large downloads.';
-  }
+  String get stabilizerPacketLossTitle => 'Repeated packet loss';
 
   @override
   String stabilizerFasterDnsBody(String label) {
@@ -4955,11 +4093,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String stabilizerPacketLossBody(String loss) {
-    return 'Packet loss is $loss%. Moving to a stronger network (closer to the router, or cellular) usually helps.';
+    return '$loss% of measurements in the last minute went unanswered, and it keeps happening. If the Wi-Fi signal is weak, moving closer to the router or switching to mobile data usually helps.';
   }
 
   @override
-  String get connCompareTitle => 'Connection comparison';
+  String get connCompareTitle => 'Wi-Fi or mobile data?';
 
   @override
   String get connCompareCellular => 'Mobile';
@@ -4987,9 +4125,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connCompareEven => 'Connections look comparable';
 
   @override
-  String get connCompareInUse => 'in use for data';
-
-  @override
   String stabilizerNativeJitterBody(String jitter, String threshold) {
     return 'Jitter is $jitter ms (threshold $threshold ms). Move closer to the router or pause large downloads.';
   }
@@ -5003,15 +4138,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stabilizerAlertChannelName => 'Stabilizer alerts';
+  String get stabilizerAlertChannelName => 'Fast DNS and ping alerts';
 
   @override
   String get stabilizerAlertChannelDesc =>
-      'Jitter, packet-loss and DNS recommendations from the ping stabilizer.';
+      'Latency, jitter, packet-loss and DNS notices from Fast DNS.';
 
   @override
   String get stabilizerHudChannelDesc =>
-      'Persistent notification while the on-device ping stabilizer tunnel is active.';
+      'Persistent notification while Fast DNS is on.';
 
   @override
   String get stabilizerHudMeasuring => 'Measuring…';
@@ -5036,9 +4171,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get callHealthTesting => 'Probing STUN & media path...';
-
-  @override
-  String get callHealthScoreLabel => 'MOS quality score';
 
   @override
   String get callHealthRatingExcellent => 'Excellent HD quality';
@@ -5071,17 +4203,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callHealthNatBlocked => 'UDP blocked (firewall drop)';
 
   @override
-  String get batteryOptimizationTitle => 'Allow background operation';
+  String get bgBatteryHint =>
+      'If alerts arrive late: open Battery on the next page and lift the restriction.';
 
   @override
-  String get batteryOptimizationBody =>
-      'To keep alerts working while the app is closed, Torcav needs to be excluded from battery optimization. Android may otherwise silence monitoring on this device.';
-
-  @override
-  String get batteryOptimizationAction => 'Allow';
-
-  @override
-  String get batteryOptimizationLater => 'Not now';
+  String get bgBatteryOpen => 'Open settings';
 
   @override
   String get backgroundMonitoringNotifWarning =>
@@ -5174,7 +4300,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String channelWithRating(int channel, String rating) {
-    return 'CH $channel ($rating)';
+    return 'channel $channel ($rating/10)';
   }
 
   @override
@@ -5234,12 +4360,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityErrorMessage => 'Security check failed.';
 
   @override
-  String get recommendedActionsTitle => 'Recommended actions';
-
-  @override
-  String get ptsLabel => 'pts';
-
-  @override
   String get hardenRouterTaskTitle => 'Harden router';
 
   @override
@@ -5288,65 +4408,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speedHubTitle => 'Speed';
-
-  @override
-  String get speedHubCompareSection =>
-      'Paying vs getting · Wi-Fi/mobile comparison';
-
-  @override
-  String get speedModeQuickTest => 'Quick test';
-
-  @override
-  String get speedModeDiagnose => 'Diagnose';
-
-  @override
-  String get opsGroupSecurity => 'Is my network safe?';
-
-  @override
-  String get opsGroupSpeed => 'Am I getting the speed?';
-
-  @override
-  String opsStatusAlerts(int count) {
-    return '$count open alerts';
-  }
-
-  @override
-  String get opsStatusNoAlerts => 'No open alerts';
-
-  @override
-  String opsStatusLastSpeed(String ago, String mbps) {
-    return '$ago · ↓ $mbps Mbps';
-  }
-
-  @override
-  String get opsStatusNeverRun => 'Not run yet';
-
-  @override
-  String get opsGroupCoverage => 'How\'s my coverage?';
-
-  @override
-  String get opsGroupReports => 'I need evidence';
-
-  @override
-  String get opsGroupApp => 'App';
-
-  @override
-  String get opsProfileSubtitle => 'Device, network and permission state';
-
-  @override
-  String get opsSettingsSubtitle => 'Theme, retention and privacy';
-
-  @override
-  String get opsSpeedSubtitle => 'Speed test & slow-internet diagnosis';
-
-  @override
-  String get opsSecuritySubtitle => 'Threats, encryption & deep audit';
-
-  @override
-  String get opsHeatmapSubtitle => 'Map coverage, find dead zones';
-
-  @override
-  String get opsReportsSubtitle => 'Export a network health report';
 
   @override
   String get breachMonitorTitle => 'Breach monitor';
@@ -5447,7 +4508,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dnsInfoDohDesc =>
-      'DoH encrypts the DNS queries that reveal which sites you visit, hiding them inside ordinary HTTPS web traffic. This stops your internet provider or an attacker on the network from seeing your queries or redirecting you to a fake site. \'Reachable\' means this network allows DoH.';
+      'DoH encrypts DNS lookups inside ordinary HTTPS traffic. \"Reachable\" only means this network lets DoH through, not that your phone uses it. To encrypt your phone\'s lookups, turn on Private DNS in Android settings.';
 
   @override
   String get dnsInfoDotTitle => 'DNS over TLS (DoT)';
@@ -5457,26 +4518,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'DoT also encrypts your DNS queries, but over a separate encrypted channel on port 853. The goal is the same: keeping DNS lookups private. Some networks block port 853 — then you see \'Blocked\' and your device may fall back to unencrypted DNS.';
 
   @override
-  String get dashAdvancedMetrics => 'Advanced metrics';
-
-  @override
-  String get dashSectionTools => 'Tools';
-
-  @override
-  String get dashHeroOtherIssues => 'Other findings';
-
-  @override
-  String get dashSignalLabel => 'Signal';
-
-  @override
   String get dashSsidHidden => 'Network name hidden';
-
-  @override
-  String get dashGrantLocationHint =>
-      'Allow location access to see the network name';
-
-  @override
-  String get dashConnDetailTitle => 'Connection details';
 
   @override
   String get dashConnDetailCopyHint => 'Tap a value to copy it';
@@ -5487,24 +4529,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dashHeroTopAction => 'Best next move';
-
-  @override
-  String get dashHeroSeeFullDiagnosis => 'See full diagnosis';
-
-  @override
-  String get dashHeroDisconnectedHint =>
-      'Connect to Wi-Fi and I\'ll analyze your network and summarize its health.';
-
-  @override
-  String get planSpeedTitle => 'Paying vs getting';
-
-  @override
-  String get planSpeedEnterCta => 'Enter plan speed';
+  String get planSpeedEnterCta => 'Enter my plan\'s speed';
 
   @override
   String get planSpeedSheetHint =>
-      'The download speed your internet plan promises (Mbps). You\'ll find it on your ISP contract or invoice.';
+      'The download speed of your internet plan. It\'s on your bill or in your provider\'s app.';
 
   @override
   String get planSpeedPlanLabel => 'Plan';
@@ -5513,30 +4542,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planSpeedMeasuredLabel => 'Average';
 
   @override
-  String get planSpeedNoData => 'No measurements yet — run a speed test below.';
-
-  @override
-  String planSpeedSamples(int count) {
-    return 'average of $count tests';
-  }
-
-  @override
   String planSpeedPercentOfPlan(int percent) {
     return '$percent% of your plan';
   }
-
-  @override
-  String get planSpeedVerdictDelivering => 'You\'re getting what you pay for.';
-
-  @override
-  String get planSpeedVerdictAcceptable =>
-      'Somewhat below your plan — worth watching.';
-
-  @override
-  String get planSpeedVerdictUnder => 'Well below what you pay for.';
-
-  @override
-  String get planSpeedReportCta => 'Prepare ISP report';
 
   @override
   String get ispEvidenceTitle => 'Torcav — internet speed evidence';
@@ -5552,14 +4560,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ispEvidenceDisclaimer =>
-      'Note: measured over Wi-Fi with the Torcav app. Individual results vary with time of day and in-home conditions; the average over multiple tests is the meaningful figure.';
+      'Note: these measurements were taken on this phone with Torcav over the home Wi-Fi. Single results vary with the time of day and Wi-Fi conditions indoors. This report records the measured speed; it does not guarantee any legal outcome.';
 
   @override
-  String get scheduledSpeedTestLabel => 'Scheduled speed measurements';
+  String get scheduledSpeedTestLabel => 'Measure speed twice a day';
 
   @override
   String get scheduledSpeedTestDesc =>
-      'Measures download speed about twice a day, only on Wi-Fi and never on mobile data. It stops once the speed settles, using from a few MB up to 100 MB per run depending on your line. Builds the paying-vs-getting trend automatically.';
+      'Only on Wi-Fi, at most 100 MB per test. Never uses mobile data.';
 
   @override
   String get reviewLanDevicesTaskTitle => 'Review devices on your network';
@@ -5583,51 +4591,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'Traffic here may be intercepted. No router setting fixes this — disconnect and use mobile data or a network you trust.';
 
   @override
-  String get openMenuTooltip => 'Open menu';
-
-  @override
-  String get closeTooltip => 'Close';
-
-  @override
   String get showPasswordTooltip => 'Show password';
 
   @override
   String get hidePasswordTooltip => 'Hide password';
 
   @override
-  String get placementTitle => 'Where to put your router';
+  String get placementNoSurvey => 'Nothing was measured on this walk';
 
   @override
-  String get placementNoSurvey =>
-      'Walk around your space with the survey running so we can suggest where to place your router.';
+  String get placementGoodCoverage => 'It reaches everywhere you walked';
 
   @override
-  String get placementGoodCoverage =>
-      'Coverage looks good — under 5% of the area you walked had a weak signal.';
+  String get placementGoodCoverageDetail => 'No need to move your router.';
 
   @override
-  String get placementGoodCoverageDetail =>
-      'No router move needed. Re-run the survey if you move the router or add new walls or furniture.';
-
-  @override
-  String get placementRelocate =>
-      'The weak spots cluster together — try moving the router toward that area.';
+  String get placementRelocate => 'Move your router closer to the weak spot';
 
   @override
   String get placementRelocateDetail =>
-      'Aim for roughly halfway between where the router is now and the centre of the dead zone, away from large metal objects (TVs, microwaves, fridges).';
+      'The weak spots are together. Move the router about halfway towards them, away from the TV, microwave and fridge.';
 
   @override
-  String get placementAddMesh =>
-      'Weak spots are spread across several rooms, so moving the router alone will not fix it.';
+  String get placementAddMesh => 'Moving the router is not enough';
 
   @override
   String get placementAddMeshDetail =>
-      'Add a mesh node near the centre of the dead zone, in line of sight of your existing router. Two access points fix scattered weak zones in a way relocation cannot.';
+      'The weak spots are spread out. Put a mesh unit between the router and the weak area.';
 
   @override
   String placementDeadZoneCount(int dead, int total) {
-    return '$dead of $total measurement points were weak';
+    return '$dead of $total measured spots were weak';
   }
 
   @override
@@ -5643,7 +4637,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get healthDialInternet => 'Internet';
 
   @override
-  String get healthDialLan => 'LAN exposure';
+  String get healthDialLan => 'Devices on the network';
 
   @override
   String get healthHeadlineGreat => 'Your home network is in good shape.';
@@ -5655,7 +4649,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String healthHeadlineAttention(String dial) {
-    return '$dial needs attention — see the steps below.';
+    return 'Look at this first: $dial.';
   }
 
   @override
@@ -5668,27 +4662,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthActionSecurity =>
-      'Open the security center and resolve the flagged findings — the router-hardening wizard walks through the common ones.';
+      'Tap Security on the Status screen; I\'ll walk you through what to do.';
 
   @override
   String get healthActionInternet =>
-      'Run Speed Doctor for a root-cause breakdown: bufferbloat, a crowded channel or an ISP plan limit.';
+      'Tap refresh on the Status screen and I\'ll find what slows it down.';
 
   @override
   String healthActionLanRisky(String ip, String vendor) {
-    return 'The device at $ip ($vendor) is flagged as risky. Open its card in the network scan to see why.';
+    return 'The device at $ip ($vendor) looks risky. Tap it in the Devices tab to see why.';
   }
 
   @override
   String get healthActionLanCaution =>
-      'Several devices have minor exposure. Tap each CAUTION badge in the network scan to review what is open.';
+      'A few devices have an open port. The Devices tab shows which ones.';
 
   @override
   String get healthActionShare =>
-      'Share this report with whoever maintains the network so the same picture is on record.';
+      'If someone else runs the network, send them this summary.';
 
   @override
-  String get healthReportShare => 'Share health report';
+  String get healthReportShare => 'Send the summary';
 
   @override
   String get healthReportEmpty =>
@@ -5719,18 +4713,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a11yChannelBarsEmpty => 'no channel ratings yet';
 
   @override
-  String a11yNewDevices(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count new devices',
-      one: '1 new device',
-      zero: 'no new devices',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String a11yThreatEvents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -5749,11 +4731,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a11ySpeedSnapshotEmpty => 'no speed test yet';
-
-  @override
-  String a11ySpeedTrendChart(int count, String min, String max, String plan) {
-    return 'Speed trend: $count tests between $min and $max megabits, against a $plan megabit plan';
-  }
 
   @override
   String a11ySpectrumChart(int count) {
@@ -5790,25 +4767,6 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'no measurements yet',
     );
     return 'Coverage map: $_temp0, $weak of them weak';
-  }
-
-  @override
-  String a11yTopologyGraph(int nodes, int edges) {
-    String _temp0 = intl.Intl.pluralLogic(
-      nodes,
-      locale: localeName,
-      other: '$nodes devices',
-      one: '1 device',
-      zero: 'no devices',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      edges,
-      locale: localeName,
-      other: '$edges links',
-      one: '1 link',
-      zero: 'no links',
-    );
-    return 'Network map: $_temp0, $_temp1. The device list below carries the same information as text.';
   }
 
   @override
@@ -5897,15 +4855,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get risksBullet7 =>
-      'While it runs, other apps cannot ping the intercepted resolvers (e.g. 8.8.8.8) and encrypted DNS to them (DoH/DoT) is refused, so browsers fall back to regular DNS.';
+      'If Private DNS (strict mode) is on, Fast DNS does not start: Android cannot run the two together and no app could look up addresses. If Private DNS is turned on while it runs, Fast DNS stops itself.';
 
   @override
   String get callHealthAdviceSymmetricNat =>
-      'Your router uses symmetric NAT, which can force calls through relays. Enabling UPnP on the router, or using mobile data for the call, usually helps.';
+      'Your network (router or provider) uses symmetric NAT, so calls may be relayed. If calls give trouble, try them over mobile data.';
 
   @override
   String get callHealthAdviceJitter =>
-      'Call quality is limited by jitter or loss on your connection. Move closer to the router, prefer 5 GHz or cable, and pause large downloads during the call.';
+      'Jitter or unanswered requests limit call quality. On Wi-Fi, move closer to the router and prefer 5 GHz; pause large downloads during the call.';
 
   @override
   String get storageEphemeralNotice =>
@@ -5925,13 +4883,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deviceNicknameClear => 'Remove name';
-
-  @override
-  String get opsGroupGuests => 'Having guests?';
-
-  @override
-  String get opsWifiShareSubtitle =>
-      'Guests join by scanning — no typing the password';
 
   @override
   String get wifiShareTitle => 'Share Wi-Fi';
@@ -6005,7 +4956,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusLevelUnknown => 'Unknown';
 
   @override
-  String get statusTitleHealthy => 'All good';
+  String get statusTitleHealthy => 'Your connection is good';
 
   @override
   String get statusTitleDisconnected => 'You\'re not on Wi-Fi';
@@ -6024,8 +4975,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusTitleBufferbloat => 'Your connection lags when it\'s busy';
 
   @override
-  String get statusTitleIspSlow =>
-      'You may not be getting the speed you pay for';
+  String get statusTitleIspSlow => 'Your line is slow';
 
   @override
   String get statusTitleSlowDns => 'Pages are slow to start loading';
@@ -6055,21 +5005,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Looking up web addresses (DNS) takes too long.';
 
   @override
-  String statusMeasured(String metric) {
-    return 'Measured: $metric';
-  }
-
-  @override
-  String get statusFixCta => 'How do I fix it?';
-
-  @override
-  String get statusFixCtaSub => 'Step-by-step guide';
-
-  @override
   String get statusSpeedTestCta => 'Run a speed test';
-
-  @override
-  String get statusSpeedTestCtaSub => 'About 20 seconds';
 
   @override
   String statusOtherIssues(int count) {
@@ -6086,27 +5022,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusHideOtherIssues => 'Hide minor issues';
 
   @override
-  String get statusFixShort => 'Fix';
-
-  @override
-  String get statusRecheck => 'Check again';
-
-  @override
-  String get statusConnectedNetwork => 'Connected network';
-
-  @override
   String get statusRevealSsid => 'Allow to see the network name';
-
-  @override
-  String statusHealthScore(int score) {
-    return 'Health score $score/100';
-  }
-
-  @override
-  String get statusExpertDetails => 'Expert details';
-
-  @override
-  String get tileSignal => 'Signal';
 
   @override
   String get tileSpeed => 'Speed';
@@ -6124,36 +5040,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signalWeak => 'Weak';
 
   @override
-  String get signalCaptionStrong => 'Good reception';
-
-  @override
   String get signalCaptionFair => 'May slow down at times';
 
   @override
   String get signalCaptionWeak => 'Speed may drop';
 
   @override
-  String get speedGood => 'Good';
-
-  @override
-  String get speedLow => 'Low';
-
-  @override
-  String get speedVeryLow => 'Very low';
-
-  @override
   String get speedNotMeasured => 'Not measured';
-
-  @override
-  String speedCaptionVsPlan(int pct) {
-    return '$pct% of your plan';
-  }
-
-  @override
-  String get speedCaptionRunTest => 'Tap to test';
-
-  @override
-  String get securityCaptionNoAlerts => 'No alerts';
 
   @override
   String securityCaptionAlerts(int count) {
@@ -6173,14 +5066,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get securityCaptionAtRisk => 'Weak protection';
 
   @override
-  String get securityCaptionUnknown => 'Not checked yet';
-
-  @override
   String get connCompareBasis =>
       'Compared by signal strength, not by a speed test.';
-
-  @override
-  String get fixGuideLabel => 'Fix guide';
 
   @override
   String get fixGuideTitleWeakSignal => 'Strengthen the signal';
@@ -6198,17 +5085,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixGuideTitleSlowDns => 'Speed up DNS';
 
   @override
-  String get fixWhatHappened => 'What happened?';
-
-  @override
-  String get fixStepsTitle => 'Steps · tap the ones you\'ve done';
-
-  @override
-  String fixStepsProgress(int done, int total) {
-    return '$done / $total steps';
-  }
-
-  @override
   String get fixOpenRouterPage => 'Open the router page';
 
   @override
@@ -6220,7 +5096,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixOpenDnsOptimizer => 'Change DNS on this phone';
 
   @override
-  String get fixOpenPlanReport => 'Open the provider report';
+  String get fixOpenPlanReport => 'See the report';
 
   @override
   String get fixOpenHeatmap => 'Find weak rooms on a map';
@@ -6287,42 +5163,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixTryAgain => 'Measure again';
 
   @override
-  String get expertViewTitle => 'Expert view';
+  String get toolsNearbyNetworks => 'Nearby networks';
 
   @override
-  String get expertViewSubtitle =>
-      'Shows raw values (dBm, channel, IP) and the expert tools.';
-
-  @override
-  String get toolsExpertGroup => 'Expert tools';
-
-  @override
-  String get toolsExpertHint =>
-      'Turn on the expert view to see more tools and raw values.';
-
-  @override
-  String get toolsNearbyNetworks => 'Nearby Wi-Fi networks';
-
-  @override
-  String get toolsNearbyNetworksSubtitle =>
-      'Live signal, channel and security type';
-
-  @override
-  String get settingsPlanSpeed => 'My plan speed';
-
-  @override
-  String get settingsPlanSpeedDesc =>
-      'We use it to tell you whether you get what you pay for.';
+  String get settingsPlanSpeed => 'My plan\'s speed';
 
   @override
   String get settingsPlanSpeedNotSet => 'Not set';
 
   @override
   String get settingsAdvanced => 'Advanced';
-
-  @override
-  String get settingsAdvancedSubtitle =>
-      'Scanning, deep scan and other details';
 
   @override
   String get onboardingIntroTitle =>
@@ -6529,4 +5379,1930 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signalGraphScanNote =>
       'Other networks can only be read by a Wi-Fi scan, which Android allows 4 times per 2 minutes; the chart moves at that pace.';
+
+  @override
+  String sdMetricIspPlan(String download, String pct, String plan) {
+    return '$download Mbps — $pct% of your $plan Mbps plan';
+  }
+
+  @override
+  String sdThresholdIspPlan(String healthy) {
+    return 'Healthy ≥ $healthy% of the plan';
+  }
+
+  @override
+  String sdMetricWifiLink(String link, String plan) {
+    return 'Wi-Fi link rate: $link Mbps · plan: $plan Mbps';
+  }
+
+  @override
+  String sdThresholdWifiLink(String needed) {
+    return 'This plan needs a link rate of ≥ $needed Mbps';
+  }
+
+  @override
+  String get primaryCauseWifiLinkLimitedTitle => 'Wi-Fi link limits the speed';
+
+  @override
+  String get primaryCauseWifiLinkLimitedDesc =>
+      'Your phone\'s Wi-Fi connection to the router is too slow to carry your plan. The line may be fine — the bottleneck is the Wi-Fi link.';
+
+  @override
+  String get statusTitleWifiLinkLimited =>
+      'Your Wi-Fi is slower than your plan';
+
+  @override
+  String get statusCauseWifiLinkLimited =>
+      'The line seems fine; your phone\'s Wi-Fi link can\'t carry the full speed.';
+
+  @override
+  String get fixGuideTitleWifiLinkLimited => 'Speed up the Wi-Fi link';
+
+  @override
+  String get categoryWifiLink => 'Wi-Fi link';
+
+  @override
+  String get sdWifiLinkLimitedWhatIs =>
+      'The link rate is the speed your phone and router agreed on over the air. Real downloads reach only about 60% of it, so a 72 Mbps link tops out near 45 Mbps.';
+
+  @override
+  String get sdWifiLinkLimitedWhyItMatters =>
+      'If the link rate is below what your plan needs, the provider is not the bottleneck — a complaint would rightly be answered with \"your line is fine\".';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix1 =>
+      'If your router has a 5 GHz network (often the same name with \"5G\"), connect to it — it is usually several times faster.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix2 =>
+      'Test again standing next to the router; if the speed jumps, distance or walls are the limit.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix3 =>
+      'Older phones and 2.4 GHz-only devices cannot reach high plan speeds over Wi-Fi; a cable or a newer device may be needed.';
+
+  @override
+  String get sdWifiLinkLimitedHowToFix4 =>
+      'Only if it stays slow next to the router on 5 GHz, raise it with your provider.';
+
+  @override
+  String sdWifiLinkLimitedEstimate(String max, String plan) {
+    return 'With this link you can get at most ~$max Mbps; your plan is $plan Mbps.';
+  }
+
+  @override
+  String speedTestMobileDataBody(int megabytes) {
+    return 'You\'re on mobile data. A test uses about $megabytes MB, which comes out of your allowance. On Wi-Fi it costs nothing.';
+  }
+
+  @override
+  String downloadVsPlanTitle(String mbps, int pct) {
+    return 'Download: $mbps Mbps — $pct% of your plan';
+  }
+
+  @override
+  String speedResultVsPlan(int pct, String plan) {
+    return '$pct% of your $plan Mbps plan';
+  }
+
+  @override
+  String get statusCauseHealthyWithNote =>
+      'Your connection is fine; there\'s one thing below worth a look.';
+
+  @override
+  String get statusTitleOpenNetwork => 'Your Wi-Fi has no password';
+
+  @override
+  String get statusCauseOpenNetwork =>
+      'Your connection is fine, but anyone nearby can join this network and see which sites you connect to and anything not protected by HTTPS.';
+
+  @override
+  String get statusTitleOutdatedSecurity =>
+      'Your Wi-Fi uses outdated protection';
+
+  @override
+  String get statusCauseOutdatedSecurity =>
+      'Your connection is fine, but the network uses old encryption (WEP/WPA) that is easy to break.';
+
+  @override
+  String get statusTitlePublicNetwork => 'You\'re on a public network';
+
+  @override
+  String get statusCausePublicNetwork =>
+      'Others on this network may see which sites you connect to and anything not protected by HTTPS; leave banking and similar tasks for mobile data.';
+
+  @override
+  String get statusTitleRouterRisk => 'A router security setting needs fixing';
+
+  @override
+  String get statusCauseRouterRisk =>
+      'Your connection is fine; the security check found an issue in the router\'s settings.';
+
+  @override
+  String get secGuideOpenTitle => 'Put a password on your Wi-Fi';
+
+  @override
+  String get secGuideOutdatedTitle => 'Update the encryption';
+
+  @override
+  String get secGuidePublicTitle => 'Stay safe on a public network';
+
+  @override
+  String get secGuideRouterTitle => 'Fix the router setting';
+
+  @override
+  String get secGuideRouterLogin =>
+      'Open your router\'s admin page (the button below). The login is usually on the label under the router.';
+
+  @override
+  String get secGuideOpen2 =>
+      'In the wireless (Wi-Fi) security setting choose WPA2-Personal or WPA3 and set a password of at least 12 characters.';
+
+  @override
+  String get secGuideReconnect =>
+      'Save. Your devices reconnect with the new password; then check again here.';
+
+  @override
+  String get secGuideOutdated2 =>
+      'Change the security type from WEP or WPA to WPA2-Personal (AES) or WPA3.';
+
+  @override
+  String get secGuideOutdated3 =>
+      'If there\'s no such option the router may be too old; ask your provider for a newer one.';
+
+  @override
+  String get secGuidePublic1 =>
+      'Leave banking, payments and password changes for mobile data or a network you trust.';
+
+  @override
+  String get secGuidePublic2 =>
+      'Don\'t enter passwords on sites without the padlock in the address bar.';
+
+  @override
+  String get secGuidePublic3 =>
+      'Stop your phone joining this network by itself: turn off \"Auto-connect\" for it in Wi-Fi settings.';
+
+  @override
+  String get secGuideRouter2 =>
+      'Change the setting the security check flagged (for example, turn off WPS). The security center shows which one.';
+
+  @override
+  String get secGuideDoneRecheck => 'I did it — check again';
+
+  @override
+  String get secGuideOpenSecurity => 'See all security checks';
+
+  @override
+  String get statusWhatToDoCta => 'What can I do?';
+
+  @override
+  String get secGuideGotIt => 'Got it';
+
+  @override
+  String get secGuideThisIsHome => 'This is my home network';
+
+  @override
+  String get ispEvidenceSpread => 'Lowest / median / highest';
+
+  @override
+  String get ispEvidenceEvening => 'Evening (7 pm–midnight)';
+
+  @override
+  String get ispEvidenceDaytime => 'Rest of the day';
+
+  @override
+  String ispEvidenceTestsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tests',
+      one: '1 test',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ispEvidenceServer =>
+      'Test server: Cloudflare (speed.cloudflare.com), via the Torcav app. This is not an official measurement.';
+
+  @override
+  String get ispEvidenceNextStepsHeader => 'What you can do';
+
+  @override
+  String get ispEvidenceStepIsp =>
+      'Contact your provider\'s support with this report and get a ticket number.';
+
+  @override
+  String get ispEvidenceStepBtkTest =>
+      'Also measure from the same address with BTK\'s official speed test app and keep the result — with a cable to the router if you can.';
+
+  @override
+  String get ispEvidenceStepEscalate =>
+      'If it isn\'t resolved, you can complain to BTK (via e-Devlet) and take billing disputes to the consumer arbitration committee (Tüketici Hakem Heyeti).';
+
+  @override
+  String get ispEvidenceStepOfficialTest =>
+      'If your country\'s telecom regulator has an official speed test, measure with it from the same address too and keep the result, with a cable to the router if you can.';
+
+  @override
+  String get ispEvidenceStepRegulator =>
+      'If it isn\'t resolved, your country\'s telecom regulator or consumer protection office can take the complaint.';
+
+  @override
+  String get devicesIntroTitle => 'See who\'s on your Wi-Fi';
+
+  @override
+  String get devicesIntroBody =>
+      'Torcav lists the devices that answer on your network. Nothing is changed on them.';
+
+  @override
+  String get devicesIntroCta => 'Find devices';
+
+  @override
+  String devicesOnNetworkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count devices connected',
+      one: '1 device connected',
+      zero: 'No devices found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deviceThisPhone => 'This phone';
+
+  @override
+  String get deviceRouter => 'Router';
+
+  @override
+  String get securityCalmChecking => 'Checking…';
+
+  @override
+  String get securityCalmSecure => 'Your network looks protected';
+
+  @override
+  String get securityCalmAttention => 'A few things are worth a look';
+
+  @override
+  String get securityCalmCritical => 'A security problem needs fixing';
+
+  @override
+  String securityCalmSummary(int score, int alerts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      alerts,
+      locale: localeName,
+      other: '$alerts alerts',
+      one: '1 alert',
+      zero: 'no alerts',
+    );
+    return 'Security score $score/100 · $_temp0';
+  }
+
+  @override
+  String get reportsMaskIdentifiersTitle => 'Hide device identifiers';
+
+  @override
+  String get offerProbeTitle => 'Collect evidence automatically?';
+
+  @override
+  String get offerProbeBody =>
+      'Measures twice a day, only on Wi-Fi, never on mobile data. After a few days you have a report to show your provider.';
+
+  @override
+  String get offerWatchTitle => 'Keep watch while the app is closed?';
+
+  @override
+  String get offerWatchBody =>
+      'About every 30 minutes Torcav checks that the internet and DNS answer, and notifies you if they stop. Android may delay checks to save battery.';
+
+  @override
+  String get offerTurnOn => 'Turn on';
+
+  @override
+  String get measuredOnWifi => 'Wi-Fi';
+
+  @override
+  String measuredOnWifiNamed(String ssid) {
+    return 'Wi-Fi · $ssid';
+  }
+
+  @override
+  String get measuredOnMobile => 'Mobile data';
+
+  @override
+  String measuredOnMobileNamed(String operator) {
+    return 'Mobile data · $operator';
+  }
+
+  @override
+  String get measuredOnEthernet => 'Cable';
+
+  @override
+  String get measuredOnUnknown => 'Connection not recorded';
+
+  @override
+  String speedMeasuredOnMobileNote(String where) {
+    return 'Measured on $where — not compared with your home plan.';
+  }
+
+  @override
+  String speedMeasuredOnOtherNote(String where) {
+    return 'Measured on $where — not your home network, so not compared with your plan.';
+  }
+
+  @override
+  String ispEvidenceMeasuredOn(String networks) {
+    return 'Measured on: $networks (home Wi-Fi). Mobile data results are not included.';
+  }
+
+  @override
+  String ispEvidenceWifiLink(int dbm, int linkMbps) {
+    return 'Wi-Fi during the tests: median signal $dbm dBm, link rate $linkMbps Mbps.';
+  }
+
+  @override
+  String get whatItDoesNotBullet4 =>
+      'It does not unblock sites: DNS is not encrypted and operator blocks still apply. For a blocked name the browser shows a \"not found\" error after a few seconds instead of the block page.';
+
+  @override
+  String get risksBullet8 =>
+      'Cloudflare and Quad9 do not pass on your approximate location, so some services (video calls, streaming) may send you to a slightly farther server; that can add a few tens of ms. Google and OpenDNS pass it on.';
+
+  @override
+  String get stabilizerLatencyRiseTitle => 'Latency went up';
+
+  @override
+  String stabilizerLatencyRiseBody(String latency, String baseline) {
+    return 'Latency is $latency ms; on this network it is normally $baseline ms. That usually means the line is busy: a large download, a backup or other devices on the network. Pausing them brings it down.';
+  }
+
+  @override
+  String get stabilizerHudOffline => 'no connection';
+
+  @override
+  String get stabilizerHudNoResponse => 'no response';
+
+  @override
+  String get stabilizerNoNetwork => 'No connection';
+
+  @override
+  String get stabilizerNoResponse => 'No response';
+
+  @override
+  String get stabilizerStoppedTitle => 'Fast DNS stopped';
+
+  @override
+  String get stabilizerStoppedPrivateDnsBody =>
+      'Private DNS was turned on. Android cannot run the two together; Private DNS already uses an encrypted resolver.';
+
+  @override
+  String get stabilizerStoppedRevokedBody =>
+      'Another VPN was turned on, or the VPN was disconnected in settings.';
+
+  @override
+  String get stabilizerUnexpectedStopBody =>
+      'Fast DNS stopped without you turning it off. The phone may have restarted, or Android closed the app. Turn it on again if you want.';
+
+  @override
+  String get stabilizerPrivateDnsTitle => 'Private DNS is on';
+
+  @override
+  String stabilizerPrivateDnsBody(String name) {
+    return 'Private DNS ($name) is on. Android cannot run Fast DNS with it: no app would be able to look up any address. Private DNS already uses an encrypted resolver, so you do not need Fast DNS. To use it anyway, first set Private DNS to \"Automatic\" in the phone\'s settings.';
+  }
+
+  @override
+  String get stabilizerOtherVpnTitle => 'Another VPN is on';
+
+  @override
+  String get stabilizerOtherVpnBody =>
+      'Android runs one VPN at a time. Turning on Fast DNS disconnects the VPN that is on now (a work VPN, an ad blocker…), along with the protection or access it gives you.';
+
+  @override
+  String get stabilizerStartAnywayAction => 'Turn on anyway';
+
+  @override
+  String get stabilizerDnsUnreachableTitle => 'DNS servers unreachable';
+
+  @override
+  String get stabilizerDnsUnreachableBody =>
+      'No DNS server answered. Either you are offline or this network blocks outside DNS servers (some hotel, school and office networks do). With Fast DNS on, apps could not look up any address, so it was not started.';
+
+  @override
+  String get stabilizerDnsAllSlowTitle => 'No DNS server is under 50 ms';
+
+  @override
+  String stabilizerDnsAllSlowBody(String label, String ms) {
+    return 'The fastest is $label at $ms ms. That means the delay comes from the connection itself, not from DNS: a weak Wi-Fi signal, a busy line or your operator\'s international link. Fast DNS cannot fix that. Moving closer to the router, switching to 5 GHz or a cable, or pausing downloads that fill the line helps more.';
+  }
+
+  @override
+  String stabilizerDnsAllSlowSystemFasterBody(String system, String best) {
+    return 'The fastest public DNS server takes $best ms, but your network\'s own DNS answers in $system ms. With Fast DNS on, lookups would get slower; leave it off.';
+  }
+
+  @override
+  String get stabilizerDnsSystemFasterTitle =>
+      'Your network\'s DNS is already fast';
+
+  @override
+  String stabilizerDnsSystemFasterBody(String system, String best) {
+    return 'Your network\'s own DNS answers in $system ms, the fastest public one in $best ms. Here Fast DNS will not speed up lookups, so there is no DNS reason to turn it on. You can still use it to watch your ping live.';
+  }
+
+  @override
+  String get stabilizerRemeasureDns => 'Measure again';
+
+  @override
+  String get stabilizerMeasuringDns => 'Measuring DNS servers…';
+
+  @override
+  String get stabilizerSystemDnsLabel => 'Your network\'s DNS';
+
+  @override
+  String get stabilizerSystemDnsHint =>
+      'For comparison; used while Fast DNS is off';
+
+  @override
+  String get stabilizerAutoDnsHint =>
+      'Auto: picks the fastest server and switches when a clearly faster one turns up.';
+
+  @override
+  String get privacyStunTitle => 'Call quality test (STUN)';
+
+  @override
+  String get privacyStunBody =>
+      'When you start the call quality test, the app sends a few small STUN packets to stun.l.google.com and stun1.l.google.com. These servers see only your public IP address and port — the same check call apps make. The test runs only when you start it.';
+
+  @override
+  String get failureVpnPermissionDenied =>
+      'VPN permission was not given. Fast DNS only works with it; turn it on again and tap \"OK\" when Android asks.';
+
+  @override
+  String get failureStabilizerStart =>
+      'Fast DNS could not start. Try again; if it keeps failing, restart the phone.';
+
+  @override
+  String get failureCallHealth =>
+      'The call quality test could not finish. Check your internet connection and try again; some networks block the STUN servers this test uses.';
+
+  @override
+  String get speedStart => 'Start';
+
+  @override
+  String get speedIdleHint =>
+      'Latency, download and upload are measured in about 20 seconds.';
+
+  @override
+  String get speedAllFigures => 'All figures and what they mean';
+
+  @override
+  String get speedFindCauseCta => 'Find the cause and improve it';
+
+  @override
+  String get speedTestAgain => 'Measure again';
+
+  @override
+  String get speedRibbonTitle => 'Speed during the test';
+
+  @override
+  String speedRibbonPeak(String mbps) {
+    return 'peak $mbps Mbps';
+  }
+
+  @override
+  String speedRibbonSemantics(String mbps) {
+    return 'Speed curve of the test, peak $mbps Mbps';
+  }
+
+  @override
+  String get speedFailOfflineTitle => 'The internet could not be reached';
+
+  @override
+  String get speedFailOfflineBody =>
+      'The test server did not answer. Check your connection and try again. Nothing was saved.';
+
+  @override
+  String get speedFailBusyTitle => 'The test server is busy';
+
+  @override
+  String get speedFailBusyBody =>
+      'Your internet works, but the server did not accept the test. Try again in a few minutes.';
+
+  @override
+  String get deleteEntryTooltip => 'Delete this result';
+
+  @override
+  String get activityFitTitle => 'What is this enough for?';
+
+  @override
+  String get activityFitNote =>
+      'For one device at a time; others in the house share the same line.';
+
+  @override
+  String get activityFitGood => 'Fine';
+
+  @override
+  String get activityFitLimited => 'Borderline';
+
+  @override
+  String get activityFitPoor => 'Not enough';
+
+  @override
+  String get activityVideo4k => '4K films and series';
+
+  @override
+  String get activityVideoCall => 'Video calls';
+
+  @override
+  String get activityGaming => 'Online games';
+
+  @override
+  String get activityLargeFiles => 'Large downloads';
+
+  @override
+  String get fitLimitDownload => 'Download is slow';
+
+  @override
+  String get fitLimitUpload => 'Upload is slow';
+
+  @override
+  String get fitLimitLatency => 'Replies are slow when the line is busy';
+
+  @override
+  String get fitLimitStability => 'The connection is unsteady';
+
+  @override
+  String get categoryInternet => 'Internet';
+
+  @override
+  String get primaryCauseNoInternetTitle => 'No internet';
+
+  @override
+  String get primaryCauseNoInternetDesc =>
+      'The phone is connected to the router, but nothing beyond it answers. The problem is the router or the provider\'s line.';
+
+  @override
+  String get statusTitleNoInternet => 'No internet coming in';
+
+  @override
+  String get statusCauseNoInternet =>
+      'You\'re connected to the router, but it can\'t reach the internet.';
+
+  @override
+  String get fixGuideTitleNoInternet => 'Get the internet back';
+
+  @override
+  String get sdNoInternetWhatIs =>
+      'The phone is on Wi-Fi, but no address beyond the router answered.';
+
+  @override
+  String get sdNoInternetWhyItMatters =>
+      'Until this is back, no other setting makes a difference.';
+
+  @override
+  String get sdNoInternetHowToFix1 =>
+      'Unplug the router, wait 30 seconds, plug it back in. It takes 2–3 minutes to settle.';
+
+  @override
+  String get sdNoInternetHowToFix2 =>
+      'In a hotel, café or dorm, open the browser: a sign-in page may appear first.';
+
+  @override
+  String get sdNoInternetHowToFix3 =>
+      'Try another device. If it works there, turn Wi-Fi off and on on this phone.';
+
+  @override
+  String get sdNoInternetHowToFix4 =>
+      'If the router\'s internet (or DSL/PON) light stays off, the line is down: call your provider.';
+
+  @override
+  String sdMetricDnsCurrent(int latency, String name, int best) {
+    return 'DNS in use $latency ms · fastest $name $best ms';
+  }
+
+  @override
+  String get oneTapTitle => 'Measure and improve';
+
+  @override
+  String get oneTapStepMeasure =>
+      'Measures signal, speed and DNS (about 30 seconds)';
+
+  @override
+  String get oneTapStepCause => 'Names what slows it down, with the evidence';
+
+  @override
+  String get oneTapStepFix =>
+      'Tells you what can be done on the phone, then does it with one tap';
+
+  @override
+  String get oneTapPreparing => 'Checking what can be done…';
+
+  @override
+  String get oneTapPlanTitle => 'What Torcav will do';
+
+  @override
+  String get oneTapDoneTitle => 'Done';
+
+  @override
+  String get oneTapApply => 'Apply';
+
+  @override
+  String get oneTapApplying => 'Applying…';
+
+  @override
+  String get oneTapUndo => 'Undo';
+
+  @override
+  String get oneTapScopeNote =>
+      'Only this phone is changed; your router is not touched. Android may ask for permission. Everything can be undone.';
+
+  @override
+  String get oneTapItemFailed =>
+      'Could not be turned on. If you declined the permission, you can try again.';
+
+  @override
+  String get oneTapNothingToDo =>
+      'Your connection is fine and there is nothing left to do on this phone.';
+
+  @override
+  String get oneTapDnsTitle => 'Switch to a faster DNS';
+
+  @override
+  String oneTapDnsBody(int after, int before) {
+    return 'Site addresses are found in $after ms instead of $before ms, so pages start loading sooner. This runs a local VPN on the phone; only DNS lookups pass through it.';
+  }
+
+  @override
+  String get oneTapProbeTitle => 'Measure your speed twice a day';
+
+  @override
+  String get oneTapWatchTitle => 'Watch the connection while the app is closed';
+
+  @override
+  String get oneTapYourStep => 'The step left for you';
+
+  @override
+  String get oneTapShowSteps => 'Show the steps';
+
+  @override
+  String get playTitle => 'Games and calls';
+
+  @override
+  String get playIntro =>
+      'Pick your app and start. Torcav checks your connection, keeps the Wi-Fi awake and, if you like, pauses other apps.';
+
+  @override
+  String get playPickApp => 'Pick an app';
+
+  @override
+  String get playGames => 'Games';
+
+  @override
+  String get playTalk => 'Calls and messages';
+
+  @override
+  String get playOther => 'Other apps';
+
+  @override
+  String get playPauseTitle => 'Pause other apps';
+
+  @override
+  String get playPauseBody =>
+      'They stay offline until you finish. Phone, SMS and common messaging apps (WhatsApp, Telegram, Signal and the like) stay on.';
+
+  @override
+  String get playOtherVpn =>
+      'Another VPN is on. To leave it running, other apps are not paused.';
+
+  @override
+  String get playKeepOpen => 'Choose what stays online';
+
+  @override
+  String get playKeepOpenHint =>
+      'Phone, SMS, common messaging apps and the app you start stay on. Calls inside apps like Instagram or Snapchat, and some emergency apps, are paused; add them here if you need them.';
+
+  @override
+  String get playStart => 'Start';
+
+  @override
+  String get playChecking => 'Checking your connection, about 10 seconds';
+
+  @override
+  String playRunningFor(String app) {
+    return 'On for $app';
+  }
+
+  @override
+  String playPausedCount(String n) {
+    return '$n apps paused';
+  }
+
+  @override
+  String get playNothingPaused => 'No app is paused';
+
+  @override
+  String get playRadioAwake => 'Wi-Fi is kept awake';
+
+  @override
+  String get playRadioNeedsWindow =>
+      'The small ping window must stay on screen to keep the Wi-Fi awake';
+
+  @override
+  String get playNoWindow =>
+      'This phone cannot show a floating window. The Wi-Fi may save power while you play.';
+
+  @override
+  String get playFinish => 'Finish';
+
+  @override
+  String get playWifiUnsteadyTitle => 'Your Wi-Fi is unsteady right now';
+
+  @override
+  String get playWifiUnsteadyBody =>
+      'Even your modem answers late. Moving closer to it helps the most.';
+
+  @override
+  String get playMoveTo5Ghz =>
+      'You are on 2.4 GHz. If your modem has a 5 GHz network, switch to it.';
+
+  @override
+  String get playLineUnsteadyTitle => 'Your line is unsteady right now';
+
+  @override
+  String get playLineUnsteadyBody =>
+      'Your modem answers quickly; the delay starts after it. If something at home is downloading or uploading a lot, stop it.';
+
+  @override
+  String get playMobileUnsteadyTitle =>
+      'Your mobile connection is unsteady right now';
+
+  @override
+  String get playMobileUnsteadyBody =>
+      'Move to where the signal is stronger, or use Wi-Fi if you can.';
+
+  @override
+  String get playOfflineTitle => 'The internet cannot be reached';
+
+  @override
+  String get playOfflineBody => 'Check your connection and try again.';
+
+  @override
+  String get playMobileBetter =>
+      'Your mobile data was measured at the same time and was steadier. If you turn Wi-Fi off, your app uses mobile data.';
+
+  @override
+  String get playOpenPanel => 'Connection settings';
+
+  @override
+  String get playStartAnyway => 'Start anyway';
+
+  @override
+  String playRadioGain(String before, String after) {
+    return 'With the Wi-Fi kept awake, your modem\'s late answers went from $before ms to $after ms.';
+  }
+
+  @override
+  String get playRadioNoGain =>
+      'In the last check, keeping the Wi-Fi awake made no clear difference.';
+
+  @override
+  String get playStartFailed => 'The session could not start. Try again.';
+
+  @override
+  String get playConsentDesc =>
+      'This opens a local VPN on your phone, and Android will ask you to allow it. Only the paused apps enter it, and their connections are refused there.';
+
+  @override
+  String get playConsentPrivate =>
+      'Your game, the apps you keep open, phone calls and SMS do not enter the VPN. No traffic is read or sent to a server.';
+
+  @override
+  String get playConsentEffect =>
+      'Downloads and backups of paused apps stop, and their notifications may arrive late.';
+
+  @override
+  String get playConsentEnd =>
+      'They reconnect when you finish. If you forget, the session ends by itself after the screen has been off for 10 minutes.';
+
+  @override
+  String get playConsentAction => 'Continue';
+
+  @override
+  String get playLastTitle => 'Last session';
+
+  @override
+  String playLastLength(String app, String minutes) {
+    return '$app · $minutes min';
+  }
+
+  @override
+  String playLastPing(String ms) {
+    return 'Usually $ms ms';
+  }
+
+  @override
+  String playLastSpikes(String n) {
+    return '$n spikes';
+  }
+
+  @override
+  String get playReviewCalm => 'Your connection was calm.';
+
+  @override
+  String get playReviewWifi =>
+      'Most spikes came from the Wi-Fi. Move closer to the modem or switch to 5 GHz.';
+
+  @override
+  String get playReviewLine =>
+      'Your Wi-Fi was fine; the spikes started after the modem. Other devices at home downloading or uploading is the usual cause. If it goes on, ask your provider.';
+
+  @override
+  String get playReviewMobile =>
+      'The spikes came from your mobile connection. Try where the signal is stronger, or on Wi-Fi.';
+
+  @override
+  String get playReviewMixed =>
+      'The spikes had no single source. Next time, try close to the modem.';
+
+  @override
+  String get playLimitsTitle => 'What it can and cannot do';
+
+  @override
+  String get playCanRadio =>
+      'Keeps the Wi-Fi from saving power between packets.';
+
+  @override
+  String get playCanPause =>
+      'Keeps backups and updates on this phone from filling the line.';
+
+  @override
+  String get playCanTell =>
+      'Tells you whether a spike came from the Wi-Fi or the line.';
+
+  @override
+  String get playCannotDistance =>
+      'It cannot shorten the distance to the game server; your lowest ping stays the same.';
+
+  @override
+  String get playCannotOthers =>
+      'It cannot stop other devices at home from using the line.';
+
+  @override
+  String get playDnsSection => 'Fast DNS and live view';
+
+  @override
+  String get playHudSteady => 'Steady';
+
+  @override
+  String get playHudWifi => 'Wi-Fi delay';
+
+  @override
+  String get playHudLine => 'Line delay';
+
+  @override
+  String get playHudMobile => 'Mobile delay';
+
+  @override
+  String get playHudUnknown => 'Connection delay';
+
+  @override
+  String playHudBack(String app) {
+    return 'Back to $app';
+  }
+
+  @override
+  String playNotifPaused(String n) {
+    return '$n apps are offline until you finish';
+  }
+
+  @override
+  String get playEndedTitle => 'Session ended';
+
+  @override
+  String get playEndedBody =>
+      'It was left on, so Torcav ended it. All apps are back online.';
+
+  @override
+  String get playChannelName => 'Game and call session';
+
+  @override
+  String get playChannelDesc => 'Shown while a session runs.';
+
+  @override
+  String get privacyPlayTitle => 'Game and call session';
+
+  @override
+  String get privacyPlayBody =>
+      'The list of installed apps is read only on your phone, so you can pick an app and to decide which ones are paused. It is not sent anywhere. Pausing is a local VPN that only the paused apps enter; their traffic is not read or stored, only refused. During a session your modem is pinged once a second and a small cloudflare.com query goes to a public DNS server. Before the start, the same query is also asked about 20 times over mobile data.';
+
+  @override
+  String get playPhoneBusyTitle =>
+      'This phone is using a lot of internet right now';
+
+  @override
+  String get playPhoneBusyBody =>
+      'An app is downloading or uploading in the background. Pausing other apps frees the line.';
+
+  @override
+  String get statusTitleNotMeasured => 'Not measured yet';
+
+  @override
+  String get statusCauseNotMeasured =>
+      'You\'re connected, but I haven\'t measured your speed yet. Once I do, I can tell you whether it\'s good.';
+
+  @override
+  String get statusCauseHealthyNoSignal =>
+      'Your connection looks good right now.';
+
+  @override
+  String get ruleSameNameTitle => 'Same name, other device';
+
+  @override
+  String get ruleSameNameDesc =>
+      'Another access point uses this network\'s name on different hardware. A repeater or second router looks like this; so can an imitation.';
+
+  @override
+  String get ruleSameNameRec =>
+      'If you have no repeater or second router, check which one you are on before entering passwords.';
+
+  @override
+  String get rule_wifi_wpa3_transition_title => 'WPA2/WPA3 mixed mode';
+
+  @override
+  String get rule_wifi_wpa3_transition_desc =>
+      'The network offers WPA3 and still accepts WPA2, so a device can be steered to the older method.';
+
+  @override
+  String get rule_wifi_wpa3_transition_rec =>
+      'Once all your devices support WPA3, switch the router to WPA3 only.';
+
+  @override
+  String get securityNotCheckedTitle => 'Not checked yet';
+
+  @override
+  String get securityNotCheckedBody =>
+      'I couldn\'t find your network in a scan. With Wi-Fi connected and location permission and location services on, I can check it.';
+
+  @override
+  String get auditConnectedNotTested =>
+      'Your connected network was not tested: it wasn\'t found in a scan. Wi-Fi, location permission and location services need to be on.';
+
+  @override
+  String get auditPartialClear =>
+      'Nothing found by the other tests, but your network itself was not tested.';
+
+  @override
+  String get dnsUndetermined => 'Couldn\'t tell';
+
+  @override
+  String get dnsProtocolPrivate => 'Encrypted (Android Private DNS)';
+
+  @override
+  String get dnsProtocolPlain => 'Not encrypted';
+
+  @override
+  String get dnssecValidating => 'Validating';
+
+  @override
+  String get dnssecNotValidating => 'Not validating';
+
+  @override
+  String get dnsOwnerNetwork => 'Your network\'s or operator\'s';
+
+  @override
+  String dnsOwnerPublic(String name) {
+    return 'Public DNS ($name)';
+  }
+
+  @override
+  String get dnsInfoResolverTitle => 'DNS resolver';
+
+  @override
+  String get dnsInfoResolverDesc =>
+      'The server answering your lookups, identified by the address seen from outside. This is not a VPN leak test.';
+
+  @override
+  String get primaryCauseMobileSlowTitle => 'Slow mobile connection';
+
+  @override
+  String get primaryCauseMobileSlowDesc =>
+      'This was measured over mobile data; it says nothing about your modem or home line.';
+
+  @override
+  String get statusTitleMobileSlow => 'Your mobile connection is slow';
+
+  @override
+  String get statusCauseMobileSlow =>
+      'Measured over mobile data, and it came out slow.';
+
+  @override
+  String get fixGuideTitleMobileSlow => 'Things to try on mobile data';
+
+  @override
+  String get categoryMobile => 'Mobile data';
+
+  @override
+  String get sdMobileSlowWhatIs =>
+      'The speed your phone gets over mobile data is low right now.';
+
+  @override
+  String get sdMobileSlowWhyItMatters =>
+      'Mobile speed varies a lot with place, time of day and how busy the cell is.';
+
+  @override
+  String get sdMobileSlowHowToFix1 =>
+      'Measure again near a window or outdoors.';
+
+  @override
+  String get sdMobileSlowHowToFix2 =>
+      'Turn airplane mode on and off so the phone reconnects.';
+
+  @override
+  String get sdMobileSlowHowToFix3 =>
+      'Check that 4G/5G is allowed in the mobile network settings.';
+
+  @override
+  String get sdMobileSlowHowToFix4 =>
+      'If it stays slow at different times, contact your operator.';
+
+  @override
+  String get fixResultNotMeasured => 'Couldn\'t measure it again';
+
+  @override
+  String get fixResultNotMeasuredBody =>
+      'This run couldn\'t measure the problem, so I can\'t say whether it\'s fixed. Try again while on the same network.';
+
+  @override
+  String get currentChannelBannerNoGain =>
+      'Changing channel wouldn\'t make a clear difference';
+
+  @override
+  String get metricNewNetworks => 'New networks';
+
+  @override
+  String a11yNewNetworks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new Wi-Fi networks nearby',
+      one: '1 new Wi-Fi network nearby',
+      zero: 'no new Wi-Fi network nearby',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ispEvidenceTitleFew => 'Torcav — internet speed measurements';
+
+  @override
+  String get ispEvidenceDisclaimerFew =>
+      'Note: these measurements were taken on this phone with Torcav over the home Wi-Fi. So few measurements don\'t prove a problem; more are needed, on different days and at different times.';
+
+  @override
+  String get uploadNotMeasuredTitle => 'Upload couldn\'t be measured';
+
+  @override
+  String get uploadNotMeasuredBody =>
+      'The upload step gave no result; that doesn\'t mean your upload speed is zero. Measure again.';
+
+  @override
+  String get latencyHighBodyMobile =>
+      'Noticeable delay. Calls and games may feel sluggish. Try again where reception is better.';
+
+  @override
+  String get jitterUnstableBodyMobile =>
+      'High variation; calls may drop. On mobile data, weak reception or a busy cell can cause this.';
+
+  @override
+  String get downloadSlowBodyMobile =>
+      'Very limited. Mobile speed depends on place and time; measure again somewhere else.';
+
+  @override
+  String get loadedLatencyPoorBodyMobile =>
+      'Delay rises a lot while the link is busy; calls may stutter during a large download.';
+
+  @override
+  String get failureCallHealthNoReply =>
+      'The test server never answered, so call quality couldn\'t be measured. Check your internet connection; some networks block the UDP traffic this test uses.';
+
+  @override
+  String get callHealthNatUndetermined => 'Undetermined';
+
+  @override
+  String get trustLevelUnchecked => 'Not checked';
+
+  @override
+  String get trustHeadlineRouterClean =>
+      'Your router. No risky service on the ports checked.';
+
+  @override
+  String get trustHeadlineRouterUnchecked =>
+      'Your router. Its ports haven\'t been checked yet.';
+
+  @override
+  String get trustHeadlineNoRiskyPorts =>
+      'No risky service on the ports checked.';
+
+  @override
+  String get trustHeadlinePortsUnchecked =>
+      'This device\'s ports haven\'t been checked yet. Open the card to run a port scan.';
+
+  @override
+  String get trustHeadlineUnfamiliar =>
+      'This device looks unfamiliar; make sure it\'s yours.';
+
+  @override
+  String get trustHeadlineMultipleIssues =>
+      'Several issues show on this device.';
+
+  @override
+  String get trustHeadlineSomeWeakSignals =>
+      'A few things worth a look; not urgent.';
+
+  @override
+  String trustReasonExposure(String score) {
+    return 'Exposure score $score/100: several weak points stacked on this device.';
+  }
+
+  @override
+  String get trustReasonUnfamiliar =>
+      'Its vendor or name doesn\'t match your other devices.';
+
+  @override
+  String get trustReasonUnfamiliarFix =>
+      'If you don\'t recognise it, change your Wi-Fi password and check the router\'s admin page.';
+
+  @override
+  String get healthHeadlinePartial =>
+      'What was measured looks good; some areas haven\'t been measured yet.';
+
+  @override
+  String get healthActionMeasureRest =>
+      'Run a speed test and a device scan to fill the gaps; then the report is complete.';
+
+  @override
+  String get healthDialNotMeasured => 'not measured';
+
+  @override
+  String healthOverallIncomplete(int count) {
+    return '$count/4 areas measured';
+  }
+
+  @override
+  String get failureScanNeedsLocalNetwork =>
+      'Device scanning works only on Wi-Fi or a wired network. On mobile data, the operator\'s network is not scanned.';
+
+  @override
+  String a11yTopologyGraph(int devices, int networks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      devices,
+      locale: localeName,
+      other: '$devices devices',
+      one: '1 device',
+      zero: 'no devices',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      networks,
+      locale: localeName,
+      other: '$networks Wi-Fi networks nearby',
+      one: '1 Wi-Fi network nearby',
+      zero: 'no Wi-Fi networks nearby',
+    );
+    return 'Network map: $_temp0, $_temp1. The device list carries the same information as text.';
+  }
+
+  @override
+  String get reportShared => 'Report shared';
+
+  @override
+  String get reportDisclaimerTitle => 'Legal notice';
+
+  @override
+  String get reportDisclaimerBody =>
+      'This report contains observations of networks the user is authorised to access. If it shows information about other people\'s devices, consider your consent obligations (GDPR/KVKK) before sharing it.';
+
+  @override
+  String get onboardingLocationBlocked =>
+      'Android no longer shows the permission dialog. You can allow location in Torcav\'s settings.';
+
+  @override
+  String eventsRetentionInfo(int days) {
+    return 'Events are kept for $days days. Swipe left to dismiss.';
+  }
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scanSourceAndroid => 'Android Wi-Fi scan';
+
+  @override
+  String get scanProfileFast => 'Fast';
+
+  @override
+  String get scanProfileBalanced => 'Balanced';
+
+  @override
+  String get scanProfileThorough => 'Thorough';
+
+  @override
+  String get evidenceDeepScan =>
+      'A deep scan (active probing) you started is enabled.';
+
+  @override
+  String evidenceWep(String bssid) {
+    return 'The access point $bssid advertises WEP encryption.';
+  }
+
+  @override
+  String get evidenceLegacyWpa =>
+      'The access point reports legacy WPA instead of WPA2/WPA3.';
+
+  @override
+  String get evidenceSaePsk =>
+      'The access point advertises both SAE (WPA3) and PSK (WPA2).';
+
+  @override
+  String get evidenceHiddenSsid =>
+      'The network broadcasts without showing its name.';
+
+  @override
+  String evidenceWeakRssi(String dbm) {
+    return 'Measured signal is $dbm dBm, well below the recommended range.';
+  }
+
+  @override
+  String evidenceWps(String bssid) {
+    return 'The access point $bssid advertises WPS support.';
+  }
+
+  @override
+  String get evidenceNoPmf =>
+      'The scan did not report management frame protection (PMF) for this WPA2/WPA3 network.';
+
+  @override
+  String evidenceLureName(String ssid) {
+    return 'The name \"$ssid\" matches a pattern often used to imitate public hotspots.';
+  }
+
+  @override
+  String evidenceCrowdedChannel(int count, int channel) {
+    return '$count nearby networks were seen on channel $channel.';
+  }
+
+  @override
+  String get evidenceNo5ghz =>
+      'No 5 GHz access point with the same name was seen in this scan.';
+
+  @override
+  String evidenceBaselineChanged(String items, String bssid) {
+    return 'Changed since you trusted it: $items. Access point: $bssid.';
+  }
+
+  @override
+  String get evidenceDriftSecurity => 'encryption';
+
+  @override
+  String evidenceVulnerableHardware(String prefix) {
+    return 'Hardware starting with $prefix matches a model group with known vulnerabilities.';
+  }
+
+  @override
+  String evidenceNxdomain(String ips) {
+    return 'A domain that does not exist resolved to $ips. This may be ISP ad redirection or a sign-in page.';
+  }
+
+  @override
+  String evidenceDnsNoAnswer(String domain) {
+    return 'No address came back for $domain. The network may be blocking it, or DNS may be failing.';
+  }
+
+  @override
+  String evidenceCaptivePortal(String code) {
+    return 'The connectivity check returned HTTP $code instead of 204: a sign-in page is redirecting traffic.';
+  }
+
+  @override
+  String evidenceGatewayChanged(String before, String now) {
+    return 'The gateway changed: $before when trusted, $now now. The router may have been replaced, this may be another network, or a rogue DHCP server.';
+  }
+
+  @override
+  String get evidenceDnsUnreachable =>
+      'DNS did not answer, or timed out, during the scan.';
+
+  @override
+  String evidenceArp(String ip, String count) {
+    return 'The gateway $ip shares its hardware maker ID with $count addresses. This may be ARP poisoning.';
+  }
+
+  @override
+  String evidenceService(String service, String port) {
+    return 'The $service service is listening on port $port.';
+  }
+
+  @override
+  String evidenceTwin(String confidence, String peer) {
+    return 'Confidence $confidence%. Compared with access point $peer.';
+  }
+
+  @override
+  String evidenceTwinSignals(String list) {
+    return 'Signals: $list';
+  }
+
+  @override
+  String evidenceTwinMitigations(String list) {
+    return 'In its favour: $list';
+  }
+
+  @override
+  String get signalTierExcellent => 'Excellent';
+
+  @override
+  String get signalTierGood => 'Good';
+
+  @override
+  String get signalTierFair => 'Fair';
+
+  @override
+  String get signalTierWeak => 'Weak';
+
+  @override
+  String get signalTierPoor => 'Poor';
+
+  @override
+  String get statusTitleSpeedLow => 'Your speed is low';
+
+  @override
+  String get statusCauseSpeedLow =>
+      'The last test came out slow, but I couldn\'t tell why. Another test may show it.';
+
+  @override
+  String statusCauseIspSlowPlan(int pct) {
+    return 'Your Wi-Fi at home is fine. Only $pct% of your plan is arriving from your provider.';
+  }
+
+  @override
+  String get statusCauseNotMeasuredStrong =>
+      'Wi-Fi is strong here. I can\'t call it good or bad before checking your line.';
+
+  @override
+  String get statusMeasureCta => 'Measure, 20 seconds';
+
+  @override
+  String statusCauseHealthyPlan(int pct) {
+    return '$pct% of your plan is arriving. Nothing for you to do.';
+  }
+
+  @override
+  String get statusCauseHealthyPlanFull =>
+      'Your full plan is arriving. Nothing for you to do.';
+
+  @override
+  String statusCauseHealthyMeasured(String mbps) {
+    return 'The last test got $mbps Mbps. Nothing for you to do.';
+  }
+
+  @override
+  String get statusLoading => 'Looking at your connection';
+
+  @override
+  String get statusStopCta => 'Stop';
+
+  @override
+  String get statusRunWifi => 'Asking your router';
+
+  @override
+  String get statusRunWifiBody => 'First, the Wi-Fi.';
+
+  @override
+  String get statusRunLine => 'Checking your line';
+
+  @override
+  String get statusRunLineBody => 'Now measuring your way out to the internet.';
+
+  @override
+  String get statusRunDownloadBody => 'Now measuring how fast your line is.';
+
+  @override
+  String get statusRunUploadBody => 'Measuring how fast you can send.';
+
+  @override
+  String get statusRunLast => 'One last look';
+
+  @override
+  String get statusRunLastBody =>
+      'Trying address lookups, then I\'ll tell you the result.';
+
+  @override
+  String get legSolid => 'Fine';
+
+  @override
+  String get legSlow => 'Slow';
+
+  @override
+  String get legCut => 'Down';
+
+  @override
+  String get legNotChecked => 'Not checked';
+
+  @override
+  String get legHidden => 'Can\'t tell';
+
+  @override
+  String get legCrowded => 'Crowded';
+
+  @override
+  String get legNotConnected => 'Not connected';
+
+  @override
+  String get legHomeWifi => 'Wi-Fi at home';
+
+  @override
+  String get legMobileSignal => 'Mobile signal';
+
+  @override
+  String get legProviderLine => 'Provider\'s line';
+
+  @override
+  String get legLooking => 'Looking';
+
+  @override
+  String get legNext => 'Next';
+
+  @override
+  String get legMeasuring => 'Measuring';
+
+  @override
+  String get pathPhone => 'Phone';
+
+  @override
+  String get pathTower => 'Cell tower';
+
+  @override
+  String get pathInternet => 'Internet';
+
+  @override
+  String pathSemantics(String wifi, String line) {
+    return 'Phone to network: $wifi. Line to the internet: $line.';
+  }
+
+  @override
+  String get rawRouterAnswer => 'Router reply';
+
+  @override
+  String get rawSignal => 'Signal';
+
+  @override
+  String get rawLinkSpeed => 'Link speed';
+
+  @override
+  String get rawPing => 'Ping';
+
+  @override
+  String get rawDnsAnswer => 'DNS reply';
+
+  @override
+  String get rawMobileNetwork => 'Network';
+
+  @override
+  String get statusRowWifiSignal => 'Wi-Fi signal';
+
+  @override
+  String get statusRowNoIssue => 'No issues';
+
+  @override
+  String get statusRowSecure => 'Your network is encrypted.';
+
+  @override
+  String get statusRowSpeedNotMeasured =>
+      'I haven\'t measured this connection yet.';
+
+  @override
+  String get statusRowPreviousResult => 'Previous test';
+
+  @override
+  String statusRowSpeedVsPlan(String plan, String when) {
+    return 'Your plan is $plan Mbps · $when';
+  }
+
+  @override
+  String get solveTitle => 'What\'s wrong?';
+
+  @override
+  String get solveSlowTitle => 'The internet is slow';
+
+  @override
+  String get solveSlowBody =>
+      'I\'ll measure and tell you whether it\'s the Wi-Fi or the line. 20 seconds.';
+
+  @override
+  String get solveRoomTitle => 'One room has no signal';
+
+  @override
+  String get solveRoomBody => 'Walk around and I\'ll map the signal';
+
+  @override
+  String get solveLagTitle => 'Games or calls stutter';
+
+  @override
+  String get solveLagBody => 'I can pause the other apps on this phone';
+
+  @override
+  String get solveStrangerTitle => 'Is a stranger on my Wi-Fi?';
+
+  @override
+  String get solveStrangerBody =>
+      'I\'ll list the devices and set aside the unknown ones';
+
+  @override
+  String get solveProviderTitle => 'I\'m calling my provider';
+
+  @override
+  String get solveProviderBody =>
+      'I\'ll turn your results into a report you can send';
+
+  @override
+  String get solveGuestTitle => 'Give a guest my Wi-Fi';
+
+  @override
+  String get solveGuestBody => 'I\'ll make a code they scan to join';
+
+  @override
+  String get solveToolsTitle => 'Measuring tools';
+
+  @override
+  String get solveSignalGraphNeedsWifi =>
+      'Connect to Wi-Fi first to see the signal graph.';
+
+  @override
+  String get toolSpeedHistory => 'Speed test and history';
+
+  @override
+  String get toolRawData => 'Raw data';
+
+  @override
+  String get toolChannels => 'Channels';
+
+  @override
+  String get toolSignalGraph => 'Signal graph';
+
+  @override
+  String get toolDnsTest => 'DNS test';
+
+  @override
+  String get toolNetworkMap => 'Network map';
+
+  @override
+  String devicesUnknownCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I don\'t recognise $count devices',
+      one: 'I don\'t recognise 1 device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String devicesScannedOn(String ssid, String ago) {
+    return '$ssid, scanned $ago';
+  }
+
+  @override
+  String devicesScannedAgo(String ago) {
+    return 'Scanned $ago';
+  }
+
+  @override
+  String get devicesStillLooking => 'Still looking, the list may grow.';
+
+  @override
+  String get devicesLooking => 'Looking for devices';
+
+  @override
+  String get devicesCouldNotLook => 'I couldn\'t look for devices';
+
+  @override
+  String get devicesRescan => 'Scan again';
+
+  @override
+  String get devicesKnownTitle => 'Devices you know';
+
+  @override
+  String get devicesStrangerAdvice =>
+      'If there is still one you can\'t place, change your Wi-Fi password on the router. Whoever doesn\'t know it can\'t rejoin.';
+
+  @override
+  String get deviceAskCta => 'What is it?';
+
+  @override
+  String deviceAskTitle(String name) {
+    return 'What is $name?';
+  }
+
+  @override
+  String get deviceAskBody => 'Pick one and I won\'t ask again.';
+
+  @override
+  String get deviceAskOther => 'Let me type it';
+
+  @override
+  String get deviceChangeKind => 'Change its kind';
+
+  @override
+  String deviceSavedAs(String kind) {
+    return 'Saved as $kind';
+  }
+
+  @override
+  String get deviceFindShort => 'Find it';
+
+  @override
+  String get deviceFindTitle => 'Find out which one it is';
+
+  @override
+  String get deviceFindBody =>
+      'Turn off Wi-Fi on the device you suspect, then scan again. The one that disappears is it.';
+
+  @override
+  String get deviceFindCta => 'It\'s off, scan again';
+
+  @override
+  String deviceFindGone(String ip) {
+    return '$ip no longer answers. It was most likely the device you turned off.';
+  }
+
+  @override
+  String deviceFindStill(String ip) {
+    return '$ip is still connected. Try another device.';
+  }
+
+  @override
+  String get deviceNeedsLook => 'It has an open door, tap to see';
+
+  @override
+  String get devicePortsTitle => 'Open door check';
+
+  @override
+  String get devicePortsBody =>
+      'Looks at the services this device leaves open to the network. Changes nothing on it.';
+
+  @override
+  String get deviceTypeComputer => 'Computer';
+
+  @override
+  String get deviceTypePrinter => 'Printer';
+
+  @override
+  String get deviceTypeSmartHome => 'Smart home';
+
+  @override
+  String get guideStepsTitle => 'Try these';
+
+  @override
+  String guidePatternAll(int count) {
+    return 'None of your last $count tests came close to your plan';
+  }
+
+  @override
+  String guidePatternSome(int count, int short) {
+    return '$short of your last $count tests were clearly below your plan';
+  }
+
+  @override
+  String guidePatternBody(String best, String median) {
+    return 'Highest $best, median $median Mbps.';
+  }
+
+  @override
+  String guidePlanLine(String plan) {
+    return 'Your plan: $plan Mbps';
+  }
+
+  @override
+  String guidePlanBarsSemantics(String values, String plan) {
+    return 'Tests from oldest to newest: $values Mbps. Plan: $plan Mbps.';
+  }
+
+  @override
+  String get onboardingTourOperationsLabel => 'Solve';
+
+  @override
+  String get onboardingTourOperationsDesc =>
+      'Pick what\'s wrong, we\'ll take it from there';
+
+  @override
+  String get onboardingTourDiscoveryDesc => 'Who is on your Wi-Fi';
+
+  @override
+  String statusRowMeasured(String when) {
+    return 'Measured: $when';
+  }
+
+  @override
+  String get legWifi => 'Wi-Fi';
+
+  @override
+  String get deviceNameless => 'Unnamed device';
+
+  @override
+  String get providerNoPlanTitle => 'What speed do you pay for?';
+
+  @override
+  String get providerNoPlanBody =>
+      'It\'s on your bill or in your provider\'s app. I compare your tests with it.';
+
+  @override
+  String get providerNoTestsTitle => 'I need to measure first';
+
+  @override
+  String get providerNoTestsBody =>
+      'Measure a few times while on your home Wi-Fi. I\'ll put the report together.';
+
+  @override
+  String get providerUnderTitle => 'You\'re not getting the speed you pay for';
+
+  @override
+  String get providerBelowTitle => 'You\'re a bit below your plan';
+
+  @override
+  String get providerGoodTitle => 'You\'re getting what you pay for';
+
+  @override
+  String providerAverageBody(String average, String plan) {
+    return 'Your tests average $average Mbps; your plan is $plan Mbps.';
+  }
+
+  @override
+  String get providerTestsRow => 'Number of tests';
+
+  @override
+  String providerMoreTests(int target) {
+    return '$target tests are more convincing. Measure on different days, evenings too.';
+  }
+
+  @override
+  String get providerShare => 'Send the report';
+
+  @override
+  String get providerMeasure => 'Measure now';
+
+  @override
+  String get providerMeasureAgain => 'Measure once more';
+
+  @override
+  String get dataRetentionBody =>
+      'Scans, speed tests and alerts are deleted from the phone after this long.';
+
+  @override
+  String get scanTargetLabel => 'Network to scan';
+
+  @override
+  String get dnsTestAgain => 'Test again';
+
+  @override
+  String get dnsFastest => 'fastest';
+
+  @override
+  String get channelStay => 'No need to change your channel';
+
+  @override
+  String channelSwitch(int channel) {
+    return 'Move your modem to channel $channel';
+  }
+
+  @override
+  String channelSwitchWhy(int channel, String rating) {
+    return 'Channel $channel is clearly quieter ($rating/10)';
+  }
+
+  @override
+  String channelQuietest(int channel) {
+    return 'Quietest channel on this band: $channel';
+  }
+
+  @override
+  String get channelsMore => 'All channels and details';
+
+  @override
+  String get reportsScanSection => 'Latest Wi-Fi scan';
+
+  @override
+  String get walkStartTitle => 'Start walking';
+
+  @override
+  String get walkStartBody => 'Hold the phone in front of you and go slowly.';
+
+  @override
+  String get walkSweepTitle => 'Go into the other rooms too';
+
+  @override
+  String get walkWeakTitle => 'The signal is weak here';
+
+  @override
+  String get walkWeakBody =>
+      'Walk around it a little so I can find where it ends.';
+
+  @override
+  String get walkEnoughTitle => 'You have walked enough';
+
+  @override
+  String get walkEnoughBody => 'You can finish or keep walking.';
+
+  @override
+  String get walkPausedTitle => 'Recording paused';
+
+  @override
+  String get walkOtherAccessPoint =>
+      'Your phone switched to another access point. Recording goes on when it returns to the first one.';
+
+  @override
+  String get walkWaitingTitle => 'Waiting for the signal';
+
+  @override
+  String get walkWaitingBody =>
+      'Take a few steps; recording goes on by itself.';
+
+  @override
+  String get walkNoSignalTitle => 'There is almost no signal here';
+
+  @override
+  String get walkNoSignalBody => 'I have noted it. Keep walking.';
+
+  @override
+  String get walkSignalHere => 'Signal here';
+
+  @override
+  String walkRecorded(int count) {
+    return '$count spots recorded';
+  }
+
+  @override
+  String get walkMapEmpty => 'The map is drawn here as you walk.';
+
+  @override
+  String get walkFinish => 'Finish';
+
+  @override
+  String get walkDone => 'Done';
+
+  @override
+  String get walkLeaveTooltip => 'Leave the walk';
+
+  @override
+  String get walkDiscard => 'Delete and leave';
+
+  @override
+  String get walkKeepGoing => 'Keep walking';
+
+  @override
+  String walkSpotTitle(String level) {
+    return 'Signal here: $level';
+  }
+
+  @override
+  String get heatmapTutorialTitle => 'Map the signal in your home';
+
+  @override
+  String get heatmapNewSurveyDialogTitle => 'New walk';
+
+  @override
+  String get heatmapNewSurveyHint => 'The signal is recorded as you walk.';
+
+  @override
+  String get surveyComplete => 'Walk finished';
+
+  @override
+  String get heatmapTutorialStep1 =>
+      'Tap “Start walking”. The signal is recorded as you walk.';
+
+  @override
+  String get heatmapTutorialStep2 =>
+      'Go into every room; pass through hallways and corners too.';
+
+  @override
+  String get discardSurveyTooltip => 'Delete this walk';
+
+  @override
+  String get placementTooShort => 'Too short to tell';
+
+  @override
+  String get placementTooShortDetail =>
+      'Go into a few more rooms, then finish.';
+
+  @override
+  String get mapFitTooltip => 'Show the whole map';
 }

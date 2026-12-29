@@ -135,6 +135,21 @@ void main() {
   });
 
   group('automatic sampling', () {
+    test('walking while on another access point keeps saying why', () async {
+      final gates = <SurveyGate>[];
+      final sub = manager.gateStream.listen(gates.add);
+      await startWithFreshSignal();
+      // The tracker drops the reading when the phone roams away.
+      signalStates.add(_freshSignal(rssi: null));
+      await settle();
+      candidates.add(_candidate);
+      await settle();
+
+      expect(gates.last, SurveyGate.noConnectedBssid);
+      expect(manager.currentSession!.points, isEmpty);
+      await sub.cancel();
+    });
+
     test('a step candidate with a fresh signal becomes a point', () async {
       await startWithFreshSignal();
 
@@ -291,11 +306,6 @@ void main() {
   });
 
   group('position control', () {
-    test('AR sync forwards the absolute position', () async {
-      manager.syncPosition(5, 6);
-      verify(() => position.setPosition(5, 6)).called(1);
-    });
-
     test('realigning heading forwards to the tracker', () async {
       manager.realignHeading();
       verify(() => position.realign()).called(1);

@@ -67,10 +67,16 @@ class DnsBenchmarkResult extends Equatable {
 }
 
 class DnsTestResult extends Equatable {
+  static const protocolPrivateDns = 'private_dns';
+  static const protocolUnencrypted = 'unencrypted';
+  static const protocolUnknown = 'unknown';
+
+  /// The resolver seen from outside; '' when not detected.
   final String currentDns;
+
+  /// Who runs it: a public service's name, 'other', or '' when unknown.
   final String ispName;
   final bool isHijacked;
-  final bool isLeaking;
   final DnsSecurityStatus status;
   final List<String> detectedServers;
   final bool encryptedDnsActive;
@@ -83,15 +89,17 @@ class DnsTestResult extends Equatable {
   /// current network.
   final bool dotReachable;
   final bool resolverDriftDetected;
-  final bool dnssecSupported;
+
+  /// Whether the resolver in use validates DNSSEC; null when not tested.
+  final bool? dnssecSupported;
   final String evidence;
+  final DateTime? testedAt;
   final List<DnsBenchmarkResult> benchmarks;
 
   const DnsTestResult({
     required this.currentDns,
     required this.ispName,
     required this.isHijacked,
-    required this.isLeaking,
     required this.status,
     required this.detectedServers,
     this.encryptedDnsActive = false,
@@ -99,16 +107,16 @@ class DnsTestResult extends Equatable {
     this.dohReachable = false,
     this.dotReachable = false,
     this.resolverDriftDetected = false,
-    this.dnssecSupported = false,
+    this.dnssecSupported,
     this.evidence = '',
     this.benchmarks = const [],
+    this.testedAt,
   });
 
   DnsTestResult copyWith({
     String? currentDns,
     String? ispName,
     bool? isHijacked,
-    bool? isLeaking,
     DnsSecurityStatus? status,
     List<String>? detectedServers,
     bool? encryptedDnsActive,
@@ -119,12 +127,12 @@ class DnsTestResult extends Equatable {
     bool? dnssecSupported,
     String? evidence,
     List<DnsBenchmarkResult>? benchmarks,
+    DateTime? testedAt,
   }) {
     return DnsTestResult(
       currentDns: currentDns ?? this.currentDns,
       ispName: ispName ?? this.ispName,
       isHijacked: isHijacked ?? this.isHijacked,
-      isLeaking: isLeaking ?? this.isLeaking,
       status: status ?? this.status,
       detectedServers: detectedServers ?? this.detectedServers,
       encryptedDnsActive: encryptedDnsActive ?? this.encryptedDnsActive,
@@ -136,6 +144,7 @@ class DnsTestResult extends Equatable {
       dnssecSupported: dnssecSupported ?? this.dnssecSupported,
       evidence: evidence ?? this.evidence,
       benchmarks: benchmarks ?? this.benchmarks,
+      testedAt: testedAt ?? this.testedAt,
     );
   }
 
@@ -144,7 +153,6 @@ class DnsTestResult extends Equatable {
       currentDns: json['currentDns'] as String? ?? 'Unknown',
       ispName: json['ispName'] as String? ?? 'Unknown ISP',
       isHijacked: json['isHijacked'] as bool? ?? false,
-      isLeaking: json['isLeaking'] as bool? ?? false,
       status: DnsSecurityStatus.values.firstWhere(
         (value) => value.name == json['status'],
         orElse: () => DnsSecurityStatus.warning,
@@ -158,7 +166,8 @@ class DnsTestResult extends Equatable {
       dohReachable: json['dohReachable'] as bool? ?? false,
       dotReachable: json['dotReachable'] as bool? ?? false,
       resolverDriftDetected: json['resolverDriftDetected'] as bool? ?? false,
-      dnssecSupported: json['dnssecSupported'] as bool? ?? false,
+      dnssecSupported: json['dnssecSupported'] as bool?,
+      testedAt: DateTime.tryParse(json['testedAt'] as String? ?? ''),
       evidence: json['evidence'] as String? ?? '',
       benchmarks:
           (json['benchmarks'] as List<dynamic>? ?? const [])
@@ -174,7 +183,6 @@ class DnsTestResult extends Equatable {
       'currentDns': currentDns,
       'ispName': ispName,
       'isHijacked': isHijacked,
-      'isLeaking': isLeaking,
       'status': status.name,
       'detectedServers': detectedServers,
       'encryptedDnsActive': encryptedDnsActive,
@@ -185,6 +193,7 @@ class DnsTestResult extends Equatable {
       'dnssecSupported': dnssecSupported,
       'evidence': evidence,
       'benchmarks': benchmarks.map((e) => e.toJson()).toList(),
+      'testedAt': testedAt?.toIso8601String(),
     };
   }
 
@@ -193,7 +202,6 @@ class DnsTestResult extends Equatable {
     currentDns,
     ispName,
     isHijacked,
-    isLeaking,
     status,
     detectedServers,
     encryptedDnsActive,
@@ -204,5 +212,6 @@ class DnsTestResult extends Equatable {
     dnssecSupported,
     evidence,
     benchmarks,
+    testedAt,
   ];
 }

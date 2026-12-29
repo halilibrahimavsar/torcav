@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:torcav/features/heatmap/data/datasources/ar_camera_pose_datasource.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_point.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
 import 'package:torcav/features/heatmap/domain/repositories/heatmap_repository.dart';
@@ -21,9 +20,6 @@ class MockGetHeatmapSessionsUsecase extends Mock
 
 class MockHeatmapRepository extends Mock implements HeatmapRepository {}
 
-class MockArCameraPoseDataSource extends Mock
-    implements ArCameraPoseDataSource {}
-
 class MockHeatmapManager extends Mock implements HeatmapManager {}
 
 class MockSignalTracker extends Mock implements SignalTracker {}
@@ -36,7 +32,6 @@ void main() {
   late HeatmapBloc bloc;
   late MockGetHeatmapSessionsUsecase getSessions;
   late MockHeatmapRepository repository;
-  late MockArCameraPoseDataSource arCameraPose;
   late MockHeatmapManager heatmapManager;
   late MockSignalTracker signalTracker;
   late MockSurveyGuidanceService guidanceService;
@@ -63,7 +58,6 @@ void main() {
   setUp(() {
     getSessions = MockGetHeatmapSessionsUsecase();
     repository = MockHeatmapRepository();
-    arCameraPose = MockArCameraPoseDataSource();
     heatmapManager = MockHeatmapManager();
     signalTracker = MockSignalTracker();
     guidanceService = MockSurveyGuidanceService();
@@ -75,7 +69,6 @@ void main() {
 
     reset(getSessions);
     reset(repository);
-    reset(arCameraPose);
     reset(heatmapManager);
     reset(signalTracker);
     reset(guidanceService);
@@ -113,27 +106,11 @@ void main() {
         coverageScore: 0,
         signalScore: 0,
         sparseRegion: null,
-        feeds: SurveyFeedHealth(
-          motionLive: true,
-          wifiLive: true,
-          cameraLive: true,
-        ),
+        feeds: SurveyFeedHealth(motionLive: true, wifiLive: true),
         readyToFinish: false,
       ),
     );
 
-    when(
-      () => arCameraPose.cameraPoseStream,
-    ).thenAnswer((_) => const Stream<Offset>.empty());
-    when(() => arCameraPose.start()).thenAnswer((_) {});
-    when(() => arCameraPose.stop()).thenAnswer((_) async {});
-    when(() => arCameraPose.clearMarkers()).thenAnswer((_) async {});
-    when(
-      () => arCameraPose.placeMarkerAtCamera(
-        rssi: any(named: 'rssi'),
-        colorArgb: any(named: 'colorArgb'),
-      ),
-    ).thenAnswer((_) async {});
     when(
       () => heatmapManager.startSession(any(), any(), any()),
     ).thenAnswer((_) async {});
@@ -145,7 +122,6 @@ void main() {
     bloc = HeatmapBloc(
       getSessions,
       repository,
-      arCameraPose,
       heatmapManager,
       signalTracker,
       guidanceService,

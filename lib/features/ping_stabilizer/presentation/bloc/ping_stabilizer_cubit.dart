@@ -9,12 +9,15 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/l10n/locale_cubit.dart';
 import '../../../../core/logging/app_logger.dart';
+import '../../../diagnostics/domain/services/latest_check.dart';
 import '../../data/datasources/ping_stabilizer_settings_store.dart';
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/jitter_sample.dart';
 import '../../domain/entities/live_stats.dart';
 import '../../domain/entities/stabilization_session.dart';
+import '../../domain/entities/stabilizer_preflight.dart';
 import '../../domain/entities/stabilizer_recommendation.dart';
+import '../../domain/services/dns_verdict.dart';
 import '../../domain/repositories/ping_stabilizer_repository.dart';
 import '../../domain/usecases/apply_dns_usecase.dart';
 import '../../domain/usecases/baseline_ping_usecase.dart';
@@ -23,6 +26,7 @@ import '../../domain/usecases/observe_live_stats_usecase.dart';
 import '../../domain/usecases/start_stabilization_usecase.dart';
 import '../../domain/usecases/stop_stabilization_usecase.dart';
 import 'ping_stabilizer_state.dart';
+import 'stabilizer_start_check.dart';
 
 /// Singleton: the tunnel itself is process-global (one VpnService at a time)
 /// so the cubit's state must be too. Multiple BlocProviders (dashboard tile +
@@ -37,15 +41,16 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
   final BaselinePingUseCase _baseline;
   final PingStabilizerRepository _repository;
   final PingStabilizerSettingsStore _settings;
+  final LatestCheck _latestCheck;
 
   StreamSubscription? _statsSub;
   StreamSubscription? _stoppedSub;
   bool _bootstrapped = false;
 
-  /// Number of consecutive over-threshold samples before a reconnect
-  /// recommendation fires. Three samples ≈ 3 s at 1 Hz — long enough to ride
-  /// out one-shot spikes, short enough to react to a sticky bad path.
-  static const int _breachWindow = 3;
+  /// Cards the user dismissed. An alert card stays dismissed until its
+  /// episode ends (a new episode shows it again); the DNS suggestion stays
+  /// dismissed for the session.
+  final Set<RecommendationType> _dismissed = {};
 
   /// Watchdog: native tarafın çöktüğünü `tunnelStopped` event'i bize ulaşmadan
   /// fark edebilmek için, sample stream'inin sessiz kaldığı süreyi izleriz.
@@ -65,6 +70,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     this._baseline,
     this._repository,
     this._settings,
+    this._latestCheck,
   ) : super(
         PingStabilizerState.initial().copyWith(
           autoSwitchDns: _settings.autoSwitchDns,
@@ -74,23 +80,36 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     // Always-on listener for native-driven teardown (notification "Stop"
     // action, system VPN revoke). The stream is broadcast and replays no
     // events, so this is safe to wire up immediately.
-    _stoppedSub = _repository.observeTunnelStopped().listen((_) {
-      _onNativeStopped();
-    });
+    _stoppedSub = _repository.observeTunnelStopped().listen(_onNativeStopped);
   }
 
-  void _onNativeStopped() {
+  /// The tunnel going up or down changes which resolver the phone asks, so
+  /// what the last check measured about DNS no longer describes it.
+  @override
+  void onChange(Change<PingStabilizerState> change) {
+    super.onChange(change);
+    bool on(PingStabilizerState s) => s.status == StabilizerStatus.active;
+    if (on(change.currentState) != on(change.nextState)) {
+      _latestCheck.dnsChanged();
+    }
+  }
+
+  void _onNativeStopped([StabilizerStopReason? reason]) {
     if (isClosed) return;
     _healthCheckTimer?.cancel();
     _healthCheckTimer = null;
     _statsSub?.cancel();
     _statsSub = null;
+    _dismissed.clear();
+    final explain = reason != null && reason != StabilizerStopReason.user;
     emit(
       state.copyWith(
         status: StabilizerStatus.idle,
         stats: LiveStats.empty(),
         recommendations: const [],
         clearSession: true,
+        stopReason: explain ? reason : null,
+        clearStopReason: !explain,
       ),
     );
   }
@@ -103,6 +122,12 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     _bootstrapped = true;
 
     emit(state.copyWith(dnsCandidates: DnsCandidate.defaults));
+
+    // A tunnel the user never stopped is gone (process killed, reboot):
+    // say so instead of silently showing "off".
+    final diedQuietly = await _repository.consumeUnexpectedStop();
+    if (isClosed) return;
+    if (diedQuietly) emit(state.copyWith(unexpectedStop: true));
 
     // The tunnel is a foreground service and can outlive the isolate that
     // started it (app swiped from recents). Without this the screen said
@@ -122,11 +147,44 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     }
     if (isClosed) return;
 
-    // Pre-bench candidate DNS resolvers.
-    final benched = await _benchmarkDns();
+    await _measureDns();
+  }
+
+  /// A play session sets the tunnel aside and brings it back natively;
+  /// this picks it up again.
+  Future<void> reattachIfRunning() async {
+    if (isClosed || state.status == StabilizerStatus.active) return;
+    if (!await _repository.isTunnelRunning() || isClosed) return;
+    _attachToTunnel(
+      StabilizationSession(
+        id: 'reattached-${DateTime.now().millisecondsSinceEpoch}',
+        startedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  /// Measures the public candidates and, as the reference, the network's
+  /// own resolver; ranks them and derives the [DnsVerdict].
+  Future<void> _measureDns() async {
     if (isClosed) return;
-    benched.fold((_) {}, (list) {
-      final ranked = BenchmarkDnsUseCase.rank(list);
+    emit(state.copyWith(benchmarking: true));
+    final systemIps = await _repository.systemDnsServers();
+    if (isClosed) return;
+    final system =
+        systemIps.isEmpty
+            ? null
+            : DnsCandidate(ip: systemIps.first, label: systemIps.first);
+    final benched = await _benchmarkDns(
+      candidates: [...DnsCandidate.defaults, if (system != null) system],
+    );
+    if (isClosed) return;
+    benched.fold((_) => emit(state.copyWith(benchmarking: false)), (list) {
+      final measuredSystem =
+          system == null
+              ? null
+              : list.where((c) => c.ip == system.ip).firstOrNull;
+      final public = list.where((c) => c.ip != system?.ip).toList();
+      final ranked = BenchmarkDnsUseCase.rank(public);
       // A re-attached tunnel already forwards to some resolver; samples
       // report which, so don't overwrite it with a guess.
       final keepActive =
@@ -134,13 +192,78 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
       emit(
         state.copyWith(
           dnsCandidates: ranked,
+          systemDns: measuredSystem,
+          dnsVerdict: DnsVerdict.evaluate(ranked, system: measuredSystem),
+          benchmarking: false,
           activeDns:
               keepActive
                   ? state.activeDns
-                  : (ranked.isNotEmpty ? ranked.first : null),
+                  : (ranked.isNotEmpty && ranked.first.lastRttMs != null
+                      ? ranked.first
+                      : state.activeDns),
         ),
       );
     });
+  }
+
+  /// "Measure again" on the DNS card.
+  Future<void> remeasureDns() async {
+    if (state.benchmarking) return;
+    await _measureDns();
+    // The tunnel follows a new winner right away when auto mode is on.
+    final best = state.dnsCandidates.firstOrNull;
+    if (state.status == StabilizerStatus.active &&
+        state.autoSwitchDns &&
+        best?.lastRttMs != null &&
+        best!.ip != state.activeDns?.ip) {
+      await selectDns(best);
+    }
+  }
+
+  /// Brings [PingStabilizerState.dnsVerdict] up to date and returns once it
+  /// is. Measures nothing over a running tunnel, whose own DNS would be the
+  /// answer.
+  Future<void> refreshDnsVerdict() async {
+    final known = state.dnsVerdict.kind != DnsVerdictKind.unknown;
+    await bootstrap();
+    if (isClosed || state.status == StabilizerStatus.active) return;
+    if (state.benchmarking) {
+      await stream.firstWhere((s) => !s.benchmarking);
+    } else if (known || state.dnsVerdict.kind == DnsVerdictKind.unknown) {
+      await _measureDns();
+    }
+  }
+
+  /// Everything the user must know before the tunnel goes up. The UI shows
+  /// the matching dialog; [StabilizerStartCheck.blocked] means "don't".
+  Future<StabilizerStartCheck> checkBeforeStart() async {
+    final pre = await _repository.preflight();
+    if (pre.privateDnsName != null) {
+      return StabilizerStartCheck(privateDnsName: pre.privateDnsName);
+    }
+    // Starting on a network where no public resolver answers would leave
+    // every app without names, so the verdict must be current.
+    if (state.dnsVerdict.kind == DnsVerdictKind.unknown ||
+        state.dnsVerdict.blocksStart) {
+      await _measureDns();
+    }
+    final verdict = state.dnsVerdict;
+    if (verdict.blocksStart) {
+      return const StabilizerStartCheck(dnsUnreachable: true);
+    }
+    return StabilizerStartCheck(
+      otherVpnActive: pre.otherVpnActive,
+      dnsWarning: verdict.warnsBeforeStart ? verdict : null,
+    );
+  }
+
+  /// The VPN disclosure is shown once, then remembered.
+  bool get disclosureAccepted => _settings.disclosureAccepted;
+
+  Future<void> acceptDisclosure() => _settings.setDisclosureAccepted();
+
+  void dismissStopNotice() {
+    emit(state.copyWith(clearStopReason: true, unexpectedStop: false));
   }
 
   /// Pre-tunnel baseline so the user sees a "before/after" delta on start.
@@ -183,7 +306,14 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
   }
 
   Future<void> startStabilizer() async {
-    emit(state.copyWith(status: StabilizerStatus.starting, clearError: true));
+    emit(
+      state.copyWith(
+        status: StabilizerStatus.starting,
+        clearError: true,
+        clearStopReason: true,
+        unexpectedStop: false,
+      ),
+    );
 
     // Android 13+ requires POST_NOTIFICATIONS at runtime; without it the
     // foreground HUD won't render even though the foreground service is up.
@@ -209,6 +339,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
         state.copyWith(
           status: StabilizerStatus.failure,
           errorMessage: failure.message,
+          errorKey: failure.messageKey ?? 'failureStabilizerStart',
         ),
       ),
       (session) {
@@ -249,6 +380,16 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
         'dnsSwitchedBody': l10n.stabilizerDnsSwitchedBody('{dns}', '{delta}'),
         'lossTitle': l10n.stabilizerPacketLossTitle,
         'lossBody': l10n.stabilizerPacketLossBody('{loss}'),
+        'latencyTitle': l10n.stabilizerLatencyRiseTitle,
+        'latencyBody': l10n.stabilizerLatencyRiseBody(
+          '{latency}',
+          '{baseline}',
+        ),
+        'stoppedTitle': l10n.stabilizerStoppedTitle,
+        'stoppedPrivateDnsBody': l10n.stabilizerStoppedPrivateDnsBody,
+        'stoppedRevokedBody': l10n.stabilizerStoppedRevokedBody,
+        'hudOffline': l10n.stabilizerHudOffline,
+        'hudNoResponse': l10n.stabilizerHudNoResponse,
         'alertChannelName': l10n.stabilizerAlertChannelName,
         'alertChannelDesc': l10n.stabilizerAlertChannelDesc,
         'hudChannelName': l10n.pingStabilizerTitle,
@@ -284,12 +425,14 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     await _statsSub?.cancel();
     _statsSub = null;
     await _stop();
+    _dismissed.clear();
     emit(
       state.copyWith(
         status: StabilizerStatus.idle,
         stats: LiveStats.empty(),
         recommendations: const [],
         clearSession: true,
+        clearStopReason: true,
       ),
     );
   }
@@ -320,7 +463,9 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
   }
 
   void dismissRecommendation(StabilizerRecommendation rec) {
-    final next = state.recommendations.where((r) => r != rec).toList();
+    _dismissed.add(rec.type);
+    final next =
+        state.recommendations.where((r) => r.type != rec.type).toList();
     emit(state.copyWith(recommendations: next));
   }
 
@@ -336,6 +481,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
         await selectDns(candidate);
       case RecommendationType.jitterSpike:
       case RecommendationType.packetLoss:
+      case RecommendationType.latencyRise:
         // Informational: the path causing it is outside this device's
         // control, so "applying" only acknowledges the card.
         break;
@@ -371,30 +517,75 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
     );
   }
 
+  /// In-app cards. Jitter, loss and latency follow the native engine's
+  /// episodes (the same verdict as its notifications, cleared when it
+  /// clears); the DNS suggestion comes from the in-app measurement and only
+  /// shows when auto mode is off.
   List<StabilizerRecommendation> _evaluateRecommendations(LiveStats s) {
     final l10n = lookupAppLocalizations(getIt<LocaleCubit>().state);
+    final active = s.activeAlerts;
+    // A dismissed alert card returns only with a new episode.
+    _dismissed.removeWhere(
+      (t) => switch (t) {
+        RecommendationType.jitterSpike =>
+          !active.contains(StabilizerAlertKind.jitter),
+        RecommendationType.packetLoss =>
+          !active.contains(StabilizerAlertKind.loss),
+        RecommendationType.latencyRise =>
+          !active.contains(StabilizerAlertKind.latency),
+        RecommendationType.switchDns => false,
+      },
+    );
     final recs = <StabilizerRecommendation>[];
 
-    if (s.jitterBreached(state.jitterThresholdMs, _breachWindow)) {
+    if (active.contains(StabilizerAlertKind.latency)) {
+      final base = s.baselineMs;
       recs.add(
         StabilizerRecommendation(
-          type: RecommendationType.jitterSpike,
+          type: RecommendationType.latencyRise,
           severity: RecommendationSeverity.warning,
-          message: l10n.stabilizerJitterSpikeBody(
-            state.jitterThresholdMs.toStringAsFixed(0),
-            _breachWindow,
+          message: l10n.stabilizerLatencyRiseBody(
+            s.ewmaLatencyMs.toStringAsFixed(0),
+            base?.toStringAsFixed(0) ?? '—',
           ),
         ),
       );
     }
 
-    final active = s.activeDns;
+    if (active.contains(StabilizerAlertKind.jitter)) {
+      recs.add(
+        StabilizerRecommendation(
+          type: RecommendationType.jitterSpike,
+          severity: RecommendationSeverity.warning,
+          message: l10n.stabilizerNativeJitterBody(
+            s.jitterMs.toStringAsFixed(0),
+            state.jitterThresholdMs.toStringAsFixed(0),
+          ),
+        ),
+      );
+    }
+
+    if (active.contains(StabilizerAlertKind.loss)) {
+      recs.add(
+        StabilizerRecommendation(
+          type: RecommendationType.packetLoss,
+          severity: RecommendationSeverity.warning,
+          message: l10n.stabilizerPacketLossBody(s.lossPct.toStringAsFixed(0)),
+        ),
+      );
+    }
+
+    final activeDns = s.activeDns;
     final ranked = BenchmarkDnsUseCase.rank(state.dnsCandidates);
-    if (active != null && ranked.isNotEmpty) {
+    if (!state.autoSwitchDns && activeDns != null && ranked.isNotEmpty) {
       final best = ranked.first;
-      final activeRtt = active.lastRttMs ?? double.infinity;
+      final activeRtt =
+          ranked.where((c) => c.ip == activeDns.ip).firstOrNull?.lastRttMs ??
+          double.infinity;
       final bestRtt = best.lastRttMs ?? double.infinity;
-      if (best.ip != active.ip && bestRtt * 1.5 < activeRtt) {
+      if (best.ip != activeDns.ip &&
+          bestRtt * 1.5 < activeRtt &&
+          activeRtt - bestRtt >= 15) {
         recs.add(
           StabilizerRecommendation(
             type: RecommendationType.switchDns,
@@ -405,17 +596,7 @@ class PingStabilizerCubit extends Cubit<PingStabilizerState> {
         );
       }
     }
-
-    if (s.lossPct > 1.0) {
-      recs.add(
-        StabilizerRecommendation(
-          type: RecommendationType.packetLoss,
-          severity: RecommendationSeverity.info,
-          message: l10n.stabilizerPacketLossBody(s.lossPct.toStringAsFixed(1)),
-        ),
-      );
-    }
-    return recs;
+    return recs.where((r) => !_dismissed.contains(r.type)).toList();
   }
 
   @override

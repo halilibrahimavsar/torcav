@@ -56,4 +56,87 @@ void main() {
     );
     expect(text, contains('Note: measured over Wi-Fi.'));
   });
+
+  test('adds spread, evening split, server and next steps when labelled', () {
+    const composer = IspEvidenceComposer();
+    SpeedTestResult at(int hour, double mbps) => SpeedTestResult(
+      recordedAt: DateTime(2026, 11, 20, hour),
+      latencyMs: 20,
+      jitterMs: 2,
+      downloadMbps: mbps,
+      uploadMbps: 0,
+    );
+    final text = composer.compose(
+      comparison: const PlanComparison(
+        planMbps: 100,
+        avgDownloadMbps: 50,
+        bestDownloadMbps: 80,
+        sampleCount: 4,
+      ),
+      samples: [at(21, 20), at(20, 40), at(10, 60), at(9, 80)],
+      labels: IspEvidenceLabels(
+        title: 'T',
+        generatedAtLabel: 'G',
+        planLabel: 'Plan',
+        averageLabel: 'Avg',
+        bestLabel: 'Best',
+        percentOfPlan: '50%',
+        samplesHeader: 'Samples',
+        disclaimer: 'Note',
+        spreadLabel: 'Low / median / high',
+        eveningLabel: 'Evening',
+        daytimeLabel: 'Day',
+        testsCount: (n) => '$n tests',
+        serverLine: 'Server: Cloudflare. Not a BTK measurement.',
+        nextStepsHeader: 'Next',
+        nextSteps: const ['Call the provider', 'Run BTK test'],
+      ),
+      now: DateTime(2026, 11, 21),
+    );
+
+    expect(text, contains('Low / median / high: 20.0 / 50.0 / 80.0 Mbps'));
+    expect(
+      text,
+      contains('Evening: 30.0 Mbps (2 tests) · Day: 70.0 Mbps (2 tests)'),
+    );
+    expect(text, contains('Server: Cloudflare. Not a BTK measurement.'));
+    expect(text, contains('Next:\n1. Call the provider\n2. Run BTK test'));
+    // Background probes have no upload leg; it is left out, not shown as 0.
+    expect(text, isNot(contains('↑ 0')));
+  });
+
+  test('no evening split when every sample is from the same window', () {
+    const composer = IspEvidenceComposer();
+    final text = composer.compose(
+      comparison: const PlanComparison(
+        planMbps: 100,
+        avgDownloadMbps: 50,
+        bestDownloadMbps: 50,
+        sampleCount: 1,
+      ),
+      samples: [
+        SpeedTestResult(
+          recordedAt: DateTime(2026, 11, 20, 10),
+          latencyMs: 20,
+          jitterMs: 2,
+          downloadMbps: 50,
+          uploadMbps: 10,
+        ),
+      ],
+      labels: IspEvidenceLabels(
+        title: 'T',
+        generatedAtLabel: 'G',
+        planLabel: 'Plan',
+        averageLabel: 'Avg',
+        bestLabel: 'Best',
+        percentOfPlan: '50%',
+        samplesHeader: 'Samples',
+        disclaimer: 'Note',
+        eveningLabel: 'Evening',
+        daytimeLabel: 'Day',
+        testsCount: (n) => '$n tests',
+      ),
+    );
+    expect(text, isNot(contains('Evening')));
+  });
 }

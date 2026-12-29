@@ -8,7 +8,6 @@ import '../../domain/entities/security_event.dart' as domain_event;
 import '../../domain/repositories/security_repository.dart';
 import '../../domain/services/network_context_resolver.dart';
 import '../../domain/usecases/analyze_network_security_usecase.dart';
-import '../../domain/usecases/security_analyzer.dart';
 import '../../domain/usecases/dns_leak_test_usecase.dart';
 import '../../domain/entities/dns_test_result.dart';
 import '../../domain/entities/assessment_session.dart';
@@ -26,7 +25,6 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
   final SecurityRepository _repository;
   final AnalyzeNetworkSecurityUseCase _analyzeUseCase;
   final ScanSessionStore _sessionStore;
-  final SecurityAnalyzer _analyzer;
   final DnsLeakTestUsecase _dnsLeakTestUsecase;
   final AppSettingsStore _settingsStore;
   final NetworkContextResolver _contextResolver;
@@ -40,7 +38,6 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
     this._repository,
     this._analyzeUseCase,
     this._sessionStore,
-    this._analyzer,
     this._dnsLeakTestUsecase,
     this._settingsStore,
     this._contextResolver,
@@ -107,10 +104,9 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
           _lastNetworks.isEmpty ? null : _buildSummary(_lastNetworks);
       final sessionResult = await _repository.getLatestAssessmentSession();
       final latestSession = sessionResult.getOrElse(() => null);
-      // Prefer the persisted session score: it was produced with trusted
-      // profiles, context and hardware vulnerabilities, which the local
-      // re-computation lacks — recomputing here silently drifts from it.
-      final score = latestSession?.overallScore ?? _computeScore(_lastNetworks);
+      // Only the session just produced from this scan carries today's score;
+      // without a scan an older one may describe another network.
+      final score = _lastNetworks.isEmpty ? null : latestSession?.overallScore;
 
       // Surface the per-network policy state on initial load / refresh: if
       // deep scan + restrict guard are both ON and the connected network
@@ -191,10 +187,8 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
       final sessionResult = await _repository.getLatestAssessmentSession();
       final latestSession = sessionResult.getOrElse(() => null);
       // The session created by _analyzeUseCase above carries the
-      // context-adjusted score; recomputing without trusted profiles and
-      // context would show a different number than the stored assessment.
-      final score =
-          latestSession?.overallScore ?? _computeScore(event.networks);
+      // context-adjusted score of the connected network.
+      final score = latestSession?.overallScore;
 
       if (isClosed) return;
 
@@ -273,7 +267,7 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
           state is SecurityLoaded
               ? (state as SecurityLoaded).latestSession
               : null;
-      final score = latestSession?.overallScore ?? _computeScore(_lastNetworks);
+      final score = latestSession?.overallScore;
 
       if (isClosed) return;
 
@@ -293,14 +287,6 @@ class SecurityBloc extends Bloc<SecurityEvent, SecurityState> {
       if (isClosed) return;
       emit(SecurityError(e.toString()));
     }
-  }
-
-  /// Returns the worst single-network score across all scanned networks.
-  int _computeScore(List<WifiNetwork> networks) {
-    if (networks.isEmpty) return 100;
-    return networks
-        .map((n) => _analyzer.assess(n, localBaseline: networks).score)
-        .reduce((a, b) => a < b ? a : b);
   }
 
   SecurityScanSummary _buildSummary(List<WifiNetwork> networks) {

@@ -1,244 +1,97 @@
-# Torcav — Privacy Policy
+# Torcav Privacy Policy
 
-**Effective date:** 2026-05-08
-**Version:** 1.0
-**Applies to:** Torcav mobile application (Android, iOS) and any related distributions.
+**Effective date:** 2026-12-30 · **App version:** 1.0 · [Türkçe](tr.html)
 
----
+This policy covers the Torcav app for Android (`dev.halilibrahim.torcav`). Its public address is https://halilibrahimavsar.github.io/torcav-privacy/.
 
-## Quick summary
+## In short
 
-- Torcav is a Wi-Fi and LAN security analysis app for **networks you own or are authorised to scan**.
-- **Almost everything stays on your device.** No accounts, no cloud sync, no analytics, no advertising SDKs.
-- A few features make outbound connections to **public technical endpoints** (Cloudflare for speed test, Google for captive-portal detection, public DNS resolvers for benchmark). Those endpoints see your IP only — no Torcav telemetry is attached.
-- You can wipe every byte of local data from **Settings → Privacy → Wipe All Local Data** at any time.
+- No account, no cloud storage, no ads, no analytics, no crash-reporting service.
+- What Torcav measures and finds is stored encrypted on your phone and nowhere else.
+- To measure a connection, the phone has to contact something. The complete list is in section 3. Those servers see your public IP address, as any server you contact does. Torcav attaches no identifier of you, your phone or your network.
+- Torcav uses Android's VPN interface for two optional functions that run only on your phone. There is no Torcav VPN server.
+- You can delete everything in Settings with **Delete all my data**.
 
-If you stop reading here, you've got the gist. The sections below are the formal version.
+## 1. Who is responsible
 
----
+Torcav is made by an individual developer, Halil İbrahim Avşar (Türkiye), who is the data controller. Contact: `halirlnj@gmail.com`.
 
-## 1. Who is the data controller?
+## 2. What the app reads and stores on your phone
 
-**Torcav is operated by an individual developer**, not a registered company:
-
-- **Name:** Halil İbrahim Avşar
-- **Contact email:** `halirlnj@gmail.com`
-- **Project home:** [GitHub repository](https://github.com/halirlnj/torcav) (replace with actual URL)
-- **Jurisdiction:** Turkey
-
-Because the controller is an individual rather than a legal entity, liability sits with the named person above. There is no company providing a "limited liability" shield. You can reach out to the email above for any privacy-related request, including data subject rights under KVKK and GDPR.
-
----
-
-## 2. What data does Torcav collect?
-
-Torcav collects only what each feature directly requires. Every category below stays **on your device** unless explicitly marked otherwise.
-
-### 2.1 Wi-Fi metadata
-- **What:** SSID (network name), BSSID (router MAC), RSSI (signal strength), channel, channel width, security type (WPA2/WPA3/Open), WPS / PMF flags, vendor (derived from MAC OUI), Wi-Fi standard (Wi-Fi 4/5/6/7).
-- **Why:** Channel rating, evil-twin detection, dual-band sibling detection, security scoring.
-- **Source:** Android `WifiManager.scanResults`, iOS `NEHotspotHelper` (limited).
-- **Retention:** Configurable. Default 30 days. Range: 7-365 days. Toggle: Settings → Privacy → Scan history retention.
-
-### 2.2 LAN device inventory
-- **What:** IP address, MAC address, hostname, NetBIOS name, vendor, open ports + service banners, AI-classified device type (when AI is enabled).
-- **Why:** Device discovery, exposure scoring, host trust assessment.
-- **Source:** ARP table, mDNS / Bonjour, SSDP, TCP connect probes (deep scan only).
-- **Retention:** Same as Wi-Fi (default 30 days, configurable).
-- **Note:** **This data may include third parties' devices** if they are connected to the same network. Always anonymise reports before sharing them externally (the anonymisation toggle in Reports is **on by default**).
-
-### 2.3 Speed test results
-- **What:** Latency, jitter, download/upload throughput, loaded latency, bufferbloat grade.
-- **Why:** Performance monitoring, Speed Doctor root-cause analysis.
-- **Source:** Cloudflare's public speed-test endpoint (`speed.cloudflare.com`).
-- **External exposure:** Cloudflare sees your IP and downloads/uploads ~300-500 MB during the test. **No Torcav-specific identifier is attached.**
-- **Retention:** Configurable. Default 30 days.
-
-### 2.4 Security events
-- **What:** Detected anomalies — evil twin candidates, captive portal redirects, DNS hijack symptoms, ARP spoofing patterns, gateway baseline drift.
-- **Why:** Notification, security score history.
-- **Retention:** Configurable. Default 30 days.
-
-### 2.5 Heatmap RSSI measurements
-- **What:** Sequence of (RSSI, position) pairs captured while you walk around with the heatmap survey active. Position is a metric coordinate **relative to the survey origin**, not GPS.
-- **Why:** Wi-Fi coverage map, dead-zone detection, mesh placement suggestion.
-- **Source:** Wi-Fi connected-signal RSSI + device IMU/barometer for relative position.
-- **External exposure:** None. **GPS is not used.**
-- **Retention:** Sessions persist until you delete them or run "Wipe All Local Data".
-
-### 2.6 User preferences
-- **What:** Theme, language, scan interval, default network context (home/public/guest), retention sliders, deep-scan toggle, AI toggle.
-- **Why:** App configuration.
-- **Retention:** Persists until app uninstall or wipe.
-
-### 2.7 Permissions used
-| Permission | Why we ask for it | Required? |
+| What | Why | Kept |
 |---|---|---|
-| `ACCESS_FINE_LOCATION` (Android) | Android requires location permission to enable Wi-Fi scanning. We do not read GPS coordinates. | Yes |
-| `CAMERA` (Android, iOS) | AR-based heatmap visualisation only. Frames are processed on-device, never uploaded. | Optional |
-| `INTERNET`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE` (Android) | Network probes, scan triggering. | Yes |
-| `POST_NOTIFICATIONS` (Android 13+) | Alerts you about new devices, encryption changes, gateway drift — only when background monitoring is enabled. | Optional |
+| Wi-Fi networks in range: name, access-point address (BSSID), signal, channel, security type | Signal and channel advice, security check of your own network | 30 days by default (7 to 365, your choice) |
+| Devices on your network when you scan it: IP and MAC address, name, manufacturer, open ports | Showing who is connected and what is unfamiliar. This can include devices of other people on the same network | 30 days by default; names you give stay until you delete them |
+| Speed and call-quality results, with the kind of connection they were measured on | Finding what slows you down; comparing with the speed you pay for | 30 days by default |
+| Security findings and check results | Alerts and history | 30 days by default |
+| Signal map: signal strength at positions relative to where you started | Showing weak spots at home. Position comes from the motion sensors and the compass; neither GPS nor the camera is used | 30 days by default |
+| Mobile connection: operator, generation, signal | Comparing Wi-Fi and mobile data | With the speed results |
+| List of apps with a launcher icon | Choosing the app of a game or call session and which others to pause. The list itself is not stored; your last choices are kept with the settings | Until you delete the app |
+| Settings, including the plan speed you enter | Running the app as you set it | Until you delete the app |
 
-Heatmap surveys read the accelerometer, gyroscope and compass to estimate
-how far you have walked between measurements. On Android those sensors need
-no permission, and we do not use the activity-recognition API, so no motion
-permission is requested.
+The database is encrypted and its key is held in the phone's keystore. Android cloud backup is switched off for Torcav. Files you export (PDF, CSV, JSON) go only where you send them.
 
-We do **not** request: `ACTIVITY_RECOGNITION`, `BODY_SENSORS`, `RECORD_AUDIO`, `READ/WRITE_EXTERNAL_STORAGE`, `READ_PHONE_STATE`, `SEND_SMS`, `RECEIVE_SMS`, `CALL_PHONE`. If a third-party plugin tries to inject any of those into our manifest, we explicitly remove them.
+**Location permission.** Android hides Wi-Fi names and scan results from apps without it. Torcav uses it for that alone, only while you use the app. It does not read GPS coordinates, does not record where you are and does not use location while the app is closed.
 
----
+## 3. What the app contacts
 
-## 3. Where does data go?
+| Address | When | What it receives |
+|---|---|---|
+| `speed.cloudflare.com` | You run a speed test or "Measure and improve". If you switch on "Measure your speed twice a day", also in the background, only on Wi-Fi, at most 100 MB each time | Test data without content |
+| `connectivitycheck.gstatic.com` | Checking whether the network really reaches the internet; about every 30 minutes if you switch on background monitoring | A plain request, the same one Android makes |
+| `1.1.1.1`, `8.8.8.8`, `9.9.9.9`, `208.67.222.222`, `94.140.14.14` (public DNS servers) and `cloudflare-dns.com` | DNS test, choosing the fastest DNS, measuring delay during a game or call session, background check when your own DNS does not answer | Small questions about fixed test names |
+| `stun.l.google.com`, `stun1.l.google.com` | You start the call quality test | Small packets, as call apps send |
+| `api.pwnedpasswords.com` | You check whether a password has leaked | The first 5 characters of the password's SHA-1 hash. The password and its full hash never leave the phone |
 
-### 3.1 Local-only by default
-The app stores everything in a **local SQLite database (encrypted at rest with a per-install key in Android Keystore / iOS Keychain)** plus Hive boxes for preferences. Nothing leaves your device automatically.
+During DNS tests these names are only looked up, not connected to: `google.com`, `cloudflare.com`, `whoami.akamai.net` (which DNS server answered), `dnssec-failed.org` (a deliberately invalid name that tests DNSSEC) and a random name that does not exist (tests for DNS hijacking).
 
-### 3.2 External technical endpoints (limited and unavoidable)
+On your own network Torcav contacts your modem and, when you start a scan, the devices on it.
 
-These are required for specific features and never carry user identifiers, account tokens, or telemetry:
+Links you tap, such as this page or your modem's settings page, open in your browser.
 
-| Endpoint | What is sent | What they see | Why we use it |
-|---|---|---|---|
-| `speed.cloudflare.com` | Bytes for throughput measurement | Your IP + bandwidth profile | Speed test — there is no on-device alternative |
-| `connectivitycheck.gstatic.com/generate_204` | Plain HTTP HEAD request | Your IP | Captive-portal detection (Google's standard mechanism, used by Android itself) |
-| `1.1.1.1`, `8.8.8.8`, `9.9.9.9`, `208.67.222.222`, `94.140.14.14` | DNS A/AAAA queries for `google.com` and `cloudflare.com` | Your IP + the queried domain | DNS resolver benchmark + leak detection |
-| `whoami.akamai.net`, `debug.opendns.com` | DNS query | Your IP | Resolver identification (figures out which DNS your network actually uses) |
-| `sigok.vertebrate.adns.network`, `sigfail.vertebrate.adns.network` | DNS query | Your IP | DNSSEC validation test (returns one signed-good and one signed-bad name) |
-| a randomly generated `*.com` name | DNS query | Your IP + a name that cannot exist | NXDOMAIN hijack test — if a name that cannot exist still resolves, something is rewriting your DNS |
-| `api.pwnedpasswords.com` | The **first 5 characters** of the SHA-1 of a password you type | Your IP + those 5 characters | Breach check. The password never leaves the device: the hash is computed locally, only the prefix is sent, and the match is resolved on-device against the returned list. We also request padded responses so the number of matches cannot be inferred from the response size |
+The operators of these services have their own policies: [Cloudflare](https://www.cloudflare.com/privacypolicy/), [Google](https://policies.google.com/privacy), [Quad9](https://quad9.net/privacy/policy/), [OpenDNS (Cisco)](https://www.cisco.com/c/en/us/about/legal/privacy-full.html), [AdGuard](https://adguard-dns.io/en/privacy.html), [Have I Been Pwned](https://haveibeenpwned.com/Privacy).
 
-**None of these endpoints receive a user ID, BSSID, MAC, or any Torcav-internal identifier.** The query payloads are public probe content.
+## 4. The two VPN functions
 
-#### Links you open yourself
+Both are off until you start them, both ask first, and neither sends traffic to a server of ours.
 
-These are **not** connections Torcav makes. Tapping them hands the address to
-your browser, which then connects as it would to any other site:
+**Fast DNS.** While it runs, the site names your phone looks up are sent to the public DNS server you or the app selected (Cloudflare, Google, Quad9 or OpenDNS) instead of the one your network uses. That server therefore sees the names looked up, and your IP address. The lookups travel unencrypted, as ordinary DNS does. Torcav does not store them. Web pages, games and calls do not enter the tunnel.
 
-| Address | Opened when |
-|---|---|
-| `halirlnj.github.io/torcav-privacy` | You tap the link to this policy in Settings |
-| `tplinkwifi.net`, `routerlogin.net`, `router.asus.com`, `miwifi.com`, `tendawifi.com`, `mwlogin.net`, `linksyssmartwifi.com`, or your gateway's IP | You tap "open router admin page" in the hardening guide. These are your own router's address; the first seven are vendor shortcuts that resolve to it |
+**Pausing other apps.** During a game or call session you can pause the internet of other apps. Only the paused apps enter the tunnel, where their connections are refused. Their traffic is not read, stored or forwarded. The app you use, calls and messages do not enter it. Everything reconnects when the session ends.
 
-### 3.3 What we do not do
-- We do not run analytics SDKs (Firebase, Mixpanel, Amplitude, etc.). The `com.google.gms.google-services` plugin was explicitly removed.
-- We do not embed advertising IDs.
-- We do not transmit usage telemetry.
-- We do not call home on app start.
-- We do not sync your data to any cloud account.
+Apart from the lookups Fast DNS sends to the DNS server above, nothing in the tunnel goes to anyone. It is not used for advertising and is not sold.
 
-If you flip on the Reports → Share PDF flow, the file goes wherever **you** choose to send it (email, messaging app, file manager). That is your action; we don't see the destination.
+## 5. Permissions
 
----
+| Permission | Used for | Needed? |
+|---|---|---|
+| Location, nearby Wi-Fi devices | Wi-Fi names and scan results (see section 2) | Optional; without it Wi-Fi names and scans are missing |
+| Notifications | Alerts from background monitoring; the notice while a VPN function runs | Optional |
+| VPN (Android's own confirmation) | The two functions in section 4 | Optional |
+| Internet, network and Wi-Fi state, wake lock, foreground service | Measuring, and keeping a session running that you started | Granted at installation |
 
-## 4. Retention and deletion
+Torcav does not ask for contacts, messages, call logs, camera, microphone, phone state, files or background location.
 
-### 4.1 Per-feature retention
-Each data category has a configurable retention window in **Settings → Privacy → Data retention**:
+## 6. Sharing
 
-- Scan history: 7-365 days (default 30)
-- Speed test results: 7-365 days (default 30)
-- Security events: 7-365 days (default 30)
-- Heatmap sessions: until manually deleted
-- LAN scan history: until manually deleted
+Nothing is sold and nothing is given to advertisers or data brokers. Apart from the technical contacts in section 3 and the DNS server in section 4, data leaves the phone only when you share a report yourself.
 
-The app prunes records older than the configured window automatically on the next launch.
+## 7. Deleting
 
-### 4.2 Wiping everything
-**Settings → Privacy → Wipe All Local Data** removes:
-- All scan snapshots
-- Known networks + trusted profiles
-- Assessment sessions
-- Security events
-- Heatmap sessions and points
-- LAN scan history
-- Speed test history
-- Channel rating history
-- Score history
-- Device label overrides, favourites, network context overrides, router hardening progress, pinned networks
+**Delete all my data** in Settings removes scans, devices, names, speed tests, security findings, signal maps, session history and exported copies in the app's storage. It cannot be undone. Uninstalling removes the rest. There is no copy with us to delete.
 
-This is a single-tap, irreversible action. After it completes, the app behaves as a fresh install (your settings — theme, language — are not affected; uninstall to clear those).
+## 8. Your rights
 
-### 4.3 Uninstall
-Uninstalling the app removes the entire local database, Hive boxes, and any encryption keys held in the platform keystore. There is no remote copy to recover.
+Under Turkish law (KVKK, article 11) and the GDPR (articles 15 to 22) you may ask for access, correction, deletion and portability, and may object. Because the data is only on your phone, the app itself provides deletion and export. For anything else write to `halirlnj@gmail.com`; you get an answer within 30 days. You can complain to the Turkish authority ([kvkk.gov.tr](https://www.kvkk.gov.tr)) or to the data protection authority of your country.
 
----
+## 9. Children
 
-## 5. Your rights
+Torcav is not directed at children under 13.
 
-### 5.1 Under KVKK (Turkey)
-Under articles 11 of Law No. 6698 (KVKK) you have the right to:
-- Request information about whether your data is processed
-- Request access to your data
-- Request correction of inaccurate data
-- Request deletion or destruction of your data
-- Object to automated decision-making
-- Be compensated for damages from unlawful processing
+## 10. Networks you may scan
 
-For Torcav, the in-app **Wipe All Local Data** action satisfies the deletion right immediately. For other requests, contact `halirlnj@gmail.com` and we will respond within 30 days as required by KVKK.
+Scan only networks that are yours or that you are allowed to scan. Scanning other networks can be against the law.
 
-The controller (Halil İbrahim Avşar) qualifies for the **VERBİS registration exemption** under KVKK Article 16 (individual + small scale), so no public registry filing is required, but every other obligation under KVKK applies in full.
+## 11. Changes
 
-### 5.2 Under GDPR (EU/EEA)
-Articles 15-22 of GDPR grant you parallel rights: access, rectification, erasure, portability, objection. The Reports feature (Settings → Privacy → Export Local Data) provides a JSON dump of every category as a portability mechanism.
-
-Under Article 30, the controller qualifies for the small-scale record-keeping exemption (<250 employees, processing not a high risk) — but Privacy Policy obligations remain.
-
-### 5.3 Lodging a complaint
-- **Turkey:** Veri Koruma Kurulu (Personal Data Protection Authority) — `kvkk.gov.tr`
-- **EU/EEA:** Your local data protection authority. List: `edpb.europa.eu/about-edpb/about-edpb/members_en`
-
----
-
-## 6. Children
-
-Torcav is not designed for users under 13. We do not knowingly collect data from children. Heatmap scans, security analysis, and the legal acknowledgements during onboarding presume a user old enough to take responsibility for the network being scanned. If you become aware that a child has used the app to scan a network without authorisation, contact us and we will assist.
-
----
-
-## 7. Third-party libraries
-
-Torcav uses open-source Flutter and Dart packages. The most data-relevant ones:
-
-- `network_info_plus` — read connected SSID/BSSID/gateway IP from the OS
-- `flutter_secure_storage` — store the database encryption key in the platform keychain
-- `permission_handler` — request runtime permissions
-- `onnxruntime` — on-device device-type classifier (no model uploads)
-- `printing`, `pdf` — generate the PDF reports
-- `url_launcher` — open external links you tap
-
-None of these phone home with Torcav data.
-
----
-
-## 8. Authorised use
-
-Torcav is intended for networks **you own or are explicitly authorised to scan**. Active LAN discovery, port scanning, and DNS probes are technical operations that — on networks you do not own — may violate:
-
-- **Turkey:** Türk Ceza Kanunu Articles 243 (unauthorised system access) and 244 (system disruption)
-- **EU:** Directive 2013/40/EU on attacks against information systems
-- **US:** Computer Fraud and Abuse Act (18 U.S.C. § 1030)
-
-You are solely responsible for ensuring you have authorisation. The legal acknowledgement during onboarding is a record of this consent and persists locally; we do not transmit it.
-
----
-
-## 9. Changes to this policy
-
-If we materially change how data is handled, we will:
-1. Update this document and increment the version number
-2. Show an in-app notice on the next launch
-3. Update the GitHub-hosted copy at the same time
-
-You are bound by the version that was effective at the time you used the app. Old versions remain in the GitHub repository's git history.
-
----
-
-## 10. Contact
-
-- **Email:** `halirlnj@gmail.com`
-- **GitHub issues (preferred for non-sensitive questions):** [project repository] — open an issue with the `privacy` label
-- **Response time:** Within 30 days for formal data-subject requests, sooner for general questions
-
----
-
-*Last updated: 2026-05-08*
+Changes are published on this page with a new date. If data starts to be handled differently, the app says so before the change takes effect.

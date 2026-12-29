@@ -113,7 +113,7 @@ class AppDatabase {
       return databaseFactoryFfi.openDatabase(
         dbPath,
         options: OpenDatabaseOptions(
-          version: 10,
+          version: 11,
           onCreate: _onCreate,
           onUpgrade: _onUpgrade,
           onConfigure: (db) async {
@@ -130,7 +130,7 @@ class AppDatabase {
     return openDatabase(
       dbPath,
       password: password, // Enable encryption via sqflite_sqlcipher on mobile
-      version: 10,
+      version: 11,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onConfigure: (db) async {
@@ -215,10 +215,24 @@ class AppDatabase {
         download_mbps REAL NOT NULL,
         upload_mbps REAL NOT NULL,
         packet_loss REAL NOT NULL DEFAULT 0,
-        loaded_latency_ms REAL NOT NULL DEFAULT 0
+        loaded_latency_ms REAL NOT NULL DEFAULT 0,
+        $_speedTestContextColumns
       )
     ''');
   }
+
+  /// Where each speed test ran (v11): the link, the Wi-Fi network and radio
+  /// link, or the mobile operator. Rows from before v11 have NULLs here and
+  /// read as "unknown link" — never counted against the home plan.
+  static const _speedTestContextColumns = '''
+        link TEXT,
+        ssid TEXT,
+        bssid TEXT,
+        rssi INTEGER,
+        link_speed_mbps INTEGER,
+        network_context TEXT,
+        carrier TEXT,
+        generation TEXT''';
 
   Future<void> _createDiagnosisHistoryTable(Database db) async {
     await db.execute('''
@@ -404,6 +418,22 @@ class AppDatabase {
       // Additive only — v9 shipped to production, so existing rows must
       // survive every migration from here on.
       await _createDiagnosisHistoryTable(db);
+    }
+    if (oldVersion < 11) {
+      // Additive: existing results keep their numbers and read as "unknown
+      // link" — they cannot be told apart after the fact.
+      for (final column in const [
+        'link TEXT',
+        'ssid TEXT',
+        'bssid TEXT',
+        'rssi INTEGER',
+        'link_speed_mbps INTEGER',
+        'network_context TEXT',
+        'carrier TEXT',
+        'generation TEXT',
+      ]) {
+        await db.execute('ALTER TABLE speed_test_results ADD COLUMN $column');
+      }
     }
   }
 

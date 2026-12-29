@@ -9,7 +9,15 @@ abstract class DiagnosticsEvent extends Equatable {
 }
 
 class DiagnosticsStarted extends DiagnosticsEvent {
-  const DiagnosticsStarted();
+  const DiagnosticsStarted({this.reuseSpeedTestWithin});
+
+  /// Use the newest speed test on this connection instead of running one,
+  /// when it is younger than this. Null always measures — a re-check after
+  /// a fix must not be answered with the result from before it.
+  final Duration? reuseSpeedTestWithin;
+
+  @override
+  List<Object?> get props => [reuseSpeedTestWithin];
 }
 
 /// Loads the most recent stored run so the idle screen can show it.

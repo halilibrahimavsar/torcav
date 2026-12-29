@@ -30,7 +30,7 @@ class DeadReckoningEngine {
   static const _baselineAlpha = 0.05;
 
   /// Acceleration above the baseline that counts as a footfall. Tuned for the
-  /// slow, deliberate walk an AR survey produces, not for jogging.
+  /// slow, deliberate walk a survey produces, not for jogging.
   static const stepDynamicThreshold = 0.45;
 
   /// Debounce between footfalls; below this a single stride double-counts.
@@ -52,7 +52,7 @@ class DeadReckoningEngine {
 
   // ── Emission throttle ───────────────────────────────────────────────
   static const _emitMinDeltaDegrees = 0.4;
-  static const _emitMinIntervalMs = 33; // ~30 Hz, for AR projection smoothness
+  static const _emitMinIntervalMs = 33; // ~30 Hz, for a smooth position dot
 
   double _x = 0;
   double _y = 0;

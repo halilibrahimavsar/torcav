@@ -1,6 +1,5 @@
 import 'package:torcav/core/extensions/context_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 
 /// Explains, in plain language, what the on-device Ping Stabilizer does
@@ -34,11 +33,7 @@ class StabilizerExplainer extends StatelessWidget {
           leading: Icon(Icons.info_outline_rounded, color: scheme.primary),
           title: Text(
             l10n.howPingStabilizerWorksTitle,
-            style: GoogleFonts.outfit(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
-              color: scheme.onSurface,
-            ),
+            style: context.type.label.copyWith(color: scheme.onSurface),
           ),
           subtitle: Text(
             l10n.stabilizerExplainerSubtitle,
@@ -65,6 +60,7 @@ class StabilizerExplainer extends StatelessWidget {
                 l10n.whatItDoesNotBullet1,
                 l10n.whatItDoesNotBullet2,
                 l10n.whatItDoesNotBullet3,
+                l10n.whatItDoesNotBullet4,
               ],
             ),
             const SizedBox(height: 12),
@@ -79,6 +75,7 @@ class StabilizerExplainer extends StatelessWidget {
                 l10n.risksBullet5,
                 l10n.risksBullet6,
                 l10n.risksBullet7,
+                l10n.risksBullet8,
               ],
             ),
           ],

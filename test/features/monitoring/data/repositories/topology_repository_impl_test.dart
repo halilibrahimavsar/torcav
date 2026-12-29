@@ -1,3 +1,4 @@
+import 'package:torcav/core/network/local_link.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -18,22 +19,29 @@ class _MockScanSessionStore extends Mock implements ScanSessionStore {}
 class _MockNetworkScanRepository extends Mock
     implements NetworkScanRepository {}
 
+class _MockLocalLink extends Mock implements LocalLink {}
+
 void main() {
   late _MockNetworkInfo networkInfo;
   late _MockScanSessionStore scanStore;
   late _MockNetworkScanRepository scanRepo;
+  late _MockLocalLink link;
   late TopologyRepositoryImpl repo;
 
   setUp(() {
     networkInfo = _MockNetworkInfo();
     scanStore = _MockScanSessionStore();
     scanRepo = _MockNetworkScanRepository();
+    link = _MockLocalLink();
     repo = TopologyRepositoryImpl(
       networkInfo,
       scanStore,
       scanRepo,
       TopologyBuilder(),
+      link,
     );
+    // No native side: the plugin's addresses are used.
+    when(link.read).thenAnswer((_) async => const LocalAddress.unknown());
 
     when(() => networkInfo.getWifiIP()).thenAnswer((_) async => '192.168.1.10');
     when(
@@ -111,6 +119,18 @@ void main() {
   });
 
   group('buildFromDevices', () {
+    test('on mobile data the operator address is not drawn', () async {
+      when(link.read).thenAnswer((_) async => const LocalAddress.none());
+      when(() => networkInfo.getWifiIP()).thenAnswer((_) async => '10.54.3.9');
+
+      final topology = (await repo.buildFromDevices(
+        [],
+      )).getOrElse(() => throw StateError('no topology'));
+
+      expect(topology.currentDevice?.ip, isNull);
+      expect(topology.gateway, isNull);
+    });
+
     test('returns Right(topology) built from supplied devices', () async {
       when(
         () => scanStore.latest,

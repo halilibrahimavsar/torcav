@@ -16,7 +16,9 @@ class HostTrustClassifier {
 
   HostTrustAssessment classify(HostScanResult host) {
     final reasons = <HostTrustReason>[];
-    var level = HostTrustLevel.safe;
+    // "Safe" needs someone to have looked. A fast sweep only pings.
+    var level =
+        host.portsChecked ? HostTrustLevel.safe : HostTrustLevel.unchecked;
 
     void escalateTo(HostTrustLevel candidate) {
       if (candidate.index > level.index) level = candidate;
@@ -49,9 +51,8 @@ class HostTrustClassifier {
       escalateTo(HostTrustLevel.risky);
       reasons.add(
         HostTrustReason(
-          summary:
-              'Aggregate exposure score is ${host.exposureScore.toStringAsFixed(0)}/100 — '
-              'this device has multiple weak signals stacked together.',
+          kind: HostTrustReasonKind.highExposure,
+          score: host.exposureScore,
         ),
       );
     } else if (host.exposureScore >= 60) {
@@ -62,43 +63,42 @@ class HostTrustClassifier {
     if (host.isSuspicious) {
       escalateTo(HostTrustLevel.caution);
       reasons.add(
-        const HostTrustReason(
-          summary:
-              'Device looks unusual for this network — vendor or naming '
-              'doesn\'t match the rest of your home gear.',
-          remediation:
-              'If you don\'t recognise this device, change your Wi-Fi '
-              'password and check the router\'s admin page.',
-        ),
+        const HostTrustReason(kind: HostTrustReasonKind.unfamiliarDevice),
       );
     }
 
-    final headline = _headlineFor(host, level, reasons);
     return HostTrustAssessment(
       level: level,
-      headline: headline,
+      headline: _headlineFor(host, level, reasons),
       reasons: List.unmodifiable(reasons),
     );
   }
 
-  String _headlineFor(
+  HostTrustHeadline _headlineFor(
     HostScanResult host,
     HostTrustLevel level,
     List<HostTrustReason> reasons,
   ) {
+    final hasFinding =
+        reasons.isNotEmpty && reasons.first.kind == HostTrustReasonKind.finding;
     switch (level) {
       case HostTrustLevel.risky:
-        if (reasons.isNotEmpty) return reasons.first.summary;
-        return 'Multiple issues detected on this device.';
+        return hasFinding
+            ? HostTrustHeadline.finding
+            : HostTrustHeadline.multipleIssues;
       case HostTrustLevel.caution:
-        if (host.isSuspicious) {
-          return 'This device looks unfamiliar — double-check it\'s yours.';
-        }
-        if (reasons.isNotEmpty) return reasons.first.summary;
-        return 'Some weak signals — worth a look but not urgent.';
+        if (host.isSuspicious) return HostTrustHeadline.unfamiliar;
+        return hasFinding
+            ? HostTrustHeadline.finding
+            : HostTrustHeadline.someWeakSignals;
       case HostTrustLevel.safe:
-        if (host.isGateway) return 'Your router. No issues found.';
-        return 'Looks normal. No risky services exposed.';
+        return host.isGateway
+            ? HostTrustHeadline.routerClean
+            : HostTrustHeadline.noRiskyPorts;
+      case HostTrustLevel.unchecked:
+        return host.isGateway
+            ? HostTrustHeadline.routerUnchecked
+            : HostTrustHeadline.portsUnchecked;
     }
   }
 }

@@ -18,6 +18,8 @@ import '../entities/placement_suggestion.dart';
 class HeatmapPlacementService {
   const HeatmapPlacementService();
 
+  /// Fewer spots than this say nothing about a home, good or bad.
+  static const int _minPoints = 8;
   static const int _deadZoneDbm = -75;
   static const double _clusterRadiusMeters = 4.0;
   static const double _smallProblemFraction = 0.05;
@@ -31,6 +33,16 @@ class HeatmapPlacementService {
         deadZoneCount: 0,
         totalPoints: 0,
         headlineKey: 'placementNoSurvey',
+      );
+    }
+
+    if (total < _minPoints) {
+      return PlacementSuggestion(
+        advice: PlacementAdvice.noActionNeeded,
+        deadZoneCount: points.where((p) => p.rssi <= _deadZoneDbm).length,
+        totalPoints: total,
+        headlineKey: 'placementTooShort',
+        suggestionKey: 'placementTooShortDetail',
       );
     }
 

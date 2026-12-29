@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import '../../../../core/platform/private_dns_state.dart';
 import '../../domain/entities/dns_test_result.dart';
 
 @LazySingleton()
@@ -38,32 +39,13 @@ class DnsDataSource {
   Future<DnsTestResult> performTest() async {
     final List<String> detectedServers = [];
     bool isHijacked = false;
-    bool isLeaking = false;
     final evidence = <String>[];
     var status = DnsSecurityStatus.secure;
-    bool dnssecSupported = false;
-    bool encryptedDnsActive = false;
-    bool dohReachable = false;
-    bool dotReachable = false;
-    String encryptedProtocol = 'UDP/Basic';
-    String ispName = 'Identifying...';
 
     try {
-      final startTime = DateTime.now();
-
-      // 1. Resolver Identification
-      final [akamaiIp, openDnsInfo] = await Future.wait([
-        _resolveFirst('whoami.akamai.net'),
-        _resolveFirstText('debug.opendns.com'),
-      ]);
-
-      final systemLatency = DateTime.now().difference(startTime).inMilliseconds;
-      evidence.add('System DNS latency: ${systemLatency}ms');
-
-      if (akamaiIp != null) {
-        detectedServers.add(akamaiIp);
-        evidence.add('Detected Resolver IP: $akamaiIp');
-      }
+      // 1. Which resolver answers us, seen from outside.
+      final resolverIp = await _resolveFirst('whoami.akamai.net');
+      if (resolverIp != null) detectedServers.add(resolverIp);
 
       // 2. Canary Domain Lookups for Hijacking Detection
       final results = await Future.wait([
@@ -84,90 +66,63 @@ class DnsDataSource {
         }
       }
 
-      // 3. Encrypted DNS: known-resolver shortcut + live transport probes.
-      // The probes confirm whether this network actually *permits* encrypted
-      // DNS — a network that blocks both DoH and DoT is forcing plaintext.
-      final knownResolver = _classifyKnownResolver(akamaiIp);
+      // 3. Is this phone's DNS encrypted (Android's Private DNS), and does
+      // the network let encrypted transports through at all?
+      final privateDns = await PrivateDnsState.isActive();
       final transports = await _probeEncryptedTransports();
-      dohReachable = transports['doh']!;
-      dotReachable = transports['dot']!;
-      encryptedDnsActive =
-          (knownResolver['active'] as bool) || dohReachable || dotReachable;
-      encryptedProtocol = _describeProtocol(
-        knownStatus: knownResolver['status'] as String,
-        doh: dohReachable,
-        dot: dotReachable,
-      );
-      if (dohReachable) evidence.add('DoH (RFC 8484) reachable');
-      if (dotReachable) evidence.add('DoT (TCP 853) reachable');
-      if (!dohReachable && !dotReachable) {
-        evidence.add('Encrypted DNS blocked: network permits only plaintext');
-        if (status == DnsSecurityStatus.secure) {
-          status = DnsSecurityStatus.warning;
-        }
-      }
-
-      // 4. DNSSEC Verification on System Resolver
-      final systemDnssec = await _checkSystemDnssec();
-      dnssecSupported = systemDnssec;
-      if (dnssecSupported) evidence.add('System DNSSEC validation confirmed');
-
-      // 5. Heuristic ISP & Leak Detection
-      final ispInfo = await _detectIspAndLeads(akamaiIp);
-      ispName = ispInfo['isp'] as String;
-      isLeaking = ispInfo['isLeaking'] as bool;
-      if (isLeaking) {
+      final dohReachable = transports['doh']!;
+      final dotReachable = transports['dot']!;
+      if (!dohReachable &&
+          !dotReachable &&
+          status == DnsSecurityStatus.secure) {
         status = DnsSecurityStatus.warning;
-        evidence.add('DNS Leak detected: Local ISP intercepted custom DNS');
       }
 
-      // 6. DNS Benchmark
-      final benchmarkResult = await runBenchmarkWithDnssec();
-      final benchmarks = benchmarkResult.benchmarks;
-      // Combine DNSSEC support (if any benchmarked or system supports it)
-      dnssecSupported = dnssecSupported || benchmarkResult.dnssecSupported;
+      // 4. Does the resolver in use check DNSSEC signatures?
+      final dnssec = await _checkSystemDnssec();
 
-      final currentDns =
-          detectedServers.isNotEmpty ? detectedServers.first : 'System Default';
+      // 5. Response times of the public resolvers.
+      final benchmarks = (await runBenchmarkWithDnssec()).benchmarks;
 
       return DnsTestResult(
-        currentDns: currentDns,
-        ispName: ispName,
+        currentDns: detectedServers.firstOrNull ?? '',
+        ispName: resolverOwner(resolverIp),
         isHijacked: isHijacked,
-        isLeaking: isLeaking,
         status: status,
         detectedServers: detectedServers,
-        encryptedDnsActive: encryptedDnsActive,
-        encryptedProtocol: encryptedProtocol,
+        encryptedDnsActive: privateDns == true,
+        encryptedProtocol: switch (privateDns) {
+          true => DnsTestResult.protocolPrivateDns,
+          false => DnsTestResult.protocolUnencrypted,
+          null => DnsTestResult.protocolUnknown,
+        },
         dohReachable: dohReachable,
         dotReachable: dotReachable,
-        dnssecSupported: dnssecSupported,
+        dnssecSupported: dnssec,
         evidence: evidence.join(' | '),
         benchmarks: benchmarks,
+        testedAt: DateTime.now(),
       );
     } catch (e) {
       return DnsTestResult(
-        currentDns: 'Unknown',
-        ispName: 'Network Error',
+        currentDns: '',
+        ispName: '',
         isHijacked: false,
-        isLeaking: false,
         status: DnsSecurityStatus.warning,
         detectedServers: const [],
-        encryptedProtocol: 'Unknown',
         evidence: 'Failed: $e',
+        testedAt: DateTime.now(),
       );
     }
   }
 
   Future<DnsBenchmarkResultGroup> runBenchmarkWithDnssec() async {
     final results = <DnsBenchmarkResult>[];
-    bool dnssecGlobal = false;
 
     // Test providers in parallel
     final futures =
         _providers.map((p) async {
           final probe = await _measureLatencyAndDnssec(p['ip'] as String);
-          if (probe.dnssec) dnssecGlobal = true;
           return DnsBenchmarkResult(
             name: p['name'] as String,
             primaryIp: p['ip'] as String,
@@ -190,49 +145,26 @@ class DnsDataSource {
       results[0] = results[0].copyWith(isRecommended: true);
     }
 
-    return DnsBenchmarkResultGroup(
-      benchmarks: results,
-      dnssecSupported: dnssecGlobal,
-    );
+    return DnsBenchmarkResultGroup(benchmarks: results);
   }
 
-  /// Maps a detected resolver IP to a known encrypted-DNS provider.
-  /// Synchronous fast path — does not prove encryption is in use, only that
-  /// the resolver belongs to a provider that offers DoH/DoT.
-  Map<String, dynamic> _classifyKnownResolver(String? resolverIp) {
-    if (resolverIp == null) {
-      return {'active': false, 'status': 'UDP/Unencrypted'};
-    }
+  /// Who runs the resolver at [resolverIp]: a public service's name, 'other'
+  /// for the network's or operator's own, '' when unknown.
+  @visibleForTesting
+  static String resolverOwner(String? resolverIp) {
+    if (resolverIp == null) return '';
     if (resolverIp == '1.1.1.1' ||
         resolverIp == '1.0.0.1' ||
         resolverIp.startsWith('172.64.') ||
         resolverIp.startsWith('162.159.')) {
-      return {'active': true, 'status': 'Cloudflare'};
+      return 'Cloudflare';
     }
-    if (resolverIp == '8.8.8.8' || resolverIp == '8.8.4.4') {
-      return {'active': true, 'status': 'Google'};
-    }
+    if (resolverIp == '8.8.8.8' || resolverIp == '8.8.4.4') return 'Google';
     if (resolverIp == '9.9.9.9' || resolverIp == '149.112.112.112') {
-      return {'active': true, 'status': 'Quad9'};
+      return 'Quad9';
     }
-    if (resolverIp.startsWith('94.140.')) {
-      return {'active': true, 'status': 'AdGuard'};
-    }
-    return {'active': false, 'status': 'UDP/Unencrypted'};
-  }
-
-  /// Builds a human-readable protocol label from the live probe results.
-  String _describeProtocol({
-    required String knownStatus,
-    required bool doh,
-    required bool dot,
-  }) {
-    final transports = <String>[];
-    if (doh) transports.add('DoH');
-    if (dot) transports.add('DoT');
-    if (transports.isEmpty) return 'UDP/Unencrypted';
-    final prefix = knownStatus == 'UDP/Unencrypted' ? '' : '$knownStatus ';
-    return '$prefix${transports.join('/')}';
+    if (resolverIp.startsWith('94.140.')) return 'AdGuard';
+    return 'other';
   }
 
   /// Actively verifies whether encrypted DNS transports are usable on the
@@ -364,57 +296,27 @@ class DnsDataSource {
     }
   }
 
-  Future<String?> _resolveFirstText(String host) async {
-    return null;
-  }
-
-  /// Complex DNSSEC validation on the active system resolver path.
-  Future<bool> _checkSystemDnssec() async {
-    try {
-      // Step 1: Resolve a domain that MUST succeed with DNSSEC
-      final okResult = await InternetAddress.lookup(
-        'sigok.vertebrate.adns.network',
-      ).timeout(const Duration(seconds: 2));
-
-      if (okResult.isEmpty) return false;
-
-      // Step 2: Resolve a domain that MUST fail if DNSSEC is validating
+  /// Whether the resolver in use refuses answers with broken DNSSEC
+  /// signatures; null when the test could not run. `dnssec-failed.org` is
+  /// signed wrongly on purpose.
+  Future<bool?> _checkSystemDnssec() async {
+    Future<bool?> resolves(String host) async {
       try {
-        await InternetAddress.lookup(
-          'sigfail.vertebrate.adns.network',
-        ).timeout(const Duration(seconds: 2));
-        // If it resolved, DNSSEC is NOT validating or is stripped
+        final found = await InternetAddress.lookup(
+          host,
+        ).timeout(const Duration(seconds: 3));
+        return found.isNotEmpty;
+      } on SocketException {
         return false;
-      } catch (e) {
-        // Most system resolvers return a timeout or specific error on sigfail
-        return true;
+      } on TimeoutException {
+        return null;
       }
-    } catch (_) {
-      return false;
-    }
-  }
-
-  Future<Map<String, dynamic>> _detectIspAndLeads(String? resolverIp) async {
-    String isp = 'Generic Network';
-    bool isLeaking = false;
-
-    if (resolverIp == null) return {'isp': isp, 'isLeaking': false};
-
-    // Very basic heuristic: if it's a known public DNS, but ISP matches common patterns
-    // Hard to do strictly local without GeoIP DB.
-    // For now, we identify if it's NOT a public DNS we know.
-    bool constitutesPublicDns = _providers.any(
-      (p) => (p['ip'] as String) == resolverIp,
-    );
-
-    if (constitutesPublicDns) {
-      isp =
-          'Public DNS (${_providers.firstWhere((p) => p['ip'] == resolverIp)['name']})';
-    } else {
-      isp = 'Private/ISP Resolver';
     }
 
-    return {'isp': isp, 'isLeaking': isLeaking};
+    // A working lookup first: otherwise "did not resolve" proves nothing.
+    if (await resolves('cloudflare.com') != true) return null;
+    final broken = await resolves('dnssec-failed.org');
+    return broken == null ? null : !broken;
   }
 }
 
@@ -426,9 +328,5 @@ class DnsProbeResult {
 
 class DnsBenchmarkResultGroup {
   final List<DnsBenchmarkResult> benchmarks;
-  final bool dnssecSupported;
-  DnsBenchmarkResultGroup({
-    required this.benchmarks,
-    required this.dnssecSupported,
-  });
+  DnsBenchmarkResultGroup({required this.benchmarks});
 }

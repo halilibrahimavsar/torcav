@@ -16,6 +16,33 @@ class IspEvidenceLabels extends Equatable {
   final String samplesHeader;
   final String disclaimer;
 
+  /// "Lowest / median / highest" line label; omitted when null.
+  final String? spreadLabel;
+
+  /// Labels for the evening-peak vs rest-of-day split; the split is shown
+  /// only when both are set and both windows have samples. Providers answer
+  /// "it is only slow in the evening" differently from "it is always slow".
+  final String? eveningLabel;
+  final String? daytimeLabel;
+
+  /// "{n} tests" formatter for the split lines.
+  final String Function(int count)? testsCount;
+
+  /// Which server measured, and that it is not an official measurement.
+  final String? serverLine;
+
+  /// What to do with the report, in order; omitted when empty.
+  /// "Measured on: {networks} (Wi-Fi). Mobile data results are not
+  /// included." — where the samples come from.
+  final String Function(String networks)? measuredOnLine;
+
+  /// Wi-Fi link during the tests: median signal (dBm) and link rate (Mbps),
+  /// so the radio cannot be blamed for a slow line.
+  final String Function(int dbm, int linkMbps)? wifiLinkLine;
+
+  final String? nextStepsHeader;
+  final List<String> nextSteps;
+
   const IspEvidenceLabels({
     required this.title,
     required this.generatedAtLabel,
@@ -25,6 +52,15 @@ class IspEvidenceLabels extends Equatable {
     required this.percentOfPlan,
     required this.samplesHeader,
     required this.disclaimer,
+    this.spreadLabel,
+    this.eveningLabel,
+    this.daytimeLabel,
+    this.testsCount,
+    this.serverLine,
+    this.measuredOnLine,
+    this.wifiLinkLine,
+    this.nextStepsHeader,
+    this.nextSteps = const [],
   });
 
   @override
@@ -37,5 +73,11 @@ class IspEvidenceLabels extends Equatable {
     percentOfPlan,
     samplesHeader,
     disclaimer,
+    spreadLabel,
+    eveningLabel,
+    daytimeLabel,
+    serverLine,
+    nextStepsHeader,
+    nextSteps,
   ];
 }

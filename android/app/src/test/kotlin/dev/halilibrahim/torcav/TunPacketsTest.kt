@@ -145,4 +145,48 @@ class TunPacketsTest {
         assertIpChecksumValid(icmp)
         assertEquals(0, TunPackets.checksum(icmp, 20, icmp.size - 20, 0L))
     }
+
+    private fun ipv6(next: Int, l4: ByteArray, dstFirst: Int = 0x2a): ByteArray {
+        val out = ByteArray(40 + l4.size)
+        out[0] = 0x60
+        out[4] = (l4.size ushr 8).toByte()
+        out[5] = l4.size.toByte()
+        out[6] = next.toByte()
+        out[7] = 64
+        out[8] = 0xfd.toByte()
+        out[23] = 2
+        out[24] = dstFirst.toByte()
+        out[39] = 9
+        System.arraycopy(l4, 0, out, 40, l4.size)
+        return out
+    }
+
+    @Test
+    fun `a paused app's IPv6 packet is refused with a valid ICMPv6 error`() {
+        val syn = ipv6(TunPackets.PROTO_TCP, ByteArray(1400) { it.toByte() })
+        val reply = TunPackets.icmp6Unreachable(syn, syn.size)!!
+
+        assertEquals(1280, reply.size)
+        assertArrayEquals(syn.copyOfRange(24, 40), reply.copyOfRange(8, 24))
+        assertArrayEquals(syn.copyOfRange(8, 24), reply.copyOfRange(24, 40))
+        assertEquals(1, reply[40].toInt())
+        assertEquals(4, reply[41].toInt())
+        assertArrayEquals(syn.copyOfRange(0, 60), reply.copyOfRange(48, 108))
+        val icmpLen = reply.size - 40
+        assertEquals(icmpLen, TunPackets.u16(reply, 4))
+        var pseudo = icmpLen.toLong() + TunPackets.PROTO_ICMP6
+        for (off in 8 until 40 step 2) pseudo += TunPackets.u16(reply, off)
+        assertEquals(0, TunPackets.checksum(reply, 40, icmpLen, pseudo))
+    }
+
+    @Test
+    fun `multicast, IPv4 and ICMPv6 errors get no answer`() {
+        val payload = ByteArray(16)
+        val multicast = ipv6(TunPackets.PROTO_UDP, payload, dstFirst = 0xff)
+        assertNull(TunPackets.icmp6Unreachable(multicast, multicast.size))
+        val error = ipv6(TunPackets.PROTO_ICMP6, byteArrayOf(1, 0, 0, 0, 0, 0, 0, 0))
+        assertNull(TunPackets.icmp6Unreachable(error, error.size))
+        val v4 = ipv4(TunPackets.PROTO_UDP, payload)
+        assertNull(TunPackets.icmp6Unreachable(v4, v4.size))
+    }
 }

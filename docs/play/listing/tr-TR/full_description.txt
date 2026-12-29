@@ -1,0 +1,38 @@
+İnternetin yavaş ama sorun nerede, bilmiyor musun? Torcav telefonundan bağlantını ölçer, nedenini kanıtıyla söyler ve senin yapabileceğin tek adımı gösterir.
+
+— Tek bakışta durum
+Telefon, modem ve internet arasındaki yol çizilir. Hangi tarafta sorun varsa orada görürsün: Wi-Fi sinyali mi, modem mi, operatör mü?
+
+— Şikâyetini seç, çözümüne git
+• İnternetim yavaş: sinyali, hızı ve DNS'i ölçer, nedenini söyler
+• Bir odada çekmiyor: evi gez, zayıf yerleri haritada gör
+• Oyunda ya da görüşmede takılıyor: bağlantını izler, istersen diğer uygulamaların internetini duraklatır
+• Operatörümle konuşacağım: ödediğin hızla ölçülen hızı karşılaştırır, gönderebileceğin bir rapor hazırlar
+
+— Evdeki ağın
+• Wi-Fi'ına kimler bağlı, tanımadığın cihaz var mı?
+• Kanalın kalabalık mı, değiştirmeye değer mi?
+• Ağının güvenlik ayarları yeterli mi?
+• Misafirler için QR koduyla Wi-Fi paylaşımı
+
+— Wi-Fi ve mobil veri
+Operatörünü, şebeke türünü ve sinyalini gösterir. Her hız sonucu nerede ölçüldüğüyle birlikte saklanır; mobil sonucun ev internetine karışmaz.
+
+— Meraklısı için
+Ham ölçümler, kanal görünümü, ağ haritası, DNS testi ve PDF, CSV, JSON dışa aktarma aynı uygulamada. Aramazsan önüne çıkmaz.
+
+— Gizlilik
+Hesap yok, reklam yok, analiz yok. Ölçümlerin telefonunda şifreli saklanır. Uygulamanın bağlandığı her adres gizlilik politikasında tek tek yazılıdır.
+
+— VPN hizmetinin kullanımı
+Torcav, Android'in VPN hizmetini (VpnService) yalnız sen açarsan iki işlev için kullanır. İkisi de telefonunda çalışır, Torcav'a ait bir VPN sunucusu yoktur:
+1. Hızlı DNS: site adlarının sorgularını seçtiğin genel DNS sunucusuna yönlendirir. Web, oyun ve görüşme trafiği tünele girmez.
+2. Oyun ve görüşme oturumu: seçtiğin süre boyunca diğer uygulamaların bağlantılarını telefonda reddeder. Trafikleri okunmaz, kaydedilmez, iletilmez.
+İkisini de istediğin an kapatabilirsin.
+
+— Bilmen gerekenler
+• Torcav modemine ya da başka cihazlara müdahale etmez; ayar değişikliklerini sana adım adım gösterir, sen yaparsın.
+• Oyun sunucusuna olan uzaklığı kısaltmaz, internet paketinden fazla hız vermez.
+• Android, Wi-Fi adlarını ve taramayı konum iznine bağlar. Konumun kaydedilmez ve gönderilmez.
+• Hız testi veri harcar: 100 Mbps bir hatta yaklaşık 250 MB.
+• Yalnız kendi ağını ya da izin verilen ağları tara.

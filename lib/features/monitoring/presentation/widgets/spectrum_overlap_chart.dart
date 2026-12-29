@@ -63,7 +63,7 @@ class _SpectrumOverlapChartState extends State<SpectrumOverlapChart> {
         ),
         child: Text(
           l10n.spectrumOverlapEmptyHint,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 13,
             color: onSurface.withValues(alpha: 0.55),
           ),
@@ -84,7 +84,7 @@ class _SpectrumOverlapChartState extends State<SpectrumOverlapChart> {
       decoration: BoxDecoration(
         color:
             isDark
-                ? const Color(0xFF0F172A)
+                ? Theme.of(context).colorScheme.surfaceContainer
                 : Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: onSurface.withValues(alpha: 0.12)),
@@ -346,7 +346,7 @@ class _SpectrumPainter extends CustomPainter {
     canvas.drawRRect(
       RRect.fromRectAndRadius(bgRect, const Radius.circular(3)),
       Paint()
-        ..color = (isDark ? const Color(0xFF0F172A) : Colors.white).withValues(
+        ..color = (isDark ? const Color(0xFF151D1B) : Colors.white).withValues(
           alpha: 0.85,
         ),
     );
@@ -387,7 +387,7 @@ class _SpectrumPainter extends CustomPainter {
         gridPaint..color = onSurface.withValues(alpha: 0.2),
       );
       tp.text = TextSpan(
-        text: 'CH$ch',
+        text: '$ch',
         style: AppTypography.standard.caption.copyWith(
           color: onSurface.withValues(alpha: 0.5),
         ),
@@ -535,7 +535,9 @@ class _SelectedNetworkChip extends StatelessWidget {
         decoration: BoxDecoration(
           color:
               isDark
-                  ? const Color(0xFF1E293B).withValues(alpha: 0.95)
+                  ? Theme.of(
+                    context,
+                  ).colorScheme.surfaceContainerHigh.withValues(alpha: 0.95)
                   : Colors.white.withValues(alpha: 0.95),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(color: accentColor.withValues(alpha: 0.5)),

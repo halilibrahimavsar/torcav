@@ -1,3 +1,4 @@
+import 'package:torcav/features/wifi_scan/presentation/security_type_label.dart';
 import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -157,7 +158,7 @@ class WifiDetailsPage extends StatelessWidget {
                         SecurityStatus.critical =>
                           context.l10n.securityStatusCritical,
                       },
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: color,
@@ -181,7 +182,7 @@ class WifiDetailsPage extends StatelessWidget {
                     SecurityStatus.critical =>
                       context.l10n.securitySummaryCritical,
                   },
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 14,
                     color: Theme.of(
                       context,
@@ -224,7 +225,7 @@ class WifiDetailsPage extends StatelessWidget {
             children: [
               Text(
                 '$score',
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 64,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -239,7 +240,7 @@ class WifiDetailsPage extends StatelessWidget {
                   SecurityStatus.critical =>
                     context.l10n.securityStatusCritical,
                 }),
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -343,7 +344,7 @@ class WifiDetailsPage extends StatelessWidget {
           _buildDetailRow(
             context,
             l10n.security,
-            network.security.toString().split('.').last.toUpperCase(),
+            network.security.label(context.l10n),
           ),
           _buildDetailRow(
             context,
@@ -363,14 +364,14 @@ class WifiDetailsPage extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 16,
             ),
           ),
           Text(
             value,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: Theme.of(context).colorScheme.secondary,
               fontSize: 16,
             ),
@@ -408,7 +409,7 @@ class WifiDetailsPage extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: color,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
@@ -429,7 +430,7 @@ class WifiDetailsPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.recommendationLabel(rec),
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: Theme.of(context).colorScheme.secondary,
               fontWeight: FontWeight.w600,
             ),
@@ -493,7 +494,7 @@ class WifiDetailsPage extends StatelessWidget {
       children: [
         Text(
           context.l10n.capabilitiesLabel,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 13,
             fontWeight: FontWeight.bold,
             color: Theme.of(context).colorScheme.primary,
@@ -553,7 +554,7 @@ class WifiDetailsPage extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.noVulnerabilities,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: Theme.of(context).colorScheme.tertiary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

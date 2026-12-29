@@ -32,7 +32,7 @@ class SecurityTimelineView extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 l10n.noSecurityEvents,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: scheme.onSurfaceVariant,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -242,7 +242,7 @@ class SecurityEventCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     context.translateSecurityEvidence(event.evidence),
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: scheme.onSurfaceVariant,
                       fontSize: 12,
                       height: 1.4,

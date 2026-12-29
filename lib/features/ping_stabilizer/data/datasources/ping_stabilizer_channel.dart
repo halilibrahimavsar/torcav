@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/jitter_sample.dart';
+import '../../domain/entities/stabilizer_preflight.dart';
 
 /// Dart-side bridge to the `torcav/ping_stabilizer` method channel and the
 /// `torcav/ping_stabilizer/stats` event channel implemented by
@@ -21,7 +22,8 @@ class PingStabilizerChannel {
   StreamSubscription? _eventSub;
   final StreamController<JitterSample> _samplesCtrl =
       StreamController.broadcast();
-  final StreamController<void> _stoppedCtrl = StreamController.broadcast();
+  final StreamController<StabilizerStopReason> _stoppedCtrl =
+      StreamController.broadcast();
 
   /// Whether the native tunnel is up right now — it can outlive the Dart
   /// isolate that started it (foreground service, app swiped away).
@@ -44,6 +46,49 @@ class PingStabilizerChannel {
       return false;
     } on MissingPluginException {
       return false;
+    }
+  }
+
+  /// Private DNS / other-VPN state right before a start.
+  Future<StabilizerPreflight> preflight() async {
+    try {
+      final raw = await _method.invokeMethod<Map<dynamic, dynamic>>(
+        'preflight',
+      );
+      if (raw == null) return StabilizerPreflight.clear;
+      final name = raw['privateDnsName'];
+      return StabilizerPreflight(
+        privateDnsName: name is String && name.isNotEmpty ? name : null,
+        otherVpnActive: raw['otherVpnActive'] == true,
+      );
+    } on PlatformException {
+      return StabilizerPreflight.clear;
+    } on MissingPluginException {
+      return StabilizerPreflight.clear;
+    }
+  }
+
+  /// True once when the tunnel stopped without the user stopping it
+  /// (process killed, reboot). Clears the native flag.
+  Future<bool> consumeUnexpectedStop() async {
+    try {
+      return await _method.invokeMethod<bool>('consumeUnexpectedStop') ?? false;
+    } on PlatformException {
+      return false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
+
+  /// DNS servers of the network the device uses without the tunnel.
+  Future<List<String>> systemDns() async {
+    try {
+      final raw = await _method.invokeMethod<List<dynamic>>('systemDns');
+      return raw?.whereType<String>().toList() ?? const [];
+    } on PlatformException {
+      return const [];
+    } on MissingPluginException {
+      return const [];
     }
   }
 
@@ -144,7 +189,7 @@ class PingStabilizerChannel {
   /// notification "Stop" action or the system VPN revoke flow. The Cubit
   /// listens to this so the UI returns to idle without the user having to
   /// re-open the app and toggle off.
-  Stream<void> tunnelStopped() {
+  Stream<StabilizerStopReason> tunnelStopped() {
     _ensureListening();
     return _stoppedCtrl.stream;
   }
@@ -157,9 +202,10 @@ class PingStabilizerChannel {
         if (event is! Map) return;
         final m = event;
         if (m['stopped'] == true) {
-          _stoppedCtrl.add(null);
+          _stoppedCtrl.add(StabilizerStopReason.fromWire(m['reason']));
           return;
         }
+        final alerts = m['alerts'];
         _samplesCtrl.add(
           JitterSample(
             ts: DateTime.fromMillisecondsSinceEpoch(
@@ -170,6 +216,14 @@ class PingStabilizerChannel {
             jitterMs: (m['jitterMs'] as num?)?.toDouble() ?? 0,
             lossPct: (m['lossPct'] as num?)?.toDouble() ?? 0,
             activeDnsIp: m['activeDnsIp'] as String?,
+            lost: m['lost'] == true,
+            offline: m['offline'] == true,
+            baselineMs: (m['baselineMs'] as num?)?.toDouble(),
+            activeAlerts: {
+              if (alerts is List)
+                for (final a in alerts)
+                  ...StabilizerAlertKind.values.where((k) => k.name == a),
+            },
           ),
         );
       },

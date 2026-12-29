@@ -8,6 +8,7 @@ import 'package:torcav/core/settings/app_settings_store.dart';
 import '../../domain/entities/isp_evidence_labels.dart';
 import '../../domain/entities/plan_comparison.dart';
 import '../../domain/repositories/speed_test_history_repository.dart';
+import '../../domain/services/home_line_samples.dart';
 import '../../domain/services/isp_evidence_composer.dart';
 import '../../domain/usecases/compare_plan_speed_usecase.dart';
 
@@ -42,6 +43,7 @@ class PlanComparisonCubit extends Cubit<PlanComparisonState> {
   final AppSettingsStore _settings;
   final SpeedTestHistoryRepository _history;
   final IspEvidenceComposer _evidenceComposer;
+  final HomeLineSamples _samples;
 
   StreamSubscription<void>? _historySub;
   StreamSubscription<void>? _settingsSub;
@@ -51,6 +53,7 @@ class PlanComparisonCubit extends Cubit<PlanComparisonState> {
     this._settings,
     this._history,
     this._evidenceComposer,
+    this._samples,
   ) : super(const PlanComparisonInitial()) {
     _historySub = _history.changes.listen((_) => load());
     _settingsSub = _settings.changes.listen((_) => load());
@@ -80,7 +83,10 @@ class PlanComparisonCubit extends Cubit<PlanComparisonState> {
         current.comparison.sampleCount == 0) {
       return null;
     }
-    final samples = await _history.getRecent(limit: 10);
+    // Twenty home-line results: an evidence report is about a pattern over
+    // days, and only about the line the complaint is for — a mobile-data
+    // test in it would be the first thing an ISP throws out.
+    final samples = await _samples.recent();
     return _evidenceComposer.compose(
       comparison: current.comparison,
       samples: samples,

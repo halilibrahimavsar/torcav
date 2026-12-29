@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import '../../../../core/utils/vendor_name.dart';
 import '../../../network_scan/domain/entities/host_scan_result.dart';
 
 /// Result of a device classification inference.
@@ -148,7 +149,7 @@ abstract final class DeviceFeatureExtractor {
 
     // 2. Vendor hash (multi-hot)
     const vendorOffset = _numPorts;
-    for (final word in host.vendor.toLowerCase().split(' ')) {
+    for (final word in VendorName.known(host.vendor).toLowerCase().split(' ')) {
       if (word.isEmpty) continue;
       final bucket = _hashToBucket(word, _vendorHashDim);
       feat[vendorOffset + bucket] = 1.0;

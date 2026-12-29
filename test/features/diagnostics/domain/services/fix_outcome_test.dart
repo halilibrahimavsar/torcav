@@ -7,10 +7,13 @@ import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.
 import 'package:torcav/features/diagnostics/domain/services/fix_outcome.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
 
+import '../../../../helpers/fixtures.dart';
+
 DiagnosisResult _run(
   RootCauseCategory primary,
   Map<RootCauseCategory, double> severities, {
   double? download,
+  bool scanned = true,
 }) => DiagnosisResult(
   timestamp: DateTime(2026, 11, 3),
   primaryCause: primary,
@@ -19,8 +22,8 @@ DiagnosisResult _run(
       DiagnosisEvidence(category: e.key, severity: e.value),
   ],
   inputs: DiagnosisInputs(
-    connectedNetwork: null,
-    visibleNetworks: const [],
+    connectedNetwork: scanned ? buildWifiNetwork() : null,
+    visibleNetworks: scanned ? [buildWifiNetwork()] : const [],
     speedTest:
         download == null
             ? null
@@ -52,6 +55,15 @@ void main() {
     expect(c.downloadBeforeMbps, 41);
     expect(c.downloadAfterMbps, 86);
     expect(c.primaryAfter, RootCauseCategory.healthy);
+  });
+
+  test('a run that could not look does not call the cause fixed', () {
+    final c = evaluator.compare(
+      target: target,
+      before: before,
+      after: _run(RootCauseCategory.healthy, {}, scanned: false),
+    );
+    expect(c.outcome, FixOutcome.notMeasured);
   });
 
   test('a cause that is no longer observed at all is fixed', () {

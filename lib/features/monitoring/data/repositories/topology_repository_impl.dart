@@ -5,6 +5,7 @@ import 'package:injectable/injectable.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 
 import '../../../../core/errors/failures.dart';
+import '../../../../core/network/local_link.dart';
 import '../../../network_scan/domain/entities/network_device.dart';
 import '../../../network_scan/domain/repositories/network_scan_repository.dart';
 import '../../../wifi_scan/domain/services/scan_session_store.dart';
@@ -18,28 +19,34 @@ class TopologyRepositoryImpl implements TopologyRepository {
   final ScanSessionStore _scanStore;
   final NetworkScanRepository _networkScanRepo;
   final TopologyBuilder _topologyBuilder;
+  final LocalLink _localLink;
 
   const TopologyRepositoryImpl(
     this._networkInfo,
     this._scanStore,
     this._networkScanRepo,
     this._topologyBuilder,
+    this._localLink,
   );
+
+  /// The phone's and the router's address on the local network. Both null on
+  /// mobile data, where the plugin would report the operator's addresses —
+  /// the map then drew the phone twice, under an address it does not have.
+  Future<({String? own, String? gateway})> _addresses() async {
+    final local = await _localLink.read();
+    if (local.isOffLan) return (own: null, gateway: null);
+    return (
+      own: local.ip ?? await _networkInfo.getWifiIP(),
+      gateway: await _networkInfo.getWifiGatewayIP(),
+    );
+  }
 
   @override
   Stream<Either<Failure, NetworkTopology>> getTopologyStream() async* {
     try {
-      final results = await Future.wait([
-        _networkInfo.getWifiIP(),
-        _networkInfo.getWifiGatewayIP(),
-        _networkInfo.getWifiName(),
-        _networkInfo.getWifiBSSID(),
-      ]);
-
-      final currentIp = results[0];
-      final gatewayIp = results[1];
-      final ssid = (results[2] ?? '').replaceAll('"', '');
-      final bssid = results[3];
+      final (own: currentIp, gateway: gatewayIp) = await _addresses();
+      final ssid = (await _networkInfo.getWifiName() ?? '').replaceAll('"', '');
+      final bssid = await _networkInfo.getWifiBSSID();
 
       final latestSnapshot = _scanStore.latest;
       final wifiNetworks = latestSnapshot?.toLegacyNetworks() ?? [];
@@ -85,17 +92,9 @@ class TopologyRepositoryImpl implements TopologyRepository {
     List<NetworkDevice> devices,
   ) async {
     try {
-      final results = await Future.wait([
-        _networkInfo.getWifiIP(),
-        _networkInfo.getWifiGatewayIP(),
-        _networkInfo.getWifiName(),
-        _networkInfo.getWifiBSSID(),
-      ]);
-
-      final currentIp = results[0];
-      final gatewayIp = results[1];
-      final ssid = (results[2] ?? '').replaceAll('"', '');
-      final bssid = results[3];
+      final (own: currentIp, gateway: gatewayIp) = await _addresses();
+      final ssid = (await _networkInfo.getWifiName() ?? '').replaceAll('"', '');
+      final bssid = await _networkInfo.getWifiBSSID();
 
       final latestSnapshot = _scanStore.latest;
       final wifiNetworks = latestSnapshot?.toLegacyNetworks() ?? [];

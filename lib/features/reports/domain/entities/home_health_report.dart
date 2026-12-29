@@ -37,25 +37,27 @@ class HomeHealthReport extends Equatable {
   final String connectedSsid;
 
   /// Wi-Fi signal score 0..100 (higher is better). Built from RSSI and
-  /// channel cleanliness of the connected radio.
-  final int wifiScore;
+  /// channel cleanliness of the connected radio. Null when not measured —
+  /// as for every dial: a missing reading gets no number.
+  final int? wifiScore;
 
   /// Security score 0..100 inherited from the security analyzer.
-  final int securityScore;
+  final int? securityScore;
 
   /// Internet performance score 0..100 from the latest speed test +
   /// bufferbloat grade. 100 means "as fast as the radio can carry".
-  final int internetScore;
+  final int? internetScore;
 
   /// LAN exposure score 0..100 from the network scan. Lower exposureScore
   /// across hosts maps to a higher health score.
-  final int lanScore;
+  final int? lanScore;
 
   /// Localization key for the one-line headline.
   final String headlineKey;
 
-  /// The dial that scored worst — what the headline is about.
-  final HealthDial worstDial;
+  /// The dial that scored worst — what the headline is about. Null when no
+  /// dial was measured.
+  final HealthDial? worstDial;
 
   /// Short bullets for the report body, picked from the worst findings.
   final List<HealthAction> topActions;
@@ -76,9 +78,16 @@ class HomeHealthReport extends Equatable {
     required this.stats,
   });
 
-  /// Average of the four dials. Useful for a single "overall" score.
-  int get overallScore =>
-      ((wifiScore + securityScore + internetScore + lanScore) / 4).round();
+  int get measuredCount =>
+      [wifiScore, securityScore, internetScore, lanScore].nonNulls.length;
+
+  /// Average of the four dials; null unless all four were measured.
+  int? get overallScore {
+    final scores =
+        [wifiScore, securityScore, internetScore, lanScore].nonNulls.toList();
+    if (scores.length < 4) return null;
+    return (scores.reduce((a, b) => a + b) / 4).round();
+  }
 
   Map<String, dynamic> toJson() => {
     'generatedAt': generatedAt.toIso8601String(),
@@ -89,7 +98,7 @@ class HomeHealthReport extends Equatable {
     'internetScore': internetScore,
     'lanScore': lanScore,
     'headlineKey': headlineKey,
-    'worstDial': worstDial.name,
+    'worstDial': worstDial?.name,
     'topActions': topActions.map((a) => a.key).toList(),
     'stats': stats,
   };

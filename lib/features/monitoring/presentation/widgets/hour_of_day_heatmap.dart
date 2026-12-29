@@ -97,7 +97,7 @@ class HourOfDayHeatmap extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: GoogleFonts.outfit(
+        style: GoogleFonts.schibstedGrotesk(
           fontSize: 12,
           color: onSurface.withValues(alpha: 0.6),
           height: 1.4,
@@ -152,7 +152,7 @@ class _HourlyPainter extends CustomPainter {
 
       // Channel label
       tp.text = TextSpan(
-        text: 'CH$ch',
+        text: '$ch',
         style: AppTypography.standard.caption.copyWith(
           fontWeight: FontWeight.bold,
           color: textColor.withValues(alpha: 0.7),

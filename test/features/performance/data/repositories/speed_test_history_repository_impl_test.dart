@@ -3,6 +3,8 @@ import 'package:mocktail/mocktail.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:torcav/core/storage/app_database.dart';
 import 'package:torcav/features/performance/data/repositories/speed_test_history_repository_impl.dart';
+import 'package:torcav/core/network/network_context_type.dart';
+import 'package:torcav/features/performance/domain/entities/measured_on.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
 
 class _MockAppDatabase extends Mock implements AppDatabase {}
@@ -31,7 +33,15 @@ void main() {
               download_mbps REAL NOT NULL,
               upload_mbps REAL NOT NULL,
               packet_loss REAL NOT NULL DEFAULT 0,
-              loaded_latency_ms REAL NOT NULL DEFAULT 0
+              loaded_latency_ms REAL NOT NULL DEFAULT 0,
+              link TEXT,
+              ssid TEXT,
+              bssid TEXT,
+              rssi INTEGER,
+              link_speed_mbps INTEGER,
+              network_context TEXT,
+              carrier TEXT,
+              generation TEXT
             )
           ''');
         },
@@ -65,6 +75,41 @@ void main() {
   );
 
   group('SpeedTestHistoryRepositoryImpl', () {
+    test('keeps where each test ran', () async {
+      const wifi = MeasuredOn(
+        link: MeasuredLink.wifi,
+        ssid: 'Home',
+        bssid: 'aa:bb:cc:dd:ee:ff',
+        rssi: -52,
+        linkSpeedMbps: 866,
+        context: NetworkContextType.home,
+      );
+      const mobile = MeasuredOn(
+        link: MeasuredLink.mobile,
+        carrier: 'Turkcell',
+        generation: '5G',
+      );
+      await repo.save(sample(at: DateTime(2026, 11, 3)).withMeasuredOn(wifi));
+      await repo.save(sample(at: DateTime(2026, 11, 4)).withMeasuredOn(mobile));
+
+      final back = await repo.getRecent();
+      expect(back[0].measuredOn, mobile);
+      expect(back[1].measuredOn, wifi);
+    });
+
+    test('a row from before the link was kept reads as unknown', () async {
+      await db.insert('speed_test_results', {
+        'recorded_at': DateTime(2026, 7, 2).toIso8601String(),
+        'latency_ms': 10,
+        'jitter_ms': 1,
+        'download_mbps': 50,
+        'upload_mbps': 10,
+      });
+      final back = await repo.getRecent();
+      expect(back.single.measuredOn, MeasuredOn.unknown);
+      expect(back.single.measuredOn.countsForPlan(), isFalse);
+    });
+
     test('save inserts a row with all fields', () async {
       await repo.save(
         sample(

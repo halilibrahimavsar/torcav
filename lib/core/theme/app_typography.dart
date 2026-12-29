@@ -11,13 +11,15 @@ import 'package:google_fonts/google_fonts.dart';
 /// does, and a widget that reaches past them is making a claim it should
 /// justify.
 ///
-/// One family does the work (the calm redesign, 2026-11): Outfit, in sentence
-/// case with no added tracking. Hierarchy comes from size and weight, not from
-/// uppercase and letter-spacing. Only [data] — IPs, MACs, raw readings that
+/// One family does the work: Schibsted Grotesk, in sentence case. Hierarchy
+/// comes from size and weight — [display] and [lead] carry each main screen's
+/// one sentence — not from uppercase and letter-spacing. Only [data] — IPs, MACs, raw readings that
 /// line up in a column — keeps a monospace face.
 @immutable
 class AppTypography extends ThemeExtension<AppTypography> {
   const AppTypography({
+    required this.display,
+    required this.lead,
     required this.hero,
     required this.title,
     required this.section,
@@ -31,6 +33,12 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// Nothing smaller than this ships. Below ~12 the app's faces stop being
   /// readable at arm's length.
   static const minimumSize = 12.0;
+
+  /// The one sentence a screen exists to say.
+  final TextStyle display;
+
+  /// The line under [display]: what it rests on, what to do.
+  final TextStyle lead;
 
   /// Big numeric statement: a score, a throughput reading.
   final TextStyle hero;
@@ -56,12 +64,12 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// Measurements, identifiers, anything that lines up in a column.
   final TextStyle data;
 
-  static TextStyle _outfit(
+  static TextStyle _face(
     double size,
     FontWeight weight, {
     double? height,
     double? spacing,
-  }) => GoogleFonts.outfit(
+  }) => GoogleFonts.schibstedGrotesk(
     fontSize: size,
     fontWeight: weight,
     height: height,
@@ -73,18 +81,22 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// reaches [SemanticColors], and so a future density setting has somewhere
   /// to go.
   static final standard = AppTypography(
-    hero: _outfit(28, FontWeight.w700, height: 1.15, spacing: -0.3),
-    title: _outfit(17, FontWeight.w600, height: 1.3),
-    section: _outfit(15, FontWeight.w600, height: 1.3),
-    label: _outfit(13, FontWeight.w600, height: 1.3),
-    body: _outfit(15, FontWeight.w400, height: 1.45),
-    bodySmall: _outfit(13, FontWeight.w400, height: 1.4),
-    caption: _outfit(12, FontWeight.w500, height: 1.3),
+    display: _face(34, FontWeight.w800, height: 1.08, spacing: -0.7),
+    lead: _face(17, FontWeight.w400, height: 1.4),
+    hero: _face(28, FontWeight.w800, height: 1.12, spacing: -0.5),
+    title: _face(18, FontWeight.w700, height: 1.25),
+    section: _face(16, FontWeight.w600, height: 1.3),
+    label: _face(13, FontWeight.w600, height: 1.3),
+    body: _face(16, FontWeight.w400, height: 1.42),
+    bodySmall: _face(14, FontWeight.w400, height: 1.4),
+    caption: _face(12, FontWeight.w500, height: 1.3),
     data: GoogleFonts.shareTechMono(fontSize: 13),
   );
 
   /// Every role, for tests and for anything that needs to walk the scale.
   List<TextStyle> get all => [
+    display,
+    lead,
     hero,
     title,
     section,
@@ -97,6 +109,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
 
   @override
   AppTypography copyWith({
+    TextStyle? display,
+    TextStyle? lead,
     TextStyle? hero,
     TextStyle? title,
     TextStyle? section,
@@ -107,6 +121,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? data,
   }) {
     return AppTypography(
+      display: display ?? this.display,
+      lead: lead ?? this.lead,
       hero: hero ?? this.hero,
       title: title ?? this.title,
       section: section ?? this.section,
@@ -122,6 +138,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
   AppTypography lerp(ThemeExtension<AppTypography>? other, double t) {
     if (other is! AppTypography) return this;
     return AppTypography(
+      display: TextStyle.lerp(display, other.display, t)!,
+      lead: TextStyle.lerp(lead, other.lead, t)!,
       hero: TextStyle.lerp(hero, other.hero, t)!,
       title: TextStyle.lerp(title, other.title, t)!,
       section: TextStyle.lerp(section, other.section, t)!,

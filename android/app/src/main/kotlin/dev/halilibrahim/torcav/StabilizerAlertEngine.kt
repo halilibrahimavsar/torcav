@@ -28,11 +28,18 @@ object StabilizerConfig {
     private const val KEY_AUTO_DNS = "autoSwitchDns"
     private const val KEY_CANDIDATES = "candidates"
     private const val KEY_ACTIVE_DNS = "activeDnsIp"
+    private const val KEY_RUNNING = "tunnelRunning"
     private const val STRING_PREFIX = "str_"
 
     @Volatile var jitterThresholdMs: Double = 30.0
         private set
-    @Volatile var autoSwitchDns: Boolean = false
+
+    /**
+     * On by default: people who do not know what a resolver is should get
+     * the fastest one without having to find a switch. Dart pushes the
+     * user's explicit choice on every start.
+     */
+    @Volatile var autoSwitchDns: Boolean = true
         private set
 
     /** ip → human label, in Dart-supplied priority order. */
@@ -53,6 +60,26 @@ object StabilizerConfig {
         activeDnsIp = ip
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .edit().putString(KEY_ACTIVE_DNS, ip).apply()
+    }
+
+    /**
+     * Records whether the tunnel is meant to be up. Set on start, cleared on
+     * every orderly stop — so a set flag with no tunnel running means the
+     * process was killed (or the phone rebooted) without the user stopping
+     * it, and the app can say so instead of silently showing "off".
+     */
+    fun markRunning(context: Context, running: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit().putBoolean(KEY_RUNNING, running).apply()
+    }
+
+    /** True once if the tunnel died without an orderly stop; clears the flag. */
+    fun consumeUnexpectedStop(context: Context, runningNow: Boolean): Boolean {
+        if (runningNow) return false
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val died = p.getBoolean(KEY_RUNNING, false)
+        if (died) p.edit().putBoolean(KEY_RUNNING, false).apply()
+        return died
     }
 
     private fun defaultCandidates() = listOf(
@@ -113,44 +140,138 @@ object StabilizerConfig {
     }
 }
 
+
+/**
+ * Posts and withdraws the stabilizer's alert notifications. Shared by the
+ * alert engine and the VPN service (which reports why it stopped when no
+ * engine is left to do it).
+ */
+object StabilizerNotifier {
+    private const val TAG = "TorcavStabilizerNotify"
+    const val CHANNEL_ID = "torcav_stabilizer_alerts"
+
+    /**
+     * Creates or renames the alert channel. `createNotificationChannel` on
+     * an existing id updates its name and description, so calling this
+     * again after Dart pushes localized strings fixes a channel first
+     * created with the English fallbacks.
+     */
+    fun ensureChannel(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val mgr = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        mgr.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_ID,
+                StabilizerConfig.s("alertChannelName", "Ping stabilizer alerts"),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = StabilizerConfig.s(
+                    "alertChannelDesc",
+                    "Latency, jitter, packet-loss and DNS notices from the ping stabilizer.",
+                )
+            },
+        )
+    }
+
+    fun notify(
+        context: Context,
+        id: Int,
+        title: String,
+        body: String,
+        lowPriority: Boolean = false,
+    ) {
+        // App visible → in-app snackbar; otherwise system notification.
+        InAppAlertBridge.deliver(
+            mapOf(
+                "source" to "stabilizer",
+                "severity" to if (lowPriority) "info" else "warning",
+                "title" to title,
+                "body" to body,
+            ),
+        ) { post(context, id, title, body, lowPriority) }
+    }
+
+    /** Withdraws an alert whose condition is over. */
+    fun cancel(context: Context, id: Int) {
+        try {
+            NotificationManagerCompat.from(context).cancel(id)
+        } catch (e: Exception) {
+            Log.w(TAG, "Cancel failed", e)
+        }
+    }
+
+    private fun post(
+        context: Context,
+        id: Int,
+        title: String,
+        body: String,
+        lowPriority: Boolean,
+    ) {
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        ensureChannel(context)
+
+        val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        val openIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val openPending = PendingIntent.getActivity(context, id, openIntent, pendingFlags)
+
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setSmallIcon(R.drawable.ic_stat_torcav)
+            .setAutoCancel(true)
+            .setPriority(
+                if (lowPriority) NotificationCompat.PRIORITY_LOW
+                else NotificationCompat.PRIORITY_DEFAULT,
+            )
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setContentIntent(openPending)
+
+        try {
+            NotificationManagerCompat.from(context).notify(id, builder.build())
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Notification blocked", e)
+        }
+    }
+}
+
 /**
  * Native recommendation engine for the Ping Stabilizer.
  *
  * This used to live in the Flutter `PingStabilizerCubit`, which meant every
- * alert (jitter spike, faster DNS, packet loss) and the auto-DNS-switch
- * feature silently died the moment Android reclaimed the activity process —
- * the exact "notifications stop in the background" failure users reported.
- * The VPN foreground service is the one component guaranteed to be alive
- * while stabilization runs, so the rules are evaluated here.
+ * alert and the auto-DNS-switch feature silently died the moment Android
+ * reclaimed the activity process. The VPN foreground service is the one
+ * component guaranteed to be alive while stabilization runs, so the rules
+ * are evaluated here.
  *
  * Responsibilities:
- *  - jitter-breach detection over consecutive 1 Hz samples;
- *  - real packet-loss tracking (probe timeouts over a rolling window);
+ *  - feeding each probe outcome through [StabilizerAlertRules] (jitter,
+ *    repeated loss, latency rise) and posting / withdrawing the matching
+ *    notifications;
  *  - periodic DNS candidate benchmarking through a [protector]-protected
- *    socket (an unprotected socket would loop through the TUN and be
- *    rewritten to the active resolver, making every candidate measure
- *    identical — see [PingStabilizerVpnService.buildTunnel]);
- *  - posting localized notifications and, when the user opted in,
- *    switching the active DNS without any Dart involvement.
+ *    socket, so each candidate is measured on the real network;
+ *  - switching the active DNS (auto mode, the default) or suggesting it.
  */
 class StabilizerAlertEngine(
     private val context: Context,
     private val protector: (DatagramSocket) -> Boolean,
+    /** Pause between benchmark passes; longer while nobody is looking. */
+    private val benchIntervalMs: () -> Long = { BENCH_INTERVAL_MS },
 ) {
     companion object {
         private const val TAG = "TorcavAlertEngine"
-        private const val CHANNEL_ID = "torcav_stabilizer_alerts"
 
-        private const val ID_JITTER = 4401
-        private const val ID_DNS_SUGGEST = 4402
-        private const val ID_LOSS = 4403
-        private const val ID_DNS_SWITCHED = 4404
+        const val ID_JITTER = 4401
+        const val ID_DNS_SUGGEST = 4402
+        const val ID_LOSS = 4403
+        const val ID_DNS_SWITCHED = 4404
+        const val ID_LATENCY = 4405
+        const val ID_STOPPED = 4406
 
-        // Jitter/loss episode thresholds live in StabilizerAlertRules, which
-        // is pure and unit-tested; this class only delivers what it decides.
-
-        /** Seconds between full candidate benchmark passes. */
-        private const val BENCH_INTERVAL_MS = 45_000L
+        /** Default pause between full candidate benchmark passes. */
+        const val BENCH_INTERVAL_MS = 45_000L
         private const val BENCH_TIMEOUT_MS = 800
         private const val BENCH_MIN_PROBES = 3
         private const val BENCH_EWMA_ALPHA = 0.3
@@ -167,8 +288,8 @@ class StabilizerAlertEngine(
     }
 
     /**
-     * Jitter/loss decisions. Pure and unit-tested; the engine is the adapter
-     * that turns its output into notifications.
+     * Jitter/loss/latency decisions. Pure and unit-tested; the engine is the
+     * adapter that turns its output into notifications.
      */
     private val rules = StabilizerAlertRules { StabilizerConfig.jitterThresholdMs }
 
@@ -181,7 +302,7 @@ class StabilizerAlertEngine(
     private val lastFiredAtMs = HashMap<Int, Long>()
 
     fun start() {
-        ensureChannel()
+        StabilizerNotifier.ensureChannel(context)
         benchThread = Thread({ runBenchLoop() }, "TorcavStabilizer-bench").apply {
             isDaemon = true
             start()
@@ -191,22 +312,43 @@ class StabilizerAlertEngine(
     fun stop() {
         try { benchThread?.interrupt() } catch (_: Exception) {}
         benchThread = null
+        // Whatever was wrong with the link is no longer being watched.
+        for (id in listOf(ID_JITTER, ID_LOSS, ID_LATENCY)) StabilizerNotifier.cancel(context, id)
     }
 
-    /**
-     * Feed one 1 Hz probe outcome. Returns the current rolling loss
-     * percentage so the service can emit it to Flutter.
-     */
-    fun onSample(jitterMs: Double, lost: Boolean): Double {
-        val outcome = rules.onSample(jitterMs, lost, System.currentTimeMillis())
+    /** Feed one probe outcome; returns the rules' verdict for the sample. */
+    @Synchronized
+    fun onSample(
+        latencyMs: Double,
+        jitterMs: Double,
+        lost: Boolean,
+        online: Boolean,
+    ): StabilizerAlertRules.Outcome {
+        val outcome = rules.onSample(
+            jitterMs = jitterMs,
+            lost = lost,
+            nowMs = System.currentTimeMillis(),
+            latencyMs = latencyMs,
+            online = online,
+        )
         for (alert in outcome.alerts) deliver(alert)
-        return outcome.lossPct
+        return outcome
+    }
+
+    /** The device moved to another network. */
+    @Synchronized
+    fun onNetworkChanged() {
+        for (alert in rules.onNetworkChanged()) deliver(alert)
+        // Resolver timings belong to the old path too.
+        candidateEwmaMs.clear()
+        candidateProbeCount.clear()
     }
 
     private fun deliver(alert: StabilizerAlert) {
         when (alert) {
             is StabilizerAlert.JitterSpike ->
-                notify(
+                StabilizerNotifier.notify(
+                    context,
                     id = ID_JITTER,
                     title = StabilizerConfig.s("jitterTitle", "Jitter spike detected"),
                     body = StabilizerConfig
@@ -219,12 +361,37 @@ class StabilizerAlertEngine(
                 )
 
             is StabilizerAlert.PacketLoss ->
-                notify(
+                StabilizerNotifier.notify(
+                    context,
                     id = ID_LOSS,
-                    title = StabilizerConfig.s("lossTitle", "Persistent packet loss"),
+                    title = StabilizerConfig.s("lossTitle", "Repeated packet loss"),
                     body = StabilizerConfig
-                        .s("lossBody", "Packet loss is {loss}%.")
+                        .s("lossBody", "{loss}% of probes in the last minute went unanswered.")
                         .replace("{loss}", fmt(alert.lossPct)),
+                )
+
+            is StabilizerAlert.LatencyRise ->
+                StabilizerNotifier.notify(
+                    context,
+                    id = ID_LATENCY,
+                    title = StabilizerConfig.s("latencyTitle", "Latency went up"),
+                    body = StabilizerConfig
+                        .s(
+                            "latencyBody",
+                            "Latency is {latency} ms; on this network it is normally {baseline} ms.",
+                        )
+                        .replace("{latency}", alert.latencyMs.toInt().toString())
+                        .replace("{baseline}", alert.baselineMs.toInt().toString()),
+                )
+
+            is StabilizerAlert.Cleared ->
+                StabilizerNotifier.cancel(
+                    context,
+                    when (alert.kind) {
+                        StabilizerAlert.Kind.JITTER -> ID_JITTER
+                        StabilizerAlert.Kind.LOSS -> ID_LOSS
+                        StabilizerAlert.Kind.LATENCY -> ID_LATENCY
+                    },
                 )
         }
     }
@@ -232,10 +399,15 @@ class StabilizerAlertEngine(
     // ── DNS benchmarking ────────────────────────────────────────────────
 
     private fun runBenchLoop() {
+        var pass = 0
         try {
             while (!Thread.currentThread().isInterrupted) {
+                // Alternate the question: a resolver run by the company that
+                // owns the name answers it from authority and looks faster
+                // than it is for everything else.
+                val name = DnsQuery.BENCH_NAMES[pass % DnsQuery.BENCH_NAMES.size]
                 for ((ip, _) in StabilizerConfig.candidates) {
-                    val rtt = probeDns(ip)
+                    val rtt = probeDns(ip, name)
                     if (rtt >= 0) {
                         val prev = candidateEwmaMs[ip]
                         candidateEwmaMs[ip] =
@@ -244,8 +416,9 @@ class StabilizerAlertEngine(
                         candidateProbeCount.merge(ip, 1, Int::plus)
                     }
                 }
+                pass++
                 evaluateDns()
-                Thread.sleep(BENCH_INTERVAL_MS)
+                Thread.sleep(benchIntervalMs())
             }
         } catch (_: InterruptedException) {
             // Normal teardown.
@@ -280,7 +453,8 @@ class StabilizerAlertEngine(
             lastSwitchAtMs = now
             PingStabilizerVpnService.setActiveDns(context, bestIp)
             Log.i(TAG, "Auto-switched DNS to $bestIp (${fmt(bestRtt)} ms vs ${fmt(activeRtt)} ms)")
-            notify(
+            StabilizerNotifier.notify(
+                context,
                 id = ID_DNS_SWITCHED,
                 title = StabilizerConfig.s("dnsSwitchedTitle", "DNS switched"),
                 body = StabilizerConfig
@@ -290,12 +464,13 @@ class StabilizerAlertEngine(
                 lowPriority = true,
             )
         } else {
-            // Re-suggesting on every 45 s pass would be spam — one shared
+            // Re-suggesting on every pass would be spam — one shared
             // cooldown gates the suggestion regardless of target. (Careful:
             // cooldownOk() records the fire time when it returns true, so it
             // must be consulted exactly once per evaluation.)
             if (!cooldownOk(ID_DNS_SUGGEST)) return
-            notify(
+            StabilizerNotifier.notify(
+                context,
                 id = ID_DNS_SUGGEST,
                 title = StabilizerConfig.s("dnsTitle", "Faster DNS available"),
                 body = StabilizerConfig
@@ -314,10 +489,8 @@ class StabilizerAlertEngine(
      * DNS RTT probe through a protected socket (bypasses the TUN so each
      * candidate is measured directly). Returns -1 on timeout/failure.
      */
-    private fun probeDns(ip: String): Double =
-        DnsQuery.probe(ip, timeoutMs = BENCH_TIMEOUT_MS, id = 0x247C) { protector(it) }
-
-    // ── Notification plumbing ───────────────────────────────────────────
+    private fun probeDns(ip: String, name: String): Double =
+        DnsQuery.probe(ip, timeoutMs = BENCH_TIMEOUT_MS, id = 0x247C, name = name) { protector(it) }
 
     private fun cooldownOk(id: Int): Boolean {
         val now = System.currentTimeMillis()
@@ -325,73 +498,6 @@ class StabilizerAlertEngine(
         if (now - last < REFIRE_COOLDOWN_MS) return false
         lastFiredAtMs[id] = now
         return true
-    }
-
-    private fun notify(
-        id: Int,
-        title: String,
-        body: String,
-        lowPriority: Boolean = false,
-    ) {
-        // App visible → in-app snackbar; otherwise system notification.
-        InAppAlertBridge.deliver(
-            mapOf(
-                "source" to "stabilizer",
-                "severity" to if (lowPriority) "info" else "warning",
-                "title" to title,
-                "body" to body,
-            ),
-        ) { postNotification(id, title, body, lowPriority) }
-    }
-
-    private fun postNotification(
-        id: Int,
-        title: String,
-        body: String,
-        lowPriority: Boolean,
-    ) {
-        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
-
-        val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        val openIntent = Intent(context, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        val openPending = PendingIntent.getActivity(context, id, openIntent, pendingFlags)
-
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setContentTitle(title)
-            .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setSmallIcon(R.drawable.ic_stat_torcav)
-            .setAutoCancel(true)
-            .setPriority(
-                if (lowPriority) NotificationCompat.PRIORITY_LOW
-                else NotificationCompat.PRIORITY_DEFAULT,
-            )
-            .setCategory(NotificationCompat.CATEGORY_STATUS)
-            .setContentIntent(openPending)
-
-        try {
-            NotificationManagerCompat.from(context).notify(id, builder.build())
-        } catch (e: SecurityException) {
-            Log.w(TAG, "Notification blocked", e)
-        }
-    }
-
-    private fun ensureChannel() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-        val mgr = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            StabilizerConfig.s("alertChannelName", "Stabilizer alerts"),
-            NotificationManager.IMPORTANCE_DEFAULT,
-        ).apply {
-            description = StabilizerConfig.s(
-                "alertChannelDesc",
-                "Jitter, packet-loss and DNS recommendations from the ping stabilizer.",
-            )
-        }
-        mgr.createNotificationChannel(channel)
     }
 
     private fun fmt(v: Double): String = String.format(Locale.US, "%.1f", v)

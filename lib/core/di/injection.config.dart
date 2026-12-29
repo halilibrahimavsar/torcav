@@ -19,8 +19,6 @@ import '../../features/ai/data/services/onnx_device_classifier_service.dart'
     as _i265;
 import '../../features/ai/data/stores/device_label_override_store.dart'
     as _i391;
-import '../../features/app_shell/presentation/bloc/operations_status_cubit.dart'
-    as _i194;
 import '../../features/cellular/data/services/connection_snapshot_service.dart'
     as _i230;
 import '../../features/cellular/presentation/bloc/connection_compare_cubit.dart'
@@ -41,14 +39,13 @@ import '../../features/diagnostics/domain/services/diagnosis_explainer.dart'
     as _i972;
 import '../../features/diagnostics/domain/services/diagnosis_report_composer.dart'
     as _i520;
+import '../../features/diagnostics/domain/services/latest_check.dart' as _i647;
 import '../../features/diagnostics/domain/usecases/diagnose_usecase.dart'
     as _i350;
 import '../../features/diagnostics/domain/usecases/get_network_health_score_usecase.dart'
     as _i856;
 import '../../features/diagnostics/presentation/bloc/diagnostics_bloc.dart'
     as _i516;
-import '../../features/heatmap/data/datasources/ar_camera_pose_datasource.dart'
-    as _i188;
 import '../../features/heatmap/data/datasources/barometer_datasource.dart'
     as _i761;
 import '../../features/heatmap/data/datasources/heatmap_local_data_source.dart'
@@ -57,8 +54,6 @@ import '../../features/heatmap/data/datasources/position_datasource.dart'
     as _i989;
 import '../../features/heatmap/data/repositories/heatmap_repository_impl.dart'
     as _i531;
-import '../../features/heatmap/domain/repositories/ar_camera_pose_source.dart'
-    as _i451;
 import '../../features/heatmap/domain/repositories/barometer_source.dart'
     as _i233;
 import '../../features/heatmap/domain/repositories/heatmap_repository.dart'
@@ -140,6 +135,7 @@ import '../../features/network_scan/domain/usecases/port_scan_usecase.dart'
     as _i160;
 import '../../features/network_scan/presentation/bloc/network_scan_bloc.dart'
     as _i739;
+import '../../features/one_tap/presentation/bloc/one_tap_cubit.dart' as _i198;
 import '../../features/performance/data/repositories/speed_test_history_repository_impl.dart'
     as _i77;
 import '../../features/performance/data/repositories/speed_test_repository_impl.dart'
@@ -150,8 +146,14 @@ import '../../features/performance/domain/repositories/speed_test_history_reposi
     as _i885;
 import '../../features/performance/domain/repositories/speed_test_repository.dart'
     as _i389;
+import '../../features/performance/domain/services/home_line_samples.dart'
+    as _i37;
+import '../../features/performance/domain/services/home_network_registry.dart'
+    as _i554;
 import '../../features/performance/domain/services/isp_evidence_composer.dart'
     as _i863;
+import '../../features/performance/domain/services/measurement_context_service.dart'
+    as _i601;
 import '../../features/performance/domain/services/scheduled_probe_importer.dart'
     as _i250;
 import '../../features/performance/domain/services/scheduled_speed_probe.dart'
@@ -196,6 +198,14 @@ import '../../features/ping_stabilizer/presentation/bloc/call_health_cubit.dart'
     as _i840;
 import '../../features/ping_stabilizer/presentation/bloc/ping_stabilizer_cubit.dart'
     as _i548;
+import '../../features/play_session/data/datasources/play_session_channel.dart'
+    as _i434;
+import '../../features/play_session/data/repositories/play_session_repository_impl.dart'
+    as _i586;
+import '../../features/play_session/domain/repositories/play_session_repository.dart'
+    as _i308;
+import '../../features/play_session/presentation/bloc/play_session_cubit.dart'
+    as _i336;
 import '../../features/reports/data/repositories/report_export_repository_impl.dart'
     as _i953;
 import '../../features/reports/data/services/local_data_export_service_impl.dart'
@@ -257,7 +267,6 @@ import '../../features/security/domain/usecases/check_password_breach_usecase.da
     as _i130;
 import '../../features/security/domain/usecases/check_router_vulnerability_usecase.dart'
     as _i923;
-import '../../features/security/domain/usecases/deauth_detector.dart' as _i363;
 import '../../features/security/domain/usecases/dns_leak_test_usecase.dart'
     as _i315;
 import '../../features/security/domain/usecases/dns_security_usecase.dart'
@@ -305,9 +314,11 @@ import '../../features/wifi_scan/presentation/bloc/wifi_scan_bloc.dart'
     as _i968;
 import '../l10n/locale_cubit.dart' as _i171;
 import '../network/connectivity_watcher.dart' as _i149;
+import '../network/local_link.dart' as _i576;
 import '../notifications/in_app_alert_listener.dart' as _i726;
 import '../router/launch_routes.dart' as _i598;
 import '../services/data_retention_service.dart' as _i533;
+import '../services/device_traces.dart' as _i386;
 import '../services/image_watermark_service.dart' as _i429;
 import '../services/notification_service.dart' as _i941;
 import '../settings/app_settings_store.dart' as _i6;
@@ -337,10 +348,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i149.ConnectivityWatcher>(
       () => _i149.ConnectivityWatcher(),
     );
+    gh.lazySingleton<_i576.LocalLink>(() => _i576.LocalLink());
     gh.lazySingleton<_i726.InAppAlertListener>(
       () => _i726.InAppAlertListener(),
     );
     gh.lazySingleton<_i598.LaunchRoutes>(() => _i598.LaunchRoutes());
+    gh.lazySingleton<_i386.DeviceTraces>(() => _i386.DeviceTraces());
     gh.lazySingleton<_i429.ImageWatermarkService>(
       () => _i429.ImageWatermarkService(),
     );
@@ -362,6 +375,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i520.DiagnosisReportComposer>(
       () => const _i520.DiagnosisReportComposer(),
     );
+    gh.lazySingleton<_i647.LatestCheck>(() => _i647.LatestCheck());
     gh.lazySingleton<_i856.GetNetworkHealthScoreUseCase>(
       () => _i856.GetNetworkHealthScoreUseCase(),
     );
@@ -387,6 +401,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1014.PingStabilizerChannel>(
       () => _i1014.PingStabilizerChannel(),
       dispose: (i) => i.dispose(),
+    );
+    gh.lazySingleton<_i434.PlaySessionChannel>(
+      () => _i434.PlaySessionChannel(),
     );
     gh.lazySingleton<_i876.BreachDataSource>(() => _i876.BreachDataSource());
     gh.lazySingleton<_i991.DnsDataSource>(() => _i991.DnsDataSource());
@@ -414,7 +431,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i167.NotificationThrottle>(
       () => _i167.NotificationThrottle(),
     );
-    gh.lazySingleton<_i363.DeauthDetector>(() => _i363.DeauthDetector());
     gh.lazySingleton<_i969.ChannelRatingEngine>(
       () => _i969.ChannelRatingEngine(),
     );
@@ -444,6 +460,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i192.ConnectedSignalService>(
       () => _i192.ConnectedSignalServiceImpl(),
     );
+    gh.lazySingleton<_i505.NewDeviceDetector>(
+      () => _i505.NewDeviceDetector(
+        gh<_i131.HiveStorageService>(),
+        gh<_i846.NetworkInfo>(),
+      ),
+    );
     gh.lazySingleton<_i901.ScheduledSpeedProbe>(
       () => _i858.ScheduledSpeedProbeImpl(),
     );
@@ -456,12 +478,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i653.LinuxWifiDataSource>(
       () => _i653.LinuxWifiDataSource(gh<_i113.ScanSnapshotBuilder>()),
     );
-    gh.lazySingleton<_i451.ArCameraPoseSource>(
-      () => _i188.ArCameraPoseDataSource(),
-      dispose: (i) => i.dispose(),
-    );
     gh.lazySingleton<_i822.PositionDataSource>(
       () => _i989.PositionDataSourceImpl(),
+    );
+    gh.lazySingleton<_i308.PlaySessionRepository>(
+      () => _i586.PlaySessionRepositoryImpl(
+        gh<_i434.PlaySessionChannel>(),
+        gh<_i1014.PingStabilizerChannel>(),
+        gh<_i131.HiveStorageService>(),
+      ),
     );
     gh.lazySingleton<_i333.EvilTwinClassifier>(
       () => _i333.EvilTwinClassifier(meshDb: gh<_i641.MeshVendorDatabase>()),
@@ -497,9 +522,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i15.DeviceNicknameStore>(
       () => _i15.DeviceNicknameStore(gh<_i131.HiveStorageService>()),
-    );
-    gh.lazySingleton<_i505.NewDeviceDetector>(
-      () => _i505.NewDeviceDetector(gh<_i131.HiveStorageService>()),
     );
     gh.lazySingleton<_i256.NetworkContextOverrideStore>(
       () => _i256.NetworkContextOverrideStore(gh<_i131.HiveStorageService>()),
@@ -570,6 +592,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i350.DiagnoseUseCase>(
       () => _i350.DiagnoseUseCase(gh<_i969.ChannelRatingEngine>()),
     );
+    gh.lazySingleton<_i554.HomeNetworkRegistry>(
+      () => _i554.HomeNetworkRegistry(
+        gh<_i131.HiveStorageService>(),
+        gh<_i901.ScheduledSpeedProbe>(),
+      ),
+    );
     gh.lazySingleton<_i648.HomeHealthReportBuilder>(
       () => _i648.HomeHealthReportBuilder(gh<_i970.HostTrustClassifier>()),
     );
@@ -585,6 +613,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i315.DnsLeakTestUsecase>(
       () => _i315.DnsLeakTestUsecase(gh<_i991.DnsDataSource>()),
     );
+    gh.factory<_i336.PlaySessionCubit>(
+      () => _i336.PlaySessionCubit(gh<_i308.PlaySessionRepository>()),
+    );
     gh.lazySingleton<_i363.CaptivePortalDetector>(
       () => _i363.CaptivePortalDetector(
         gh<_i846.NetworkInfo>(),
@@ -593,16 +624,6 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i712.BreachMonitorCubit>(
       () => _i712.BreachMonitorCubit(gh<_i130.CheckPasswordBreachUsecase>()),
-    );
-    gh.lazySingleton<_i1073.NetworkScanRepository>(
-      () => _i551.NetworkScanRepositoryImpl(
-        gh<_i1066.ArpDataSource>(),
-        gh<_i165.MdnsDataSource>(),
-        gh<_i119.UpnpDataSource>(),
-        gh<_i200.NetbiosDataSource>(),
-        gh<_i265.OnnxDeviceClassifierService>(),
-        gh<_i6.AppSettingsStore>(),
-      ),
     );
     gh.lazySingleton<_i510.RunSpeedTestUseCase>(
       () => _i510.RunSpeedTestUseCase(gh<_i389.SpeedTestRepository>()),
@@ -643,6 +664,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i239.WifiScanHistoryLocalDataSource>(
       () => _i239.WifiScanHistoryLocalDataSourceImpl(gh<_i690.AppDatabase>()),
     );
+    gh.lazySingleton<_i1073.NetworkScanRepository>(
+      () => _i551.NetworkScanRepositoryImpl(
+        gh<_i1066.ArpDataSource>(),
+        gh<_i165.MdnsDataSource>(),
+        gh<_i119.UpnpDataSource>(),
+        gh<_i200.NetbiosDataSource>(),
+        gh<_i265.OnnxDeviceClassifierService>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i576.LocalLink>(),
+      ),
+    );
     gh.factory<_i840.CallHealthCubit>(
       () => _i840.CallHealthCubit(gh<_i579.AssessCallHealthUseCase>()),
     );
@@ -668,6 +700,21 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i160.PortScanUseCase>(
       () => _i160.PortScanUseCase(gh<_i269.PortScanRepository>()),
     );
+    gh.lazySingleton<_i244.TopologyRepository>(
+      () => _i21.TopologyRepositoryImpl(
+        gh<_i846.NetworkInfo>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i1073.NetworkScanRepository>(),
+        gh<_i892.TopologyBuilder>(),
+        gh<_i576.LocalLink>(),
+      ),
+    );
+    gh.lazySingleton<_i422.GetTopologyUseCase>(
+      () => _i422.GetTopologyUseCase(gh<_i244.TopologyRepository>()),
+    );
+    gh.lazySingleton<_i534.PingNodeUseCase>(
+      () => _i534.PingNodeUseCase(gh<_i244.TopologyRepository>()),
+    );
     gh.factory<_i739.NetworkScanBloc>(
       () => _i739.NetworkScanBloc(
         gh<_i1073.NetworkScanRepository>(),
@@ -675,13 +722,8 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i6.AppSettingsStore>(),
       ),
     );
-    gh.lazySingleton<_i244.TopologyRepository>(
-      () => _i21.TopologyRepositoryImpl(
-        gh<_i846.NetworkInfo>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i1073.NetworkScanRepository>(),
-        gh<_i892.TopologyBuilder>(),
-      ),
+    gh.lazySingleton<_i646.BaselinePingUseCase>(
+      () => _i646.BaselinePingUseCase(gh<_i534.PingNodeUseCase>()),
     );
     gh.lazySingleton<_i955.ScoreHistoryLocalDataSource>(
       () => _i955.ScoreHistoryLocalDataSourceImpl(gh<_i690.AppDatabase>()),
@@ -692,12 +734,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i885.SpeedTestHistoryRepository>(
       () => _i77.SpeedTestHistoryRepositoryImpl(gh<_i690.AppDatabase>()),
     );
-    gh.lazySingleton<_i250.ScheduledProbeImporter>(
-      () => _i250.ScheduledProbeImporter(
-        gh<_i901.ScheduledSpeedProbe>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
+    gh.lazySingleton<_i601.MeasurementContextService>(
+      () => _i601.MeasurementContextService(
+        gh<_i149.ConnectivityWatcher>(),
+        gh<_i192.ConnectedSignalService>(),
+        gh<_i230.ConnectionSnapshotService>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i256.NetworkContextOverrideStore>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i554.HomeNetworkRegistry>(),
       ),
-      dispose: (i) => i.dispose(),
     );
     gh.lazySingleton<_i451.ScanWifi>(
       () => _i451.ScanWifi(gh<_i1027.WifiRepository>()),
@@ -708,28 +755,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i305.ChannelRatingLocalDataSource>(
       () => _i305.ChannelRatingLocalDataSourceImpl(gh<_i690.AppDatabase>()),
     );
-    gh.lazySingleton<_i565.ComparePlanSpeedUseCase>(
-      () => _i565.ComparePlanSpeedUseCase(
+    gh.lazySingleton<_i13.DiagnosticsRepository>(
+      () => _i901.DiagnosticsRepositoryImpl(
+        gh<_i510.RunSpeedTestUseCase>(),
+        gh<_i991.DnsDataSource>(),
+        gh<_i192.ConnectedSignalService>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i534.PingNodeUseCase>(),
+        gh<_i846.NetworkInfo>(),
         gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i451.ScanWifi>(),
         gh<_i6.AppSettingsStore>(),
-      ),
-    );
-    gh.factory<_i455.PlanComparisonCubit>(
-      () => _i455.PlanComparisonCubit(
-        gh<_i565.ComparePlanSpeedUseCase>(),
-        gh<_i6.AppSettingsStore>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-        gh<_i863.IspEvidenceComposer>(),
+        gh<_i601.MeasurementContextService>(),
+        gh<_i852.PingStabilizerRepository>(),
       ),
     );
     gh.lazySingleton<_i394.DiagnosisHistoryRepository>(
       () => _i565.DiagnosisHistoryRepositoryImpl(gh<_i690.AppDatabase>()),
-    );
-    gh.factory<_i58.PerformanceBloc>(
-      () => _i58.PerformanceBloc(
-        gh<_i510.RunSpeedTestUseCase>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-      ),
     );
     gh.lazySingleton<_i1072.SignalTracker>(
       () => _i1072.SignalTracker(
@@ -744,6 +787,87 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i451.ScanWifi>(),
         gh<_i696.FavoritesStore>(),
         gh<_i797.ScanSessionStore>(),
+      ),
+    );
+    gh.lazySingleton<_i250.ScheduledProbeImporter>(
+      () => _i250.ScheduledProbeImporter(
+        gh<_i901.ScheduledSpeedProbe>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i554.HomeNetworkRegistry>(),
+      ),
+      dispose: (i) => i.dispose(),
+    );
+    gh.factory<_i95.TopologyBloc>(
+      () => _i95.TopologyBloc(
+        gh<_i422.GetTopologyUseCase>(),
+        gh<_i534.PingNodeUseCase>(),
+        gh<_i244.TopologyRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i543.LiveScanService>(
+      () => _i543.LiveScanService(
+        gh<_i451.ScanWifi>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i6.AppSettingsStore>(),
+      ),
+    );
+    gh.lazySingleton<_i548.PingStabilizerCubit>(
+      () => _i548.PingStabilizerCubit(
+        gh<_i875.StartStabilizationUseCase>(),
+        gh<_i932.StopStabilizationUseCase>(),
+        gh<_i761.ObserveLiveStatsUseCase>(),
+        gh<_i886.BenchmarkDnsUseCase>(),
+        gh<_i577.ApplyDnsUseCase>(),
+        gh<_i646.BaselinePingUseCase>(),
+        gh<_i852.PingStabilizerRepository>(),
+        gh<_i544.PingStabilizerSettingsStore>(),
+        gh<_i647.LatestCheck>(),
+      ),
+    );
+    gh.factory<_i58.PerformanceBloc>(
+      () => _i58.PerformanceBloc(
+        gh<_i510.RunSpeedTestUseCase>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i601.MeasurementContextService>(),
+      ),
+    );
+    gh.lazySingleton<_i743.LocalDataExportService>(
+      () => _i731.LocalDataExportServiceImpl(
+        gh<_i239.WifiScanHistoryLocalDataSource>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i394.DiagnosisHistoryRepository>(),
+        gh<_i499.SecurityLocalDataSource>(),
+        gh<_i305.ChannelRatingLocalDataSource>(),
+        gh<_i652.HeatmapLocalDataSource>(),
+        gh<_i512.LanScanHistoryRepository>(),
+        gh<_i955.ScoreHistoryLocalDataSource>(),
+        gh<_i391.DeviceLabelOverrideStore>(),
+        gh<_i696.FavoritesStore>(),
+        gh<_i131.HiveStorageService>(),
+      ),
+    );
+    gh.lazySingleton<_i37.HomeLineSamples>(
+      () => _i37.HomeLineSamples(
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i256.NetworkContextOverrideStore>(),
+      ),
+    );
+    gh.lazySingleton<_i578.SecurityRepository>(
+      () => _i997.SecurityRepositoryImpl(
+        gh<_i499.SecurityLocalDataSource>(),
+        gh<_i941.NotificationService>(),
+        gh<_i471.SecurityAnalyzer>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i991.DnsDataSource>(),
+        gh<_i5.VulnerabilityDataSource>(),
+        gh<_i151.ArpSpoofingDetector>(),
+        gh<_i927.DnsSecurityUseCase>(),
+        gh<_i1073.NetworkScanRepository>(),
+        gh<_i187.GatewayDriftDetector>(),
+        gh<_i363.CaptivePortalDetector>(),
+        gh<_i846.NetworkInfo>(),
+        gh<_i167.NotificationThrottle>(),
+        gh<_i1025.AutoTrustPolicy>(),
       ),
     );
     gh.lazySingleton<_i533.DataRetentionService>(
@@ -765,66 +889,10 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i394.DiagnosisHistoryRepository>(),
         gh<_i15.DeviceNicknameStore>(),
         gh<_i505.NewDeviceDetector>(),
+        gh<_i553.BackgroundWatchLog>(),
+        gh<_i554.HomeNetworkRegistry>(),
+        gh<_i386.DeviceTraces>(),
       ),
-    );
-    gh.lazySingleton<_i543.LiveScanService>(
-      () => _i543.LiveScanService(
-        gh<_i451.ScanWifi>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i6.AppSettingsStore>(),
-      ),
-    );
-    gh.factory<_i529.HomeHealthCubit>(
-      () => _i529.HomeHealthCubit(
-        gh<_i648.HomeHealthReportBuilder>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-        gh<_i512.LanScanHistoryRepository>(),
-        gh<_i846.NetworkInfo>(),
-      ),
-    );
-    gh.lazySingleton<_i743.LocalDataExportService>(
-      () => _i731.LocalDataExportServiceImpl(
-        gh<_i239.WifiScanHistoryLocalDataSource>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-        gh<_i394.DiagnosisHistoryRepository>(),
-        gh<_i499.SecurityLocalDataSource>(),
-        gh<_i305.ChannelRatingLocalDataSource>(),
-        gh<_i652.HeatmapLocalDataSource>(),
-        gh<_i512.LanScanHistoryRepository>(),
-        gh<_i955.ScoreHistoryLocalDataSource>(),
-        gh<_i391.DeviceLabelOverrideStore>(),
-        gh<_i696.FavoritesStore>(),
-        gh<_i131.HiveStorageService>(),
-      ),
-    );
-    gh.lazySingleton<_i578.SecurityRepository>(
-      () => _i997.SecurityRepositoryImpl(
-        gh<_i499.SecurityLocalDataSource>(),
-        gh<_i941.NotificationService>(),
-        gh<_i363.DeauthDetector>(),
-        gh<_i471.SecurityAnalyzer>(),
-        gh<_i640.NetworkContextResolver>(),
-        gh<_i991.DnsDataSource>(),
-        gh<_i5.VulnerabilityDataSource>(),
-        gh<_i151.ArpSpoofingDetector>(),
-        gh<_i927.DnsSecurityUseCase>(),
-        gh<_i1073.NetworkScanRepository>(),
-        gh<_i187.GatewayDriftDetector>(),
-        gh<_i363.CaptivePortalDetector>(),
-        gh<_i846.NetworkInfo>(),
-        gh<_i167.NotificationThrottle>(),
-        gh<_i1025.AutoTrustPolicy>(),
-      ),
-    );
-    gh.lazySingleton<_i422.GetTopologyUseCase>(
-      () => _i422.GetTopologyUseCase(gh<_i244.TopologyRepository>()),
-    );
-    gh.lazySingleton<_i534.PingNodeUseCase>(
-      () => _i534.PingNodeUseCase(gh<_i244.TopologyRepository>()),
-    );
-    gh.lazySingleton<_i646.BaselinePingUseCase>(
-      () => _i646.BaselinePingUseCase(gh<_i534.PingNodeUseCase>()),
     );
     gh.lazySingleton<_i869.HeatmapManager>(
       () => _i869.HeatmapManager(
@@ -834,49 +902,22 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i233.BarometerDataSource>(),
       ),
     );
-    gh.lazySingleton<_i548.PingStabilizerCubit>(
-      () => _i548.PingStabilizerCubit(
-        gh<_i875.StartStabilizationUseCase>(),
-        gh<_i932.StopStabilizationUseCase>(),
-        gh<_i761.ObserveLiveStatsUseCase>(),
-        gh<_i886.BenchmarkDnsUseCase>(),
-        gh<_i577.ApplyDnsUseCase>(),
-        gh<_i646.BaselinePingUseCase>(),
-        gh<_i852.PingStabilizerRepository>(),
-        gh<_i544.PingStabilizerSettingsStore>(),
-      ),
-    );
     gh.lazySingleton<_i332.ChannelRatingRepository>(
       () => _i671.ChannelRatingRepositoryImpl(
         gh<_i305.ChannelRatingLocalDataSource>(),
       ),
     );
-    gh.factory<_i931.HeatmapBloc>(
-      () => _i931.HeatmapBloc(
-        gh<_i716.GetHeatmapSessionsUsecase>(),
-        gh<_i747.HeatmapRepository>(),
-        gh<_i451.ArCameraPoseSource>(),
-        gh<_i869.HeatmapManager>(),
-        gh<_i1072.SignalTracker>(),
-        gh<_i904.SurveyGuidanceService>(),
-      ),
-    );
-    gh.factory<_i194.OperationsStatusCubit>(
-      () => _i194.OperationsStatusCubit(
-        gh<_i578.SecurityRepository>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
+    gh.factory<_i516.DiagnosticsBloc>(
+      () => _i516.DiagnosticsBloc(
+        gh<_i13.DiagnosticsRepository>(),
+        gh<_i350.DiagnoseUseCase>(),
+        gh<_i972.DiagnosisExplainer>(),
         gh<_i394.DiagnosisHistoryRepository>(),
+        gh<_i647.LatestCheck>(),
       ),
     );
     gh.lazySingleton<_i519.GetBestHistoricalChannel>(
       () => _i519.GetBestHistoricalChannel(gh<_i332.ChannelRatingRepository>()),
-    );
-    gh.factory<_i95.TopologyBloc>(
-      () => _i95.TopologyBloc(
-        gh<_i422.GetTopologyUseCase>(),
-        gh<_i534.PingNodeUseCase>(),
-        gh<_i244.TopologyRepository>(),
-      ),
     );
     gh.lazySingleton<_i87.AnalyzeNetworkSecurityUseCase>(
       () => _i87.AnalyzeNetworkSecurityUseCase(gh<_i578.SecurityRepository>()),
@@ -888,6 +929,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i796.NotificationBloc>(
       () => _i796.NotificationBloc(gh<_i578.SecurityRepository>()),
     );
+    gh.factory<_i198.OneTapCubit>(
+      () => _i198.OneTapCubit(
+        gh<_i548.PingStabilizerCubit>(),
+        gh<_i6.AppSettingsStore>(),
+      ),
+    );
+    gh.factory<_i676.SecurityBloc>(
+      () => _i676.SecurityBloc(
+        gh<_i578.SecurityRepository>(),
+        gh<_i87.AnalyzeNetworkSecurityUseCase>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i315.DnsLeakTestUsecase>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i846.NetworkInfo>(),
+      ),
+    );
     gh.lazySingleton<_i72.BackgroundFindingsImporter>(
       () => _i72.BackgroundFindingsImporter(
         gh<_i167.BackgroundMonitor>(),
@@ -896,41 +954,17 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       dispose: (i) => i.dispose(),
     );
-    gh.factory<_i676.SecurityBloc>(
-      () => _i676.SecurityBloc(
-        gh<_i578.SecurityRepository>(),
-        gh<_i87.AnalyzeNetworkSecurityUseCase>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i471.SecurityAnalyzer>(),
-        gh<_i315.DnsLeakTestUsecase>(),
-        gh<_i6.AppSettingsStore>(),
-        gh<_i640.NetworkContextResolver>(),
-        gh<_i846.NetworkInfo>(),
+    gh.factory<_i931.HeatmapBloc>(
+      () => _i931.HeatmapBloc(
+        gh<_i716.GetHeatmapSessionsUsecase>(),
+        gh<_i747.HeatmapRepository>(),
+        gh<_i869.HeatmapManager>(),
+        gh<_i1072.SignalTracker>(),
+        gh<_i904.SurveyGuidanceService>(),
       ),
     );
     gh.factory<_i361.WifiDetailsBloc>(
       () => _i361.WifiDetailsBloc(gh<_i578.SecurityRepository>()),
-    );
-    gh.lazySingleton<_i13.DiagnosticsRepository>(
-      () => _i901.DiagnosticsRepositoryImpl(
-        gh<_i510.RunSpeedTestUseCase>(),
-        gh<_i991.DnsDataSource>(),
-        gh<_i192.ConnectedSignalService>(),
-        gh<_i797.ScanSessionStore>(),
-        gh<_i640.NetworkContextResolver>(),
-        gh<_i534.PingNodeUseCase>(),
-        gh<_i846.NetworkInfo>(),
-        gh<_i885.SpeedTestHistoryRepository>(),
-        gh<_i451.ScanWifi>(),
-      ),
-    );
-    gh.factory<_i516.DiagnosticsBloc>(
-      () => _i516.DiagnosticsBloc(
-        gh<_i13.DiagnosticsRepository>(),
-        gh<_i350.DiagnoseUseCase>(),
-        gh<_i972.DiagnosisExplainer>(),
-        gh<_i394.DiagnosisHistoryRepository>(),
-      ),
     );
     gh.factory<_i58.DashboardCubit>(
       () => _i58.DashboardCubit(
@@ -951,6 +985,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i250.ScheduledProbeImporter>(),
         gh<_i72.BackgroundFindingsImporter>(),
         gh<_i553.BackgroundWatchLog>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i647.LatestCheck>(),
+      ),
+    );
+    gh.lazySingleton<_i565.ComparePlanSpeedUseCase>(
+      () => _i565.ComparePlanSpeedUseCase(
+        gh<_i37.HomeLineSamples>(),
+        gh<_i6.AppSettingsStore>(),
+      ),
+    );
+    gh.factory<_i529.HomeHealthCubit>(
+      () => _i529.HomeHealthCubit(
+        gh<_i648.HomeHealthReportBuilder>(),
+        gh<_i797.ScanSessionStore>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i512.LanScanHistoryRepository>(),
+        gh<_i846.NetworkInfo>(),
+        gh<_i471.SecurityAnalyzer>(),
+        gh<_i640.NetworkContextResolver>(),
+        gh<_i578.SecurityRepository>(),
       ),
     );
     gh.factory<_i613.MonitoringBloc>(
@@ -960,6 +1014,15 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i797.ScanSessionStore>(),
         gh<_i332.ChannelRatingRepository>(),
         gh<_i519.GetBestHistoricalChannel>(),
+      ),
+    );
+    gh.factory<_i455.PlanComparisonCubit>(
+      () => _i455.PlanComparisonCubit(
+        gh<_i565.ComparePlanSpeedUseCase>(),
+        gh<_i6.AppSettingsStore>(),
+        gh<_i885.SpeedTestHistoryRepository>(),
+        gh<_i863.IspEvidenceComposer>(),
+        gh<_i37.HomeLineSamples>(),
       ),
     );
     return this;

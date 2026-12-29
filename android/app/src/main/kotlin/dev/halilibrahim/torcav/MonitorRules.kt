@@ -6,8 +6,9 @@ package dev.halilibrahim.torcav
  *
  * Two false alarms shaped these rules:
  *  - Mesh and multi-AP homes change BSSID on every roam. A roam between
- *    access points already seen on that SSID is normal; only a BSSID never
- *    seen before on the same SSID (a new node — or an evil twin) is news.
+ *    access points already seen on that SSID is normal, and so is the first
+ *    roam to another band or node of the same maker; only hardware from a
+ *    different maker answering to the same name is news.
  *  - A background scan can come back empty (throttled, or location access
  *    not granted while backgrounded). Zero visible networks is "no data",
  *    not "all your neighbours vanished".
@@ -15,6 +16,16 @@ package dev.halilibrahim.torcav
 object MonitorRules {
     /** Remembered (ssid, bssid) pairs, most recent last. */
     const val MAX_KNOWN = 64
+
+    const val MIN_SHIFT = 5
+
+    /** Same OUI, ignoring the "locally administered" bit a band may set. */
+    fun sameMaker(a: String, b: String): Boolean {
+        fun oui(bssid: String): Int? =
+            bssid.replace(":", "").take(6).toIntOrNull(16)?.and(0xFDFFFF)
+        val first = oui(a) ?: return false
+        return first == oui(b)
+    }
 
     data class Decision(
         val unfamiliarAccessPoint: Boolean,
@@ -35,15 +46,20 @@ object MonitorRules {
         var nextKnown = known
         if (ssid != null && bssid != null) {
             val pair = ssid to bssid
-            val seenOnSsid = known.any { it.first == ssid }
-            unfamiliar = seenOnSsid && pair !in known
+            val onSsid = known.filter { it.first == ssid }.map { it.second }
+            unfamiliar = onSsid.isNotEmpty() &&
+                pair !in known &&
+                onSsid.none { sameMaker(it, bssid) }
             // Move to the end so eviction drops the stalest pair.
             nextKnown = (known - pair + pair).takeLast(MAX_KNOWN)
         }
 
         val hasData = visibleCount > 0
+        val change = kotlin.math.abs(visibleCount - previousCount)
+        // Scans miss networks from one pass to the next, so a small
+        // neighbourhood must also move by a few networks, not just by half.
         val shift = hasData && previousCount > 0 &&
-            kotlin.math.abs(visibleCount - previousCount) * 2 > previousCount
+            change >= MIN_SHIFT && change * 2 > previousCount
 
         return Decision(
             unfamiliarAccessPoint = unfamiliar,

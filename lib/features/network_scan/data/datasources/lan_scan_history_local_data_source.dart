@@ -123,6 +123,7 @@ class LanScanHistoryLocalDataSourceImpl implements LanScanHistoryRepository {
       'exposureFindings':
           host.exposureFindings.map((finding) => finding.toJson()).toList(),
       'exposureScore': host.exposureScore,
+      'portsChecked': host.portsChecked,
       'deviceType': host.deviceType,
     };
   }
@@ -154,6 +155,7 @@ class LanScanHistoryLocalDataSourceImpl implements LanScanHistoryRepository {
               .map(LanExposureFinding.fromJson)
               .toList(),
       exposureScore: (json['exposureScore'] as num? ?? 0).toDouble(),
+      portsChecked: json['portsChecked'] as bool? ?? false,
       deviceType: json['deviceType'] as String? ?? 'Unknown',
     );
   }

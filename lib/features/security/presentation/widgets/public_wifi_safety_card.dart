@@ -49,7 +49,7 @@ class PublicWifiSafetyCard extends StatelessWidget {
               const SizedBox(width: 10),
               NeonText(
                 label,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: accent,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -62,7 +62,7 @@ class PublicWifiSafetyCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             subtitle,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: scheme.onSurfaceVariant,
               fontSize: 13,
               height: 1.3,
@@ -139,7 +139,7 @@ class _Tip extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       body,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: scheme.onSurfaceVariant,
                         fontSize: 12.5,
                         height: 1.3,

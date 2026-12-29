@@ -20,6 +20,10 @@ class HostScanResult extends Equatable {
   final bool isSuspicious;
   final bool isAiClassified;
 
+  /// Whether this device's ports were probed. An empty [services] list
+  /// means "nothing open" only when this is true.
+  final bool portsChecked;
+
   const HostScanResult({
     required this.ip,
     required this.mac,
@@ -35,6 +39,7 @@ class HostScanResult extends Equatable {
     this.netbiosName,
     this.isSuspicious = false,
     this.isAiClassified = false,
+    this.portsChecked = false,
   });
 
   HostScanResult copyWith({
@@ -52,6 +57,7 @@ class HostScanResult extends Equatable {
     String? netbiosName,
     bool? isSuspicious,
     bool? isAiClassified,
+    bool? portsChecked,
   }) {
     return HostScanResult(
       ip: ip ?? this.ip,
@@ -68,7 +74,18 @@ class HostScanResult extends Equatable {
       netbiosName: netbiosName ?? this.netbiosName,
       isSuspicious: isSuspicious ?? this.isSuspicious,
       isAiClassified: isAiClassified ?? this.isAiClassified,
+      portsChecked: portsChecked ?? this.portsChecked,
     );
+  }
+
+  /// What a user's name or type correction can be pinned to: the MAC, or
+  /// the device's own network name when the OS hides the MAC (Android
+  /// reports all zeros). Null when nothing tells this device from the rest —
+  /// pinning a name then would put it on every such device.
+  String? get identity {
+    if (mac.isNotEmpty && mac != '00:00:00:00:00:00') return mac;
+    final name = hostName.trim();
+    return name.isEmpty ? null : 'host:$name';
   }
 
   List<VulnerabilityFinding> get vulnerabilities =>
@@ -90,5 +107,6 @@ class HostScanResult extends Equatable {
     netbiosName,
     isSuspicious,
     isAiClassified,
+    portsChecked,
   ];
 }

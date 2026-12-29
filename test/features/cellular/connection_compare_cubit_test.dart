@@ -89,27 +89,22 @@ void main() {
       await cubit.close();
     });
 
-    test(
-      'verdict falls back to the only measurable link, unknown when none',
-      () async {
-        final service = _FakeService(); // nothing available
-        final cubit = ConnectionCompareCubit(service);
-        await cubit.refresh();
-        expect(cubit.state.verdict, ConnectionVerdict.unknown);
+    test('no verdict until both links were read', () async {
+      final service = _FakeService(); // nothing available
+      final cubit = ConnectionCompareCubit(service);
+      await cubit.refresh();
+      expect(cubit.state.verdict, ConnectionVerdict.unknown);
 
-        service.cellularResult = const CellularStatus(
-          generation: '4G',
-          level: 3,
-        );
-        await cubit.refresh();
-        expect(cubit.state.verdict, ConnectionVerdict.cellular);
+      // An unread link has not lost: no "mobile looks stronger".
+      service.cellularResult = const CellularStatus(generation: '4G', level: 3);
+      await cubit.refresh();
+      expect(cubit.state.verdict, ConnectionVerdict.unknown);
 
-        service.cellularResult = CellularStatus.unavailable;
-        service.wifiResult = _wifi(-70);
-        await cubit.refresh();
-        expect(cubit.state.verdict, ConnectionVerdict.wifi);
-        await cubit.close();
-      },
-    );
+      service.cellularResult = CellularStatus.unavailable;
+      service.wifiResult = _wifi(-70);
+      await cubit.refresh();
+      expect(cubit.state.verdict, ConnectionVerdict.unknown);
+      await cubit.close();
+    });
   });
 }

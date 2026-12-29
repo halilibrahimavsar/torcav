@@ -1,3 +1,5 @@
+import 'package:torcav/core/network/network_context_type.dart';
+
 import '../../../cellular/domain/entities/cellular_status.dart';
 import '../../../diagnostics/domain/entities/diagnosis_evidence.dart';
 import '../../../diagnostics/domain/entities/diagnosis_result.dart';
@@ -37,9 +39,20 @@ class StatusSummaryBuilder {
     SecurityAssessment? connectedAssessment,
     int unreadAlerts = 0,
     CellularStatus? mobile,
+    NetworkContextType? context,
   }) {
     final signal = _signal(rssi, signalQualityPct);
-    final speed = _speed(lastSpeedTest, planMbps);
+    // The plan is the home line's; a café's Wi-Fi is not measured against it.
+    final onSomeoneElsesNetwork =
+        context == NetworkContextType.public ||
+        context == NetworkContextType.guest;
+    // Nor is a result measured anywhere but the home line (mobile data,
+    // or a result saved before the link was recorded).
+    final planApplies =
+        !onSomeoneElsesNetwork &&
+        (lastSpeedTest == null ||
+            lastSpeedTest.measuredOn.countsForPlan(contextOverride: context));
+    final speed = _speed(lastSpeedTest, planApplies ? planMbps : null);
     final security = _security(connectedAssessment, unreadAlerts);
 
     // Online over mobile data: the operator network is the one in use, so
@@ -74,13 +87,43 @@ class StatusSummaryBuilder {
             ? null
             : _evidenceFor(diagnosis!, cause);
 
+    // The connection's own cause leads; a security finding only takes the
+    // headline when the connection is otherwise healthy.
+    final concern =
+        cause == RootCauseCategory.healthy
+            ? _concern(connectedAssessment, context)
+            : null;
+
+    final needsLook =
+        cause == RootCauseCategory.healthy &&
+        concern == null &&
+        [
+          signal.level,
+          speed.level,
+          security.level,
+        ].any((l) => l == StatusLevel.attention || l == StatusLevel.problem);
+
+    // "No problem found" is only "good" once something was measured.
+    final notMeasured =
+        cause == RootCauseCategory.healthy &&
+        concern == null &&
+        speed.level == StatusLevel.unknown;
+
     final StatusLevel overall;
-    if (cause == RootCauseCategory.healthy) {
-      overall = StatusLevel.good;
-    } else if ((evidence?.severity ?? 0) >= problemSeverity) {
-      overall = StatusLevel.problem;
+    if (cause != RootCauseCategory.healthy) {
+      overall =
+          (evidence?.severity ?? 0) >= problemSeverity
+              ? StatusLevel.problem
+              : StatusLevel.attention;
+    } else if (concern != null) {
+      overall =
+          concern == SecurityConcern.publicNetwork
+              ? StatusLevel.attention
+              : security.level;
+    } else if (notMeasured) {
+      overall = needsLook ? StatusLevel.attention : StatusLevel.unknown;
     } else {
-      overall = StatusLevel.attention;
+      overall = StatusLevel.good;
     }
 
     return StatusSummary(
@@ -91,7 +134,18 @@ class StatusSummaryBuilder {
       otherIssues: _otherIssues(diagnosis, cause),
       signal: signal,
       speed: speed,
-      security: security,
+      security:
+          concern == null
+              ? security
+              : SecurityReading(
+                level: security.level,
+                unreadAlerts: security.unreadAlerts,
+                status: security.status,
+                concern: concern,
+              ),
+      securityConcern: concern,
+      needsLook: needsLook,
+      notMeasured: notMeasured,
     );
   }
 
@@ -198,7 +252,35 @@ class StatusSummaryBuilder {
               : StatusLevel.attention,
       downloadMbps: download,
       measuredAt: last.recordedAt,
+      overMobile: last.measuredOn.isMobile,
     );
+  }
+
+  /// Which security finding the hero names, if the connected network's
+  /// assessment is bad enough to lead. Alerts alone never lead: they are
+  /// events to read, not a state of the network.
+  static SecurityConcern? _concern(
+    SecurityAssessment? assessment,
+    NetworkContextType? context,
+  ) {
+    if (assessment == null) return null;
+    if (assessment.status != SecurityStatus.atRisk &&
+        assessment.status != SecurityStatus.critical) {
+      return null;
+    }
+    if (context == NetworkContextType.public ||
+        context == NetworkContextType.guest) {
+      return SecurityConcern.publicNetwork;
+    }
+    final keys = {for (final r in assessment.riskFactors) r.key};
+    if (keys.contains('riskFactorNoEncryption')) {
+      return SecurityConcern.openNetwork;
+    }
+    if (keys.contains('riskFactorDeprecatedEncryption') ||
+        keys.contains('riskFactorLegacyWpa')) {
+      return SecurityConcern.outdatedEncryption;
+    }
+    return SecurityConcern.routerRisk;
   }
 
   static SecurityReading _security(

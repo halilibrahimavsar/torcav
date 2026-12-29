@@ -3,6 +3,7 @@ import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 
 /// Expandable info panel that explains "What is the spectrum optimization?",
@@ -17,100 +18,70 @@ class AboutSpectrumPanel extends StatelessWidget {
     final color = Theme.of(context).colorScheme.secondary;
     final onSurface = Theme.of(context).colorScheme.onSurface;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        color: color.withValues(alpha: 0.06),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
-      ),
-      // ListTile ink'i en yakın Material'e çizer; dekorlu Container ile tile
-      // arasına şeffaf Material koymazsak framework assertion fırlatır.
-      child: Material(
-        type: MaterialType.transparency,
-        borderRadius: BorderRadius.circular(14),
-        clipBehavior: Clip.antiAlias,
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            dividerColor: Colors.transparent,
-            splashColor: Colors.transparent,
-          ),
-          child: ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 4,
+    return PlainFold(
+      title: l10n.aboutSpectrumTitle,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _Section(
+              header: l10n.aboutSpectrumWhatHeader,
+              body: l10n.aboutSpectrumWhatBody,
+              icon: Icons.help_outline_rounded,
+              color: color,
+              onSurface: onSurface,
             ),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            iconColor: color,
-            collapsedIconColor: color.withValues(alpha: 0.7),
-            leading: Icon(Icons.info_outline_rounded, color: color, size: 22),
-            title: Text(
-              l10n.aboutSpectrumTitle,
-              style: GoogleFonts.outfit(
-                color: color,
-                fontSize: 12,
+            const SizedBox(height: 12),
+            _Section(
+              header: l10n.aboutSpectrumWhyHeader,
+              body: l10n.aboutSpectrumWhyBody,
+              icon: Icons.bolt_rounded,
+              color: context.semantic.category(0),
+              onSurface: onSurface,
+            ),
+            const SizedBox(height: 12),
+            _Section(
+              header: l10n.aboutSpectrumHowHeader,
+              body: l10n.aboutSpectrumHowBody,
+              icon: Icons.tune_rounded,
+              color: context.semantic.category(1),
+              onSurface: onSurface,
+            ),
+            const SizedBox(height: 16),
+            // ── Advanced topics ────────────────────────────────────
+            Text(
+              l10n.advancedTopicsHeader,
+              style: context.type.label.copyWith(
                 fontWeight: FontWeight.bold,
+                color: onSurface.withValues(alpha: 0.5),
               ),
             ),
-            children: [
-              _Section(
-                header: l10n.aboutSpectrumWhatHeader,
-                body: l10n.aboutSpectrumWhatBody,
-                icon: Icons.help_outline_rounded,
-                color: color,
-                onSurface: onSurface,
-              ),
-              const SizedBox(height: 12),
-              _Section(
-                header: l10n.aboutSpectrumWhyHeader,
-                body: l10n.aboutSpectrumWhyBody,
-                icon: Icons.bolt_rounded,
-                color: context.semantic.category(0),
-                onSurface: onSurface,
-              ),
-              const SizedBox(height: 12),
-              _Section(
-                header: l10n.aboutSpectrumHowHeader,
-                body: l10n.aboutSpectrumHowBody,
-                icon: Icons.tune_rounded,
-                color: context.semantic.category(1),
-                onSurface: onSurface,
-              ),
-              const SizedBox(height: 16),
-              // ── Advanced topics ────────────────────────────────────
-              Text(
-                l10n.advancedTopicsHeader,
-                style: context.type.label.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: onSurface.withValues(alpha: 0.5),
-                ),
-              ),
-              const SizedBox(height: 8),
-              _AdvancedTile(
-                icon: Icons.account_tree_rounded,
-                title: l10n.advancedMeshTitle,
-                body: l10n.advancedMeshBody,
-                color: context.semantic.category(0),
-                onSurface: onSurface,
-              ),
-              const SizedBox(height: 6),
-              _AdvancedTile(
-                icon: Icons.swap_horiz_rounded,
-                title: l10n.advancedBandSteeringTitle,
-                body: l10n.advancedBandSteeringBody,
-                color: context.semantic.category(2),
-                onSurface: onSurface,
-              ),
-              const SizedBox(height: 6),
-              _AdvancedTile(
-                icon: Icons.high_quality_rounded,
-                title: l10n.advancedWmmTitle,
-                body: l10n.advancedWmmBody,
-                color: context.semantic.category(1),
-                onSurface: onSurface,
-              ),
-            ],
-          ),
+            const SizedBox(height: 8),
+            _AdvancedTile(
+              icon: Icons.account_tree_rounded,
+              title: l10n.advancedMeshTitle,
+              body: l10n.advancedMeshBody,
+              color: context.semantic.category(0),
+              onSurface: onSurface,
+            ),
+            const SizedBox(height: 6),
+            _AdvancedTile(
+              icon: Icons.swap_horiz_rounded,
+              title: l10n.advancedBandSteeringTitle,
+              body: l10n.advancedBandSteeringBody,
+              color: context.semantic.category(2),
+              onSurface: onSurface,
+            ),
+            const SizedBox(height: 6),
+            _AdvancedTile(
+              icon: Icons.high_quality_rounded,
+              title: l10n.advancedWmmTitle,
+              body: l10n.advancedWmmBody,
+              color: context.semantic.category(1),
+              onSurface: onSurface,
+            ),
+          ],
         ),
       ),
     );
@@ -182,7 +153,7 @@ class _AdvancedTileState extends State<_AdvancedTile> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Text(
                 widget.body,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 13,
                   height: 1.5,
                   color: widget.onSurface.withValues(alpha: 0.85),
@@ -231,7 +202,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           body,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             color: onSurface.withValues(alpha: 0.82),
             fontSize: 13.5,
             height: 1.4,

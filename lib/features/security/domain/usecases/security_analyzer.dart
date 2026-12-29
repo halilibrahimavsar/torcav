@@ -60,7 +60,7 @@ class SecurityAnalyzer {
             category: SecurityFindingCategory.wifiConfiguration,
             title: 'Open Network',
             description:
-                'No encryption detected. All traffic can be sniffed in plaintext.',
+                'No encryption. People nearby can see which sites you connect to and read anything not protected by HTTPS.',
             severity: VulnerabilitySeverity.critical,
             recommendation:
                 'Avoid sensitive activity. Prefer trusted VPN or different network.',
@@ -119,6 +119,28 @@ class SecurityAnalyzer {
         break;
     }
 
+    final capabilities = network.rawCapabilities?.toUpperCase() ?? '';
+    if (capabilities.contains('SAE') && capabilities.contains('PSK')) {
+      findings.add(
+        SecurityFinding(
+          ruleId: 'wifi.wpa3_transition',
+          category: SecurityFindingCategory.wifiConfiguration,
+          title: 'WPA2/WPA3 Mixed Mode',
+          description:
+              'The network offers WPA3 and still accepts WPA2, so a device '
+              'can be steered to the older method.',
+          severity: VulnerabilitySeverity.info,
+          recommendation:
+              'Once all your devices support WPA3, switch the router to '
+              'WPA3 only.',
+          confidence: SecurityFindingConfidence.observed,
+          evidence: 'The access point advertises both SAE and PSK.',
+          timestamp: now,
+          subject: network.bssid,
+        ),
+      );
+    }
+
     if (network.isHidden) {
       findings.add(
         SecurityFinding(
@@ -169,13 +191,14 @@ class SecurityAnalyzer {
           category: SecurityFindingCategory.wifiConfiguration,
           title: 'WPS Enabled',
           description:
-              'Wi-Fi Protected Setup (WPS) is enabled. The WPS PIN mode '
-              'can be brute-forced in hours using publicly available tools '
-              '(Pixie Dust attack), effectively bypassing any password.',
-          severity: VulnerabilitySeverity.high,
+              'Wi-Fi Protected Setup (WPS) is on. If the router allows the '
+              'WPS PIN method, the PIN can be guessed and the password '
+              'bypassed; push-button WPS is much less exposed. The scan '
+              'cannot tell which methods are enabled.',
+          severity: VulnerabilitySeverity.medium,
           recommendation:
-              'Disable WPS in your router admin panel. Use WPA2/WPA3 passphrase '
-              'only.',
+              'Turn WPS off in your router settings; the password alone is '
+              'enough to connect new devices.',
           confidence: SecurityFindingConfidence.observed,
           evidence:
               'The capabilities string for ${network.bssid} advertises WPS support.',
@@ -184,7 +207,7 @@ class SecurityAnalyzer {
         ),
       );
       riskFactors.add(const RiskFactor('riskFactorWpsEnabled'));
-      score -= adjust(30, 'wifi.wps_enabled');
+      score -= adjust(15, 'wifi.wps_enabled');
     }
 
     final isWpa2OrBetter =
@@ -221,23 +244,29 @@ class SecurityAnalyzer {
       trustedBssids: trustedBssids,
     );
     if (evilTwin.isCandidate) {
+      // Same name on different hardware is what repeaters and second routers
+      // look like too; only an encryption downgrade is alarming on its own.
+      final downgrade = evilTwin.suspicions.contains(
+        EvilTwinSignal.securityDowngrade,
+      );
       final severity =
-          evilTwin.confidence >= 0.75
+          !downgrade
+              ? VulnerabilitySeverity.medium
+              : evilTwin.confidence >= 0.75
               ? VulnerabilitySeverity.critical
               : VulnerabilitySeverity.high;
       findings.add(
         SecurityFinding(
           ruleId: 'wifi.suspicious_sibling_ap',
           category: SecurityFindingCategory.trustedBaseline,
-          title: 'Potential Evil Twin',
+          title: downgrade ? 'Potential Evil Twin' : 'Same Name, Other Device',
           description:
-              'A nearby access point shares this SSID but its fingerprint '
-              'doesn\'t match — that\'s the pattern an attacker uses to '
-              'impersonate a real Wi-Fi.',
+              downgrade
+                  ? 'A nearby access point uses this network\'s name with much weaker or no encryption — the pattern of an imitation.'
+                  : 'Another access point uses this network\'s name on different hardware. A repeater or second router looks like this; so can an imitation.',
           severity: severity,
           recommendation:
-              'Don\'t enter passwords on this network until you\'ve '
-              'verified the BSSID printed on the back of your real router.',
+              'If you have no repeater or second router, check which one you are on before entering passwords.',
           confidence: SecurityFindingConfidence.heuristic,
           evidence: _formatEvilTwinEvidence(evilTwin),
           timestamp: now,
@@ -250,12 +279,10 @@ class SecurityAnalyzer {
           detail: '${(evilTwin.confidence * 100).round()}%',
         ),
       );
-      // Scale the score deduction with confidence: a low-confidence finding
-      // costs ~15 points, a high-confidence one ~50.
-      final deduction = (15 + (evilTwin.confidence - 0.5) * 70).round().clamp(
-        15,
-        50,
-      );
+      final deduction =
+          downgrade
+              ? (15 + (evilTwin.confidence - 0.5) * 70).round().clamp(15, 50)
+              : 8;
       score -= adjust(deduction, 'wifi.suspicious_sibling_ap');
     }
 
@@ -351,13 +378,17 @@ class SecurityAnalyzer {
       }
     }
 
-    if (trustedProfile != null) {
-      final currentFingerprint = NetworkFingerprint.fromWifiNetwork(network);
-      final drift = currentFingerprint.driftAgainst(trustedProfile.fingerprint);
+    // A trusted profile is one radio's baseline. Another radio with the same
+    // name is the evil-twin classifier's question, not a change of this one.
+    if (trustedProfile != null &&
+        trustedProfile.bssid.toLowerCase() == network.bssid.toLowerCase()) {
+      final current = NetworkFingerprint.fromWifiNetwork(network);
+      final drift = current.securityRegressionsAgainst(
+        trustedProfile.fingerprint,
+      );
       if (drift.isNotEmpty) {
-        final severeAttributes = {'BSSID', 'Security', 'WPS', 'PMF', 'Vendor'};
         final severity =
-            drift.any(severeAttributes.contains)
+            drift.contains('Security')
                 ? VulnerabilitySeverity.high
                 : VulnerabilitySeverity.medium;
         findings.add(
@@ -367,11 +398,11 @@ class SecurityAnalyzer {
             confidence: SecurityFindingConfidence.observed,
             title: 'Trusted Baseline Drift',
             description:
-                'This access point no longer matches the fingerprint you previously trusted.',
+                'This access point\'s security settings are weaker than when you trusted it.',
             evidence:
-                'Changed attributes: ${drift.join(', ')}. Baseline BSSID ${trustedProfile.bssid}, observed ${network.bssid}.',
+                'Changed attributes: ${drift.join(', ')}. BSSID ${network.bssid}.',
             recommendation:
-                'Re-validate the router configuration and only re-trust the network if the change was intentional.',
+                'Check the router settings, and only trust the network again if you made this change.',
             timestamp: now,
             baselineBssid: trustedProfile.bssid,
             observedBssid: network.bssid,

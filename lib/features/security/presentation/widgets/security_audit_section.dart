@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../heatmap/domain/services/connected_signal_service.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/di/injection.dart';
@@ -34,10 +36,25 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
   bool _hasRun = false;
   List<_TestSection> _results = [];
 
-  List<WifiNetwork> _getConnectedNetworks() {
+  List<WifiNetwork> _scannedNetworks() {
     final snapshot = _sessionStore.latest;
     if (snapshot == null) return [];
     return snapshot.networks.map((n) => n.toWifiNetwork()).toList();
+  }
+
+  /// The BSSID the phone is on, so "your network" means that one network —
+  /// not every access point the last scan happened to hear.
+  Future<String?> _connectedBssid() async {
+    try {
+      final signal = await getIt<ConnectedSignalService>().getConnectedSignal();
+      final bssid = signal?.bssid.toLowerCase();
+      if (bssid == null || bssid.isEmpty || bssid == '02:00:00:00:00:00') {
+        return null;
+      }
+      return bssid;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> _runAllTests() async {
@@ -46,13 +63,25 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
       _results = [];
     });
 
-    final networks = _getConnectedNetworks();
-    final sections = <_TestSection>[];
     final l10n = context.l10n;
+    final networks = _scannedNetworks();
+    final bssid = await _connectedBssid();
+    if (!mounted) return;
+    final connected = [
+      for (final n in networks)
+        if (bssid != null && n.bssid.toLowerCase() == bssid) n,
+    ];
+    final nearby = [
+      for (final n in networks)
+        if (bssid == null || n.bssid.toLowerCase() != bssid) n,
+    ];
+    final sections = <_TestSection>[];
 
     // ── Test 1: Network Encryption Analysis ──
+    // Only the connected network: a neighbour's open Wi-Fi reported here
+    // read as "your network has no encryption".
     final encryptionFindings = <Vulnerability>[];
-    for (final net in networks) {
+    for (final net in connected) {
       final assessment = _analyzer.assess(net, localBaseline: networks);
       encryptionFindings.addAll(assessment.findings);
     }
@@ -69,6 +98,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
         title: l10n.encryptionAndConfigTitle,
         icon: Icons.lock_outline_rounded,
         findings: uniqueFindings,
+        notTested: connected.isEmpty,
       ),
     );
 
@@ -85,16 +115,6 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
         ),
       ),
       (result) {
-        if (result.isLeaking) {
-          dnsFindings.add(
-            Vulnerability(
-              title: l10n.dnsLeakDetectedTitle,
-              description: l10n.dnsLeakDetectedDesc,
-              severity: VulnerabilitySeverity.high,
-              recommendation: l10n.dnsLeakRecommendation,
-            ),
-          );
-        }
         if (result.isHijacked) {
           dnsFindings.add(
             Vulnerability(
@@ -127,8 +147,9 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
 
     // ── Test 3: Network Environment ──
     final envFindings = <Vulnerability>[];
+    // Neighbours only — the connected network is covered by test 1.
     final openNets =
-        networks.where((n) => n.security == SecurityType.open).length;
+        nearby.where((n) => n.security == SecurityType.open).length;
     if (openNets > 0) {
       envFindings.add(
         Vulnerability(
@@ -139,7 +160,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
         ),
       );
     }
-    final wpsNets = networks.where((n) => n.hasWps == true).length;
+    final wpsNets = nearby.where((n) => n.hasWps == true).length;
     if (wpsNets > 0) {
       envFindings.add(
         Vulnerability(
@@ -171,11 +192,19 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final networks = _getConnectedNetworks();
+    final networks = _scannedNetworks();
     final totalFindings = _results.fold<int>(
       0,
       (sum, s) => sum + s.findings.length,
     );
+    // Without the connected network tested there is no "all clear".
+    final incomplete = _results.any((s) => s.notTested);
+    final summaryColor =
+        totalFindings > 0
+            ? scheme.error
+            : incomplete
+            ? scheme.onSurfaceVariant
+            : scheme.tertiary;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +225,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
             children: [
               Text(
                 l10n.vulnLabSubtitle,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   color: scheme.onSurfaceVariant,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -207,7 +236,10 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
               if (networks.isEmpty)
                 Text(
                   l10n.vulnLabNoNetwork,
-                  style: GoogleFonts.outfit(color: scheme.error, fontSize: 13),
+                  style: GoogleFonts.schibstedGrotesk(
+                    color: scheme.error,
+                    fontSize: 13,
+                  ),
                   textAlign: TextAlign.center,
                 )
               else
@@ -247,7 +279,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
         if (_hasRun && !_isRunning) ...[
           const SizedBox(height: 16),
           NeonCard(
-            glowColor: totalFindings > 0 ? scheme.error : scheme.tertiary,
+            glowColor: summaryColor,
             glowIntensity: 0.10,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
@@ -255,8 +287,10 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                 Icon(
                   totalFindings > 0
                       ? Icons.warning_amber_rounded
+                      : incomplete
+                      ? Icons.help_outline_rounded
                       : Icons.verified_rounded,
-                  color: totalFindings > 0 ? scheme.error : scheme.tertiary,
+                  color: summaryColor,
                   size: 28,
                 ),
                 const SizedBox(width: 14),
@@ -264,9 +298,11 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                   child: Text(
                     totalFindings > 0
                         ? l10n.vulnLabFoundCount(totalFindings)
+                        : incomplete
+                        ? l10n.auditPartialClear
                         : l10n.vulnLabAllClear,
-                    style: GoogleFonts.outfit(
-                      color: totalFindings > 0 ? scheme.error : scheme.tertiary,
+                    style: GoogleFonts.schibstedGrotesk(
+                      color: summaryColor,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
@@ -299,10 +335,39 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
         NeonSectionHeader(
           label: section.title,
           icon: section.icon,
-          color: hasIssues ? scheme.error : scheme.tertiary,
+          color:
+              hasIssues
+                  ? scheme.error
+                  : section.notTested
+                  ? scheme.onSurfaceVariant
+                  : scheme.tertiary,
         ),
         const SizedBox(height: 12),
-        if (section.findings.isEmpty)
+        if (section.notTested)
+          NeonCard(
+            glowColor: scheme.outline,
+            glowIntensity: 0.04,
+            child: Row(
+              children: [
+                Icon(
+                  Icons.help_outline_rounded,
+                  color: scheme.onSurfaceVariant,
+                  size: 20,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    l10n.auditConnectedNotTested,
+                    style: GoogleFonts.schibstedGrotesk(
+                      color: scheme.onSurfaceVariant,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        else if (section.findings.isEmpty)
           NeonCard(
             glowColor: scheme.tertiary,
             glowIntensity: 0.04,
@@ -317,7 +382,7 @@ class _SecurityAuditSectionState extends State<SecurityAuditSection> {
                 Expanded(
                   child: Text(
                     l10n.noIssuesDetected,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: scheme.tertiary,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -344,10 +409,14 @@ class _TestSection {
   final IconData icon;
   final List<Vulnerability> findings;
 
+  /// The test could not run, so an empty [findings] means nothing.
+  final bool notTested;
+
   const _TestSection({
     required this.title,
     required this.icon,
     required this.findings,
+    this.notTested = false,
   });
 }
 
@@ -410,7 +479,7 @@ class _VulnerabilityCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             vulnerability.localizedDescription(context),
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: scheme.onSurface.withValues(alpha: 0.8),
               fontSize: 13,
               height: 1.4,
@@ -436,7 +505,7 @@ class _VulnerabilityCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     vulnerability.localizedRecommendation(context),
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: scheme.onSurfaceVariant,
                       fontSize: 12,
                       height: 1.3,

@@ -30,7 +30,7 @@ void main() {
                 rssiHistory: const [-72, -68, -65, -59, -52],
                 scoreHistory: const [75, 80, 85, 92],
                 channelRatings: const [],
-                newDeviceCount: 2,
+                newNetworkCount: 2,
                 recentEvents: const [],
                 lastDownloadMbps: 120.0,
                 lastUploadMbps: 25.0,

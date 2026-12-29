@@ -57,6 +57,7 @@ void main() {
       exposureFindings: findings,
       exposureScore: exposureScore,
       deviceType: 'Laptop',
+      portsChecked: true,
     );
   }
 
@@ -104,11 +105,14 @@ void main() {
     expect(report.lanScore, lessThan(80));
   });
 
-  test('missing inputs land at neutral scores', () {
+  test('what was not measured gets no score', () {
     final report = builder.build(connectedSsid: 'Home');
-    expect(report.wifiScore, 50);
-    expect(report.securityScore, 50);
-    expect(report.internetScore, 50);
+    expect(report.wifiScore, isNull);
+    expect(report.securityScore, isNull);
+    expect(report.internetScore, isNull);
+    expect(report.lanScore, isNull);
+    expect(report.overallScore, isNull);
+    expect(report.headlineKey, 'healthHeadlinePartial');
   });
 
   // Guards the wiring that took this report from "written but unreachable"

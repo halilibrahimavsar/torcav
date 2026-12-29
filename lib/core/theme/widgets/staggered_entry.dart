@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../motion/motion.dart';
+
 // ── Animated Stagger Entry ───────────────────────────────────────────
 
-/// Wraps a child with a fade + slide-up entry animation that triggers once.
+/// Wraps a child with a fade + short rise entry animation that triggers once.
+///
+/// Calm by default: a 16 px rise that lands softly (emphasized decelerate),
+/// short enough that a staggered column reads as one arrival, not a parade.
 class StaggeredEntry extends StatefulWidget {
   final Widget child;
   final Duration delay;
@@ -13,8 +18,8 @@ class StaggeredEntry extends StatefulWidget {
     super.key,
     required this.child,
     this.delay = Duration.zero,
-    this.duration = const Duration(milliseconds: 500),
-    this.slideOffset = 30,
+    this.duration = Motion.pageEnter,
+    this.slideOffset = 16,
   });
 
   @override
@@ -35,7 +40,7 @@ class _StaggeredEntryState extends State<StaggeredEntry>
     _slide = Tween<Offset>(
       begin: Offset(0, widget.slideOffset),
       end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+    ).animate(CurvedAnimation(parent: _controller, curve: Motion.enter));
 
     Future.delayed(widget.delay, () {
       if (mounted) _controller.forward();

@@ -1,3 +1,4 @@
+import 'package:torcav/features/diagnostics/domain/services/latest_check.dart';
 import 'dart:async';
 import 'dart:ui';
 
@@ -13,6 +14,9 @@ import 'package:torcav/features/ping_stabilizer/data/datasources/ping_stabilizer
 import 'package:torcav/features/ping_stabilizer/domain/entities/dns_candidate.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/jitter_sample.dart';
 import 'package:torcav/features/ping_stabilizer/domain/entities/stabilization_session.dart';
+import 'package:torcav/features/ping_stabilizer/domain/entities/stabilizer_preflight.dart';
+import 'package:torcav/features/ping_stabilizer/domain/entities/stabilizer_recommendation.dart';
+import 'package:torcav/features/ping_stabilizer/domain/services/dns_verdict.dart';
 import 'package:torcav/features/ping_stabilizer/domain/repositories/ping_stabilizer_repository.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/apply_dns_usecase.dart';
 import 'package:torcav/features/ping_stabilizer/domain/usecases/baseline_ping_usecase.dart';
@@ -26,7 +30,7 @@ import 'package:torcav/features/ping_stabilizer/presentation/bloc/ping_stabilize
 class _FakeRepo extends Fake implements PingStabilizerRepository {
   bool startSucceeds = true;
   final _samplesCtrl = StreamController<JitterSample>.broadcast();
-  final _stoppedCtrl = StreamController<void>.broadcast();
+  final _stoppedCtrl = StreamController<StabilizerStopReason>.broadcast();
   int startCount = 0;
   int stopCount = 0;
   int pushConfigCount = 0;
@@ -35,6 +39,23 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
 
   /// Simulates a tunnel left running by a previous isolate.
   bool tunnelRunning = false;
+
+  StabilizerPreflight preflightResult = StabilizerPreflight.clear;
+  bool diedQuietly = false;
+  List<String> systemServers = const [];
+
+  /// RTT the benchmark reports per IP; IPs not listed answer in 10 ms.
+  Map<String, double?> rtts = const {};
+  int benchmarkCount = 0;
+
+  @override
+  Future<StabilizerPreflight> preflight() async => preflightResult;
+
+  @override
+  Future<bool> consumeUnexpectedStop() async => diedQuietly;
+
+  @override
+  Future<List<String>> systemDnsServers() async => systemServers;
 
   @override
   Future<Either<Failure, bool>> isVpnPrepared() async => const Right(true);
@@ -67,12 +88,22 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
   Stream<JitterSample> observeSamples() => _samplesCtrl.stream;
 
   @override
-  Stream<void> observeTunnelStopped() => _stoppedCtrl.stream;
+  Stream<StabilizerStopReason> observeTunnelStopped() => _stoppedCtrl.stream;
 
   @override
   Future<Either<Failure, List<DnsCandidate>>> benchmarkDns(
     List<DnsCandidate> candidates,
-  ) async => Right(candidates.map((c) => c.copyWith(lastRttMs: 10)).toList());
+  ) async {
+    benchmarkCount++;
+    return Right([
+      for (final c in candidates)
+        DnsCandidate(
+          ip: c.ip,
+          label: c.label,
+          lastRttMs: rtts.containsKey(c.ip) ? rtts[c.ip] : 10,
+        ),
+    ]);
+  }
 
   @override
   Future<Either<Failure, void>> setActiveDns(DnsCandidate c) async =>
@@ -90,7 +121,8 @@ class _FakeRepo extends Fake implements PingStabilizerRepository {
     lastPushedAutoSwitch = autoSwitchDns;
   }
 
-  void emitStopped() => _stoppedCtrl.add(null);
+  void emitStopped([StabilizerStopReason reason = StabilizerStopReason.user]) =>
+      _stoppedCtrl.add(reason);
 
   Future<void> dispose() async {
     await _samplesCtrl.close();
@@ -103,8 +135,14 @@ class _FakeTopology extends Mock implements TopologyRepository {}
 class _MockLocaleCubit extends Mock implements LocaleCubit {}
 
 class _InMemorySettings extends Fake implements PingStabilizerSettingsStore {
-  bool _autoDns = false;
+  bool _autoDns = true;
   double _threshold = 30;
+  bool _disclosure = false;
+
+  @override
+  bool get disclosureAccepted => _disclosure;
+  @override
+  Future<void> setDisclosureAccepted() async => _disclosure = true;
 
   @override
   bool get autoSwitchDns => _autoDns;
@@ -133,6 +171,7 @@ PingStabilizerCubit _build(_FakeRepo repo, {_InMemorySettings? settings}) {
     BaselinePingUseCase(PingNodeUseCase(topo)),
     repo,
     s,
+    LatestCheck(),
   );
 }
 
@@ -145,11 +184,11 @@ void main() {
     test('initial state mirrors persisted settings', () async {
       final settings =
           _InMemorySettings()
-            .._autoDns = true
+            .._autoDns = false
             .._threshold = 55;
       final repo = _FakeRepo();
       final cubit = _build(repo, settings: settings);
-      expect(cubit.state.autoSwitchDns, isTrue);
+      expect(cubit.state.autoSwitchDns, isFalse);
       expect(cubit.state.jitterThresholdMs, 55);
       await cubit.close();
       await repo.dispose();
@@ -186,11 +225,11 @@ void main() {
     test('setAutoSwitchDns re-pushes native config', () async {
       final repo = _FakeRepo();
       final cubit = _build(repo);
-      cubit.setAutoSwitchDns(true);
+      cubit.setAutoSwitchDns(false);
       await Future<void>.delayed(Duration.zero);
 
       expect(repo.pushConfigCount, 1);
-      expect(repo.lastPushedAutoSwitch, isTrue);
+      expect(repo.lastPushedAutoSwitch, isFalse);
 
       await cubit.close();
       await repo.dispose();
@@ -238,9 +277,9 @@ void main() {
       final settings = _InMemorySettings();
       final repo = _FakeRepo();
       final cubit = _build(repo, settings: settings);
-      cubit.setAutoSwitchDns(true);
+      cubit.setAutoSwitchDns(false);
       await Future<void>.delayed(Duration.zero);
-      expect(settings.autoSwitchDns, isTrue);
+      expect(settings.autoSwitchDns, isFalse);
       await cubit.close();
       await repo.dispose();
     });
@@ -299,11 +338,208 @@ void main() {
       await repo.dispose();
     });
 
+    test('a tunnel a play session brought back is picked up again', () async {
+      final repo = _FakeRepo();
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      await cubit.reattachIfRunning();
+      expect(cubit.state.status, StabilizerStatus.idle);
+
+      repo.tunnelRunning = true;
+      await cubit.reattachIfRunning();
+      expect(cubit.state.status, StabilizerStatus.active);
+      expect(repo.startCount, 0);
+      await cubit.close();
+      await repo.dispose();
+    });
+
     test('bootstrap leaves an idle tunnel idle', () async {
       final repo = _FakeRepo();
       final cubit = _build(repo);
       await cubit.bootstrap();
       expect(cubit.state.status, StabilizerStatus.idle);
+      await cubit.close();
+      await repo.dispose();
+    });
+  });
+
+  group('PingStabilizerCubit — honest start and DNS verdict', () {
+    void registerLocale() {
+      final locale = _MockLocaleCubit();
+      when(() => locale.state).thenReturn(const Locale('en'));
+      GetIt.I.registerSingleton<LocaleCubit>(locale);
+      addTearDown(() => GetIt.I.unregister<LocaleCubit>());
+    }
+
+    test('auto DNS is on by default', () async {
+      final repo = _FakeRepo();
+      final cubit = _build(repo);
+      expect(cubit.state.autoSwitchDns, isTrue);
+      await cubit.bootstrap();
+      await cubit.startStabilizer();
+      await Future<void>.delayed(Duration.zero);
+      expect(repo.lastPushedAutoSwitch, isTrue);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('strict Private DNS blocks the start', () async {
+      final repo =
+          _FakeRepo()
+            ..preflightResult = const StabilizerPreflight(
+              privateDnsName: 'dns.google',
+            );
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      final check = await cubit.checkBeforeStart();
+      expect(check.blocked, isTrue);
+      expect(check.privateDnsName, 'dns.google');
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test(
+      'no answering resolver blocks the start, after re-measuring',
+      () async {
+        final repo =
+            _FakeRepo()
+              ..rtts = {for (final c in DnsCandidate.defaults) c.ip: null};
+        final cubit = _build(repo);
+        await cubit.bootstrap();
+        expect(cubit.state.dnsVerdict.kind, DnsVerdictKind.unreachable);
+        final before = repo.benchmarkCount;
+
+        final check = await cubit.checkBeforeStart();
+        expect(repo.benchmarkCount, before + 1);
+        expect(check.dnsUnreachable, isTrue);
+        expect(check.blocked, isTrue);
+        await cubit.close();
+        await repo.dispose();
+      },
+    );
+
+    test('another VPN needs confirmation but does not block', () async {
+      final repo =
+          _FakeRepo()
+            ..preflightResult = const StabilizerPreflight(otherVpnActive: true);
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      final check = await cubit.checkBeforeStart();
+      expect(check.blocked, isFalse);
+      expect(check.otherVpnActive, isTrue);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('none under 50 ms warns before starting', () async {
+      final repo =
+          _FakeRepo()..rtts = {for (final c in DnsCandidate.defaults) c.ip: 80};
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      final check = await cubit.checkBeforeStart();
+      expect(check.blocked, isFalse);
+      expect(check.dnsWarning?.kind, DnsVerdictKind.allSlow);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test(
+      'the network DNS is measured as a reference, not a candidate',
+      () async {
+        final repo =
+            _FakeRepo()
+              ..systemServers = ['192.168.1.1']
+              ..rtts = {'192.168.1.1': 4};
+        final cubit = _build(repo);
+        await cubit.bootstrap();
+        expect(cubit.state.systemDns?.lastRttMs, 4);
+        expect(
+          cubit.state.dnsCandidates.map((c) => c.ip),
+          isNot(contains('192.168.1.1')),
+        );
+        expect(cubit.state.dnsVerdict.kind, DnsVerdictKind.systemFaster);
+        await cubit.close();
+        await repo.dispose();
+      },
+    );
+
+    test('the disclosure is remembered once accepted', () async {
+      final settings = _InMemorySettings();
+      final repo = _FakeRepo();
+      final cubit = _build(repo, settings: settings);
+      expect(cubit.disclosureAccepted, isFalse);
+      await cubit.acceptDisclosure();
+      expect(cubit.disclosureAccepted, isTrue);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('a stop the user did not ask for is explained', () async {
+      final repo = _FakeRepo();
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      await cubit.startStabilizer();
+      repo.emitStopped(StabilizerStopReason.privateDns);
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(cubit.state.status, StabilizerStatus.idle);
+      expect(cubit.state.stopReason, StabilizerStopReason.privateDns);
+
+      // Starting again clears it; a user stop never sets it.
+      await cubit.startStabilizer();
+      expect(cubit.state.stopReason, isNull);
+      repo.emitStopped();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(cubit.state.stopReason, isNull);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('a tunnel that died quietly is reported on bootstrap', () async {
+      final repo = _FakeRepo()..diedQuietly = true;
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      expect(cubit.state.unexpectedStop, isTrue);
+      cubit.dismissStopNotice();
+      expect(cubit.state.unexpectedStop, isFalse);
+      await cubit.close();
+      await repo.dispose();
+    });
+
+    test('alert cards follow the native episodes', () async {
+      registerLocale();
+      final repo = _FakeRepo();
+      final cubit = _build(repo);
+      await cubit.bootstrap();
+      await cubit.startStabilizer();
+
+      JitterSample sample(Set<StabilizerAlertKind> alerts) => JitterSample(
+        ts: DateTime.now(),
+        latencyMs: 120,
+        jitterMs: 4,
+        lossPct: 0,
+        baselineMs: 40,
+        activeAlerts: alerts,
+      );
+
+      repo._samplesCtrl.add(sample({StabilizerAlertKind.latency}));
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.recommendations.map((r) => r.type), [
+        RecommendationType.latencyRise,
+      ]);
+
+      // Dismissed: stays hidden while the episode lasts…
+      cubit.dismissRecommendation(cubit.state.recommendations.single);
+      repo._samplesCtrl.add(sample({StabilizerAlertKind.latency}));
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.recommendations, isEmpty);
+
+      // …the episode ends, and a new one shows the card again.
+      repo._samplesCtrl.add(sample({}));
+      await Future<void>.delayed(Duration.zero);
+      repo._samplesCtrl.add(sample({StabilizerAlertKind.latency}));
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.recommendations, hasLength(1));
+
       await cubit.close();
       await repo.dispose();
     });

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import '../../../app_shell/presentation/pages/tab_scroll_inset.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -21,7 +20,6 @@ import '../widgets/recommendation_banner.dart';
 import '../widgets/scan_filter_state.dart';
 import '../widgets/scan_mode_toggle.dart';
 import '../widgets/search_filter_bar.dart';
-import '../widgets/wifi_bento_header.dart';
 import '../widgets/wifi_network_card.dart';
 import '../widgets/wifi_scanner_radar.dart';
 import 'scan_comparison_page.dart';
@@ -191,7 +189,7 @@ class _WifiScanViewState extends State<_WifiScanView> {
                               children: [
                                 Text(
                                   context.l10n.initiatingSpectrumScan,
-                                  style: GoogleFonts.outfit(
+                                  style: GoogleFonts.schibstedGrotesk(
                                     color:
                                         Theme.of(context).colorScheme.primary,
                                     fontSize: 14,
@@ -201,7 +199,7 @@ class _WifiScanViewState extends State<_WifiScanView> {
                                 const SizedBox(height: 8),
                                 Text(
                                   context.l10n.broadcastingProbeRequests,
-                                  style: GoogleFonts.outfit(
+                                  style: GoogleFonts.schibstedGrotesk(
                                     color:
                                         Theme.of(
                                           context,
@@ -243,7 +241,7 @@ class _WifiScanViewState extends State<_WifiScanView> {
                       Center(
                         child: NeonText(
                           l10n.readyToScan,
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.schibstedGrotesk(
                             color:
                                 Theme.of(context).colorScheme.onSurfaceVariant,
                             fontSize: 18,
@@ -291,14 +289,14 @@ class _SnapshotViewState extends State<_SnapshotView> {
           (ctx) => AlertDialog(
             title: Text(
               context.l10n.clearScanHistoryTitle,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               context.l10n.clearWifiHistoryBody,
-              style: GoogleFonts.outfit(fontSize: 14),
+              style: GoogleFonts.schibstedGrotesk(fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -350,7 +348,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
             const SizedBox(height: 24),
             Text(
               context.l10n.noSignalsDetected,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -359,7 +357,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
             const SizedBox(height: 8),
             Text(
               context.l10n.noRadiosInRange,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -383,136 +381,38 @@ class _SnapshotViewState extends State<_SnapshotView> {
         context.read<WifiScanBloc>().add(const WifiScanRefreshed());
       },
       child: ListView(
-        padding: EdgeInsets.fromLTRB(16, 12, 16, TabScrollInset.of(context)),
+        padding: EdgeInsets.fromLTRB(
+          24,
+          8,
+          24,
+          32 + MediaQuery.viewPaddingOf(context).bottom,
+        ),
         children: [
-          // ── Signal Analysis Disclosure Banner ──
-          Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.primary.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: Theme.of(
-                  context,
-                ).colorScheme.primary.withValues(alpha: 0.2),
-              ),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.verified_user_outlined,
-                  size: 16,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.transparentSignalAnalysisTitle,
-                        style: context.type.label.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        context.l10n.transparentSignalAnalysisDesc,
-                        style: context.type.caption.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
+          // ── What is on the air ──
+          Semantics(
+            header: true,
+            child: Text(
+              filtered.length == widget.snapshot.networks.length
+                  ? context.l10n.networksCount(filtered.length)
+                  : context.l10n.filteredNetworksCount(
+                    filtered.length,
+                    widget.snapshot.networks.length,
                   ),
-                ),
-              ],
+              style: context.type.hero.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ),
-
-          // ── Android throttle / cached results banner ──
-          if (widget.snapshot.isFromCache)
-            Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color: Colors.orange.withValues(alpha: 0.07),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.orange.withValues(alpha: 0.3)),
-              ),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.cached_rounded,
-                    size: 16,
-                    color: Colors.orange,
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      context.l10n.cachedResultsWarning,
-                      style: context.type.caption.copyWith(
-                        color: Colors.orange,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
+          if (widget.snapshot.isFromCache) ...[
+            const SizedBox(height: 4),
+            Text(
+              context.l10n.cachedResultsWarning,
+              style: context.type.bodySmall.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
-
-          // ── Bento Header ──
-          WifiBentoHeader(
-            snapshot: widget.snapshot,
-            isRefreshing: widget.isRefreshing,
-          ),
-          const SizedBox(height: 12),
-
-          // ── Compare + Clear History Row ──
-          if (getIt<ScanSessionStore>().all.length >= 2)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      icon: const Icon(Icons.compare_arrows_rounded, size: 16),
-                      label: Text(
-                        context.l10n.compareWithPreviousScan,
-                        style: context.type.label,
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Theme.of(context).colorScheme.primary,
-                        side: BorderSide(
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.primary.withValues(alpha: 0.4),
-                        ),
-                      ),
-                      onPressed:
-                          () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const ScanComparisonPage(),
-                            ),
-                          ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    icon: Icon(
-                      Icons.delete_sweep_rounded,
-                      size: 18,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                    tooltip: context.l10n.clearScanHistoryTitle,
-                    onPressed: () => _clearScanHistory(context),
-                  ),
-                ],
-              ),
-            ),
+          ],
+          const SizedBox(height: 16),
 
           // ── Auto-Recommendation Banner ──
           if (_showRecommendation)
@@ -521,6 +421,45 @@ class _SnapshotViewState extends State<_SnapshotView> {
               onDismiss: () => setState(() => _showRecommendation = false),
             ),
           const SizedBox(height: 12),
+
+          // ── Search & Filter Bar ──
+          SearchFilterBar(
+            controller: _searchController,
+            filter: _filter,
+            onFilterChanged: (f) => setState(() => _filter = f),
+          ),
+          const SizedBox(height: 12),
+
+          // ── Network Grid ──
+          if (filtered.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
+              child: Center(
+                child: Text(
+                  context.l10n.noNetworksMatchFilter,
+                  style: GoogleFonts.schibstedGrotesk(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
+            )
+          else
+            ...filtered.asMap().entries.map(
+              (entry) => StaggeredEntry(
+                delay: Duration(milliseconds: 40 * entry.key.clamp(0, 20)),
+                child: WifiNetworkCard(
+                  network: entry.value,
+                  interfaceName: widget.snapshot.interfaceName,
+                  isPinned: widget.pinnedBssids.contains(entry.value.bssid),
+                  onTogglePin:
+                      () => context.read<WifiScanBloc>().add(
+                        WifiScanToggleFavorite(entry.value.bssid),
+                      ),
+                ),
+              ),
+            ),
+          const SizedBox(height: 20),
 
           // ── Quick / Deep Scan Toggle ──
           ScanModeToggle(
@@ -541,7 +480,7 @@ class _SnapshotViewState extends State<_SnapshotView> {
                         ),
                         title: Text(
                           context.l10n.enableDeepScanTitle,
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.schibstedGrotesk(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: Theme.of(ctx).colorScheme.error,
@@ -549,7 +488,10 @@ class _SnapshotViewState extends State<_SnapshotView> {
                         ),
                         content: Text(
                           context.l10n.enableDeepScanBodyWifi,
-                          style: GoogleFonts.outfit(fontSize: 14, height: 1.4),
+                          style: GoogleFonts.schibstedGrotesk(
+                            fontSize: 14,
+                            height: 1.4,
+                          ),
                         ),
                         actions: [
                           TextButton(
@@ -619,55 +561,46 @@ class _SnapshotViewState extends State<_SnapshotView> {
           ),
           const SizedBox(height: 8),
 
-          // ── Search & Filter Bar ──
-          SearchFilterBar(
-            controller: _searchController,
-            filter: _filter,
-            onFilterChanged: (f) => setState(() => _filter = f),
-          ),
-          const SizedBox(height: 12),
-
-          // ── Network Count Header ──
-          NeonSectionHeader(
-            label:
-                filtered.length == widget.snapshot.networks.length
-                    ? context.l10n.networksCount(filtered.length)
-                    : context.l10n.filteredNetworksCount(
-                      filtered.length,
-                      widget.snapshot.networks.length,
-                    ),
-            icon: Icons.wifi_rounded,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(height: 12),
-
-          // ── Network Grid ──
-          if (filtered.isEmpty)
+          // ── Compare + Clear History Row ──
+          if (getIt<ScanSessionStore>().all.length >= 2)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 32),
-              child: Center(
-                child: Text(
-                  context.l10n.noNetworksMatchFilter,
-                  style: GoogleFonts.outfit(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    fontSize: 15,
-                  ),
-                ),
-              ),
-            )
-          else
-            ...filtered.asMap().entries.map(
-              (entry) => StaggeredEntry(
-                delay: Duration(milliseconds: 40 * entry.key.clamp(0, 20)),
-                child: WifiNetworkCard(
-                  network: entry.value,
-                  interfaceName: widget.snapshot.interfaceName,
-                  isPinned: widget.pinnedBssids.contains(entry.value.bssid),
-                  onTogglePin:
-                      () => context.read<WifiScanBloc>().add(
-                        WifiScanToggleFavorite(entry.value.bssid),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      icon: const Icon(Icons.compare_arrows_rounded, size: 16),
+                      label: Text(
+                        context.l10n.compareWithPreviousScan,
+                        style: context.type.label,
                       ),
-                ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Theme.of(context).colorScheme.primary,
+                        side: BorderSide(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.primary.withValues(alpha: 0.4),
+                        ),
+                      ),
+                      onPressed:
+                          () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const ScanComparisonPage(),
+                            ),
+                          ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton(
+                    icon: Icon(
+                      Icons.delete_sweep_rounded,
+                      size: 18,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                    tooltip: context.l10n.clearScanHistoryTitle,
+                    onPressed: () => _clearScanHistory(context),
+                  ),
+                ],
               ),
             ),
         ],
@@ -698,7 +631,7 @@ class _IosPlatformBanner extends StatelessWidget {
           Expanded(
             child: Text(
               context.l10n.iosWifiScanLimited,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: Colors.orange,
                 fontSize: 12,
                 height: 1.3,

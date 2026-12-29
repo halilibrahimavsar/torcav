@@ -1,9 +1,11 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:injectable/injectable.dart';
 
 import '../entities/category_explanation.dart';
 import '../entities/diagnosis_evidence.dart';
 import '../entities/diagnosis_inputs.dart';
 import '../entities/root_cause_category.dart';
+import '../usecases/thresholds.dart';
 
 /// Builds a human-readable [CategoryExplanation] for each [DiagnosisEvidence].
 ///
@@ -19,8 +21,12 @@ class DiagnosisExplainer {
     DiagnosisInputs inputs,
   ) {
     switch (evidence.category) {
+      case RootCauseCategory.noInternet:
+        return _noInternet();
       case RootCauseCategory.weakSignal:
         return _weakSignal(evidence, inputs);
+      case RootCauseCategory.wifiLinkLimited:
+        return _wifiLinkLimited(inputs);
       case RootCauseCategory.crowdedChannel:
         return _crowdedChannel(evidence, inputs);
       case RootCauseCategory.bufferbloat:
@@ -29,10 +35,56 @@ class DiagnosisExplainer {
         return _ispSlow(evidence, inputs);
       case RootCauseCategory.slowDns:
         return _slowDns(evidence, inputs);
+      case RootCauseCategory.mobileSlow:
+        return _mobileSlow();
       case RootCauseCategory.healthy:
         return _healthy();
     }
   }
+
+  // ── Slow mobile data ───────────────────────────────────────────────────
+  CategoryExplanation _mobileSlow() => const CategoryExplanation(
+    whatIsKey: 'sdMobileSlowWhatIs',
+    whyItMattersKey: 'sdMobileSlowWhyItMatters',
+    howToFixKeys: [
+      'sdMobileSlowHowToFix1',
+      'sdMobileSlowHowToFix2',
+      'sdMobileSlowHowToFix3',
+      'sdMobileSlowHowToFix4',
+    ],
+    whatIs: 'The speed your phone gets over mobile data is low right now.',
+    whyItMatters:
+        'Mobile speed varies a lot with place, time of day and how busy the '
+        'cell is.',
+    howToFix: [
+      'Measure again near a window or outdoors.',
+      'Turn airplane mode on and off so the phone reconnects.',
+      'Check that 4G/5G is allowed in the mobile network settings.',
+      'If it stays slow at different times, contact your operator.',
+    ],
+  );
+
+  // ── No internet ─────────────────────────────────────────────────────────
+  CategoryExplanation _noInternet() => const CategoryExplanation(
+    whatIsKey: 'sdNoInternetWhatIs',
+    whyItMattersKey: 'sdNoInternetWhyItMatters',
+    howToFixKeys: [
+      'sdNoInternetHowToFix1',
+      'sdNoInternetHowToFix2',
+      'sdNoInternetHowToFix3',
+      'sdNoInternetHowToFix4',
+    ],
+    whatIs:
+        'The phone is connected to the router, but nothing on the internet '
+        'answered.',
+    whyItMatters: 'Until this is back, no other setting makes a difference.',
+    howToFix: [
+      'Unplug the router for 30 seconds, then wait 2–3 minutes.',
+      'In a hotel or café, open the browser: a sign-in page may appear.',
+      'Try another device to rule out the phone.',
+      'If the router\'s internet light stays off, call the provider.',
+    ],
+  );
 
   // ── Weak signal ─────────────────────────────────────────────────────────
   CategoryExplanation _weakSignal(
@@ -208,13 +260,15 @@ class DiagnosisExplainer {
     String? estimate;
     final download = inputs.speedTest?.downloadMbps;
     final phy = inputs.connectedNetwork?.estimatedMaxThroughputMbps;
-    if (download != null && phy != null) {
+    // Against a declared plan the radio's theoretical maximum says nothing
+    // the plan comparison does not already say better.
+    if (download != null && phy != null && inputs.planMbps == null) {
       // Radio headroom is generous. Real ceiling is whatever the user's ISP
       // plan delivers — we cannot know it, so show the radio capacity as
       // the upper bound.
       estimate =
           'Your Wi-Fi can carry up to ~${phy.toStringAsFixed(0)} Mbps; you '
-          'are currently getting ${download.toStringAsFixed(1)} Mbps. The '
+          'are currently getting ${download.fixed(1)} Mbps. The '
           'gap is upstream of the router.';
     }
     return CategoryExplanation(
@@ -229,10 +283,7 @@ class DiagnosisExplainer {
       estimatedImprovementKey: estimate != null ? 'sdIspSlowEstimate' : null,
       estimatedImprovementParams:
           estimate != null
-              ? {
-                'phy': phy?.toStringAsFixed(0),
-                'download': download?.toStringAsFixed(1),
-              }
+              ? {'phy': phy?.toStringAsFixed(0), 'download': download?.fixed(1)}
               : null,
       whatIs:
           'Your Wi-Fi link is healthy and the radio could carry far more '
@@ -256,6 +307,50 @@ class DiagnosisExplainer {
     );
   }
 
+  // ── Wi-Fi link limited ─────────────────────────────────────────────────
+  CategoryExplanation _wifiLinkLimited(DiagnosisInputs inputs) {
+    final link = inputs.linkSpeedMbps;
+    final plan = inputs.planMbps;
+    final max =
+        link == null
+            ? null
+            : (link * DiagnosticThresholds.wifiPracticalShare).round();
+    final hasEstimate = max != null && plan != null;
+    return CategoryExplanation(
+      whatIsKey: 'sdWifiLinkLimitedWhatIs',
+      whyItMattersKey: 'sdWifiLinkLimitedWhyItMatters',
+      howToFixKeys: const [
+        'sdWifiLinkLimitedHowToFix1',
+        'sdWifiLinkLimitedHowToFix2',
+        'sdWifiLinkLimitedHowToFix3',
+        'sdWifiLinkLimitedHowToFix4',
+      ],
+      estimatedImprovementKey: hasEstimate ? 'sdWifiLinkLimitedEstimate' : null,
+      estimatedImprovementParams:
+          hasEstimate ? {'max': '$max', 'plan': plan.toStringAsFixed(0)} : null,
+      whatIs:
+          'The link rate is the speed your phone and router agreed on over '
+          'the air. Real downloads reach only about 60% of it.',
+      whyItMatters:
+          'If the link rate is below what your plan needs, the provider is '
+          'not the bottleneck — a complaint would rightly be answered with '
+          '"your line is fine".',
+      howToFix: const [
+        'Connect to the router\'s 5 GHz network if it has one.',
+        'Test again next to the router.',
+        'Older or 2.4 GHz-only devices cannot reach high plan speeds over '
+            'Wi-Fi; use a cable or a newer device.',
+        'Only if it stays slow next to the router on 5 GHz, contact your '
+            'provider.',
+      ],
+      estimatedImprovement:
+          hasEstimate
+              ? 'With this link you can get at most ~$max Mbps; your plan '
+                  'is ${plan.toStringAsFixed(0)} Mbps.'
+              : null,
+    );
+  }
+
   // ── Slow DNS ───────────────────────────────────────────────────────────
   CategoryExplanation _slowDns(DiagnosisEvidence ev, DiagnosisInputs inputs) {
     final benchmark = inputs.dnsBenchmark;
@@ -272,11 +367,7 @@ class DiagnosisExplainer {
     return CategoryExplanation(
       whatIsKey: 'sdSlowDnsWhatIs',
       whyItMattersKey: 'sdSlowDnsWhyItMatters',
-      howToFixKeys: const [
-        'sdSlowDnsHowToFix1',
-        'sdSlowDnsHowToFix2',
-        'sdSlowDnsHowToFix3',
-      ],
+      howToFixKeys: const ['sdSlowDnsHowToFix1', 'sdSlowDnsHowToFix3'],
       estimatedImprovementKey: estimate != null ? 'sdSlowDnsEstimate' : null,
       estimatedImprovementParams:
           finalReduction != null ? {'reduction': finalReduction} : null,

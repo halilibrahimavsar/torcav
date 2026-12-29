@@ -114,7 +114,9 @@ class HeatmapManager {
 
     // Validate if we should record
     if (!_validateSignalFreshness()) {
-      _gateController.add(SurveyGate.staleSignal);
+      // Say why there is nothing to record: an old reading, or the phone on
+      // another access point (which "keep walking" would not fix).
+      _updateGate();
       return;
     }
 
@@ -203,11 +205,6 @@ class HeatmapManager {
     } else {
       _gateController.add(SurveyGate.none);
     }
-  }
-
-  /// Syncs global position from AR
-  void syncPosition(double x, double y) {
-    _positionTracker.setPosition(x, y);
   }
 
   /// Manually realigns the underlying PDR heading to the absolute compass.

@@ -6,13 +6,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
 import 'package:torcav/core/errors/failures.dart';
-import '../../domain/repositories/ar_camera_pose_source.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_point.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
 import 'package:torcav/features/heatmap/domain/entities/survey_gate.dart';
 import 'package:torcav/features/heatmap/domain/repositories/heatmap_repository.dart';
 import 'package:torcav/features/heatmap/domain/services/heatmap_manager.dart';
-import 'package:torcav/features/heatmap/domain/services/signal_tier.dart';
 import 'package:torcav/features/heatmap/domain/services/signal_tracker.dart';
 import 'package:torcav/features/heatmap/domain/services/survey_guidance_service.dart';
 import 'package:torcav/features/heatmap/domain/usecases/get_heatmap_sessions_usecase.dart';
@@ -25,7 +23,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
   HeatmapBloc(
     this._getSessions,
     this._repository,
-    this._arCameraPose,
     this._heatmapManager,
     this._signalTracker,
     this._guidanceService,
@@ -35,7 +32,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
 
   final GetHeatmapSessionsUsecase _getSessions;
   final HeatmapRepository _repository;
-  final ArCameraPoseSource _arCameraPose;
   final HeatmapManager _heatmapManager;
   final SignalTracker _signalTracker;
   final SurveyGuidanceService _guidanceService;
@@ -44,8 +40,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
   StreamSubscription? _managerGateSub;
   StreamSubscription? _managerPositionSub;
   StreamSubscription? _signalStateSub;
-  StreamSubscription? _cameraPoseSub;
-  Offset? _arOrigin;
 
   void _setupListeners() {
     _managerSessionSub = _heatmapManager.sessionStream.listen((session) {
@@ -96,18 +90,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
       _maybeAutoSample(currentPos, pos.heading);
     });
 
-    _cameraPoseSub = _arCameraPose.cameraPoseStream.listen((rawPose) {
-      if (state.phase != ScanPhase.scanning) return;
-      _arOrigin ??= rawPose;
-      final origin = _arOrigin!;
-      final pos = Offset(rawPose.dx - origin.dx, rawPose.dy - origin.dy);
-
-      _heatmapManager.syncPosition(pos.dx, pos.dy);
-      emit(state.copyWith(currentPosition: pos));
-
-      _maybeAutoSample(pos, state.currentHeading);
-    });
-
     _signalStateSub = _signalTracker.stateStream.listen((signal) {
       emit(
         state.copyWith(
@@ -133,10 +115,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
   }
 
   Future<void> startScanning(String name) async {
-    _arOrigin = null;
-    _arCameraPose.start();
-    unawaited(_arCameraPose.clearMarkers());
-
     emit(
       state.copyWith(
         isRecording: true,
@@ -162,8 +140,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
 
   Future<void> stopScanning() async {
     if (!state.isRecording) return;
-    await _arCameraPose.stop();
-
     final savedSession = await _heatmapManager.stopSession();
 
     if (savedSession != null) {
@@ -217,7 +193,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
 
   Future<void> _discardScanning() async {
     if (!state.isRecording) return;
-    await _arCameraPose.stop();
     _heatmapManager.discardSession();
 
     emit(
@@ -242,7 +217,6 @@ class HeatmapBloc extends Cubit<HeatmapState> {
     _managerGateSub?.cancel();
     _managerPositionSub?.cancel();
     _signalStateSub?.cancel();
-    _cameraPoseSub?.cancel();
     return super.close();
   }
 
@@ -335,14 +309,5 @@ class HeatmapBloc extends Cubit<HeatmapState> {
     );
 
     emit(state.copyWith(lastRecordedPosition: currentPos));
-
-    final rssi = state.currentRssi!;
-    final tierColor = signalGradientColor(rssi);
-    unawaited(
-      _arCameraPose.placeMarkerAtCamera(
-        rssi: rssi,
-        colorArgb: tierColor.toARGB32(),
-      ),
-    );
   }
 }

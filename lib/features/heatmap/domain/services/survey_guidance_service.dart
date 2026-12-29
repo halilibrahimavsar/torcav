@@ -19,18 +19,13 @@ enum SurveyTone { info, progress, caution, success }
 enum SparseRegion { leftWing, rightWing, topWing, bottomWing }
 
 class SurveyFeedHealth extends Equatable {
-  const SurveyFeedHealth({
-    required this.motionLive,
-    required this.wifiLive,
-    required this.cameraLive,
-  });
+  const SurveyFeedHealth({required this.motionLive, required this.wifiLive});
 
   final bool motionLive;
   final bool wifiLive;
-  final bool cameraLive;
 
   @override
-  List<Object?> get props => [motionLive, wifiLive, cameraLive];
+  List<Object?> get props => [motionLive, wifiLive];
 }
 
 class SurveyGuidance extends Equatable {
@@ -108,7 +103,6 @@ class SurveyGuidanceService {
         feeds: SurveyFeedHealth(
           motionLive: hasMotion || points.isNotEmpty,
           wifiLive: hasWifi,
-          cameraLive: false,
         ),
         readyToFinish: points.isNotEmpty,
       );
@@ -167,7 +161,6 @@ class SurveyGuidanceService {
       feeds: SurveyFeedHealth(
         motionLive: hasMotion || points.isNotEmpty,
         wifiLive: hasWifi,
-        cameraLive: isRecording,
       ),
       readyToFinish: readyToFinish,
     );

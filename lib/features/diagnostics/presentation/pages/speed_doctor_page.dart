@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:network_info_plus/network_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/extensions/context_extensions.dart';
 
@@ -9,9 +12,15 @@ import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/neon_widgets.dart';
 import '../../../../core/l10n/task_label_helper.dart';
+import '../../../../core/motion/motion.dart';
+import '../../../one_tap/presentation/widgets/one_tap_card.dart';
 import '../../../performance/domain/entities/speed_test_budget.dart';
+import '../../../performance/presentation/widgets/speed_stage/speed_test_stage.dart';
+import '../../../performance/presentation/widgets/speed_test_data_prompt.dart';
+import '../../../wifi_scan/domain/services/channel_rating_engine.dart';
 import '../../domain/entities/diagnosis_record.dart';
 import '../../domain/entities/diagnosis_report_labels.dart';
+import '../../domain/entities/diagnosis_result.dart';
 import '../../domain/entities/root_cause_category.dart';
 import '../../domain/services/diagnosis_report_composer.dart';
 import '../extensions/root_cause_labels.dart';
@@ -22,16 +31,29 @@ import '../widgets/evidence_card.dart';
 import '../widgets/last_diagnosis_card.dart';
 import '../widgets/primary_cause_card.dart';
 import '../widgets/progress_steps.dart';
+import 'fix_guide_page.dart';
 import 'package:torcav/core/presentation/widgets/status_panel.dart';
 
-/// One-tap "why is the internet slow?" diagnostic. Combines signal, channel,
-/// speed test and DNS benchmark into a single root-cause classification.
+/// "Measure and fix": one button that measures the connection, names what
+/// slows it down, says what Torcav will do about it on this phone, and does
+/// it after one more tap.
 class SpeedDoctorPage extends StatelessWidget {
   /// When [showAppBar] is false the page omits its own [AppBar] — used when it
   /// is embedded as the Diagnose tab of the unified Speed hub.
-  const SpeedDoctorPage({super.key, this.showAppBar = true});
+  const SpeedDoctorPage({
+    super.key,
+    this.showAppBar = true,
+    this.autoStart = false,
+  });
 
   final bool showAppBar;
+
+  /// Starts measuring as soon as the page opens, for buttons that promised
+  /// exactly that.
+  final bool autoStart;
+
+  /// A speed test this recent, on the same connection, is used as it is.
+  static const reuseSpeedTest = Duration(minutes: 3);
 
   @override
   Widget build(BuildContext context) {
@@ -40,90 +62,131 @@ class SpeedDoctorPage extends StatelessWidget {
           (_) =>
               getIt<DiagnosticsBloc>()
                 ..add(const DiagnosticsHistoryRequested()),
-      child: _SpeedDoctorView(showAppBar: showAppBar),
+      child: _SpeedDoctorView(showAppBar: showAppBar, autoStart: autoStart),
     );
   }
 }
 
-class _SpeedDoctorView extends StatelessWidget {
-  const _SpeedDoctorView({required this.showAppBar});
+class _SpeedDoctorView extends StatefulWidget {
+  const _SpeedDoctorView({required this.showAppBar, required this.autoStart});
 
   final bool showAppBar;
+  final bool autoStart;
+
+  @override
+  State<_SpeedDoctorView> createState() => _SpeedDoctorViewState();
+}
+
+class _SpeedDoctorViewState extends State<_SpeedDoctorView> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.autoStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_start(reuse: SpeedDoctorPage.reuseSpeedTest));
+      });
+    }
+  }
+
+  Future<void> _start({Duration? reuse}) async {
+    final bloc = context.read<DiagnosticsBloc>();
+    if (!await confirmSpeedTestData(context) || !mounted) return;
+    bloc.add(DiagnosticsStarted(reuseSpeedTestWithin: reuse));
+  }
+
+  void _stop() =>
+      context.read<DiagnosticsBloc>().add(const DiagnosticsStopped());
+
+  /// Opens the steps for what is left to the user. The guide re-measures and
+  /// compares by itself.
+  Future<void> _openGuide(
+    DiagnosisResult result,
+    RootCauseCategory cause,
+  ) async {
+    final connected = result.inputs.connectedNetwork;
+    final better =
+        connected == null
+            ? null
+            : ChannelRatingEngine.clearlyBetter(
+              getIt<ChannelRatingEngine>().calculateRatings(
+                ChannelRatingEngine.neighboursOf(
+                  result.inputs.visibleNetworks,
+                  bssid: connected.bssid,
+                  ssid: connected.ssid,
+                ),
+              ),
+              connected,
+            );
+    String? gateway;
+    try {
+      gateway = await getIt<NetworkInfo>().getWifiGatewayIP();
+    } catch (_) {
+      // The guide says so when the router page cannot be opened.
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder:
+            (_) => FixGuidePage(
+              category: cause,
+              before: result,
+              gateway: gateway,
+              recommendedChannel: better?.channel,
+            ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = context.l10n;
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar:
-          showAppBar
-              ? AppBar(
-                title: Text(
-                  l10n.speedDoctorTitle,
-                  style: GoogleFonts.outfit(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
-                backgroundColor: Colors.transparent,
-              )
-              : null,
+      appBar: widget.showAppBar ? AppBar(title: Text(l10n.oneTapTitle)) : null,
       body: BlocBuilder<DiagnosticsBloc, DiagnosticsState>(
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              8,
+              20,
+              32 + MediaQuery.viewPaddingOf(context).bottom,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Header(theme: theme),
-                const SizedBox(height: 20),
                 if (state.status == DiagnosticsStatus.idle) ...[
-                  if (state.lastRecord != null) ...[
-                    LastDiagnosisCard(record: state.lastRecord!),
-                    const SizedBox(height: 16),
-                  ],
+                  const _Header(),
+                  const SizedBox(height: 20),
                   _IdleBody(
                     lastRecord: state.lastRecord,
                     onStart:
-                        () => context.read<DiagnosticsBloc>().add(
-                          const DiagnosticsStarted(),
-                        ),
+                        () => _start(reuse: SpeedDoctorPage.reuseSpeedTest),
                   ),
+                  if (state.lastRecord != null) ...[
+                    const SizedBox(height: 16),
+                    LastDiagnosisCard(record: state.lastRecord!),
+                  ],
                   const SizedBox(height: 22),
                   const _AboutSection(),
                 ],
                 if (state.status == DiagnosticsStatus.running)
-                  _RunningBody(
-                    state: state,
-                    onStop:
-                        () => context.read<DiagnosticsBloc>().add(
-                          const DiagnosticsStopped(),
-                        ),
-                  ),
+                  _RunningBody(state: state, onStop: _stop),
                 if (state.status == DiagnosticsStatus.ready &&
                     state.result != null)
                   _ResultBody(
                     state: state,
-                    onRerun:
-                        () => context.read<DiagnosticsBloc>().add(
-                          const DiagnosticsStarted(),
-                        ),
+                    onRerun: _start,
+                    onOpenGuide:
+                        (cause) => unawaited(_openGuide(state.result!, cause)),
                   ),
-                if (state.status == DiagnosticsStatus.ready) ...[
-                  const SizedBox(height: 14),
-                  const _AboutSection(),
-                ],
                 if (state.status == DiagnosticsStatus.failure)
                   StatusPanel.error(
                     context: context,
                     title: l10n.diagnosisFailed,
-                    message: state.errorMessage ?? l10n.genericErrorMessage,
+                    message: l10n.genericErrorMessage,
                     shape: StatusPanelShape.inline,
-                    onRetry:
-                        () => context.read<DiagnosticsBloc>().add(
-                          const DiagnosticsStarted(),
-                        ),
+                    onRetry: _start,
                   ),
               ],
             ),
@@ -134,34 +197,46 @@ class _SpeedDoctorView extends StatelessWidget {
   }
 }
 
+/// What the button will do, before it is pressed.
 class _Header extends StatelessWidget {
-  const _Header({required this.theme});
-
-  final ThemeData theme;
+  const _Header();
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final steps = [
+      (Icons.speed_rounded, l10n.oneTapStepMeasure),
+      (Icons.search_rounded, l10n.oneTapStepCause),
+      (Icons.auto_fix_high_rounded, l10n.oneTapStepFix),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           l10n.speedDoctorTagline,
-          style: GoogleFonts.outfit(
-            color: Theme.of(context).colorScheme.secondary,
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+          style: context.type.hero.copyWith(
+            fontSize: 24,
+            color: scheme.onSurface,
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.speedDoctorLongDesc,
-          style: GoogleFonts.outfit(
-            color: theme.colorScheme.onSurfaceVariant,
-            fontSize: 14,
-            height: 1.4,
+        const SizedBox(height: 14),
+        for (final (icon, text) in steps)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              children: [
+                Icon(icon, size: 22, color: scheme.primary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    text,
+                    style: context.type.body.copyWith(color: scheme.onSurface),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
       ],
     );
   }
@@ -179,18 +254,16 @@ class _IdleBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 56,
-          child: NeonButton(
-            onPressed: onStart,
-            label: context.l10n.startDiagnosis,
-            icon: Icons.play_arrow_rounded,
-          ),
+        FilledButton.icon(
+          key: const ValueKey('one-tap-start'),
+          onPressed: onStart,
+          icon: const Icon(Icons.auto_fix_high_rounded),
+          label: Text(context.l10n.oneTapTitle),
         ),
         const SizedBox(height: 14),
         Text(
           _dataCost(context),
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             color: theme.colorScheme.onSurfaceVariant,
             fontSize: 12,
             height: 1.5,
@@ -234,71 +307,96 @@ class _RunningBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ProgressSteps(
-      currentStep: state.currentStep,
-      progress: state.progress,
-      findings: state.findings,
-      speedSample: state.speedSample,
-      onStop: onStop,
+    final sample = state.speedSample;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // The dial comes in when there is a speed to show.
+        AnimatedSize(
+          duration: Motion.of(context, Motion.pageEnter),
+          curve: Motion.enter,
+          alignment: Alignment.topCenter,
+          child:
+              sample == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                    padding: const EdgeInsets.only(bottom: 18),
+                    child: SpeedTestStage(progress: sample, maxDialSize: 248),
+                  ),
+        ),
+        ProgressSteps(
+          currentStep: state.currentStep,
+          progress: state.progress,
+          findings: state.findings,
+          speedSample: state.speedSample,
+          onStop: onStop,
+        ),
+      ],
     );
   }
 }
 
 class _ResultBody extends StatelessWidget {
-  const _ResultBody({required this.state, required this.onRerun});
+  const _ResultBody({
+    required this.state,
+    required this.onRerun,
+    required this.onOpenGuide,
+  });
 
   final DiagnosticsState state;
   final VoidCallback onRerun;
+  final ValueChanged<RootCauseCategory> onOpenGuide;
 
   @override
   Widget build(BuildContext context) {
     final result = state.result!;
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PrimaryCauseCard(result: result),
-        const SizedBox(height: 20),
-        if (result.allEvidence.isNotEmpty) ...[
-          Text(
-            context.l10n.evidenceLabel,
-            style: GoogleFonts.outfit(
-              color: theme.colorScheme.primary,
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
+        StaggeredEntry(child: PrimaryCauseCard(result: result)),
+        const SizedBox(height: 14),
+        StaggeredEntry(
+          delay: const Duration(milliseconds: 60),
+          child: OneTapCard(
+            key: ValueKey(result.timestamp),
+            diagnosis: result,
+            onOpenGuide: onOpenGuide,
+          ),
+        ),
+        const SizedBox(height: 18),
+        if (result.allEvidence.isNotEmpty)
+          FoldableNeonSection(
+            label: context.l10n.evidenceLabel,
+            icon: Icons.fact_check_outlined,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final evidence in result.allEvidence)
+                  EvidenceCard(
+                    evidence: evidence,
+                    explanation: state.explanations[evidence.category],
+                  ),
+                const _AboutSection(),
+              ],
             ),
           ),
-          const SizedBox(height: 10),
-          for (final evidence in result.allEvidence)
-            EvidenceCard(
-              evidence: evidence,
-              explanation: state.explanations[evidence.category],
-            ),
-        ],
         const SizedBox(height: 12),
         Row(
           children: [
             Expanded(
-              child: SizedBox(
-                height: 48,
-                child: NeonButton(
-                  onPressed: onRerun,
-                  label: context.l10n.runAgain,
-                  icon: Icons.refresh_rounded,
-                ),
+              child: OutlinedButton.icon(
+                onPressed: onRerun,
+                icon: const Icon(Icons.refresh_rounded, size: 18),
+                label: Text(context.l10n.runAgain),
               ),
             ),
             if (state.lastRecord != null) ...[
               const SizedBox(width: 12),
-              SizedBox(
-                height: 48,
+              Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () => _shareDiagnosis(context, state.lastRecord!),
                   icon: const Icon(Icons.ios_share_rounded, size: 18),
-                  label: Text(
-                    context.l10n.diagShareLabel,
-                    style: GoogleFonts.outfit(fontWeight: FontWeight.w700),
-                  ),
+                  label: Text(context.l10n.diagShareLabel),
                 ),
               ),
             ],
@@ -397,7 +495,7 @@ class _AboutSectionState extends State<_AboutSection> {
                 const SizedBox(width: 6),
                 Text(
                   context.l10n.aboutSpeedDoctorTitle,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: theme.colorScheme.primary,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -476,7 +574,7 @@ class _AboutBlock extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             body,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: theme.colorScheme.onSurface,
               fontSize: 13,
               height: 1.4,
@@ -502,7 +600,7 @@ class _AboutBlock extends StatelessWidget {
                   Expanded(
                     child: Text(
                       b,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: theme.colorScheme.onSurface,
                         fontSize: 12,
                         height: 1.35,

@@ -1,20 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:torcav/core/theme/app_typography.dart';
-import 'package:google_fonts/google_fonts.dart';
 
-import '../../core/extensions/context_extensions.dart';
-import 'neon_widgets.dart';
+import '../extensions/context_extensions.dart';
+import 'app_typography.dart';
 
+/// Says what is about to happen and why, before anything does it.
+///
+/// Used where Android or the Play Store expects the app to explain itself
+/// first (scanning the network, the local VPN, background location).
 class ProminentDisclosureDialog extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String description;
-  final List<String> privacyPoints;
-  final String actionLabel;
-  final VoidCallback onAccept;
-  final VoidCallback onCancel;
-  final Color? color;
-
   const ProminentDisclosureDialog({
     super.key,
     required this.icon,
@@ -24,132 +17,78 @@ class ProminentDisclosureDialog extends StatelessWidget {
     required this.actionLabel,
     required this.onAccept,
     required this.onCancel,
-    this.color,
   });
+
+  final IconData icon;
+  final String title;
+  final String description;
+  final List<String> privacyPoints;
+  final String actionLabel;
+  final VoidCallback onAccept;
+  final VoidCallback onCancel;
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).colorScheme.primary;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: GlassmorphicContainer(
-          borderRadius: BorderRadius.circular(24),
-          borderColor: effectiveColor,
-          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              NeonGlowBox(
-                glowColor: effectiveColor,
-                child: Icon(icon, size: 48, color: effectiveColor),
+    final scheme = Theme.of(context).colorScheme;
+    return Dialog(
+      insetPadding: const EdgeInsets.all(24),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Icon(icon, size: 28, color: scheme.onSurface),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              title,
+              style: context.type.hero.copyWith(
+                fontSize: 24,
+                color: scheme.onSurface,
               ),
-              const SizedBox(height: 24),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: onSurface,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                description,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.outfit(
-                  fontSize: 15,
-                  color: onSurface.withValues(alpha: 0.8),
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 24),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: effectiveColor.withValues(alpha: 0.05),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: effectiveColor.withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Column(
-                  children:
-                      privacyPoints.map((point) {
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(
-                                Icons.shield_outlined,
-                                size: 16,
-                                color: effectiveColor.withValues(alpha: 0.7),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  point,
-                                  style: GoogleFonts.outfit(
-                                    fontSize: 13,
-                                    color: onSurface.withValues(alpha: 0.7),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }).toList(),
-                ),
-              ),
-              const SizedBox(height: 32),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextButton(
-                      onPressed: onCancel,
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              description,
+              style: context.type.body.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            for (final point in privacyPoints)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(
+                        Icons.check_rounded,
+                        size: 20,
+                        color: scheme.onSurface,
                       ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
                       child: Text(
-                        context.l10n.notNowLabel,
-                        style: context.type.label.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: onSurface.withValues(alpha: 0.5),
+                        point,
+                        style: context.type.bodySmall.copyWith(
+                          color: scheme.onSurface,
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: onAccept,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: effectiveColor,
-                        foregroundColor:
-                            Theme.of(context).colorScheme.onPrimary,
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 8,
-                        shadowColor: effectiveColor.withValues(alpha: 0.5),
-                      ),
-                      child: Text(
-                        actionLabel,
-                        style: context.type.label.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ],
-          ),
+            const SizedBox(height: 10),
+            FilledButton(onPressed: onAccept, child: Text(actionLabel)),
+            TextButton(
+              onPressed: onCancel,
+              child: Text(context.l10n.notNowLabel),
+            ),
+          ],
         ),
       ),
     );

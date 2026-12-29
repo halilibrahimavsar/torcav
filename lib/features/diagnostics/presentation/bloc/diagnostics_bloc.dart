@@ -9,6 +9,7 @@ import '../../domain/entities/root_cause_category.dart';
 import '../../domain/repositories/diagnosis_history_repository.dart';
 import '../../domain/repositories/diagnostics_repository.dart';
 import '../../domain/services/diagnosis_explainer.dart';
+import '../../domain/services/latest_check.dart';
 import '../../domain/usecases/diagnose_usecase.dart';
 import 'diagnostics_event.dart';
 import 'diagnostics_state.dart';
@@ -19,6 +20,7 @@ class DiagnosticsBloc extends Bloc<DiagnosticsEvent, DiagnosticsState> {
   final DiagnoseUseCase _diagnose;
   final DiagnosisExplainer _explainer;
   final DiagnosisHistoryRepository _history;
+  final LatestCheck _latest;
 
   StreamSubscription<DiagnosticsProgress>? _subscription;
 
@@ -27,6 +29,7 @@ class DiagnosticsBloc extends Bloc<DiagnosticsEvent, DiagnosticsState> {
     this._diagnose,
     this._explainer,
     this._history,
+    this._latest,
   ) : super(const DiagnosticsState()) {
     on<DiagnosticsStarted>(_onStarted);
     on<DiagnosticsHistoryRequested>(_onHistoryRequested);
@@ -69,16 +72,18 @@ class DiagnosticsBloc extends Bloc<DiagnosticsEvent, DiagnosticsState> {
     // run holds a cancellable subscription: the user can stop it, and closing
     // the bloc mid-run tears the stream down instead of emitting into a dead
     // emitter.
-    _subscription = _repository.collectInputs().listen(
-      (progress) {
-        if (isClosed) return;
-        add(DiagnosticsProgressed(progress));
-      },
-      onError: (Object e) {
-        if (isClosed) return;
-        add(DiagnosticsFailed(e.toString()));
-      },
-    );
+    _subscription = _repository
+        .collectInputs(reuseSpeedTestWithin: event.reuseSpeedTestWithin)
+        .listen(
+          (progress) {
+            if (isClosed) return;
+            add(DiagnosticsProgressed(progress));
+          },
+          onError: (Object e) {
+            if (isClosed) return;
+            add(DiagnosticsFailed(e.toString()));
+          },
+        );
   }
 
   Future<void> _onStopped(
@@ -104,6 +109,7 @@ class DiagnosticsBloc extends Bloc<DiagnosticsEvent, DiagnosticsState> {
           ev.category: _explainer.explain(ev, progress.partialInputs!),
       };
       final record = DiagnosisRecord.from(result, progress.findings);
+      _latest.publish(result);
       emit(
         state.copyWith(
           status: DiagnosticsStatus.ready,

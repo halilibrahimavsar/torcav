@@ -1,24 +1,25 @@
+import 'package:torcav/features/network_scan/presentation/widgets/scan_profile_name.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
-
-import 'package:network_info_plus/network_info_plus.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../../core/settings/app_settings_store.dart';
 import '../../../monitoring/presentation/bloc/topology_bloc.dart';
 import '../../../monitoring/presentation/pages/topology_page.dart';
 import '../../domain/entities/network_scan_profile.dart';
 import '../bloc/network_scan_bloc.dart';
-import '../widgets/scan_profile_card.dart';
+import '../lan_target.dart';
 import 'network_scan_page.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import '../widgets/lan_view_toggle.dart';
-import '../widgets/live_scan_banner.dart';
 
-/// Unified LAN discovery shell.
+/// The network map tool: a LAN scan with every control on it.
+///
+/// The Devices tab answers "who is on my Wi-Fi" in plain words; this is the
+/// same scan for people who want to pick the subnet and how deep to look.
 ///
 /// Hosts a single [NetworkScanBloc] and exposes its results through two
 /// interchangeable views — a device **List** and a network **Map** — so the
@@ -36,36 +37,43 @@ class LanDiscoveryPage extends StatefulWidget {
 
 class _LanDiscoveryPageState extends State<LanDiscoveryPage> {
   /// false = list view, true = map view.
-  bool _mapView = false;
+  bool _mapView = true;
 
   final TextEditingController _targetController = TextEditingController(
-    text: '192.168.1.0/24',
+    text: LanTarget.fallback,
   );
+
+  /// The target the page filled in itself. Anything else was typed by the
+  /// user and is left alone.
+  String _autoTarget = LanTarget.fallback;
   NetworkScanProfile _profile = NetworkScanProfile.fast;
+
+  /// The subnet lookup has finished (or failed) — the target is final.
+  bool _subnetReady = false;
+
+  /// The page scans by itself once per visit when the user has already
+  /// agreed to scanning.
+  bool _autoScanRequested = false;
+
+  final _settings = getIt<AppSettingsStore>();
 
   @override
   void initState() {
     super.initState();
-    unawaited(_detectSubnet());
+    unawaited(
+      _detectSubnet().whenComplete(() {
+        if (mounted) setState(() => _subnetReady = true);
+      }),
+    );
   }
 
   Future<void> _detectSubnet() async {
-    try {
-      final info = getIt<NetworkInfo>();
-      final ip = await info.getWifiIP() ?? await info.getWifiGatewayIP();
-      if (ip != null && ip.contains('.')) {
-        final lastDot = ip.lastIndexOf('.');
-        if (lastDot > 0) {
-          final subnet = '${ip.substring(0, lastDot)}.0/24';
-          if (mounted && _targetController.text == '192.168.1.0/24') {
-            setState(() {
-              _targetController.text = subnet;
-            });
-          }
-        }
-      }
-    } catch (_) {
-      // Keep fallback default on lookup exception
+    final subnet = await LanTarget.detect();
+    if (subnet == null || !mounted) return;
+    if (_targetController.text != _autoTarget) return;
+    _autoTarget = subnet;
+    if (_targetController.text != subnet) {
+      setState(() => _targetController.text = subnet);
     }
   }
 
@@ -89,8 +97,12 @@ class _LanDiscoveryPageState extends State<LanDiscoveryPage> {
       ],
       child: Builder(
         builder: (context) {
-          void startScan() {
-            context.read<NetworkScanBloc>().add(
+          Future<void> startScan() async {
+            final bloc = context.read<NetworkScanBloc>();
+            // The phone may have changed networks since the page was built.
+            await _detectSubnet();
+            if (!mounted) return;
+            bloc.add(
               StartNetworkScan(
                 target: _targetController.text,
                 profile: _profile,
@@ -100,6 +112,15 @@ class _LanDiscoveryPageState extends State<LanDiscoveryPage> {
 
           void cancelScan() {
             context.read<NetworkScanBloc>().add(const CancelNetworkScan());
+          }
+
+          if (!_autoScanRequested &&
+              _subnetReady &&
+              _settings.value.lanScanConsentGiven) {
+            _autoScanRequested = true;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) startScan();
+            });
           }
 
           // Keep the map graph in sync with whatever the shared scan finds.
@@ -144,9 +165,7 @@ class _LanDiscoveryPageState extends State<LanDiscoveryPage> {
   }
 }
 
-/// Shared scan control bar: target subnet, profile selector and a
-/// scan/cancel action. Sits above both the list and map views so a scan can
-/// be triggered and observed from either.
+/// Shared scan controls: target subnet, how deep to look, list or map.
 class _LanScanBar extends StatelessWidget {
   const _LanScanBar({
     required this.controller,
@@ -168,108 +187,42 @@ class _LanScanBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
 
     return BlocBuilder<NetworkScanBloc, NetworkScanState>(
       builder: (context, state) {
-        final isScanning =
+        final scanning =
             state is NetworkScanLoading ||
             (state is NetworkScanLoaded && state.isScanning);
-        final startedAt = switch (state) {
-          NetworkScanLoading(:final startedAt) => startedAt,
-          NetworkScanLoaded(:final scanStartedAt) => scanStartedAt,
-          _ => null,
-        };
-        final foundCount = state is NetworkScanLoaded ? state.hosts.length : 0;
 
-        return Container(
-          margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainer.withValues(alpha: 0.9),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: scheme.primary.withValues(alpha: 0.12)),
-          ),
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
                   Expanded(
-                    child: SizedBox(
-                      height: 42,
-                      child: TextField(
-                        controller: controller,
-                        enabled: !isScanning,
-                        style: GoogleFonts.shareTechMono(
-                          color: scheme.onSurface,
-                          fontSize: 13,
-                        ),
-                        decoration: InputDecoration(
-                          isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          prefixIcon: Icon(
-                            Icons.network_check_rounded,
-                            size: 18,
-                            color: scheme.primary.withValues(alpha: 0.6),
-                          ),
-                          hintText: '192.168.1.0/24',
-                        ),
+                    child: TextField(
+                      controller: controller,
+                      enabled: !scanning,
+                      style: context.type.data,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        labelText: l10n.scanTargetLabel,
+                        hintText: '192.168.1.0/24',
                       ),
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  _ScanButton(
-                    isScanning: isScanning,
-                    onScan: onScan,
-                    onCancel: onCancel,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Icon(
-                    Icons.tune_rounded,
-                    size: 15,
-                    color: scheme.primary.withValues(alpha: 0.6),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    AppLocalizations.of(context)!.scanProfileLabel,
-                    style: context.type.label.copyWith(
-                      color: scheme.primary.withValues(alpha: 0.7),
+                  const SizedBox(width: 12),
+                  FilledButton(
+                    key: const ValueKey('lan-scan'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(96, 52),
                     ),
-                  ),
-                  const Spacer(),
-                  DropdownButton<NetworkScanProfile>(
-                    value: profile,
-                    isDense: true,
-                    underline: const SizedBox.shrink(),
-                    style: GoogleFonts.outfit(
-                      color: scheme.primary,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    dropdownColor: scheme.surfaceContainer,
-                    items:
-                        NetworkScanProfile.values
-                            .map(
-                              (p) => DropdownMenuItem(
-                                value: p,
-                                child: Text(p.name.toUpperCase()),
-                              ),
-                            )
-                            .toList(),
-                    onChanged:
-                        isScanning
-                            ? null
-                            : (p) {
-                              if (p != null) onProfileChanged(p);
-                            },
+                    onPressed: scanning ? onCancel : onScan,
+                    child: Text(scanning ? l10n.cancelLabel : l10n.scanAllCaps),
                   ),
                 ],
               ),
@@ -277,17 +230,36 @@ class _LanScanBar extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child:
-                        isScanning && startedAt != null
-                            ? LiveScanBanner(
-                              startedAt: startedAt,
-                              foundCount: foundCount,
-                            )
-                            : ScanProfileCard(profile: profile),
+                    child: DropdownButton<NetworkScanProfile>(
+                      value: profile,
+                      isExpanded: true,
+                      underline: const SizedBox.shrink(),
+                      style: context.type.section.copyWith(
+                        color: scheme.onSurface,
+                      ),
+                      items: [
+                        for (final p in NetworkScanProfile.values)
+                          DropdownMenuItem(
+                            value: p,
+                            child: Text(p.label(l10n)),
+                          ),
+                      ],
+                      onChanged:
+                          scanning
+                              ? null
+                              : (p) {
+                                if (p != null) onProfileChanged(p);
+                              },
+                    ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   LanViewToggle(mapView: mapView, onChanged: onViewChanged),
                 ],
+              ),
+              // Keeps its height, so results do not jump when a scan ends.
+              SizedBox(
+                height: 3,
+                child: scanning ? const LinearProgressIndicator() : null,
               ),
             ],
           ),
@@ -296,62 +268,3 @@ class _LanScanBar extends StatelessWidget {
     );
   }
 }
-
-class _ScanButton extends StatelessWidget {
-  const _ScanButton({
-    required this.isScanning,
-    required this.onScan,
-    required this.onCancel,
-  });
-
-  final bool isScanning;
-  final VoidCallback onScan;
-  final VoidCallback onCancel;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final color = isScanning ? scheme.error : scheme.primary;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: isScanning ? onCancel : onScan,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          height: 42,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: color.withValues(alpha: 0.12),
-            border: Border.all(color: color.withValues(alpha: 0.32)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                isScanning ? Icons.stop_rounded : Icons.radar_rounded,
-                color: color,
-                size: 18,
-              ),
-              const SizedBox(width: 8),
-              Text(
-                (isScanning
-                    ? AppLocalizations.of(context)!.cancelLabel
-                    : AppLocalizations.of(context)!.scanAllCaps),
-                style: GoogleFonts.outfit(
-                  color: color,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Live, ticking scan metrics — elapsed time, devices found and discovery
-/// rate — so the speed difference between scan profiles is visible.

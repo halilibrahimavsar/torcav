@@ -28,11 +28,14 @@ class AssessmentSession extends Equatable {
       createdAt:
           DateTime.tryParse(json['createdAt'] as String? ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
-      overallScore: json['overallScore'] as int? ?? 100,
-      overallStatus: SecurityStatus.values.firstWhere(
-        (value) => value.name == json['overallStatus'],
-        orElse: () => SecurityStatus.secure,
-      ),
+      overallScore: switch (json['overallScore']) {
+        final int score when score >= 0 => score,
+        _ => null,
+      },
+      overallStatus:
+          SecurityStatus.values
+              .where((value) => value.name == json['overallStatus'])
+              .firstOrNull,
       wifiFindings:
           rawWifiFindings.map((raw) {
             final map = raw as Map<String, dynamic>;
@@ -58,8 +61,11 @@ class AssessmentSession extends Equatable {
 
   final String sessionKey;
   final DateTime createdAt;
-  final int overallScore;
-  final SecurityStatus overallStatus;
+
+  /// The connected network's score and status; null when the connected
+  /// network could not be checked.
+  final int? overallScore;
+  final SecurityStatus? overallStatus;
   final List<SecurityFinding> wifiFindings;
   final List<LanExposureFinding> lanFindings;
   final DnsTestResult? dnsResult;
@@ -95,8 +101,9 @@ class AssessmentSession extends Equatable {
     return {
       'sessionKey': sessionKey,
       'createdAt': createdAt.toIso8601String(),
-      'overallScore': overallScore,
-      'overallStatus': overallStatus.name,
+      // -1 / 'unknown' stand for "not checked" (the columns are NOT NULL).
+      'overallScore': overallScore ?? -1,
+      'overallStatus': overallStatus?.name ?? 'unknown',
       'wifiFindings': wifiFindings.map((finding) => finding.toJson()).toList(),
       'lanFindings': lanFindings.map((finding) => finding.toJson()).toList(),
       'dnsResult': dnsResult?.toJson(),

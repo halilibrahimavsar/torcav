@@ -3,12 +3,19 @@ import 'dart:async';
 import 'package:injectable/injectable.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 
+import '../../../../core/settings/app_settings_store.dart';
+
 import '../../../heatmap/domain/services/connected_signal_service.dart';
 import '../../../monitoring/domain/usecases/ping_node_usecase.dart';
+import '../../../performance/domain/entities/measured_on.dart';
+import '../../../performance/domain/entities/speed_test_failure.dart';
 import '../../../performance/domain/entities/speed_test_progress.dart';
 import '../../../performance/domain/entities/speed_test_result.dart';
 import '../../../performance/domain/repositories/speed_test_history_repository.dart';
+import '../../../performance/domain/services/measurement_context_service.dart';
 import '../../../performance/domain/usecases/run_speed_test_usecase.dart';
+import '../../../ping_stabilizer/domain/entities/dns_candidate.dart';
+import '../../../ping_stabilizer/domain/repositories/ping_stabilizer_repository.dart';
 import '../../../security/data/datasources/dns_test_data_source.dart';
 import '../../../security/domain/entities/dns_test_result.dart';
 import 'package:torcav/core/network/network_context_type.dart';
@@ -31,6 +38,9 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
   final NetworkInfo _networkInfo;
   final SpeedTestHistoryRepository _speedHistory;
   final ScanWifi _scanWifi;
+  final AppSettingsStore _settings;
+  final MeasurementContextService _measuredOn;
+  final PingStabilizerRepository _resolvers;
 
   DiagnosticsRepositoryImpl(
     this._runSpeedTest,
@@ -42,10 +52,15 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
     this._networkInfo,
     this._speedHistory,
     this._scanWifi,
+    this._settings,
+    this._measuredOn,
+    this._resolvers,
   );
 
   @override
-  Stream<DiagnosticsProgress> collectInputs() async* {
+  Stream<DiagnosticsProgress> collectInputs({
+    Duration? reuseSpeedTestWithin,
+  }) async* {
     // Step 1: signal + visible networks (cheap, sync-ish).
     yield const DiagnosticsProgress(
       step: DiagnosticsStep.signal,
@@ -91,11 +106,44 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
 
     // Step 2: kick off speed test, DNS benchmark, and gateway ping in parallel.
     final dnsFuture = _safeDnsBenchmark();
+    final systemDnsFuture = _safeSystemDns();
     final contextFuture = _safeContext(connected);
     final gatewayPingFuture = _safeGatewayPing();
+    // The line the speed test is about to measure.
+    final measuredOnFuture = _measuredOn.current();
 
     SpeedTestResult? speedTest;
-    await for (final progress in _safeSpeedTestStream()) {
+    SpeedTestFailureReason? speedFailure;
+    var measuredNow = false;
+
+    final recent = await _recentSpeedTest(
+      reuseSpeedTestWithin,
+      measuredOnFuture,
+    );
+    if (recent != null) {
+      speedTest = recent;
+      yield DiagnosticsProgress(
+        step: DiagnosticsStep.speedTest,
+        progress: 0.85,
+        findings: findings,
+        speedSample: SpeedTestProgress(
+          phase: SpeedTestPhase.done,
+          latencyMs: recent.latencyMs,
+          jitterMs: recent.jitterMs,
+          downloadMbps: recent.downloadMbps,
+          uploadMbps: recent.uploadMbps,
+          packetLoss: recent.packetLoss,
+          loadedLatencyMs: recent.loadedLatencyMs,
+          phaseProgress: 1,
+        ),
+      );
+    }
+
+    final Stream<SpeedTestProgress> speedStream =
+        recent != null
+            ? const Stream.empty()
+            : _safeSpeedTestStream((reason) => speedFailure = reason);
+    await for (final progress in speedStream) {
       // Map the speed test's own position — phase plus how far through that
       // phase it is — into the 0.25 .. 0.85 slice of overall progress. Using
       // the phase alone would pin the bar for the whole 10 s of each transfer.
@@ -105,7 +153,9 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
         findings: findings,
         speedSample: progress,
       );
-      if (progress.phase == SpeedTestPhase.done) {
+      // A test that moved nothing is not a 0 Mbps line.
+      if (progress.phase == SpeedTestPhase.done && progress.downloadMbps > 0) {
+        measuredNow = true;
         speedTest = SpeedTestResult(
           recordedAt: DateTime.now(),
           latencyMs: progress.latencyMs,
@@ -114,6 +164,7 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
           uploadMbps: progress.uploadMbps,
           packetLoss: progress.packetLoss,
           loadedLatencyMs: progress.loadedLatencyMs,
+          measuredOn: await measuredOnFuture,
         );
       }
     }
@@ -122,7 +173,7 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
     // Persisting it feeds plan comparison, the dashboard tile and the ISP
     // evidence report from the same measurement instead of asking the user to
     // run a second one.
-    if (speedTest != null) await _safeSaveSpeedTest(speedTest);
+    if (speedTest != null && measuredNow) await _safeSaveSpeedTest(speedTest);
 
     yield DiagnosticsProgress(
       step: DiagnosticsStep.dns,
@@ -131,6 +182,7 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
     );
 
     final dns = await dnsFuture;
+    final systemDns = await systemDnsFuture;
     final context = await contextFuture;
     final gatewayPing = await gatewayPingFuture;
 
@@ -148,6 +200,18 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
       gatewayPingMs: gatewayPing,
       dnsBenchmark: dns,
       context: context,
+      // The home plan only judges a result measured on the home line: over
+      // mobile data, or on someone else's Wi-Fi, there is nothing to compare.
+      planMbps:
+          speedTest == null || speedTest.measuredOn.countsForPlan()
+              ? _settings.value.planDownloadMbps
+              : null,
+      linkSpeedMbps: connectedSignal?.linkSpeedMbps,
+      systemDns: systemDns,
+      // Neither the test server nor any resolver answered. One of the two
+      // alone can be a blocked server; both is a dead line.
+      internetUnreachable:
+          speedFailure == SpeedTestFailureReason.offline && dns == null,
     );
 
     yield DiagnosticsProgress(
@@ -301,11 +365,74 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
     }
   }
 
-  Stream<SpeedTestProgress> _safeSpeedTestStream() async* {
+  /// The speed test, ending quietly when it fails: [onFailure] says why, and
+  /// the diagnosis goes on without a speed instead of with a zero.
+  ///
+  /// `await for`, not `yield*`: a delegated stream hands its errors straight
+  /// to the listener and this `catch` would never see them.
+  Stream<SpeedTestProgress> _safeSpeedTestStream(
+    void Function(SpeedTestFailureReason) onFailure,
+  ) async* {
     try {
-      yield* _runSpeedTest.call();
+      await for (final progress in _runSpeedTest.call()) {
+        yield progress;
+      }
+    } catch (e) {
+      onFailure(
+        e is SpeedTestFailure ? e.reason : SpeedTestFailureReason.offline,
+      );
+    }
+  }
+
+  /// The newest stored result, when it is younger than [within] and was
+  /// measured on the connection in use now.
+  Future<SpeedTestResult?> _recentSpeedTest(
+    Duration? within,
+    Future<MeasuredOn> measuredOn,
+  ) async {
+    if (within == null) return null;
+    try {
+      final now = await measuredOn;
+      final results = await _speedHistory.getRecent(limit: 1);
+      if (results.isEmpty) return null;
+      final last = results.first;
+      final age = DateTime.now().difference(last.recordedAt);
+      if (age.isNegative || age > within || last.downloadMbps <= 0) return null;
+      final on = last.measuredOn;
+      final sameLine =
+          on.link != MeasuredLink.unknown &&
+          on.link == now.link &&
+          (now.link != MeasuredLink.wifi ||
+              (now.bssid == null && now.ssid == null) ||
+              on.isSameWifi(bssid: now.bssid, ssid: now.ssid));
+      return sameLine ? last : null;
     } catch (_) {
-      yield const SpeedTestProgress(phase: SpeedTestPhase.done);
+      return null;
+    }
+  }
+
+  /// The network's own resolver, measured the way the public ones are.
+  Future<DnsBenchmarkResult?> _safeSystemDns() async {
+    try {
+      final ips = await _resolvers.systemDnsServers();
+      if (ips.isEmpty) return null;
+      final ip = ips.first;
+      final measured = await _resolvers.benchmarkDns([
+        DnsCandidate(ip: ip, label: ip),
+      ]);
+      final rtt = measured.fold(
+        (_) => null,
+        (list) => list.isEmpty ? null : list.first.lastRttMs,
+      );
+      if (rtt == null) return null;
+      return DnsBenchmarkResult(
+        name: ip,
+        primaryIp: ip,
+        latencyMs: rtt.round(),
+        features: const [],
+      );
+    } catch (_) {
+      return null;
     }
   }
 
@@ -320,7 +447,7 @@ class DiagnosticsRepositoryImpl implements DiagnosticsRepository {
       case SpeedTestPhase.idle:
         return 0;
       case SpeedTestPhase.latency:
-        return 0.07;
+        return within * 0.07;
       case SpeedTestPhase.download:
         return 0.07 + within * 0.47;
       case SpeedTestPhase.upload:

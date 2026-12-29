@@ -6,6 +6,7 @@ import '../../../../core/errors/failures.dart';
 import '../../domain/entities/dns_candidate.dart';
 import '../../domain/entities/jitter_sample.dart';
 import '../../domain/entities/stabilization_session.dart';
+import '../../domain/entities/stabilizer_preflight.dart';
 import '../../domain/repositories/ping_stabilizer_repository.dart';
 import '../datasources/ping_stabilizer_channel.dart';
 
@@ -31,6 +32,33 @@ class PingStabilizerRepositoryImpl implements PingStabilizerRepository {
       return await _channel.isRunning();
     } catch (_) {
       return false;
+    }
+  }
+
+  @override
+  Future<StabilizerPreflight> preflight() async {
+    try {
+      return await _channel.preflight();
+    } catch (_) {
+      return StabilizerPreflight.clear;
+    }
+  }
+
+  @override
+  Future<bool> consumeUnexpectedStop() async {
+    try {
+      return await _channel.consumeUnexpectedStop();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<List<String>> systemDnsServers() async {
+    try {
+      return await _channel.systemDns();
+    } catch (_) {
+      return const [];
     }
   }
 
@@ -74,7 +102,8 @@ class PingStabilizerRepositoryImpl implements PingStabilizerRepository {
   Stream<JitterSample> observeSamples() => _channel.samples();
 
   @override
-  Stream<void> observeTunnelStopped() => _channel.tunnelStopped();
+  Stream<StabilizerStopReason> observeTunnelStopped() =>
+      _channel.tunnelStopped();
 
   @override
   Future<Either<Failure, List<DnsCandidate>>> benchmarkDns(

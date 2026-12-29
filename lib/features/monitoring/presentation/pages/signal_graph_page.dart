@@ -68,7 +68,6 @@ class _SignalGraphContentState extends State<_SignalGraphContent>
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(context.l10n.signalMonitoringTitle(widget.network.ssid)),
-        backgroundColor: Colors.transparent,
         actions: [
           IconButton(
             icon: const Icon(Icons.map_outlined),
@@ -82,7 +81,12 @@ class _SignalGraphContentState extends State<_SignalGraphContent>
         ],
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.fromLTRB(
+          24,
+          16,
+          24,
+          16 + MediaQuery.viewPaddingOf(context).bottom,
+        ),
         child: Column(
           children: [
             Expanded(child: _SignalChart()),
@@ -151,11 +155,14 @@ class _SignalGraphContentState extends State<_SignalGraphContent>
       children: [
         Text(
           label,
-          style: GoogleFonts.outfit(color: Colors.grey.shade500, fontSize: 14),
+          style: GoogleFonts.schibstedGrotesk(
+            color: Colors.grey.shade500,
+            fontSize: 14,
+          ),
         ),
         Text(
           value,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.bold,
             fontSize: 20,

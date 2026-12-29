@@ -18,6 +18,23 @@ class DiagnosisInputs extends Equatable {
   final DnsBenchmarkResult? dnsBenchmark;
   final NetworkContextType context;
 
+  /// The user's declared plan download speed, when entered. With it the
+  /// ISP rule judges the line against what is paid for, not a fixed floor.
+  final double? planMbps;
+
+  /// The phone's current Wi-Fi link rate (Mbps), when the radio reports it.
+  /// Tells "your Wi-Fi cannot carry the plan" apart from "the line is slow".
+  final int? linkSpeedMbps;
+
+  /// The network's own resolver — the one apps use now. "Slow DNS" is about
+  /// this one, and only when [dnsBenchmark]'s winner is clearly faster:
+  /// with every resolver slow the line is the delay, not the DNS.
+  final DnsBenchmarkResult? systemDns;
+
+  /// Nothing beyond the router answered when it was asked. False also when
+  /// it was never checked.
+  final bool internetUnreachable;
+
   const DiagnosisInputs({
     required this.connectedNetwork,
     required this.visibleNetworks,
@@ -25,6 +42,10 @@ class DiagnosisInputs extends Equatable {
     required this.gatewayPingMs,
     required this.dnsBenchmark,
     required this.context,
+    this.planMbps,
+    this.linkSpeedMbps,
+    this.systemDns,
+    this.internetUnreachable = false,
   });
 
   @override
@@ -35,5 +56,9 @@ class DiagnosisInputs extends Equatable {
     gatewayPingMs,
     dnsBenchmark,
     context,
+    planMbps,
+    linkSpeedMbps,
+    systemDns,
+    internetUnreachable,
   ];
 }

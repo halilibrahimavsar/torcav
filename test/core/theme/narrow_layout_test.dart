@@ -3,14 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
 import 'package:torcav/core/presentation/widgets/status_panel.dart';
 import 'package:torcav/core/theme/neon_widgets.dart';
+import 'package:torcav/features/network_scan/presentation/widgets/lan_view_toggle.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnostic_findings.dart';
 import 'package:torcav/features/diagnostics/domain/entities/diagnosis_record.dart';
 import 'package:torcav/features/diagnostics/domain/entities/root_cause_category.dart';
 import 'package:torcav/features/diagnostics/domain/repositories/diagnostics_repository.dart';
 import 'package:torcav/features/diagnostics/presentation/widgets/last_diagnosis_card.dart';
 import 'package:torcav/features/diagnostics/presentation/widgets/progress_steps.dart';
-import 'package:torcav/features/network_scan/presentation/widgets/lan_view_toggle.dart';
-import 'package:torcav/features/network_scan/presentation/widgets/live_scan_banner.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
 
 import '../../helpers/widget_pump.dart';
@@ -184,52 +183,6 @@ void main() {
             .first,
       );
       expect(size.width, greaterThanOrEqualTo(48));
-    });
-  });
-
-  group('lan scan banner', () {
-    testWidgets('three metrics fit beside the view toggle', (tester) async {
-      // The regression this catches: the banner used to own the full row and
-      // overflowed by ~50 px once the toggle moved in beside it.
-      await pumpNarrow(
-        tester,
-        Row(
-          children: [
-            Expanded(
-              child: LiveScanBanner(
-                startedAt: DateTime.now().subtract(const Duration(minutes: 12)),
-                foundCount: 254,
-              ),
-            ),
-            const SizedBox(width: 10),
-            LanViewToggle(mapView: false, onChanged: (_) {}),
-          ],
-        ),
-      );
-
-      expectNoOverflow(tester);
-    });
-
-    testWidgets('it fits in every locale', (tester) async {
-      for (final locale in AppLocalizations.supportedLocales) {
-        await pumpNarrow(
-          tester,
-          Row(
-            children: [
-              Expanded(
-                child: LiveScanBanner(
-                  startedAt: DateTime.now().subtract(const Duration(hours: 1)),
-                  foundCount: 1024,
-                ),
-              ),
-              const SizedBox(width: 10),
-              LanViewToggle(mapView: true, onChanged: (_) {}),
-            ],
-          ),
-          locale: locale,
-        );
-        expectNoOverflow(tester);
-      }
     });
   });
 

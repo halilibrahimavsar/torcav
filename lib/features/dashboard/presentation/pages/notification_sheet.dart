@@ -1,259 +1,108 @@
 import 'package:flutter/material.dart';
-import 'package:torcav/core/theme/app_typography.dart';
-import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
+import 'package:torcav/core/di/injection.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
-import '../../../../core/theme/neon_widgets.dart';
+import 'package:torcav/core/settings/app_settings_store.dart';
+import 'package:torcav/core/theme/app_typography.dart';
+
+import '../../../../core/errors/failure_labels.dart';
+import '../../../../core/l10n/relative_time.dart';
+import '../../../../core/theme/widgets/plain_sheet.dart';
 import '../../../security/domain/entities/security_event.dart';
 import '../../../security/presentation/bloc/notification/notification_bloc.dart';
-import '../../../../core/errors/failure_labels.dart';
 
+/// Security alerts, newest first. As tall as what it has to say.
 class NotificationSheet extends StatelessWidget {
   const NotificationSheet({super.key});
 
+  static Future<void> show(BuildContext context) {
+    final bloc = context.read<NotificationBloc>();
+    return showPlainSheet<void>(
+      context,
+      title: context.l10n.securityAlertsTitle,
+      children:
+          (_) => [
+            BlocProvider.value(value: bloc, child: const NotificationSheet()),
+          ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: MediaQuery.of(context).size.height * 0.75,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
-          width: 1.5,
-        ),
-      ),
-      child: Column(
-        children: [
-          _buildHandle(context),
-          _buildHeader(context),
-          NeonDivider(color: Theme.of(context).colorScheme.primary),
-          Expanded(child: _buildList()),
-        ],
-      ),
-    );
-  }
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final quiet = context.type.body.copyWith(color: scheme.onSurfaceVariant);
 
-  Widget _buildHandle(BuildContext context) {
-    return Center(
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 12),
-        width: 40,
-        height: 4,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(2),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 8, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.security,
-                color: Theme.of(context).colorScheme.primary,
-                size: 20,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  context.l10n.securityAlertsTitle,
-                  style: GoogleFonts.outfit(
-                    color: Theme.of(context).colorScheme.onSurface,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: context.l10n.closeTooltip,
-                icon: Icon(
-                  Icons.close,
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.6),
-                ),
-                onPressed: () => Navigator.pop(context),
-              ),
-            ],
-          ),
-          BlocBuilder<NotificationBloc, NotificationState>(
-            builder: (context, state) {
-              if (state is! NotificationLoaded || state.notifications.isEmpty) {
-                return const SizedBox.shrink();
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      TextButton.icon(
-                        onPressed:
-                            () => context.read<NotificationBloc>().add(
-                              MarkAllNotificationsAsRead(),
-                            ),
-                        icon: Icon(
-                          Icons.done_all_rounded,
-                          size: 14,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        label: Text(
-                          context.l10n.markAllRead,
-                          style: context.type.label.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ),
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      TextButton.icon(
-                        onPressed:
-                            () => context.read<NotificationBloc>().add(
-                              ClearAllNotifications(),
-                            ),
-                        icon: Icon(
-                          Icons.delete_sweep_rounded,
-                          size: 14,
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                        label: Text(
-                          context.l10n.clearAll,
-                          style: context.type.label.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    context.l10n.eventsRetentionInfo,
-                    style: context.type.caption.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildList() {
     return BlocBuilder<NotificationBloc, NotificationState>(
       builder: (context, state) {
         if (state is NotificationLoading) {
-          return Center(
-            child: CircularProgressIndicator(
-              color: Theme.of(context).colorScheme.primary,
-            ),
+          return const Padding(
+            padding: EdgeInsets.all(24),
+            child: Center(child: CircularProgressIndicator()),
           );
         }
-
-        if (state is NotificationLoaded) {
-          if (state.notifications.isEmpty) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.security_update_good_rounded,
-                    size: 48,
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.tertiary.withValues(alpha: 0.5),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.l10n.allSystemsClear,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.6),
-                      fontSize: 16,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
-
-          return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
-            itemCount: state.notifications.length,
-            separatorBuilder: (context, index) => const SizedBox(height: 16),
-            itemBuilder: (context, index) {
-              final event = state.notifications[index];
-              if (event.id == null) return NotificationTile(event: event);
-              return Dismissible(
-                key: Key('notif_${event.id}'),
-                direction: DismissDirection.endToStart,
-                onDismissed:
-                    (_) => context.read<NotificationBloc>().add(
-                      DismissNotification(event.id!),
-                    ),
-                background: Container(
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.only(right: 20),
-                  decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.error.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Icon(
-                    Icons.delete_outline_rounded,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                ),
-                child: NotificationTile(event: event),
-              );
-            },
-          );
-        }
-
         if (state is NotificationError) {
           // The message is an exception string; show the generic sentence
           // and leave the detail for the logs.
-          return Center(child: Text(FailureLabels.forKey(context.l10n, null)));
+          return Text(FailureLabels.forKey(l10n, null), style: quiet);
         }
-
-        return const SizedBox();
+        if (state is! NotificationLoaded) return const SizedBox.shrink();
+        if (state.notifications.isEmpty) {
+          return Text(l10n.allSystemsClear, style: quiet);
+        }
+        final bloc = context.read<NotificationBloc>();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final event in state.notifications)
+              if (event.id == null)
+                NotificationTile(event: event)
+              else
+                Dismissible(
+                  key: Key('notif_${event.id}'),
+                  direction: DismissDirection.endToStart,
+                  onDismissed: (_) => bloc.add(DismissNotification(event.id!)),
+                  background: Container(
+                    alignment: Alignment.centerRight,
+                    color: scheme.surfaceContainer,
+                    padding: const EdgeInsets.only(right: 20),
+                    child: const Icon(Icons.delete_outline_rounded),
+                  ),
+                  child: NotificationTile(event: event),
+                ),
+            const SizedBox(height: 12),
+            Text(
+              l10n.eventsRetentionInfo(
+                getIt<AppSettingsStore>().value.securityEventRetentionDays,
+              ),
+              style: context.type.caption.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              children: [
+                if (state.unreadCount > 0)
+                  TextButton(
+                    onPressed: () => bloc.add(MarkAllNotificationsAsRead()),
+                    child: Text(l10n.markAllRead),
+                  ),
+                TextButton(
+                  onPressed: () => bloc.add(ClearAllNotifications()),
+                  child: Text(l10n.clearAll),
+                ),
+              ],
+            ),
+          ],
+        );
       },
     );
   }
 }
 
+/// One alert: what happened, on which network, and when. An unread one is
+/// marked with a dot and read with a tap.
 class NotificationTile extends StatelessWidget {
   final SecurityEvent event;
 
@@ -261,97 +110,83 @@ class NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _getSeverityColor(context, event.severity);
-    final isUnread = !event.isRead;
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final unread = !event.isRead;
+    final quiet = context.type.bodySmall.copyWith(
+      color: scheme.onSurfaceVariant,
+    );
 
-    return NeonCard(
-      glowColor: color,
-      glowIntensity: isUnread ? 0.15 : 0.05,
-      onTap: () {
-        if (isUnread && event.id != null) {
-          context.read<NotificationBloc>().add(
-            MarkNotificationAsRead(event.id!),
-          );
-        }
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Semantics(
+      hint: unread ? l10n.markAsRead : null,
+      child: InkWell(
+        onTap:
+            unread && event.id != null
+                ? () => context.read<NotificationBloc>().add(
+                  MarkNotificationAsRead(event.id!),
+                )
+                : null,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  _getTypeIcon(event.type, color),
-                  const SizedBox(width: 10),
-                  Text(
-                    _getTypeLabel(context, event.type),
-                    style: context.type.label.copyWith(
-                      color: color,
-                      fontWeight: FontWeight.bold,
+              Icon(_icon(event.type), size: 24, color: scheme.onSurface),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _getTypeLabel(context, event.type),
+                      style: context.type.section.copyWith(
+                        color: scheme.onSurface,
+                        fontWeight: unread ? FontWeight.w800 : null,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              Text(
-                DateFormat('HH:mm').format(event.timestamp),
-                style: GoogleFonts.outfit(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.6),
-                  fontSize: 12,
+                    Text(
+                      '${event.ssid} · '
+                      '${RelativeTime.format(l10n, event.timestamp)}',
+                      style: quiet,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      context.translateSecurityEvidence(event.evidence),
+                      style: context.type.bodySmall.copyWith(
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                    if (_isHeuristicEvent(event.type)) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.heuristicDetectionNote,
+                        style: context.type.caption.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Text(
-            event.ssid,
-            style: GoogleFonts.outfit(
-              color: Theme.of(context).colorScheme.onSurface,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            event.evidence,
-            style: GoogleFonts.outfit(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.7),
-              fontSize: 13,
-              height: 1.4,
-            ),
-          ),
-          if (_isHeuristicEvent(event.type)) ...[
-            const SizedBox(height: 8),
-            Text(
-              context.l10n.heuristicDetectionNote,
-              style: context.type.caption.copyWith(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.45),
-                fontStyle: FontStyle.italic,
-              ),
-            ),
-          ],
-          if (isUnread) ...[
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  context.l10n.markAsRead,
-                  style: context.type.label.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                    fontWeight: FontWeight.bold,
+              if (unread) ...[
+                const SizedBox(width: 12),
+                Padding(
+                  padding: const EdgeInsets.only(top: 7),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: scheme.error,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const SizedBox.square(dimension: 10),
                   ),
                 ),
               ],
-            ),
-          ],
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -364,50 +199,17 @@ class NotificationTile extends StatelessWidget {
         type == SecurityEventType.rogueApSuspected;
   }
 
-  Color _getSeverityColor(
-    BuildContext context,
-    SecurityEventSeverity severity,
-  ) {
-    switch (severity) {
-      case SecurityEventSeverity.critical:
-        return context.semantic.critical;
-      case SecurityEventSeverity.high:
-        return context.semantic.warning;
-      case SecurityEventSeverity.medium:
-        return Theme.of(context).colorScheme.primary;
-      case SecurityEventSeverity.low:
-        return Theme.of(context).colorScheme.tertiary;
-      case SecurityEventSeverity.info:
-        return Theme.of(context).colorScheme.tertiary;
-      case SecurityEventSeverity.warning:
-        return context.semantic.category(3);
-    }
-  }
-
-  Widget _getTypeIcon(SecurityEventType type, Color color) {
-    IconData icon;
-    switch (type) {
-      case SecurityEventType.rogueApSuspected:
-        icon = Icons.wifi_off_rounded;
-      case SecurityEventType.evilTwinDetected:
-        icon = Icons.copy_rounded;
-      case SecurityEventType.deauthAttackSuspected:
-        icon = Icons.radar_rounded;
-      case SecurityEventType.encryptionDowngraded:
-        icon = Icons.lock_open_rounded;
-      case SecurityEventType.deauthBurstDetected:
-        icon = Icons.warning_amber_rounded;
-      case SecurityEventType.captivePortalDetected:
-        icon = Icons.web_rounded;
-      case SecurityEventType.unsupportedOperation:
-        icon = Icons.error_outline_rounded;
-      case SecurityEventType.arpSpoofingDetected:
-        icon = Icons.security_rounded;
-      case SecurityEventType.dnsHijackingDetected:
-        icon = Icons.travel_explore_rounded;
-    }
-    return Icon(icon, color: color, size: 16);
-  }
+  static IconData _icon(SecurityEventType type) => switch (type) {
+    SecurityEventType.rogueApSuspected => Icons.wifi_off_rounded,
+    SecurityEventType.evilTwinDetected => Icons.copy_rounded,
+    SecurityEventType.deauthAttackSuspected => Icons.radar_rounded,
+    SecurityEventType.encryptionDowngraded => Icons.lock_open_rounded,
+    SecurityEventType.deauthBurstDetected => Icons.warning_amber_rounded,
+    SecurityEventType.captivePortalDetected => Icons.web_rounded,
+    SecurityEventType.unsupportedOperation => Icons.error_outline_rounded,
+    SecurityEventType.arpSpoofingDetected => Icons.security_rounded,
+    SecurityEventType.dnsHijackingDetected => Icons.travel_explore_rounded,
+  };
 
   String _getTypeLabel(BuildContext context, SecurityEventType type) {
     switch (type) {

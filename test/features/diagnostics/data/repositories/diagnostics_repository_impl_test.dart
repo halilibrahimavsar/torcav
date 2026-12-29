@@ -5,13 +5,19 @@ import 'package:network_info_plus/network_info_plus.dart';
 import 'package:torcav/core/errors/failures.dart';
 import 'package:torcav/core/network/connected_signal.dart';
 import 'package:torcav/core/network/network_context_type.dart';
+import 'package:torcav/core/settings/app_settings.dart';
+import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/features/diagnostics/data/repositories/diagnostics_repository_impl.dart';
 import 'package:torcav/features/diagnostics/domain/repositories/diagnostics_repository.dart';
 import 'package:torcav/features/heatmap/domain/services/connected_signal_service.dart';
 import 'package:torcav/features/monitoring/domain/usecases/ping_node_usecase.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
+import 'package:torcav/features/performance/domain/entities/measured_on.dart';
+import 'package:torcav/features/performance/domain/entities/speed_test_failure.dart';
+import 'package:torcav/features/ping_stabilizer/domain/repositories/ping_stabilizer_repository.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
+import 'package:torcav/features/performance/domain/services/measurement_context_service.dart';
 import 'package:torcav/features/performance/domain/usecases/run_speed_test_usecase.dart';
 import 'package:torcav/features/security/data/datasources/dns_test_data_source.dart';
 import 'package:torcav/features/security/domain/entities/dns_test_result.dart';
@@ -25,6 +31,8 @@ import 'package:torcav/features/wifi_scan/domain/usecases/scan_wifi.dart';
 import '../../../../helpers/fixtures.dart';
 
 class _MockRunSpeedTest extends Mock implements RunSpeedTestUseCase {}
+
+class _MockSettingsStore extends Mock implements AppSettingsStore {}
 
 class _MockDnsDataSource extends Mock implements DnsDataSource {}
 
@@ -42,6 +50,8 @@ class _MockSpeedHistory extends Mock implements SpeedTestHistoryRepository {}
 
 class _MockScanWifi extends Mock implements ScanWifi {}
 
+class _MockMeasuredOn extends Mock implements MeasurementContextService {}
+
 class _FakeWifiNetwork extends Fake implements WifiNetwork {}
 
 class _FakeSpeedTestResult extends Fake implements SpeedTestResult {}
@@ -50,7 +60,11 @@ class _FakeScanRequest extends Fake implements ScanRequest {}
 
 class _FakeScanSnapshot extends Fake implements ScanSnapshot {}
 
+class _MockResolvers extends Mock implements PingStabilizerRepository {}
+
 void main() {
+  late _MockMeasuredOn measuredOn;
+  late _MockResolvers resolvers;
   late _MockRunSpeedTest runSpeedTest;
   late _MockDnsDataSource dns;
   late _MockConnectedSignal connectedSignal;
@@ -60,6 +74,7 @@ void main() {
   late _MockNetworkInfo networkInfo;
   late _MockSpeedHistory speedHistory;
   late _MockScanWifi scanWifi;
+  late _MockSettingsStore settings;
 
   setUpAll(() {
     registerFallbackValue(_FakeWifiNetwork());
@@ -69,6 +84,8 @@ void main() {
   });
 
   setUp(() {
+    settings = _MockSettingsStore();
+    when(() => settings.value).thenReturn(const AppSettings());
     runSpeedTest = _MockRunSpeedTest();
     dns = _MockDnsDataSource();
     connectedSignal = _MockConnectedSignal();
@@ -111,6 +128,12 @@ void main() {
       () => pingNode(any()),
     ).thenAnswer((_) async => const Left(ServerFailure('no ping')));
     when(() => speedHistory.save(any())).thenAnswer((_) async {});
+    resolvers = _MockResolvers();
+    when(() => resolvers.systemDnsServers()).thenAnswer((_) async => []);
+    measuredOn = _MockMeasuredOn();
+    when(() => measuredOn.current()).thenAnswer(
+      (_) async => const MeasuredOn(link: MeasuredLink.wifi, ssid: 'Home'),
+    );
     when(
       () => runSpeedTest(),
     ).thenAnswer((_) => const Stream<SpeedTestProgress>.empty());
@@ -126,6 +149,9 @@ void main() {
     networkInfo,
     speedHistory,
     scanWifi,
+    settings,
+    measuredOn,
+    resolvers,
   );
 
   group('progress', () {
@@ -295,7 +321,6 @@ void main() {
     test('reports the winning resolver once the benchmark lands', () async {
       when(() => dns.runBenchmarkWithDnssec()).thenAnswer(
         (_) async => DnsBenchmarkResultGroup(
-          dnssecSupported: true,
           benchmarks: const [
             DnsBenchmarkResult(
               name: 'Cloudflare',
@@ -377,6 +402,85 @@ void main() {
 
       expect(events.last.step, DiagnosticsStep.finalize);
       expect(events.last.partialInputs!.speedTest!.downloadMbps, 50);
+    });
+  });
+
+  group('failed speed test', () {
+    test('is no speed at all, not a 0 Mbps line', () async {
+      when(() => runSpeedTest()).thenAnswer(
+        (_) => Stream.error(
+          const SpeedTestFailure(SpeedTestFailureReason.serverBusy),
+        ),
+      );
+
+      final inputs =
+          (await build().collectInputs().toList()).last.partialInputs!;
+
+      expect(inputs.speedTest, isNull);
+      expect(inputs.internetUnreachable, isFalse);
+      verifyNever(() => speedHistory.save(any()));
+    });
+
+    test('together with silent resolvers means there is no internet', () async {
+      when(() => runSpeedTest()).thenAnswer(
+        (_) => Stream.error(
+          const SpeedTestFailure(SpeedTestFailureReason.offline),
+        ),
+      );
+
+      final inputs =
+          (await build().collectInputs().toList()).last.partialInputs!;
+
+      expect(inputs.internetUnreachable, isTrue);
+    });
+  });
+
+  group('reusing a speed test', () {
+    SpeedTestResult stored(Duration age, {MeasuredOn? on}) => SpeedTestResult(
+      recordedAt: DateTime.now().subtract(age),
+      latencyMs: 20,
+      jitterMs: 1,
+      downloadMbps: 80,
+      uploadMbps: 20,
+      measuredOn: on ?? const MeasuredOn(link: MeasuredLink.wifi, ssid: 'Home'),
+    );
+
+    Future<DiagnosticsProgress> run() async =>
+        (await build()
+                .collectInputs(reuseSpeedTestWithin: const Duration(minutes: 3))
+                .toList())
+            .last;
+
+    test('takes a fresh one from the same network and saves no copy', () async {
+      when(
+        () => speedHistory.getRecent(limit: any(named: 'limit')),
+      ).thenAnswer((_) async => [stored(const Duration(minutes: 1))]);
+
+      final last = await run();
+
+      expect(last.partialInputs!.speedTest!.downloadMbps, 80);
+      verifyNever(() => runSpeedTest());
+      verifyNever(() => speedHistory.save(any()));
+    });
+
+    test('measures again when it is old or from another line', () async {
+      for (final result in [
+        stored(const Duration(minutes: 10)),
+        stored(
+          const Duration(minutes: 1),
+          on: const MeasuredOn(link: MeasuredLink.mobile),
+        ),
+        stored(
+          const Duration(minutes: 1),
+          on: const MeasuredOn(link: MeasuredLink.wifi, ssid: 'Office'),
+        ),
+      ]) {
+        when(
+          () => speedHistory.getRecent(limit: any(named: 'limit')),
+        ).thenAnswer((_) async => [result]);
+        await run();
+      }
+      verify(() => runSpeedTest()).called(3);
     });
   });
 }

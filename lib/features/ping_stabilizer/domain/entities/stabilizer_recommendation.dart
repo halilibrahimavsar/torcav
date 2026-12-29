@@ -1,9 +1,9 @@
 import 'package:equatable/equatable.dart';
 
-/// Only [switchDns] is something the stabilizer can act on. Jitter and loss
-/// come from the network path, which a local tunnel cannot change — those
-/// cards explain the cause and what the user can do, nothing more.
-enum RecommendationType { switchDns, jitterSpike, packetLoss }
+/// Only [switchDns] is something the stabilizer can act on. Jitter, loss and
+/// latency come from the network path, which a local tunnel cannot change —
+/// those cards explain the cause and what the user can do, nothing more.
+enum RecommendationType { switchDns, jitterSpike, packetLoss, latencyRise }
 
 extension RecommendationTypeX on RecommendationType {
   bool get isActionable => this == RecommendationType.switchDns;

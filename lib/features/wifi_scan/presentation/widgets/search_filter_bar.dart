@@ -33,13 +33,13 @@ class SearchFilterBar extends StatelessWidget {
           ),
           child: TextField(
             controller: controller,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 14,
             ),
             decoration: InputDecoration(
               hintText: AppLocalizations.of(context)!.searchSsidBssidVendor,
-              hintStyle: GoogleFonts.outfit(
+              hintStyle: GoogleFonts.schibstedGrotesk(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontSize: 14,
               ),
@@ -90,7 +90,7 @@ class SearchFilterBar extends StatelessWidget {
                     label:
                         band == null
                             ? AppLocalizations.of(context)!.bandAll
-                            : _bandLabel(band),
+                            : _bandLabel(AppLocalizations.of(context)!, band),
                     icon:
                         band == null
                             ? Icons.cell_tower_rounded
@@ -124,10 +124,10 @@ class SearchFilterBar extends StatelessWidget {
     }
   }
 
-  String _bandLabel(WifiBand band) {
+  String _bandLabel(AppLocalizations l10n, WifiBand band) {
     switch (band) {
       case WifiBand.ghz24:
-        return '2.4 GHz';
+        return l10n.band24Ghz;
       case WifiBand.ghz5:
         return '5 GHz';
       case WifiBand.ghz6:
@@ -169,7 +169,7 @@ class SearchFilterBar extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   AppLocalizations.of(context)!.sortByTitle,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
@@ -180,7 +180,7 @@ class SearchFilterBar extends StatelessWidget {
                   ListTile(
                     title: Text(
                       _sortLabel(context, sort),
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color:
                             filter.sortBy == sort
                                 ? Theme.of(context).colorScheme.primary
@@ -248,7 +248,7 @@ class _ScanChip extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               label,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: color,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,

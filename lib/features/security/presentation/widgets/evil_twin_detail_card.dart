@@ -1,3 +1,4 @@
+import 'package:torcav/core/l10n/security_localization_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:torcav/core/extensions/context_extensions.dart';
@@ -119,7 +120,7 @@ class EvilTwinDetailCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       headline,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: theme.colorScheme.onSurface,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -142,7 +143,7 @@ class EvilTwinDetailCard extends StatelessWidget {
             ),
             child: Text(
               phrase,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
                 height: 1.4,
@@ -191,33 +192,8 @@ class EvilTwinDetailCard extends StatelessWidget {
     );
   }
 
-  String _translateSignal(BuildContext context, EvilTwinSignal s) {
-    final l10n = context.l10n;
-    switch (s) {
-      case EvilTwinSignal.ouiMismatch:
-        return l10n.evilTwinSignalOuiMismatch;
-      case EvilTwinSignal.securityDowngrade:
-        return l10n.evilTwinSignalSecurityDowngrade;
-      case EvilTwinSignal.sameBandChannelDrift:
-        return l10n.evilTwinSignalSameBandChannelDrift;
-      case EvilTwinSignal.channelWidthMismatch:
-        return l10n.evilTwinSignalChannelWidthMismatch;
-      case EvilTwinSignal.wpsToggleMismatch:
-        return l10n.evilTwinSignalWpsToggleMismatch;
-      case EvilTwinSignal.pmfToggleMismatch:
-        return l10n.evilTwinSignalPmfToggleMismatch;
-      case EvilTwinSignal.hiddenVsVisible:
-        return l10n.evilTwinSignalHiddenVsVisible;
-      case EvilTwinSignal.sharedMldMac:
-        return l10n.evilTwinSignalSharedMldMac;
-      case EvilTwinSignal.bssidProximity:
-        return l10n.evilTwinSignalBssidProximity;
-      case EvilTwinSignal.crossBandSibling:
-        return l10n.evilTwinSignalCrossBandSibling;
-      case EvilTwinSignal.knownMeshVendor:
-        return l10n.evilTwinSignalKnownMeshVendor;
-    }
-  }
+  String _translateSignal(BuildContext context, EvilTwinSignal s) =>
+      SecurityLocalizationHelper.signalName(context.l10n, s);
 
   /// Five risk labels onto four tones: Medium and Low both read as "worth
   /// knowing, not urgent", and drawing them in two near-identical ambers
@@ -274,7 +250,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           body,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             color: theme.colorScheme.onSurface,
             fontSize: 13,
             height: 1.4,
@@ -335,7 +311,7 @@ class _BulletBlock extends StatelessWidget {
                 Expanded(
                   child: Text(
                     item,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: theme.colorScheme.onSurface,
                       fontSize: 13,
                       height: 1.35,

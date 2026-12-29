@@ -5,11 +5,15 @@ import 'package:network_info_plus/network_info_plus.dart';
 
 import 'package:torcav/features/network_scan/domain/repositories/lan_scan_history_repository.dart';
 import '../../../network_scan/domain/entities/host_scan_result.dart';
+import '../../../performance/domain/services/current_link_result.dart';
 import '../../../performance/domain/repositories/speed_test_history_repository.dart';
 import '../../../wifi_scan/domain/entities/wifi_network.dart';
 import '../../../wifi_scan/domain/services/scan_session_store.dart';
 import '../../domain/entities/home_health_report.dart';
 import '../../domain/services/home_health_report_builder.dart';
+import '../../../security/domain/repositories/security_repository.dart';
+import '../../../security/domain/services/network_context_resolver.dart';
+import '../../../security/domain/usecases/security_analyzer.dart';
 
 class HomeHealthState extends Equatable {
   const HomeHealthState({this.loading = false, this.report});
@@ -33,8 +37,8 @@ class HomeHealthState extends Equatable {
 /// Gathers the four signals the home-health report scores and hands them to
 /// [HomeHealthReportBuilder].
 ///
-/// Every input is optional by design: the builder scores a missing signal as
-/// neutral rather than refusing to produce a report, so a user who has only
+/// Every input is optional by design: the builder leaves a missing dial
+/// unscored rather than refusing to produce a report, so a user who has only
 /// run a Wi-Fi scan still sees something useful.
 @injectable
 class HomeHealthCubit extends Cubit<HomeHealthState> {
@@ -44,6 +48,9 @@ class HomeHealthCubit extends Cubit<HomeHealthState> {
     this._speedRepository,
     this._lanHistory,
     this._networkInfo,
+    this._securityAnalyzer,
+    this._contexts,
+    this._securityRepository,
   ) : super(const HomeHealthState());
 
   final HomeHealthReportBuilder _builder;
@@ -51,8 +58,11 @@ class HomeHealthCubit extends Cubit<HomeHealthState> {
   final SpeedTestHistoryRepository _speedRepository;
   final LanScanHistoryRepository _lanHistory;
   final NetworkInfo _networkInfo;
+  final SecurityAnalyzer _securityAnalyzer;
+  final NetworkContextResolver _contexts;
+  final SecurityRepository _securityRepository;
 
-  Future<void> load({int? securityScore}) async {
+  Future<void> load() async {
     emit(state.copyWith(loading: true));
 
     final snapshot = _scanStore.latest;
@@ -64,7 +74,16 @@ class HomeHealthCubit extends Cubit<HomeHealthState> {
     final networks = snapshot.networks.map((n) => n.toWifiNetwork()).toList();
     final connected = await _connectedNetwork(networks);
 
-    final speedResults = await _speedRepository.getRecent(limit: 1);
+    // The home report speaks about this Wi-Fi: only a result measured on it
+    // — never a mobile-data test.
+    final latest = latestOnCurrentLink(
+      await _speedRepository.getRecent(limit: 50),
+      onWifi: true,
+      bssid: connected?.bssid,
+      ssid: connected?.ssid,
+    );
+    final securityScore =
+        connected == null ? null : await _securityScore(connected, networks);
     final lanHosts = await _latestLanHosts();
 
     if (isClosed) return;
@@ -73,7 +92,7 @@ class HomeHealthCubit extends Cubit<HomeHealthState> {
         report: _builder.build(
           connectedSsid: connected?.ssid ?? '',
           connectedNetwork: connected,
-          speedTest: speedResults.isEmpty ? null : speedResults.first,
+          speedTest: latest,
           securityScore: securityScore,
           lanHosts: lanHosts,
         ),
@@ -81,22 +100,53 @@ class HomeHealthCubit extends Cubit<HomeHealthState> {
     );
   }
 
+  /// The access point in use — by address, then by name. Never a guess: the
+  /// strongest network in the air may well be a neighbour's.
   Future<WifiNetwork?> _connectedNetwork(List<WifiNetwork> networks) async {
     try {
       final bssid = (await _networkInfo.getWifiBSSID())?.toUpperCase();
-      if (bssid != null && bssid.isNotEmpty) {
+      for (final n in networks) {
+        if (n.bssid.toUpperCase() == bssid) return n;
+      }
+      final ssid = (await _networkInfo.getWifiName())?.replaceAll('"', '');
+      if (ssid != null && ssid.isNotEmpty) {
         for (final n in networks) {
-          if (n.bssid.toUpperCase() == bssid) return n;
+          if (n.ssid == ssid) return n;
         }
       }
     } catch (_) {
-      // Location permission denied or platform error — fall through to the
-      // strongest visible network, which is the connected one often enough
-      // to keep the report useful.
+      // Location permission denied or platform error: not identified.
     }
-    return networks.reduce(
-      (a, b) => a.signalStrength >= b.signalStrength ? a : b,
-    );
+    return null;
+  }
+
+  /// The same assessment the Status screen makes of the connected network.
+  Future<int?> _securityScore(
+    WifiNetwork connected,
+    List<WifiNetwork> networks,
+  ) async {
+    try {
+      final trusted = (await _securityRepository.getTrustedNetworkProfiles())
+          .getOrElse(() => const []);
+      return _securityAnalyzer
+          .assess(
+            connected,
+            localBaseline: networks,
+            context: await _contexts.resolve(connected),
+            trustedProfile:
+                trusted
+                    .where(
+                      (p) =>
+                          p.bssid.toLowerCase() ==
+                          connected.bssid.toLowerCase(),
+                    )
+                    .firstOrNull,
+            trustedBssids: {for (final p in trusted) p.bssid},
+          )
+          .score;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<List<HostScanResult>> _latestLanHosts() async {

@@ -61,7 +61,7 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                 const SizedBox(width: 8),
                 Text(
                   l10n.channelBondingHeader(bonded.length),
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: widget.accentColor,
@@ -94,7 +94,7 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                 children: [
                   Text(
                     l10n.channelLabel(n.channel),
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                       color: widget.accentColor,
@@ -103,7 +103,7 @@ class _ChannelBondingSectionState extends State<_ChannelBondingSection> {
                   const Spacer(),
                   Text(
                     n.ssid.isEmpty ? l10n.hiddenSsidLabel : n.ssid,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 13,
                       color: onSurface.withValues(alpha: 0.7),
                     ),
@@ -162,7 +162,7 @@ class _DensityTrendChip extends StatelessWidget {
     final volatile = maxAbsDelta >= 1.5;
     final label =
         volatile
-            ? l10n.densityTrendVolatile(maxAbsDelta.toStringAsFixed(1))
+            ? l10n.densityTrendVolatile(maxAbsDelta.fixed(1))
             : l10n.densityTrendStable;
     final color = context.semantic.of(
       volatile ? SemanticTone.warning : SemanticTone.good,
@@ -223,6 +223,7 @@ class _InfoChip extends StatelessWidget {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
+      useSafeArea: true,
       builder:
           (_) => GlassmorphicContainer(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
@@ -251,7 +252,7 @@ class _InfoChip extends StatelessWidget {
                       Expanded(
                         child: Text(
                           sheetTitle,
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.schibstedGrotesk(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: color,
@@ -263,7 +264,7 @@ class _InfoChip extends StatelessWidget {
                   const SizedBox(height: 14),
                   Text(
                     sheetBody,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 14,
                       height: 1.55,
                       color: onSurface.withValues(alpha: 0.85),
@@ -313,158 +314,73 @@ class _InfoChip extends StatelessWidget {
   }
 }
 
-/// Banner showing the user's currently-broadcast channel and the gain they
-/// would get by switching to the recommended one.
+/// Is the channel the user is on good enough, and if not, which one is worth
+/// the trip to the modem's settings?
 class _CurrentChannelBanner extends StatelessWidget {
-  final ChannelRating current;
-  final ChannelRating recommended;
-  final Color accentColor;
-  final bool isSibling;
-  final String bandLabel;
-
   const _CurrentChannelBanner({
     required this.current,
     required this.recommended,
-    required this.accentColor,
     this.isSibling = false,
     this.bandLabel = '',
   });
 
+  final ChannelRating current;
+  final ChannelRating recommended;
+  final bool isSibling;
+  final String bandLabel;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final onSurface = Theme.of(context).colorScheme.onSurface;
     final delta = recommended.rating - current.rating;
-    final isOptimal = current.channel == recommended.channel || delta < 0.5;
-    final color =
+    final stay =
+        current.channel == recommended.channel ||
+        delta < ChannelRatingEngine.recommendMargin;
+    final now = l10n.channelWithRating(
+      current.channel,
+      current.rating.fixed(1),
+    );
+    return _ChannelVerdict(
+      title: stay ? l10n.channelStay : l10n.channelSwitch(recommended.channel),
+      body: [
         isSibling
-            ? accentColor
-            : AppColors.adaptive(
-              isOptimal ? AppColors.neonGreen : AppColors.neonCyan,
-              Theme.of(context).brightness,
-            );
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        gradient: LinearGradient(
-          colors: [
-            color.withValues(alpha: 0.18),
-            color.withValues(alpha: 0.06),
-          ],
-        ),
-        border: Border.all(color: color.withValues(alpha: 0.45)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                isSibling
-                    ? Icons.swap_calls_rounded
-                    : isOptimal
-                    ? Icons.check_circle_rounded
-                    : Icons.swap_horiz_rounded,
-                color: color,
-                size: 18,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  isSibling
-                      ? l10n.dualBandSiblingBanner(
-                        bandLabel,
-                        l10n.channelWithRating(
-                          current.channel,
-                          current.rating.toStringAsFixed(1),
-                        ),
-                      )
-                      : l10n.currentChannelBannerYouAreOn(
-                        l10n.channelWithRating(
-                          current.channel,
-                          current.rating.toStringAsFixed(1),
-                        ),
-                      ),
-                  style: context.type.label.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: color,
-                  ),
-                ),
-              ),
-            ],
+            ? l10n.dualBandSiblingBanner(bandLabel, now)
+            : l10n.currentChannelBannerYouAreOn(now),
+        if (stay)
+          current.channel == recommended.channel
+              ? l10n.currentChannelBannerOptimal
+              : l10n.currentChannelBannerNoGain
+        else
+          l10n.channelSwitchWhy(
+            recommended.channel,
+            recommended.rating.fixed(1),
           ),
-          const SizedBox(height: 6),
-          Text(
-            isOptimal
-                ? l10n.currentChannelBannerOptimal
-                : l10n.currentChannelBannerSwitchTo(
-                  l10n.channelLabel(recommended.channel),
-                  delta.toStringAsFixed(1),
-                ),
-            style: GoogleFonts.outfit(
-              fontSize: 13,
-              color: onSurface.withValues(alpha: 0.85),
-            ),
-          ),
-        ],
-      ),
+      ].map((sentence) => '$sentence.').join(' '),
     );
   }
 }
 
-/// "ŞİMDİ" badge with a soft breathing glow so users see at a glance which
-/// channel their router is currently broadcasting on.
-class _PulsingNowBadge extends StatefulWidget {
+/// Marks the channel the user's own router is on.
+class _NowBadge extends StatelessWidget {
+  const _NowBadge({required this.label});
+
   final String label;
-  const _PulsingNowBadge({required this.label});
-
-  @override
-  State<_PulsingNowBadge> createState() => _PulsingNowBadgeState();
-}
-
-class _PulsingNowBadgeState extends State<_PulsingNowBadge>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _ctrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1600),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _ctrl,
-        builder: (context, _) {
-          final primary = Theme.of(context).colorScheme.primary;
-          return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: primary.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              widget.label,
-              style: context.type.label.copyWith(
-                fontWeight: FontWeight.bold,
-                color: primary,
-              ),
-            ),
-          );
-        },
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: scheme.onSurface,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        label,
+        style: context.type.label.copyWith(
+          fontWeight: FontWeight.bold,
+          color: scheme.surface,
+        ),
       ),
     );
   }
@@ -491,7 +407,7 @@ class _CrossBandSiblingHint extends StatelessWidget {
           (r.frequency - sibling.frequency).abs() <= 5,
     );
     final ratingText =
-        ratingIdx < 0 ? '—' : allRatings[ratingIdx].rating.toStringAsFixed(1);
+        ratingIdx < 0 ? '—' : allRatings[ratingIdx].rating.fixed(1);
     return Padding(
       padding: const EdgeInsets.fromLTRB(21, 2, 0, 0),
       child: InkWell(
@@ -587,6 +503,7 @@ class _DfsBadge extends StatelessWidget {
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
+      useSafeArea: true,
       builder:
           (_) => GlassmorphicContainer(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
@@ -618,7 +535,7 @@ class _DfsBadge extends StatelessWidget {
                     Expanded(
                       child: Text(
                         l10n.dfsInfoTitle,
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: context.semantic.warning,
@@ -630,7 +547,7 @@ class _DfsBadge extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   l10n.dfsInfoBody,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 14,
                     height: 1.5,
                     color: Theme.of(

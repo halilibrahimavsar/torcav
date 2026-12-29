@@ -1,6 +1,6 @@
 part of 'settings_page.dart';
 
-// ── Privacy & Data Section ──────────────────────────────────────────
+// ── Your data, and the documents about it ───────────────────────────
 
 class _SettingsPrivacySection extends StatelessWidget {
   final AppSettings settings;
@@ -11,167 +11,84 @@ class _SettingsPrivacySection extends StatelessWidget {
     required this.onUpdate,
   });
 
+  static const _choices = [30, 90, 365];
+
+  /// One answer for scans, speed tests and events. Installs that set them
+  /// apart earlier see the range until they pick again.
+  String _retention(AppLocalizations l10n) {
+    final days = [
+      settings.scanHistoryRetentionDays,
+      settings.speedTestRetentionDays,
+      settings.securityEventRetentionDays,
+    ]..sort();
+    return days.first == days.last
+        ? l10n.daysCount(days.first)
+        : '${days.first}–${l10n.daysCount(days.last)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final errorColor = Theme.of(context).colorScheme.error;
-
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StaggeredEntry(
-          delay: const Duration(milliseconds: 500),
-          child: NeonSectionHeader(
-            label: l10n.privacyAndDataLabel,
-            icon: Icons.privacy_tip_rounded,
-            color: errorColor,
-          ),
+        _SectionTitle(l10n.privacyAndDataLabel),
+        _ValueRow(
+          title: l10n.dataRetentionLabel,
+          value: _retention(l10n),
+          onTap: () => _pickRetention(context),
         ),
-        const SizedBox(height: 12),
-        StaggeredEntry(
-          delay: const Duration(milliseconds: 550),
-          child: NeonCard(
-            glowColor: errorColor,
-            glowIntensity: 0.04,
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              children: [
-                // Data Retention
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text(
-                    l10n.dataRetentionLabel,
-                    style: context.type.label.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                _NeonSliderTile(
-                  label: l10n.scanHistoryRetentionLabel,
-                  value: settings.scanHistoryRetentionDays.toDouble(),
-                  min: 7,
-                  max: 365,
-                  divisions: 20,
-                  displayValue:
-                      settings.scanHistoryRetentionDays == 0
-                          ? '∞'
-                          : l10n.daysCount(settings.scanHistoryRetentionDays),
-                  color: Theme.of(context).colorScheme.primary,
-                  onChanged:
-                      (v) => onUpdate(
-                        settings.copyWith(scanHistoryRetentionDays: v.round()),
-                      ),
-                ),
-                _NeonSliderTile(
-                  label: l10n.speedTestsRetentionLabel,
-                  value: settings.speedTestRetentionDays.toDouble(),
-                  min: 7,
-                  max: 365,
-                  divisions: 20,
-                  displayValue: l10n.daysCount(settings.speedTestRetentionDays),
-                  color: Theme.of(context).colorScheme.secondary,
-                  onChanged:
-                      (v) => onUpdate(
-                        settings.copyWith(speedTestRetentionDays: v.round()),
-                      ),
-                ),
-                _NeonSliderTile(
-                  label: l10n.securityEventsRetentionLabel,
-                  value: settings.securityEventRetentionDays.toDouble(),
-                  min: 7,
-                  max: 365,
-                  divisions: 20,
-                  displayValue: l10n.daysCount(
-                    settings.securityEventRetentionDays,
-                  ),
-                  color: errorColor,
-                  onChanged:
-                      (v) => onUpdate(
-                        settings.copyWith(
-                          securityEventRetentionDays: v.round(),
-                        ),
-                      ),
-                ),
-                Divider(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.1),
-                  height: 16,
-                ),
-                ListTile(
-                  leading: _NeonIconCircle(
-                    icon: Icons.replay_rounded,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                  title: Text(
-                    l10n.replayOnboardingLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.replayOnboardingDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  trailing: IconButton(
-                    icon: Icon(
-                      Icons.chevron_right_rounded,
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.6),
-                    ),
-                    onPressed: () => _replayOnboarding(context),
-                  ),
-                  onTap: () => _replayOnboarding(context),
-                  contentPadding: EdgeInsets.zero,
-                ),
-                Divider(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.1),
-                  height: 8,
-                ),
-                ListTile(
-                  leading: _NeonIconCircle(
-                    icon: Icons.delete_forever_rounded,
-                    color: errorColor,
-                  ),
-                  title: Text(
-                    l10n.wipeAllDataLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.wipeAllDataDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  trailing: IconButton(
-                    icon: Icon(
-                      Icons.chevron_right_rounded,
-                      color: errorColor.withValues(alpha: 0.6),
-                    ),
-                    onPressed: () => _confirmWipeAll(context),
-                  ),
-                  onTap: () => _confirmWipeAll(context),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ],
-            ),
-          ),
+        _ValueRow(
+          title: l10n.privacyPolicyTitle,
+          onTap: () => context.push(AppRoutes.privacyPolicy),
+        ),
+        _ValueRow(
+          title: l10n.tosTitle,
+          onTap: () => context.push(AppRoutes.termsOfService),
+        ),
+        _ValueRow(
+          title: l10n.replayOnboardingLabel,
+          onTap: () => unawaited(_replayOnboarding(context)),
+        ),
+        _ValueRow(
+          title: l10n.wipeAllDataLabel,
+          onTap: () => unawaited(_confirmWipeAll(context)),
         ),
       ],
+    );
+  }
+
+  void _pickRetention(BuildContext context) {
+    final l10n = context.l10n;
+    final current = {
+      settings.scanHistoryRetentionDays,
+      settings.speedTestRetentionDays,
+      settings.securityEventRetentionDays,
+    };
+    unawaited(
+      showPlainSheet<void>(
+        context,
+        title: l10n.dataRetentionLabel,
+        message: l10n.dataRetentionBody,
+        children:
+            (sheet) => [
+              for (final days in _choices)
+                _ChoiceRow(
+                  title: l10n.daysCount(days),
+                  selected: current.length == 1 && current.first == days,
+                  onTap: () {
+                    onUpdate(
+                      settings.copyWith(
+                        scanHistoryRetentionDays: days,
+                        speedTestRetentionDays: days,
+                        securityEventRetentionDays: days,
+                      ),
+                    );
+                    Navigator.pop(sheet);
+                  },
+                ),
+            ],
+      ),
     );
   }
 
@@ -188,35 +105,19 @@ class _SettingsPrivacySection extends StatelessWidget {
       context: context,
       builder:
           (ctx) => AlertDialog(
-            backgroundColor: Theme.of(ctx).colorScheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            title: Text(
-              context.l10n.wipeAllDialogTitle,
-              style: GoogleFonts.outfit(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(ctx).colorScheme.error,
-              ),
-            ),
-            content: Text(
-              context.l10n.wipeAllDialogBody,
-              style: GoogleFonts.outfit(fontSize: 14, height: 1.4),
-            ),
+            title: Text(context.l10n.wipeAllDialogTitle),
+            content: Text(context.l10n.wipeAllDialogBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(context.l10n.cancel, style: context.type.label),
+                child: Text(context.l10n.cancel),
               ),
               TextButton(
-                onPressed: () => Navigator.pop(ctx, true),
-                child: Text(
-                  context.l10n.wipeAllAction,
-                  style: context.type.label.copyWith(
-                    color: Theme.of(ctx).colorScheme.error,
-                  ),
+                style: TextButton.styleFrom(
+                  foregroundColor: Theme.of(ctx).colorScheme.error,
                 ),
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(context.l10n.wipeAllAction),
               ),
             ],
           ),

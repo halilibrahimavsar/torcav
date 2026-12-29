@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -60,8 +61,19 @@ class _WifiSharePageState extends State<WifiSharePage> {
     }
   }
 
+  /// The copy the share sheet made. Left until the page closes: the app that
+  /// received it may still be reading it when the sheet returns.
+  Future<void> _deleteSharedCopy() async {
+    try {
+      final dir = await getTemporaryDirectory();
+      final copy = File('${dir.path}/share_plus/wifi_qr.png');
+      if (await copy.exists()) await copy.delete();
+    } catch (_) {}
+  }
+
   @override
   void dispose() {
+    unawaited(_deleteSharedCopy());
     _ssid.dispose();
     _password.dispose();
     super.dispose();
@@ -84,12 +96,17 @@ class _WifiSharePageState extends State<WifiSharePage> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/wifi_qr.png');
       await file.writeAsBytes(bytes!.buffer.asUint8List(), flush: true);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path, mimeType: 'image/png')],
-          text: message,
-        ),
-      );
+      try {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(file.path, mimeType: 'image/png')],
+            text: message,
+          ),
+        );
+      } finally {
+        // The image carries the password; the share sheet has its own copy.
+        await file.delete();
+      }
     } catch (e) {
       if (mounted) context.showError('${context.l10n.errorLabel}: $e');
     }

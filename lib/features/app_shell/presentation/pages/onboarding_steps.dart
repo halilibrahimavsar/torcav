@@ -133,10 +133,24 @@ class _LocationStepState extends State<_LocationStep> {
   bool _granted = false;
   bool _busy = false;
 
+  /// Android no longer shows the permission dialog; only its settings can
+  /// grant it now.
+  bool _blocked = false;
+
+  /// Re-reads the permission when the user comes back from those settings.
+  late final AppLifecycleListener _lifecycle;
+
   @override
   void initState() {
     super.initState();
+    _lifecycle = AppLifecycleListener(onResume: () => unawaited(_check()));
     unawaited(_check());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
   }
 
   Future<void> _check() async {
@@ -150,7 +164,10 @@ class _LocationStepState extends State<_LocationStep> {
     try {
       final result = await Permission.location.request();
       if (!mounted) return;
-      setState(() => _granted = result.isGranted);
+      setState(() {
+        _granted = result.isGranted;
+        _blocked = result.isPermanentlyDenied;
+      });
       if (result.isGranted) widget.onDone();
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -188,7 +205,9 @@ class _LocationStepState extends State<_LocationStep> {
           ),
         ),
         const SizedBox(height: 20),
-        if (_granted)
+        // This step owns its buttons (the page hides its own Continue here):
+        // one primary action, so "Continue" can't be mistaken for "allow".
+        if (_granted) ...[
           Row(
             children: [
               Icon(Icons.check_circle_rounded, color: context.semantic.good),
@@ -200,11 +219,26 @@ class _LocationStepState extends State<_LocationStep> {
                 ),
               ),
             ],
-          )
-        else ...[
-          OutlinedButton(
-            onPressed: _busy ? null : _request,
-            child: Text(l10n.onboardingLocationEnable),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: widget.onDone,
+            child: Text(l10n.onboardingContinue),
+          ),
+        ] else ...[
+          if (_blocked) ...[
+            Text(
+              l10n.onboardingLocationBlocked,
+              style: context.type.body.copyWith(color: scheme.onSurface),
+            ),
+            const SizedBox(height: 12),
+          ],
+          FilledButton(
+            key: const ValueKey('onboarding-enable-location'),
+            onPressed: _busy ? null : (_blocked ? openAppSettings : _request),
+            child: Text(
+              _blocked ? l10n.openSettingsLabel : l10n.onboardingLocationEnable,
+            ),
           ),
           TextButton(onPressed: widget.onDone, child: Text(l10n.notNowLabel)),
         ],

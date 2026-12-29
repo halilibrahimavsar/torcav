@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
@@ -11,7 +10,9 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
-import '../../../../core/theme/neon_widgets.dart';
+import '../../../../core/l10n/relative_time.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import '../../../wifi_scan/domain/entities/scan_snapshot.dart';
 import '../../../wifi_scan/domain/entities/wifi_observation.dart';
 import '../../../wifi_scan/domain/services/scan_session_store.dart';
@@ -22,9 +23,6 @@ import '../bloc/reports_bloc.dart';
 import '../widgets/home_health_card.dart';
 import '../widgets/local_data_export_card.dart';
 import '../widgets/pdf_password_field.dart';
-import '../widgets/report_anonymization_tile.dart';
-import '../widgets/report_export_grid.dart';
-import '../widgets/session_summary_card.dart';
 
 /// Reports page allowing scanning snapshots export, PDF security locking,
 /// local data backup, and health analysis.
@@ -112,178 +110,80 @@ class _ReportsViewState extends State<ReportsView> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: NeonText(
-            l10n.reportsTitle,
-            style: GoogleFonts.outfit(
-              color: Theme.of(context).colorScheme.primary,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-            glowRadius: 8,
-          ),
-        ),
+        appBar: AppBar(title: Text(l10n.reportsTitle)),
         body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          padding: EdgeInsets.fromLTRB(
+            24,
+            8,
+            24,
+            32 + MediaQuery.viewPaddingOf(context).bottom,
+          ),
           children: [
-            // ── Header Section ──
-            StaggeredEntry(
-              delay: const Duration(milliseconds: 100),
-              child: NeonSectionHeader(
-                label: l10n.sectionStatus,
-                icon: Icons.analytics_outlined,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-            ),
-            const SizedBox(height: 12),
-            StaggeredEntry(
-              delay: const Duration(milliseconds: 150),
-              child: Text(
-                l10n.reportsSubtitle,
-                style: GoogleFonts.outfit(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontSize: 15,
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
-
-            // ── Session Snapshot ──
+            HomeHealthCard(onShare: (text) => _shareText(context, text)),
+            PlainHeading(l10n.reportsScanSection),
             if (latest == null)
-              StaggeredEntry(
-                delay: const Duration(milliseconds: 200),
-                child: NeonCard(
-                  glowColor: Theme.of(context).colorScheme.outline,
-                  glowIntensity: 0.04,
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.outline.withValues(alpha: 0.1),
-                        ),
-                        child: Icon(
-                          Icons.info_outline_rounded,
-                          color: Theme.of(context).colorScheme.outline,
-                          size: 20,
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Text(
-                          l10n.noSnapshotAvailable,
-                          style: GoogleFonts.outfit(
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+              Text(
+                l10n.noSnapshotAvailable,
+                style: context.type.body.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               )
             else ...[
-              StaggeredEntry(
-                delay: const Duration(milliseconds: 200),
-                child: SessionSummaryCard(
-                  networksCount: latest.networks.length,
-                  backend: latest.backendUsed,
-                  timestamp: latest.timestamp,
+              Text(
+                '${RelativeTime.format(l10n, latest.timestamp)} · '
+                '${l10n.networksCount(latest.networks.length)}',
+                style: context.type.body.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 24),
-
-              // ── Privacy / Redaction Toggle ──
-              ReportAnonymizationTile(
+              PlainSwitchRow(
+                title: l10n.reportsMaskIdentifiersTitle,
+                subtitle: l10n.reportsMacMaskDesc,
                 value: _anonymize,
                 onChanged: (v) => setState(() => _anonymize = v),
               ),
-              const SizedBox(height: 16),
-
-              // ── PDF password (optional, applied post-export) ──
+              BlocBuilder<ReportsBloc, ReportsState>(
+                builder: (context, state) {
+                  final busy = state is ReportsLoading;
+                  final snapshot = _maybeAnonymize(latest);
+                  return Column(
+                    children: [
+                      for (final (format, label) in [
+                        (ReportFormat.pdf, l10n.exportPdf),
+                        (ReportFormat.html, l10n.exportHtml),
+                        (ReportFormat.csv, l10n.exportCsvLabel),
+                        (ReportFormat.json, l10n.exportJson),
+                      ])
+                        PlainRow(
+                          title: label,
+                          onTap:
+                              busy
+                                  ? null
+                                  : () => context.read<ReportsBloc>().add(
+                                    GenerateReport(
+                                      snapshot,
+                                      format,
+                                      _getReportLabels(context),
+                                    ),
+                                  ),
+                        ),
+                      PlainRow(
+                        title: l10n.printPdf,
+                        onTap: busy ? null : () => _printPdf(context, snapshot),
+                      ),
+                    ],
+                  );
+                },
+              ),
               PdfPasswordField(
                 value: _pdfPassword,
                 onChanged: (v) => setState(() => _pdfPassword = v),
               ),
-              const SizedBox(height: 16),
-
-              // ── Export Options ──
-              StaggeredEntry(
-                delay: const Duration(milliseconds: 300),
-                child: NeonSectionHeader(
-                  label: l10n.exportOptionsTitle,
-                  icon: Icons.ios_share_rounded,
-                  color: Theme.of(context).colorScheme.secondary,
-                ),
-              ),
-              const SizedBox(height: 16),
-              BlocBuilder<ReportsBloc, ReportsState>(
-                builder: (context, state) {
-                  final isLoading = state is ReportsLoading;
-                  final exportSnapshot = _maybeAnonymize(latest);
-                  final labels = _getReportLabels(context);
-
-                  return ReportExportGrid(
-                    isLoading: isLoading,
-                    onExportJson:
-                        () => context.read<ReportsBloc>().add(
-                          GenerateReport(
-                            exportSnapshot,
-                            ReportFormat.json,
-                            labels,
-                          ),
-                        ),
-                    onExportHtml:
-                        () => context.read<ReportsBloc>().add(
-                          GenerateReport(
-                            exportSnapshot,
-                            ReportFormat.html,
-                            labels,
-                          ),
-                        ),
-                    onExportPdf:
-                        () => context.read<ReportsBloc>().add(
-                          GenerateReport(
-                            exportSnapshot,
-                            ReportFormat.pdf,
-                            labels,
-                          ),
-                        ),
-                    onExportCsv:
-                        () => context.read<ReportsBloc>().add(
-                          GenerateReport(
-                            exportSnapshot,
-                            ReportFormat.csv,
-                            labels,
-                          ),
-                        ),
-                    onPrintPdf: () => _printPdf(context, exportSnapshot),
-                  );
-                },
-              ),
             ],
-            const SizedBox(height: 24),
-
-            // ── Home health ──
-            StaggeredEntry(
-              delay: const Duration(milliseconds: 660),
-              child: HomeHealthCard(
-                onShare: (text) => _shareText(context, text),
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // ── Export Local Data ──
-            const StaggeredEntry(
-              delay: Duration(milliseconds: 700),
-              child: LocalDataExportCard(),
+            const SizedBox(height: 12),
+            PlainFold(
+              title: l10n.exportLocalDataTitle,
+              child: const LocalDataExportCard(),
             ),
           ],
         ),
@@ -359,6 +259,10 @@ class _ReportsViewState extends State<ReportsView> {
       securityHeader: l10n.securityLabel,
       channelHeader: l10n.channelHeader,
       hiddenLabel: l10n.hiddenLabel,
+      disclaimerTitle: l10n.reportDisclaimerTitle,
+      disclaimerBody: l10n.reportDisclaimerBody,
+      openSecurity: l10n.wifiSecurityOpen,
+      androidScan: l10n.scanSourceAndroid,
     );
   }
 
@@ -388,11 +292,13 @@ class _ReportsViewState extends State<ReportsView> {
       final tempDir = await getTemporaryDirectory();
       final file = File('${tempDir.path}/$suggestedName');
       await file.writeAsString(contents);
-      await SharePlus.instance.share(
+      final shared = await SharePlus.instance.share(
         ShareParams(files: [XFile(file.path)], subject: l10n.saveReportDialog),
       );
-      if (context.mounted) {
-        _toast(context, l10n.savedToast(file.path));
+      // The file sits in the app's cache, where nobody can open it: only a
+      // completed share is worth announcing.
+      if (context.mounted && shared.status == ShareResultStatus.success) {
+        _toast(context, l10n.reportShared);
       }
     } catch (e) {
       if (context.mounted) {
@@ -411,14 +317,14 @@ class _ReportsViewState extends State<ReportsView> {
       final tempDir = await getTemporaryDirectory();
       final file = File('${tempDir.path}/$suggestedName');
       await file.writeAsBytes(bytes);
-      await SharePlus.instance.share(
+      final shared = await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
           subject: l10n.savePdfReportDialog,
         ),
       );
-      if (context.mounted) {
-        _toast(context, l10n.savedToast(file.path));
+      if (context.mounted && shared.status == ShareResultStatus.success) {
+        _toast(context, l10n.reportShared);
       }
     } catch (e) {
       if (context.mounted) {

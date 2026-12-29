@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
@@ -36,7 +37,7 @@ class ChannelSpectralChart extends StatelessWidget {
       decoration: BoxDecoration(
         color:
             isDark
-                ? const Color(0xFF0F172A)
+                ? Theme.of(context).colorScheme.surfaceContainer
                 : Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: onSurface.withValues(alpha: 0.12)),
@@ -53,7 +54,7 @@ class ChannelSpectralChart extends StatelessWidget {
               getTooltipColor:
                   (_) =>
                       isDark
-                          ? const Color(0xFF1E293B)
+                          ? Theme.of(context).colorScheme.surfaceContainerHigh
                           : Theme.of(context).colorScheme.surface,
               getTooltipItem: (group, groupIndex, rod, rodIndex) {
                 final rating = ratings[groupIndex];
@@ -65,7 +66,7 @@ class ChannelSpectralChart extends StatelessWidget {
                   ),
                   children: [
                     TextSpan(
-                      text: '${rating.rating.toStringAsFixed(1)}/10',
+                      text: '${rating.rating.fixed(1)}/10',
                       style: TextStyle(
                         color: accentColor,
                         fontWeight: FontWeight.bold,

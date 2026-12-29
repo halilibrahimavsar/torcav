@@ -2,10 +2,9 @@ part of 'settings_page.dart';
 
 // ── Essentials ──────────────────────────────────────────────────────
 //
-// The handful of settings a newcomer may actually want, at the top:
-// protection while the app is closed, the plan speed the paying-vs-getting
-// comparison rests on, and the expert-view switch. Everything else is
-// further down or under "Advanced".
+// What a newcomer may actually want: protection while the app is closed and
+// the plan speed the paying-vs-getting comparison rests on. Everything else
+// is further down or under "Advanced".
 
 class _SettingsEssentialsSection extends StatelessWidget {
   final AppSettings settings;
@@ -24,131 +23,52 @@ class _SettingsEssentialsSection extends StatelessWidget {
     if (mbps != null) onUpdate(settings.copyWith(planDownloadMbps: mbps));
   }
 
+  Future<void> _setProbe(bool on) async {
+    onUpdate(settings.copyWith(scheduledSpeedTestEnabled: on));
+    final probe = getIt<ScheduledSpeedProbe>();
+    await (on ? probe.start() : probe.stop());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
     final plan = settings.planDownloadMbps;
 
-    return NeonCard(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Column(
-        children: [
-          // Background monitoring (opt-in)
-          SwitchListTile(
-            value: settings.backgroundMonitoringEnabled,
-            activeThumbColor: Theme.of(context).colorScheme.primary,
-            title: Text(
-              l10n.backgroundMonitoringLabel,
-              style: GoogleFonts.outfit(
-                color: Theme.of(context).colorScheme.onSurface,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            subtitle: Text(
-              l10n.backgroundMonitoringDesc,
-              style: GoogleFonts.outfit(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontSize: 12,
-              ),
-            ),
-            onChanged: (value) async {
-              final store = getIt<AppSettingsStore>();
-              final monitor = getIt<BackgroundMonitor>();
-              onUpdate(
-                store.value.copyWith(backgroundMonitoringEnabled: value),
-              );
-              if (!value) {
-                await monitor.stop();
-                return;
-              }
-              final notifWarning = l10n.backgroundMonitoringNotifWarning;
-              final startFailed = l10n.bgStartFailed;
-              final granted =
-                  await getIt<NotificationService>()
-                      .requestAndroidNotificationPermission();
-              if (!granted) AppNotifier.warning(notifWarning);
-              if (context.mounted) {
-                await BatteryOptimization.ensureExemption(context);
-              }
-              // A switch that reads "on" over a watch that was never
-              // scheduled is the worst outcome; undo it and say so.
-              if (!await monitor.start()) {
-                onUpdate(
-                  store.value.copyWith(backgroundMonitoringEnabled: false),
-                );
-                AppNotifier.warning(startFailed);
-              }
-            },
-          ),
-          if (settings.backgroundMonitoringEnabled)
-            const _BackgroundWatchStatus(),
-          // Scheduled background speed probe (opt-in)
-          SwitchListTile(
-            value: settings.scheduledSpeedTestEnabled,
-            activeThumbColor: Theme.of(context).colorScheme.primary,
-            title: Text(
-              l10n.scheduledSpeedTestLabel,
-              style: GoogleFonts.outfit(
-                color: Theme.of(context).colorScheme.onSurface,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            subtitle: Text(
-              l10n.scheduledSpeedTestDesc,
-              style: GoogleFonts.outfit(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontSize: 12,
-              ),
-            ),
-            onChanged: (value) async {
-              onUpdate(settings.copyWith(scheduledSpeedTestEnabled: value));
-              final probe = getIt<ScheduledSpeedProbe>();
-              if (value) {
-                await probe.start();
-              } else {
-                await probe.stop();
-              }
-            },
-          ),
-          const Divider(indent: 16, endIndent: 16),
-          ListTile(
-            title: Text(l10n.settingsPlanSpeed),
-            subtitle: Text(l10n.settingsPlanSpeedDesc),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  plan == null
-                      ? l10n.settingsPlanSpeedNotSet
-                      : '${plan.toStringAsFixed(plan % 1 == 0 ? 0 : 1)} Mbps',
-                  style: context.type.section.copyWith(
-                    color: scheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Icon(Icons.chevron_right_rounded, color: scheme.outline),
-              ],
-            ),
-            onTap: () => _editPlanSpeed(context),
-          ),
-          const Divider(indent: 16, endIndent: 16),
-          SwitchListTile(
-            value: settings.isProMode,
-            title: Text(l10n.expertViewTitle),
-            subtitle: Text(l10n.expertViewSubtitle),
-            onChanged: (value) => onUpdate(settings.copyWith(isProMode: value)),
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PlainSwitchRow(
+          title: l10n.backgroundMonitoringLabel,
+          subtitle: l10n.backgroundMonitoringDesc,
+          value: settings.backgroundMonitoringEnabled,
+          divider: !settings.backgroundMonitoringEnabled,
+          onChanged:
+              (value) => BackgroundWatchEnabler.setEnabled(context, value),
+        ),
+        if (settings.backgroundMonitoringEnabled)
+          const _BackgroundWatchStatus(),
+        PlainSwitchRow(
+          title: l10n.scheduledSpeedTestLabel,
+          subtitle: l10n.scheduledSpeedTestDesc,
+          value: settings.scheduledSpeedTestEnabled,
+          onChanged: (value) => unawaited(_setProbe(value)),
+        ),
+        _ValueRow(
+          title: l10n.settingsPlanSpeed,
+          value:
+              plan == null
+                  ? l10n.settingsPlanSpeedNotSet
+                  : '${plan.fixed(plan % 1 == 0 ? 0 : 1)} Mbps',
+          onTap: () => unawaited(_editPlanSpeed(context)),
+        ),
+      ],
     );
   }
 }
 
-/// Under the background-monitoring switch: when the check last ran, and the
-/// optional access-point layer that needs location "all the time".
+/// Under the background-monitoring switch: when the check last ran, the
+/// phone's battery restriction while there is one, and the access-point layer
+/// in builds that may ask for location "all the time".
 class _BackgroundWatchStatus extends StatefulWidget {
   const _BackgroundWatchStatus();
 
@@ -156,13 +76,27 @@ class _BackgroundWatchStatus extends StatefulWidget {
   State<_BackgroundWatchStatus> createState() => _BackgroundWatchStatusState();
 }
 
-class _BackgroundWatchStatusState extends State<_BackgroundWatchStatus> {
+class _BackgroundWatchStatusState extends State<_BackgroundWatchStatus>
+    with WidgetsBindingObserver {
   late Future<BackgroundMonitorStatus> _status;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _status = getIt<BackgroundMonitor>().status();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Back from the phone's settings, where the restriction may be gone.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _reload();
   }
 
   void _reload() {
@@ -216,8 +150,11 @@ class _BackgroundWatchStatusState extends State<_BackgroundWatchStatus> {
       builder: (context, snapshot) {
         final status = snapshot.data ?? BackgroundMonitorStatus.unknown;
         final lastRun = status.lastRunAt;
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        return Container(
+          padding: const EdgeInsets.only(bottom: 14),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -229,7 +166,27 @@ class _BackgroundWatchStatusState extends State<_BackgroundWatchStatus> {
                   color: scheme.onSurfaceVariant,
                 ),
               ),
-              if (Platform.isAndroid) ...[
+              if (status.batteryRestricted) ...[
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.bgBatteryHint,
+                        style: context.type.caption.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => unawaited(openAppSettings()),
+                      child: Text(l10n.bgBatteryOpen),
+                    ),
+                  ],
+                ),
+              ],
+              if (status.accessPointWatchAvailable) ...[
                 const SizedBox(height: 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

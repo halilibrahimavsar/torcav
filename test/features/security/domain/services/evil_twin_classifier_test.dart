@@ -126,20 +126,34 @@ void main() {
   });
 
   group('confidence scaling', () {
-    test('downgrade alone with same OUI falls below threshold', () {
+    test('an open copy of a secured network is flagged even with the same '
+        'vendor prefix', () {
       final target = net();
-      // Pure downgrade with same OUI prefix should sit below threshold.
+      // The classic lure: same name, no password. A cloned prefix is cheap,
+      // so it does not clear it.
       final samePrefix = net(
         bssid: 'AA:BB:CC:99:88:77',
         security: SecurityType.open,
         vendor: 'Different', // breaks crossBandSibling mitigation for same band
       );
       final result = classifier.assess(target, samePrefix);
-      // OUI prefix matches (AA:BB:CC), so only securityDowngrade fires.
-      // 0.4 < 0.5 threshold.
+      expect(result.suspicions, contains(EvilTwinSignal.securityDowngrade));
       expect(
         result.confidence,
-        lessThan(EvilTwinClassifier.candidateThreshold),
+        greaterThanOrEqualTo(EvilTwinClassifier.openImitationConfidence),
+      );
+      expect(result.isCandidate, isTrue);
+    });
+
+    test('WPA2 next to WPA3 is not a downgrade', () {
+      // A router in transition, or a second band still on WPA2.
+      final result = classifier.assess(
+        net(), // WPA3
+        net(bssid: 'AA:BB:CC:99:88:77', security: SecurityType.wpa2),
+      );
+      expect(
+        result.suspicions,
+        isNot(contains(EvilTwinSignal.securityDowngrade)),
       );
     });
 

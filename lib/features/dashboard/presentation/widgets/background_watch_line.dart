@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import '../../../monitoring/domain/entities/background_finding.dart';
 
 /// "While the app was closed: 1 internet outage, weak signal twice" — one
@@ -39,66 +40,11 @@ class BackgroundWatchLine extends StatelessWidget {
     final l10n = context.l10n;
     final parts = summaryParts(l10n, findings);
     if (parts.isEmpty) return const SizedBox.shrink();
-    final scheme = Theme.of(context).colorScheme;
-    final serious = findings.any((f) => f.isProblem);
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 14),
-      child: Material(
-        color: scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: scheme.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: () => _showDetails(context),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: scheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(
-                    serious
-                        ? Icons.history_toggle_off_rounded
-                        : Icons.history_rounded,
-                    size: 20,
-                    color: scheme.primary,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.bgWatchTitle,
-                        style: context.type.section.copyWith(
-                          color: scheme.onSurface,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        parts.join(' · '),
-                        style: context.type.caption.copyWith(
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Icon(Icons.chevron_right_rounded, color: scheme.outline),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return PlainRow(
+      title: l10n.bgWatchTitle,
+      subtitle: parts.join(' · '),
+      trailing: const Icon(Icons.chevron_right_rounded),
+      onTap: () => _showDetails(context),
     );
   }
 
@@ -107,6 +53,7 @@ class BackgroundWatchLine extends StatelessWidget {
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (_) => _FindingsSheet(findings: findings),
     );
   }

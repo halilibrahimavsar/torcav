@@ -63,9 +63,10 @@ class _ScanComplete extends NetworkScanEvent {
 
 class _ScanFailed extends NetworkScanEvent {
   final String message;
-  const _ScanFailed(this.message);
+  final String? messageKey;
+  const _ScanFailed(this.message, [this.messageKey]);
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message, messageKey];
 }
 
 // State
@@ -139,7 +140,11 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
   final NewDeviceDetector _newDeviceDetector;
   final AppSettingsStore _settingsStore;
 
-  bool _consentGiven = false;
+  bool get _consentGiven => _settingsStore.value.lanScanConsentGiven;
+
+  /// The scan that was asked for before consent; it runs once the user
+  /// accepts, so "I understand" does what the Scan tap meant.
+  StartNetworkScan? _pendingScan;
   StreamSubscription? _scanSubscription;
 
   // Accumulate partial results so cancel can emit them
@@ -147,6 +152,8 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
   final List<NetworkDevice> _activeDevices = [];
   List<HostScanResult> _activeNewDevices = [];
   DateTime _scanStartedAt = DateTime.now();
+  String _target = '';
+  int _run = 0;
 
   NetworkScanBloc(
     this._repository,
@@ -165,10 +172,16 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
     AcknowledgeLegalRisk event,
     Emitter<NetworkScanState> emit,
   ) {
-    _consentGiven = event.accepted;
-    if (_consentGiven) {
+    if (event.accepted) {
+      _settingsStore.update(
+        _settingsStore.value.copyWith(lanScanConsentGiven: true),
+      );
       emit(NetworkScanInitial());
+      final pending = _pendingScan;
+      _pendingScan = null;
+      if (pending != null) add(pending);
     } else {
+      _pendingScan = null;
       emit(
         const NetworkScanError(
           'Legal acknowledgement required for LAN discovery.',
@@ -183,6 +196,7 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
     Emitter<NetworkScanState> emit,
   ) async {
     if (!_consentGiven) {
+      _pendingScan = event;
       emit(NetworkScanConsentRequired());
       return;
     }
@@ -214,6 +228,8 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
     _activeDevices.clear();
     _activeNewDevices = [];
     _scanStartedAt = DateTime.now();
+    _target = event.target;
+    _run++;
 
     emit(NetworkScanLoading(_scanStartedAt));
 
@@ -225,7 +241,7 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
         )
         .listen(
           (result) => result.fold(
-            (failure) => add(_ScanFailed(failure.message)),
+            (failure) => add(_ScanFailed(failure.message, failure.messageKey)),
             (host) => add(_HostFound(host)),
           ),
           onDone: () => add(const _ScanComplete()),
@@ -273,8 +289,6 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
       _activeDevices.add(device);
     }
 
-    _activeNewDevices = _newDeviceDetector.detectNew(_activeHosts);
-
     emit(
       NetworkScanLoaded(
         devices: List.from(_activeDevices),
@@ -286,7 +300,24 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
     );
   }
 
-  void _onScanComplete(_ScanComplete event, Emitter<NetworkScanState> emit) {
+  Future<void> _onScanComplete(
+    _ScanComplete event,
+    Emitter<NetworkScanState> emit,
+  ) async {
+    // A refused or failed scan already said why; "finished" must not replace
+    // that with an empty list.
+    if (state is NetworkScanError && _activeHosts.isEmpty) return;
+
+    // Judged once, on the finished scan: names arrive after a host is first
+    // seen, and a device is only "new" compared with a whole previous scan.
+    final run = _run;
+    final fresh = await _newDeviceDetector.review(
+      List.of(_activeHosts),
+      subnet: _target,
+    );
+    if (run != _run) return;
+    _activeNewDevices = fresh;
+
     emit(
       NetworkScanLoaded(
         devices: List.from(_activeDevices),
@@ -298,7 +329,7 @@ class NetworkScanBloc extends Bloc<NetworkScanEvent, NetworkScanState> {
   }
 
   void _onScanFailed(_ScanFailed event, Emitter<NetworkScanState> emit) {
-    emit(NetworkScanError(event.message));
+    emit(NetworkScanError(event.message, messageKey: event.messageKey));
   }
 
   @override

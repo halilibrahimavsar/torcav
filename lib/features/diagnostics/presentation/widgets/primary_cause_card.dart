@@ -3,7 +3,6 @@ import 'package:torcav/core/theme/semantic_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
-import '../../domain/entities/diagnosis_evidence.dart';
 import '../../domain/entities/diagnosis_result.dart';
 import '../../domain/entities/root_cause_category.dart';
 import '../extensions/root_cause_labels.dart';
@@ -20,6 +19,15 @@ class PrimaryCauseCard extends StatelessWidget {
     final theme = Theme.of(context);
     final headline = category.title(context.l10n);
     final detail = _detail(context, category);
+    // The figure behind the cause. With nothing wrong there is none to show:
+    // "channel 8 · 6.6/10" under "all fine" only raises questions.
+    final metric =
+        category == RootCauseCategory.healthy
+            ? null
+            : result.allEvidence
+                .where((e) => e.category == category)
+                .firstOrNull
+                ?.metricText(context.l10n);
 
     return Container(
       width: double.infinity,
@@ -54,7 +62,7 @@ class PrimaryCauseCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   headline,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: palette,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -66,16 +74,16 @@ class PrimaryCauseCard extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             detail,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: theme.colorScheme.onSurface,
               fontSize: 14,
               height: 1.45,
             ),
           ),
-          if (result.allEvidence.isNotEmpty) ...[
+          if (metric != null && metric.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
-              _translateMetric(context, result.allEvidence.first),
+              metric,
               style: GoogleFonts.shareTechMono(
                 color: palette,
                 fontSize: 13,
@@ -88,16 +96,16 @@ class PrimaryCauseCard extends StatelessWidget {
     );
   }
 
-  String _translateMetric(BuildContext context, DiagnosisEvidence ev) =>
-      ev.metricText(context.l10n);
-
   String _detail(BuildContext context, RootCauseCategory c) {
     final l10n = context.l10n;
     return switch (c) {
+      RootCauseCategory.noInternet => l10n.primaryCauseNoInternetDesc,
       RootCauseCategory.weakSignal => l10n.primaryCauseWeakSignalDesc,
+      RootCauseCategory.wifiLinkLimited => l10n.primaryCauseWifiLinkLimitedDesc,
       RootCauseCategory.crowdedChannel => l10n.primaryCauseCrowdedChannelDesc,
       RootCauseCategory.bufferbloat => l10n.primaryCauseBufferbloatDesc,
       RootCauseCategory.ispSlow => l10n.primaryCauseIspSlowDesc,
+      RootCauseCategory.mobileSlow => l10n.primaryCauseMobileSlowDesc,
       RootCauseCategory.slowDns => l10n.primaryCauseSlowDnsDesc,
       RootCauseCategory.healthy => l10n.primaryCauseHealthyDesc,
     };

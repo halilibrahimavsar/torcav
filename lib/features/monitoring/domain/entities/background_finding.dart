@@ -104,6 +104,8 @@ class BackgroundMonitorStatus extends Equatable {
   const BackgroundMonitorStatus({
     this.lastRunAt,
     this.accessPointWatch = false,
+    this.accessPointWatchAvailable = false,
+    this.batteryRestricted = false,
   });
 
   /// When the worker last ran; null if it never has.
@@ -112,8 +114,20 @@ class BackgroundMonitorStatus extends Equatable {
   /// Location "all the time" is granted, so the access-point layer runs.
   final bool accessPointWatch;
 
+  /// This build may ask for that permission. The Play release does not
+  /// declare it, so the layer is not offered there.
+  final bool accessPointWatchAvailable;
+
+  /// Android may delay the checks to save battery.
+  final bool batteryRestricted;
+
   static const unknown = BackgroundMonitorStatus();
 
   @override
-  List<Object?> get props => [lastRunAt, accessPointWatch];
+  List<Object?> get props => [
+    lastRunAt,
+    accessPointWatch,
+    accessPointWatchAvailable,
+    batteryRestricted,
+  ];
 }

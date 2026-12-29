@@ -2,25 +2,26 @@ import 'package:injectable/injectable.dart';
 
 import 'package:torcav/core/settings/app_settings_store.dart';
 import '../entities/plan_comparison.dart';
-import '../repositories/speed_test_history_repository.dart';
+import '../services/home_line_samples.dart';
 
 /// Builds the paying-vs-getting snapshot from the declared plan speed and
-/// the most recent speed test results.
+/// the most recent speed test results *on the home line* — never mobile
+/// data or someone else's Wi-Fi ([HomeLineSamples]).
 ///
 /// Returns null when the user has not declared a plan speed yet — the UI
 /// then shows the "enter your plan" call to action instead of a comparison.
 @lazySingleton
 class ComparePlanSpeedUseCase {
-  final SpeedTestHistoryRepository _history;
+  final HomeLineSamples _samples;
   final AppSettingsStore _settings;
 
-  ComparePlanSpeedUseCase(this._history, this._settings);
+  ComparePlanSpeedUseCase(this._samples, this._settings);
 
   Future<PlanComparison?> call({int sampleLimit = 10}) async {
     final plan = _settings.value.planDownloadMbps;
     if (plan == null || plan <= 0) return null;
 
-    final recent = await _history.getRecent(limit: sampleLimit);
+    final recent = await _samples.recent(limit: sampleLimit);
     if (recent.isEmpty) {
       return PlanComparison(
         planMbps: plan,

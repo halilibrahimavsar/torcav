@@ -21,9 +21,26 @@ class DiagnosticThresholds {
   static const double ispSlowAbsoluteMbps = 25;
   static const double ispSlowPhyRatioCeiling = 0.20;
 
+  // Real downloads over Wi-Fi reach roughly this share of the link rate
+  // the radio reports (protocol overhead, airtime sharing). A link whose
+  // share falls short of the plan's "delivering" line cannot carry the plan.
+  static const double wifiPracticalShare = 0.6;
+
   // DNS: best benchmarked resolver latency.
   static const int dnsHealthyMs = 30;
   static const int dnsSevereMs = 250;
+
+  /// A resolver is only worth switching to when it answers this much sooner
+  /// *and* [dnsGainRatio] times faster — less is measurement noise.
+  static const int dnsMinGainMs = 15;
+  static const double dnsGainRatio = 1.5;
+
+  static bool dnsWorthSwitching({
+    required num currentMs,
+    required num candidateMs,
+  }) =>
+      currentMs - candidateMs >= dnsMinGainMs &&
+      currentMs >= candidateMs * dnsGainRatio;
 
   // Channel: ChannelRatingEngine returns 0..10. Severity = 1 - score/10.
   // Anything below this absolute floor counts as crowded.

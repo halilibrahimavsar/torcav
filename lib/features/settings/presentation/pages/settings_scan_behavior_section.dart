@@ -1,6 +1,6 @@
 part of 'settings_page.dart';
 
-// ── Scan Behavior Section ───────────────────────────────────────────
+// ── Advanced: how scans run ─────────────────────────────────────────
 
 class _SettingsScanBehaviorSection extends StatelessWidget {
   final AppSettings settings;
@@ -14,273 +14,103 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final tertiary = Theme.of(context).colorScheme.tertiary;
-
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        StaggeredEntry(
-          delay: const Duration(milliseconds: 300),
-          child: NeonSectionHeader(
-            label: l10n.settingsScanBehavior,
-            icon: Icons.tune_rounded,
-            color: tertiary,
-          ),
-        ),
-        const SizedBox(height: 12),
-        StaggeredEntry(
-          delay: const Duration(milliseconds: 350),
-          child: NeonCard(
-            glowColor: tertiary,
-            glowIntensity: 0.04,
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              children: [
-                // Passes Slider
-                _NeonSliderTile(
-                  label: l10n.settingsDefaultScanPasses,
-                  value: settings.defaultScanPasses.toDouble(),
-                  min: 1,
-                  max: 6,
-                  divisions: 5,
-                  displayValue: '${settings.defaultScanPasses}',
-                  color: Theme.of(context).colorScheme.primary,
-                  onChanged: (value) {
-                    onUpdate(
-                      settings.copyWith(defaultScanPasses: value.round()),
-                    );
-                  },
-                ),
-                Divider(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.1),
-                  height: 24,
-                ),
-                // Interval Slider
-                _NeonSliderTile(
-                  label: l10n.settingsMonitoringInterval,
-                  value: settings.scanIntervalSeconds.toDouble(),
-                  min: 2,
-                  max: 30,
-                  divisions: 14,
-                  displayValue: l10n.secondsCount(settings.scanIntervalSeconds),
-                  color: Theme.of(context).colorScheme.secondary,
-                  onChanged: (value) {
-                    onUpdate(
-                      settings.copyWith(scanIntervalSeconds: value.round()),
-                    );
-                  },
-                ),
-                Divider(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.1),
-                  height: 24,
-                ),
-                // Backend: a desktop choice (nmcli / iw). Android has one way
-                // to scan, so offering the choice there is noise.
-                if (!Platform.isAndroid)
-                  DropdownButtonFormField<WifiBackendPreference>(
-                    initialValue: settings.defaultBackendPreference,
-                    dropdownColor:
-                        Theme.of(context).colorScheme.surfaceContainerHigh,
-                    decoration: InputDecoration(
-                      labelText: l10n.settingsBackendPreference,
-                    ),
-                    items:
-                        WifiBackendPreference.values
-                            .map(
-                              (backend) => DropdownMenuItem(
-                                value: backend,
-                                child: Text(
-                                  backend.name.toUpperCase(),
-                                  style: GoogleFonts.outfit(
-                                    color:
-                                        Theme.of(context).colorScheme.onSurface,
-                                  ),
-                                ),
-                              ),
-                            )
-                            .toList(),
-                    onChanged: (value) {
-                      if (value == null) return;
-                      onUpdate(
-                        settings.copyWith(defaultBackendPreference: value),
-                      );
-                    },
-                  ),
-                const SizedBox(height: 8),
-                // Hidden SSIDs
-                SwitchListTile(
-                  value: settings.includeHiddenSsids,
-                  activeThumbColor: tertiary,
-                  title: Text(
-                    l10n.settingsIncludeHidden,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.settingsIncludeHiddenDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    onUpdate(settings.copyWith(includeHiddenSsids: value));
-                  },
-                ),
-                // AI Classification
-                SwitchListTile(
-                  value: settings.isAiEnabled,
-                  activeThumbColor: Theme.of(context).colorScheme.primary,
-                  title: Text(
-                    l10n.settingsAiClassification,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.settingsAiClassificationDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    onUpdate(settings.copyWith(isAiEnabled: value));
-                  },
-                ),
-                // Auto-Scan
-                SwitchListTile(
-                  value: settings.autoScanEnabled,
-                  activeThumbColor: Theme.of(context).colorScheme.primary,
-                  title: Text(
-                    l10n.autoScanLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.autoScanDesc(settings.scanIntervalSeconds),
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    onUpdate(settings.copyWith(autoScanEnabled: value));
-                  },
-                ),
-                // Safety Mode
-                SwitchListTile(
-                  value: settings.strictSafetyMode,
-                  activeThumbColor: Theme.of(context).colorScheme.error,
-                  title: Text(
-                    l10n.settingsStrictSafety,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.settingsStrictSafetyDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    onUpdate(settings.copyWith(strictSafetyMode: value));
-                  },
-                ),
-                // Deep Scan
-                SwitchListTile(
-                  value: settings.isDeepScanEnabled,
-                  activeThumbColor: Theme.of(context).colorScheme.error,
-                  title: Text(
-                    l10n.deepScanLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.deepScanDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) async {
-                    if (value) {
-                      final confirmed = await _confirmDeepScan(context);
-                      if (!confirmed) return;
-                    }
-                    onUpdate(settings.copyWith(isDeepScanEnabled: value));
-                  },
-                ),
-                // Restrict deep scan on public networks
-                SwitchListTile(
-                  value: settings.restrictDeepScanOnPublic,
-                  activeThumbColor: Theme.of(context).colorScheme.primary,
-                  title: Text(
-                    l10n.restrictDeepScanPublicLabel,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    l10n.restrictDeepScanPublicDesc,
-                    style: GoogleFonts.outfit(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  onChanged: (value) {
-                    onUpdate(
-                      settings.copyWith(restrictDeepScanOnPublic: value),
-                    );
-                  },
-                ),
-                Divider(
-                  color: Theme.of(
-                    context,
-                  ).colorScheme.onSurface.withValues(alpha: 0.1),
-                  height: 24,
-                ),
-                // Port scan timeout
-                _NeonSliderTile(
-                  label: l10n.portScanTimeoutLabel,
-                  value: settings.portScanTimeoutMs.toDouble(),
-                  min: 200,
-                  max: 2000,
-                  divisions: 18,
-                  displayValue: l10n.millisecondsCount(
-                    settings.portScanTimeoutMs,
-                  ),
-                  color: tertiary,
-                  onChanged: (value) {
-                    onUpdate(
-                      settings.copyWith(portScanTimeoutMs: value.round()),
-                    );
-                  },
-                ),
-              ],
+        // Backend: a desktop choice (nmcli / iw). Android has one way to
+        // scan, so offering the choice there is noise.
+        if (!Platform.isAndroid)
+          DropdownButtonFormField<WifiBackendPreference>(
+            initialValue: settings.defaultBackendPreference,
+            decoration: InputDecoration(
+              labelText: l10n.settingsBackendPreference,
             ),
+            items: [
+              for (final backend in WifiBackendPreference.values)
+                DropdownMenuItem(
+                  value: backend,
+                  child: Text(backend.name.toUpperCase()),
+                ),
+            ],
+            onChanged: (value) {
+              if (value == null) return;
+              onUpdate(settings.copyWith(defaultBackendPreference: value));
+            },
           ),
+        PlainSwitchRow(
+          title: l10n.settingsIncludeHidden,
+          subtitle: l10n.settingsIncludeHiddenDesc,
+          value: settings.includeHiddenSsids,
+          onChanged:
+              (value) => onUpdate(settings.copyWith(includeHiddenSsids: value)),
+        ),
+        PlainSwitchRow(
+          title: l10n.settingsAiClassification,
+          subtitle: l10n.settingsAiClassificationDesc,
+          value: settings.isAiEnabled,
+          onChanged: (value) => onUpdate(settings.copyWith(isAiEnabled: value)),
+        ),
+        PlainSwitchRow(
+          title: l10n.settingsStrictSafety,
+          subtitle: l10n.settingsStrictSafetyDesc,
+          value: settings.strictSafetyMode,
+          onChanged:
+              (value) => onUpdate(settings.copyWith(strictSafetyMode: value)),
+        ),
+        PlainSwitchRow(
+          title: l10n.autoScanLabel,
+          subtitle: l10n.autoScanDesc(settings.scanIntervalSeconds),
+          value: settings.autoScanEnabled,
+          onChanged:
+              (value) => onUpdate(settings.copyWith(autoScanEnabled: value)),
+        ),
+        _SliderRow(
+          title: l10n.settingsMonitoringInterval,
+          display: l10n.secondsCount(settings.scanIntervalSeconds),
+          value: settings.scanIntervalSeconds,
+          min: 2,
+          max: 30,
+          divisions: 14,
+          onChanged:
+              (value) =>
+                  onUpdate(settings.copyWith(scanIntervalSeconds: value)),
+        ),
+        PlainSwitchRow(
+          title: l10n.deepScanLabel,
+          subtitle: l10n.deepScanDesc,
+          value: settings.isDeepScanEnabled,
+          onChanged: (value) async {
+            if (value && !await _confirmDeepScan(context)) return;
+            onUpdate(settings.copyWith(isDeepScanEnabled: value));
+          },
+        ),
+        PlainSwitchRow(
+          title: l10n.restrictDeepScanPublicLabel,
+          subtitle: l10n.restrictDeepScanPublicDesc,
+          value: settings.restrictDeepScanOnPublic,
+          onChanged:
+              (value) =>
+                  onUpdate(settings.copyWith(restrictDeepScanOnPublic: value)),
+        ),
+        _SliderRow(
+          title: l10n.settingsDefaultScanPasses,
+          display: '${settings.defaultScanPasses}',
+          value: settings.defaultScanPasses,
+          min: 1,
+          max: 6,
+          divisions: 5,
+          onChanged:
+              (value) => onUpdate(settings.copyWith(defaultScanPasses: value)),
+        ),
+        _SliderRow(
+          title: l10n.portScanTimeoutLabel,
+          display: l10n.millisecondsCount(settings.portScanTimeoutMs),
+          value: settings.portScanTimeoutMs,
+          min: 200,
+          max: 2000,
+          divisions: 18,
+          onChanged:
+              (value) => onUpdate(settings.copyWith(portScanTimeoutMs: value)),
         ),
       ],
     );
@@ -292,45 +122,16 @@ class _SettingsScanBehaviorSection extends StatelessWidget {
       context: context,
       builder:
           (ctx) => AlertDialog(
-            backgroundColor: Theme.of(ctx).colorScheme.surface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-            ),
-            title: Text(
-              l10n.enableDeepScanTitle,
-              style: GoogleFonts.outfit(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(ctx).colorScheme.error,
-              ),
-            ),
-            content: Text(
-              l10n.enableDeepScanBody,
-              style: GoogleFonts.outfit(
-                color: Theme.of(ctx).colorScheme.onSurface,
-                fontSize: 14,
-                height: 1.4,
-              ),
-            ),
+            title: Text(l10n.enableDeepScanTitle),
+            content: Text(l10n.enableDeepScanBody),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: Text(
-                  l10n.cancel,
-                  style: context.type.label.copyWith(
-                    color: Theme.of(ctx).colorScheme.onSurfaceVariant,
-                  ),
-                ),
+                child: Text(l10n.cancel),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: Text(
-                  l10n.understandEnable,
-                  style: context.type.label.copyWith(
-                    color: Theme.of(ctx).colorScheme.error,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                child: Text(l10n.understandEnable),
               ),
             ],
           ),

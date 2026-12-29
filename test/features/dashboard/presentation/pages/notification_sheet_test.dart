@@ -8,6 +8,7 @@ import 'package:torcav/features/dashboard/presentation/pages/notification_sheet.
 import 'package:torcav/features/security/presentation/bloc/notification/notification_bloc.dart';
 
 import '../../../../helpers/fixtures.dart';
+import '../../../../helpers/test_harness.dart';
 import '../../../../helpers/widget_pump.dart';
 
 class _MockNotificationBloc
@@ -24,9 +25,12 @@ void main() {
 
   late _MockNotificationBloc bloc;
 
-  setUp(() {
+  setUp(() async {
+    await setupHarness();
     bloc = _MockNotificationBloc();
   });
+
+  tearDown(tearDownHarness);
 
   Future<void> pumpSheet(WidgetTester tester) {
     return pumpAppWidget(
@@ -56,7 +60,7 @@ void main() {
     await pumpSheet(tester);
     await tester.pump();
 
-    expect(find.byIcon(Icons.security_update_good_rounded), findsOneWidget);
+    expect(find.text('No new alerts'), findsOneWidget);
   });
 
   testWidgets('renders event list when notifications present', (tester) async {
@@ -73,8 +77,8 @@ void main() {
     await pumpSheet(tester);
     await tester.pump();
 
-    expect(find.text('CafeNet'), findsOneWidget);
-    expect(find.text('HomeNet'), findsOneWidget);
+    expect(find.textContaining('CafeNet'), findsOneWidget);
+    expect(find.textContaining('HomeNet'), findsOneWidget);
   });
 
   testWidgets('tapping "Clear all" dispatches ClearAllNotifications', (
@@ -90,7 +94,7 @@ void main() {
     await pumpSheet(tester);
     await tester.pump();
 
-    await tester.tap(find.byIcon(Icons.delete_sweep_rounded));
+    await tester.tap(find.text('Clear all'));
     await tester.pump();
 
     verify(() => bloc.add(any(that: isA<ClearAllNotifications>()))).called(1);
@@ -109,7 +113,7 @@ void main() {
     await pumpSheet(tester);
     await tester.pump();
 
-    await tester.tap(find.byIcon(Icons.done_all_rounded));
+    await tester.tap(find.text('Mark all read'));
     await tester.pump();
 
     verify(

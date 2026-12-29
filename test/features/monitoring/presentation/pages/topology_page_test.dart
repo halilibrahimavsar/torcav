@@ -1,162 +1,113 @@
-import 'package:dartz/dartz.dart';
+import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:network_info_plus/network_info_plus.dart';
-import 'package:torcav/core/di/injection.dart';
-import '../../../../test_helper.dart';
-import 'package:torcav/core/errors/failures.dart';
 import 'package:torcav/features/monitoring/domain/entities/network_topology.dart';
-import 'package:torcav/features/monitoring/domain/services/topology_builder.dart';
+import 'package:torcav/features/monitoring/presentation/bloc/topology_bloc.dart';
 import 'package:torcav/features/monitoring/presentation/pages/topology_page.dart';
 import 'package:torcav/features/monitoring/presentation/widgets/topology_view_data.dart';
-import 'package:torcav/features/network_scan/domain/entities/network_device.dart';
-import 'package:torcav/features/network_scan/domain/repositories/network_scan_repository.dart';
-import 'package:torcav/features/wifi_scan/domain/entities/scan_snapshot.dart';
-import 'package:torcav/features/wifi_scan/domain/entities/wifi_network.dart';
-import 'package:torcav/features/wifi_scan/domain/entities/wifi_observation.dart';
-import 'package:torcav/features/wifi_scan/domain/services/scan_session_store.dart';
-import 'package:torcav/core/l10n/app_localizations.dart';
 
-class MockNetworkInfo extends Mock implements NetworkInfo {}
+import '../../../../helpers/fixtures.dart';
+import '../../../../helpers/test_harness.dart';
+import '../../../../helpers/widget_pump.dart';
 
-class MockNetworkScanRepository extends Mock implements NetworkScanRepository {}
+class _MockTopologyBloc extends MockBloc<TopologyEvent, TopologyState>
+    implements TopologyBloc {}
+
+class _FakeEvent extends Fake implements TopologyEvent {}
 
 void main() {
-  GoogleFonts.config.allowRuntimeFetching = false;
+  late _MockTopologyBloc bloc;
+  const size = Size(360, 560);
 
-  tearDown(() async {
-    await getIt.reset();
+  final topology = NetworkTopology(
+    nodes: [
+      buildTopologyNode(id: 'gw', label: 'Router', isGateway: true),
+      buildTopologyNode(id: 'me', label: 'Me', isCurrentDevice: true),
+      buildTopologyNode(
+        id: 'phone',
+        label: 'Alice phone',
+        type: TopologyNodeType.mobile,
+        ip: '192.168.1.20',
+        mac: '00:11:22:33:44:55',
+        vendor: 'Apple',
+        latencyMs: 12,
+      ),
+    ],
+    edges: const [],
+    timestamp: DateTime(2026),
+  );
+
+  setUpAll(() => registerFallbackValue(_FakeEvent()));
+
+  setUp(() async {
+    await setupHarness();
+    bloc = _MockTopologyBloc();
+    when(() => bloc.state).thenReturn(TopologyLoaded(topology: topology));
   });
 
-  testWidgets('tapping a mobile node opens the inspector', skip: true, (
+  tearDown(tearDownHarness);
+
+  Future<void> pump(WidgetTester tester) => pumpAppWidget(
+    tester,
+    BlocProvider<TopologyBloc>.value(value: bloc, child: const TopologyPage()),
+    surfaceSize: size,
+  );
+
+  testWidgets('nothing on the map moves by itself', (tester) async {
+    await pump(tester);
+    await tester.pump(const Duration(seconds: 1));
+
+    // Traffic between other devices is not visible to the phone, so the map
+    // must not animate any.
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  testWidgets('tapping a device says what is known and pings on request', (
     tester,
   ) async {
-    final networkInfo = MockNetworkInfo();
-    final networkScanRepository = MockNetworkScanRepository();
-
-    when(() => networkInfo.getWifiIP()).thenAnswer((_) async => '192.168.1.10');
-    when(
-      () => networkInfo.getWifiGatewayIP(),
-    ).thenAnswer((_) async => '192.168.1.1');
-    when(() => networkInfo.getWifiName()).thenAnswer((_) async => '"Lab AP"');
-    when(
-      () => networkInfo.getWifiBSSID(),
-    ).thenAnswer((_) async => 'AA:BB:CC:DD:EE:FF');
-    when(() => networkScanRepository.scanNetwork(any())).thenAnswer(
-      (_) => Stream.value(
-        const Right<Failure, List<NetworkDevice>>([_mobileNode]),
-      ),
-    );
-
-    await _configureDependencies(networkInfo, networkScanRepository);
-    getIt<ScanSessionStore>().add(_snapshot);
-
-    await tester.pumpWidget(_buildTestApp(const TopologyRoute()));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.pump(const Duration(milliseconds: 300));
-
-    final topology = getIt<TopologyBuilder>().build(
-      wifiNetworks: _snapshot.toLegacyNetworks(),
-      lanDevices: const [_mobileNode],
-      currentIp: '192.168.1.10',
-      gatewayIp: '192.168.1.1',
-      connectedSsid: 'Lab AP',
-      connectedBssid: 'AA:BB:CC:DD:EE:FF',
-    );
-
+    await pump(tester);
     final canvas = find.descendant(
       of: find.byType(InteractiveViewer),
       matching: find.byWidgetPredicate(
-        (widget) => widget is GestureDetector && widget.onTapUp != null,
+        (w) => w is GestureDetector && w.onTapUp != null,
       ),
     );
-    final size = tester.getSize(canvas);
-    final topLeft = tester.getTopLeft(canvas);
-    final tapOffset = _projectedOffset(
-      topology: topology,
-      size: size,
-      nodeId: 'device_192.168.1.20',
-    );
+    final at =
+        TopologyViewData.calculatePositions(
+          topology,
+          tester.getSize(canvas),
+        )['phone']!;
+    await tester.tapAt(tester.getTopLeft(canvas) + at);
+    await tester.pumpAndSettle();
 
-    debugPrint('Canvas size is $size');
-    debugPrint('Canvas topLeft is $topLeft');
-    debugPrint('Tapping at offset $tapOffset, global: ${topLeft + tapOffset}');
-
-    // Tap slightly offset if size scale was off, but let's try direct
-    await tester.tapAt(topLeft + tapOffset);
-    await tester.pump();
-    // Wait for the scanning animation (600ms) to complete
-    await tester.pump(const Duration(milliseconds: 700));
-
-    expect(find.text('ALICE PHONE'), findsOneWidget);
+    expect(find.text('Alice phone'), findsOneWidget);
+    expect(find.text('192.168.1.20'), findsOneWidget);
     expect(find.text('Apple'), findsOneWidget);
+    expect(find.text('12 ms'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Test latency'));
+    verify(
+      () => bloc.add(const PingNodeEvent(nodeId: 'phone', ip: '192.168.1.20')),
+    ).called(1);
+  });
+
+  testWidgets('every node and its name stay inside a phone-sized map', (
+    tester,
+  ) async {
+    final many = NetworkTopology(
+      nodes: [
+        buildTopologyNode(id: 'gw', isGateway: true),
+        for (var i = 0; i < 8; i++) buildTopologyNode(id: 'd$i'),
+      ],
+      edges: const [],
+      timestamp: DateTime(2026),
+    );
+    final positions = TopologyViewData.calculatePositions(many, size);
+    for (final p in positions.values) {
+      expect(p.dx, inInclusiveRange(30, size.width - 30));
+      expect(p.dy, inInclusiveRange(30, size.height - 30));
+    }
   });
 }
-
-Future<void> _configureDependencies(
-  NetworkInfo networkInfo,
-  NetworkScanRepository networkScanRepository,
-) async {
-  await setupTestDependencies();
-
-  getIt.unregister<NetworkInfo>();
-  getIt.registerSingleton<NetworkInfo>(networkInfo);
-
-  getIt.unregister<NetworkScanRepository>();
-  getIt.registerSingleton<NetworkScanRepository>(networkScanRepository);
-}
-
-Widget _buildTestApp(Widget child) {
-  return MaterialApp(
-    supportedLocales: AppLocalizations.supportedLocales,
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      GlobalMaterialLocalizations.delegate,
-      GlobalWidgetsLocalizations.delegate,
-      GlobalCupertinoLocalizations.delegate,
-    ],
-    home: child,
-  );
-}
-
-Offset _projectedOffset({
-  required NetworkTopology topology,
-  required Size size,
-  required String nodeId,
-}) {
-  final positions = TopologyViewData.calculatePositions(topology, size);
-  return positions[nodeId]!;
-}
-
-const _mobileNode = NetworkDevice(
-  ip: '192.168.1.20',
-  mac: '00:11:22:33:44:55',
-  vendor: 'Apple',
-  hostName: 'Alice Phone',
-  latency: 12,
-);
-
-final _snapshot = ScanSnapshot(
-  timestamp: DateTime(2026, 4, 1, 12, 30),
-  backendUsed: 'android',
-  interfaceName: 'wlan0',
-  networks: [
-    WifiObservation.fromSingleNetwork(
-      const WifiNetwork(
-        ssid: 'Lab AP',
-        bssid: 'AA:BB:CC:DD:EE:FF',
-        signalStrength: -45,
-        channel: 6,
-        frequency: 2437,
-        security: SecurityType.wpa2,
-        vendor: 'Cisco',
-      ),
-    ),
-  ],
-  channelStats: const [],
-  bandStats: const [],
-);

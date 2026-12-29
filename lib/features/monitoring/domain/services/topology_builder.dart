@@ -133,7 +133,13 @@ class TopologyBuilder {
 
       if (gatewayIp != null) {
         edges.add(
-          TopologyEdge(sourceId: gatewayIp, targetId: id, type: EdgeType.wired),
+          // Whether it is on a cable or on Wi-Fi is not something a scan
+          // from this phone can tell.
+          TopologyEdge(
+            sourceId: gatewayIp,
+            targetId: id,
+            type: EdgeType.unknown,
+          ),
         );
       }
     }

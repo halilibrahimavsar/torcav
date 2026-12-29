@@ -13,10 +13,18 @@ import 'package:torcav/features/diagnostics/presentation/bloc/diagnostics_bloc.d
 import 'package:torcav/features/diagnostics/presentation/bloc/diagnostics_event.dart';
 import 'package:torcav/features/diagnostics/presentation/bloc/diagnostics_state.dart';
 import 'package:torcav/features/diagnostics/presentation/pages/fix_guide_page.dart';
+import 'package:torcav/features/diagnostics/presentation/widgets/plan_bars.dart';
+import 'package:torcav/features/performance/domain/entities/measured_on.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
+import 'package:torcav/features/performance/domain/services/home_line_samples.dart';
+import 'package:torcav/features/performance/domain/services/measurement_context_service.dart';
 
 import '../../../../helpers/test_harness.dart';
 import '../../../../helpers/widget_pump.dart';
+
+class _MockLine extends Mock implements MeasurementContextService {}
+
+class _MockSamples extends Mock implements HomeLineSamples {}
 
 class _MockDiagnosticsBloc extends MockBloc<DiagnosticsEvent, DiagnosticsState>
     implements DiagnosticsBloc {}
@@ -25,6 +33,7 @@ DiagnosisResult _run(
   RootCauseCategory primary,
   double severity, {
   required double download,
+  double? planMbps,
 }) => DiagnosisResult(
   timestamp: DateTime(2026, 11, 3),
   primaryCause: primary,
@@ -49,6 +58,7 @@ DiagnosisResult _run(
     gatewayPingMs: null,
     dnsBenchmark: null,
     context: NetworkContextType.home,
+    planMbps: planMbps,
   ),
 );
 
@@ -82,6 +92,12 @@ void main() {
       initialState: const DiagnosticsState(),
     );
     replaceSingleton<DiagnosticsBloc>(bloc);
+    // Re-measuring first asks which link it would run over.
+    final line = _MockLine();
+    when(
+      line.current,
+    ).thenAnswer((_) async => const MeasuredOn(link: MeasuredLink.wifi));
+    replaceSingleton<MeasurementContextService>(line);
     l10n = await AppLocalizations.delegate.load(const Locale('en'));
   });
 
@@ -112,16 +128,16 @@ void main() {
   ) async {
     await pump(tester);
 
-    expect(find.text(l10n.fixGuideTitleCrowdedChannel), findsOneWidget);
-    expect(find.text(l10n.fixWhatHappened), findsOneWidget);
+    // What was found, on the field, instead of a page name.
+    expect(find.text(l10n.statusTitleCrowdedChannel), findsOneWidget);
     expect(find.text(l10n.fixRecommendedChannel(11)), findsOneWidget);
     expect(find.text(l10n.sdCrowdedChannelHowToFix1), findsOneWidget);
     expect(find.text(l10n.fixOpenRouterPage), findsOneWidget);
-    expect(find.text(l10n.fixStepsProgress(0, 4)), findsOneWidget);
+    expect(find.byIcon(Icons.check_rounded), findsNothing);
 
     await tester.tap(find.text(l10n.sdCrowdedChannelHowToFix1));
-    await tester.pump();
-    expect(find.text(l10n.fixStepsProgress(1, 4)), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text(l10n.fixHandsOffNote),
@@ -129,11 +145,14 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text(l10n.fixHandsOffNote), findsOneWidget);
+    // "Measure again" stays in reach however far the steps scroll.
+    expect(find.text(l10n.fixRecheckCta), findsOneWidget);
   });
 
   testWidgets('"done — measure again" starts a new diagnosis', (tester) async {
     await pump(tester);
     await tester.tap(find.text(l10n.fixRecheckCta));
+    await tester.pump();
     verify(() => bloc.add(const DiagnosticsStarted())).called(1);
   });
 
@@ -153,9 +172,50 @@ void main() {
     expect(find.text(l10n.fixResultFixed), findsOneWidget);
     expect(find.text(l10n.fixBefore), findsOneWidget);
     expect(find.text(l10n.fixAfter), findsOneWidget);
+    // It worked: no list of further things to try.
+    expect(find.text(l10n.guideStepsTitle), findsNothing);
     expect(find.textContaining('41 Mbps'), findsOneWidget);
     expect(find.textContaining('86 Mbps'), findsOneWidget);
     expect(find.text(l10n.fixBackToStatus), findsOneWidget);
+  });
+
+  testWidgets('a slow line argues with several results, not one', (
+    tester,
+  ) async {
+    final samples = _MockSamples();
+    when(() => samples.recent(limit: any(named: 'limit'))).thenAnswer(
+      (_) async => [
+        for (final d in [66.0, 71.0, 62.0, 74.0, 59.0])
+          SpeedTestResult(
+            recordedAt: DateTime(2026, 11, 3),
+            latencyMs: 20,
+            jitterMs: 2,
+            downloadMbps: d,
+            uploadMbps: 10,
+          ),
+      ],
+    );
+    replaceSingleton<HomeLineSamples>(samples);
+    await pumpAppWidget(
+      tester,
+      FixGuidePage(
+        category: RootCauseCategory.ispSlow,
+        before: _run(
+          RootCauseCategory.ispSlow,
+          0.9,
+          download: 66,
+          planMbps: 100,
+        ),
+      ),
+      surfaceSize: const Size(360, 780),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text(l10n.guidePatternAll(5)), findsOneWidget);
+    expect(find.text(l10n.guidePatternBody('74', '66')), findsOneWidget);
+    expect(find.byType(PlanBars), findsOneWidget);
+    expectNoOverflow(tester);
   });
 
   for (final locale in AppLocalizations.supportedLocales) {

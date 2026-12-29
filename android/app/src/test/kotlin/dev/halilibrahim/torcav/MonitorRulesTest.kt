@@ -11,6 +11,7 @@ class MonitorRulesTest {
     private val home = "HomeNet"
     private val nodeA = "AA:AA:AA:AA:AA:01"
     private val nodeB = "AA:AA:AA:AA:AA:02"
+    private val stranger = "34:CE:00:11:22:33"
 
     @Test
     fun `first access point on an SSID is learned silently`() {
@@ -27,11 +28,25 @@ class MonitorRulesTest {
     }
 
     @Test
-    fun `a never-seen access point on a known SSID alerts once`() {
-        val first = MonitorRules.evaluate(10, listOf(home to nodeA), home, nodeB, 10)
+    fun `other hardware under a known SSID alerts once`() {
+        val first = MonitorRules.evaluate(10, listOf(home to nodeA), home, stranger, 10)
         assertTrue(first.unfamiliarAccessPoint)
-        val second = MonitorRules.evaluate(10, first.known, home, nodeB, 10)
+        val second = MonitorRules.evaluate(10, first.known, home, stranger, 10)
         assertFalse(second.unfamiliarAccessPoint)
+    }
+
+    @Test
+    fun `the first roam to another band or node of the same maker is quiet`() {
+        for (sibling in listOf(nodeB, "A8:AA:AA:00:00:09")) {
+            val d = MonitorRules.evaluate(10, listOf(home to "AA:AA:AA:AA:AA:01"), home, sibling, 10)
+            assertFalse(sibling, d.unfamiliarAccessPoint)
+        }
+    }
+
+    @Test
+    fun `a few networks coming and going is not a shift`() {
+        val d = MonitorRules.evaluate(4, emptyList(), null, null, 1)
+        assertFalse(d.environmentShift)
     }
 
     @Test

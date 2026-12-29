@@ -1,3 +1,5 @@
+import 'package:torcav/features/wifi_scan/presentation/security_type_label.dart';
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -103,7 +105,7 @@ class WifiNetworkCard extends StatelessWidget {
                               (network.ssid.isEmpty
                                   ? l10n.hiddenNetwork
                                   : network.ssid),
-                              style: GoogleFonts.outfit(
+                              style: GoogleFonts.schibstedGrotesk(
                                 color: Theme.of(context).colorScheme.onSurface,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
@@ -128,7 +130,7 @@ class WifiNetworkCard extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         '${network.vendor} • ${network.bssid}',
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -160,7 +162,7 @@ class WifiNetworkCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     NeonText(
                       '${network.avgSignalDbm}',
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: signalColor,
                         fontWeight: FontWeight.w900,
                         fontSize: 18,
@@ -209,7 +211,7 @@ class WifiNetworkCard extends StatelessWidget {
                     color: context.semantic.category(1),
                   ),
                 _MiniTechTag(
-                  label: network.security.name.toUpperCase(),
+                  label: network.security.label(context.l10n),
                   icon: switch (network.security) {
                     SecurityType.open => Icons.lock_open_rounded,
                     SecurityType.wep => Icons.lock_open_rounded,
@@ -243,12 +245,14 @@ class WifiNetworkCard extends StatelessWidget {
                   const SizedBox(width: 12),
                 ],
                 const Spacer(),
-                Text(
-                  l10n.signalStability(network.signalStdDev.toStringAsFixed(1)),
-                  style: context.type.caption.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                // One reading has no swing to speak of.
+                if (network.signalStdDev > 0)
+                  Text(
+                    l10n.signalStability(network.signalStdDev.fixed(1)),
+                    style: context.type.caption.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
               ],
             ),
           ],

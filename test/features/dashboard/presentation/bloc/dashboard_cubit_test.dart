@@ -4,6 +4,9 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:torcav/features/diagnostics/domain/services/latest_check.dart';
+import 'package:torcav/core/settings/app_settings.dart';
+import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:torcav/core/errors/failures.dart';
 import 'package:torcav/core/network/connectivity_watcher.dart';
@@ -25,6 +28,7 @@ import 'package:torcav/features/diagnostics/domain/usecases/get_network_health_s
 import 'package:torcav/core/network/connected_signal.dart';
 import 'package:torcav/features/heatmap/domain/services/connected_signal_service.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
+import 'package:torcav/features/security/domain/entities/trusted_network_profile.dart';
 import 'package:torcav/core/network/network_context_type.dart';
 import 'package:torcav/features/security/domain/entities/security_event.dart';
 import 'package:torcav/features/security/domain/repositories/security_repository.dart';
@@ -77,6 +81,8 @@ class _MockFindingsImporter extends Mock
 
 class _MockWatchLog extends Mock implements BackgroundWatchLog {}
 
+class _MockSettingsStore extends Mock implements AppSettingsStore {}
+
 void main() {
   late _MockNetworkInfo networkInfo;
   late _MockScanSessionStore scanStore;
@@ -96,7 +102,9 @@ void main() {
   late _MockProbeImporter probeImporter;
   late _MockFindingsImporter findingsImporter;
   late _MockWatchLog watchLog;
+  late _MockSettingsStore settingsStore;
   late StreamController<LinkState> linkController;
+  late LatestCheck latestCheck;
 
   setUpAll(() {
     registerFallbackValue(DateTime(2026));
@@ -132,6 +140,12 @@ void main() {
   });
 
   setUp(() {
+    latestCheck = LatestCheck();
+    settingsStore = _MockSettingsStore();
+    when(() => settingsStore.value).thenReturn(const AppSettings());
+    when(
+      () => settingsStore.changes,
+    ).thenAnswer((_) => const Stream<AppSettings>.empty());
     networkInfo = _MockNetworkInfo();
     scanStore = _MockScanSessionStore();
     securityAnalyzer = _MockSecurityAnalyzer();
@@ -156,6 +170,8 @@ void main() {
       () => liveScan.refresh(force: any(named: 'force')),
     ).thenAnswer((_) async => LiveScanOutcome.skipped);
     when(() => connectivity.changes).thenAnswer((_) => linkController.stream);
+    // Unknown link by default: the address heuristic decides, as before.
+    when(() => connectivity.current()).thenAnswer((_) async => null);
     when(
       () => links.cellular(),
     ).thenAnswer((_) async => CellularStatus.unavailable);
@@ -193,6 +209,10 @@ void main() {
     ).thenReturn(const <ChannelRating>[]);
 
     when(() => signalService.getLinkSignal()).thenAnswer((_) async => null);
+
+    when(() => securityRepository.getTrustedNetworkProfiles()).thenAnswer(
+      (_) async => const Right<Failure, List<TrustedNetworkProfile>>([]),
+    );
 
     when(
       () => securityRepository.getSecurityEvents(),
@@ -257,6 +277,8 @@ void main() {
     probeImporter,
     findingsImporter,
     watchLog,
+    settingsStore,
+    latestCheck,
   );
 
   group('DashboardCubit.load() — empty network state', () {
@@ -267,10 +289,11 @@ void main() {
       verify: (cubit) {
         final state = cubit.state as DashboardSuccess;
         expect(state.networkCount, 0);
-        expect(state.securityScore, 100);
+        // Nothing was assessed, so there is no score to show.
+        expect(state.securityScore, isNull);
         expect(state.bestChannel, isNull);
         expect(state.connectedBssid, isNull);
-        expect(state.worstAssessment, isNull);
+        expect(state.connectedAssessment, isNull);
         expect(state.scoreHistory, isEmpty);
       },
     );
@@ -294,7 +317,7 @@ void main() {
     final snapshot = buildScanSnapshot(networks: [connected, neighbor]);
 
     blocTest<DashboardCubit, DashboardState>(
-      'computes worstAssessment, connectedBssid, and currentChannel',
+      'scores the connected network, not the neighbours',
       build: buildCubit,
       setUp: () {
         when(() => scanStore.latest).thenReturn(snapshot);
@@ -307,7 +330,7 @@ void main() {
           ),
         ).thenAnswer((invocation) {
           final net = invocation.positionalArguments.first as WifiNetwork;
-          return buildSecurityAssessment(score: net.ssid == 'Lab AP' ? 70 : 90);
+          return buildSecurityAssessment(score: net.ssid == 'Lab AP' ? 70 : 10);
         });
       },
       act: (cubit) => cubit.load(),
@@ -315,7 +338,7 @@ void main() {
         final state = cubit.state as DashboardSuccess;
         expect(state.networkCount, 2);
         expect(state.securityScore, 70);
-        expect(state.worstAssessment, isNotNull);
+        expect(state.connectedAssessment, isNotNull);
         expect(state.connectedBssid, 'AA:BB:CC:DD:EE:FF');
         expect(state.currentChannel, 6);
       },
@@ -329,7 +352,7 @@ void main() {
         when(() => scanStore.all).thenReturn([snapshot]);
         when(() => ratingEngine.calculateRatings(any())).thenReturn([
           buildChannelRating(rating: 4.0),
-          buildChannelRating(channel: 1),
+          buildChannelRating(channel: 1, frequency: 2412),
         ]);
       },
       act: (cubit) => cubit.load(),
@@ -406,7 +429,7 @@ void main() {
     );
 
     blocTest<DashboardCubit, DashboardState>(
-      'newDeviceCount equals BSSIDs new since previous snapshot',
+      'newNetworkCount equals BSSIDs new since previous snapshot',
       build: buildCubit,
       setUp: () {
         when(() => scanStore.latest).thenReturn(latest);
@@ -415,7 +438,7 @@ void main() {
       act: (cubit) => cubit.load(),
       verify: (cubit) {
         final state = cubit.state as DashboardSuccess;
-        expect(state.newDeviceCount, 2);
+        expect(state.newNetworkCount, 2);
       },
     );
   });
@@ -688,6 +711,31 @@ void main() {
       await cubit.close();
     });
 
+    test('Wi-Fi without internet is named only once it lasts', () async {
+      final usual = DashboardCubit.unreachableAfter;
+      DashboardCubit.unreachableAfter = const Duration(milliseconds: 60);
+      addTearDown(() => DashboardCubit.unreachableAfter = usual);
+      when(() => connectivity.current()).thenAnswer(
+        (_) async =>
+            const LinkState(transport: LinkTransport.wifi, validated: false),
+      );
+      List<bool> unreachable() =>
+          verify(() => diagnoseUseCase(captureAny())).captured
+              .cast<DiagnosisInputs>()
+              .map((i) => i.internetUnreachable)
+              .toList();
+
+      final cubit = buildCubit();
+      cubit.setActive(true);
+      await cubit.load();
+      expect(unreachable(), everyElement(isFalse), reason: 'just joined');
+
+      // Nobody touches the screen; it finds out by itself.
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      expect(unreachable().last, isTrue);
+      await cubit.close();
+    });
+
     test('recheck scans even inside the automatic interval', () async {
       final cubit = buildCubit();
       await cubit.recheck();
@@ -743,6 +791,29 @@ void main() {
       expect(state.isConnected, isFalse);
       expect(state.onMobileData, isTrue);
       expect(state.mobile?.operatorName, 'Turkcell');
+      await cubit.close();
+    });
+
+    test('over mobile data an operator IP does not pass for Wi-Fi', () async {
+      // Android 12+: network_info_plus reports the active network's address
+      // as the "Wi-Fi IP" — over mobile data, the operator's.
+      when(() => networkInfo.getWifiName()).thenAnswer((_) async => null);
+      when(() => networkInfo.getWifiIP()).thenAnswer((_) async => '100.64.3.7');
+      when(() => networkInfo.getWifiGatewayIP()).thenAnswer((_) async => null);
+      when(() => connectivity.current()).thenAnswer(
+        (_) async =>
+            const LinkState(transport: LinkTransport.cellular, validated: true),
+      );
+      when(
+        () => links.cellular(),
+      ).thenAnswer((_) async => const CellularStatus(mobileDataActive: true));
+
+      final cubit = buildCubit();
+      await cubit.load();
+
+      final state = cubit.state as DashboardSuccess;
+      expect(state.isConnected, isFalse);
+      expect(state.onMobileData, isTrue);
       await cubit.close();
     });
 

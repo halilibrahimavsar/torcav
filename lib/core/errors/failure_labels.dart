@@ -32,6 +32,11 @@ class FailureLabels {
     'failureScanTargetTooLarge' => l10n.failureScanTargetTooLarge,
     'failureDeepScanBlocked' => l10n.failureDeepScanBlocked,
     'failureScanTargetNotLocal' => l10n.failureScanTargetNotLocal,
+    'failureScanNeedsLocalNetwork' => l10n.failureScanNeedsLocalNetwork,
+    'failureVpnPermissionDenied' => l10n.failureVpnPermissionDenied,
+    'failureStabilizerStart' => l10n.failureStabilizerStart,
+    'failureCallHealth' => l10n.failureCallHealth,
+    'failureCallHealthNoReply' => l10n.failureCallHealthNoReply,
     _ => l10n.failureGeneric,
   };
 }

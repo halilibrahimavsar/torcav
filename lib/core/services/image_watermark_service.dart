@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton
@@ -45,20 +46,18 @@ class ImageWatermarkService {
     canvas.drawRect(gradientRect, gradientPaint);
 
     // 3. Draw the texts
-    final titleStyle = TextStyle(
+    final titleStyle = GoogleFonts.schibstedGrotesk(
       color: Colors.white,
       fontSize: width * 0.04,
       fontWeight: FontWeight.bold,
-      fontFamily: 'Outfit',
       shadows: [
         Shadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 4),
       ],
     );
 
-    final subtitleStyle = TextStyle(
+    final subtitleStyle = GoogleFonts.schibstedGrotesk(
       color: Colors.white70,
       fontSize: width * 0.025,
-      fontFamily: 'Outfit',
       shadows: [
         Shadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 4),
       ],
@@ -86,22 +85,17 @@ class ImageWatermarkService {
     subtitlePainter.paint(canvas, Offset(marginX, subtitleY));
 
     // Draw Torcav LOGO in bottom-right
-    final logoStyle = TextStyle(
-      color: const Color(0xFF00FFFF), // AppColors.neonCyan
-      fontSize: width * 0.05,
-      fontWeight: FontWeight.w900,
-      fontFamily: 'Outfit',
-      letterSpacing: 2.0,
+    final logoStyle = GoogleFonts.schibstedGrotesk(
+      color: Colors.white,
+      fontSize: width * 0.045,
+      fontWeight: FontWeight.w800,
       shadows: [
-        Shadow(
-          color: const Color(0xFF00FFFF).withValues(alpha: 0.5),
-          blurRadius: 8,
-        ),
+        Shadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 4),
       ],
     );
 
     final logoPainter = TextPainter(
-      text: TextSpan(text: 'TORCAV', style: logoStyle),
+      text: TextSpan(text: 'Torcav', style: logoStyle),
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: width * 0.4);
 

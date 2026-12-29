@@ -1,13 +1,16 @@
 import 'package:injectable/injectable.dart';
+import 'package:torcav/core/services/device_traces.dart';
 import 'package:torcav/core/settings/app_settings_store.dart';
 import 'package:torcav/features/ai/data/stores/device_label_override_store.dart';
 import 'package:torcav/features/dashboard/data/datasources/score_history_local_data_source.dart';
 import 'package:torcav/features/diagnostics/domain/repositories/diagnosis_history_repository.dart';
 import 'package:torcav/features/heatmap/data/datasources/heatmap_local_data_source.dart';
+import 'package:torcav/features/monitoring/data/datasources/background_watch_log.dart';
 import 'package:torcav/features/network_scan/data/stores/device_nickname_store.dart';
 import 'package:torcav/features/network_scan/domain/repositories/lan_scan_history_repository.dart';
 import 'package:torcav/features/network_scan/domain/services/new_device_detector.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
+import 'package:torcav/features/performance/domain/services/home_network_registry.dart';
 import 'package:torcav/features/security/data/datasources/security_local_data_source.dart';
 import 'package:torcav/features/security/data/stores/network_context_override_store.dart';
 import 'package:torcav/features/security/data/stores/router_hardening_store.dart';
@@ -44,6 +47,9 @@ class DataRetentionService {
     this._diagnoses,
     this._nicknames,
     this._knownDevices,
+    this._watchLog,
+    this._homeNetworks,
+    this._traces,
   );
 
   final AppDatabase _database;
@@ -63,6 +69,9 @@ class DataRetentionService {
   final DiagnosisHistoryRepository _diagnoses;
   final DeviceNicknameStore _nicknames;
   final NewDeviceDetector _knownDevices;
+  final BackgroundWatchLog _watchLog;
+  final HomeNetworkRegistry _homeNetworks;
+  final DeviceTraces _traces;
 
   /// Deletes every record the user has accumulated, in memory and on disk.
   ///
@@ -70,6 +79,8 @@ class DataRetentionService {
   /// snapshot while the deletes are in flight.
   Future<void> wipeAllUserData() async {
     _scanSessions.clear();
+    // First, so a background queue cannot be imported into a wiped store.
+    await _traces.wipe();
     await Future.wait<void>([
       _speedTests.deleteAll(),
       _security.deleteAllData(),
@@ -85,6 +96,8 @@ class DataRetentionService {
       _diagnoses.deleteAll(),
       _nicknames.clearAll(),
       _knownDevices.clear(),
+      _watchLog.clear(),
+      _homeNetworks.clear(),
     ]);
   }
 

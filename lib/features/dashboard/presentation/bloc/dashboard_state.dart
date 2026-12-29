@@ -39,17 +39,18 @@ class DashboardSuccess extends DashboardState {
   /// permission would reveal it.
   final bool needsLocationForSsid;
   final int networkCount;
-  final int securityScore;
+
+  /// The connected network's score; null when it was not assessed.
+  final int? securityScore;
   final int? signalQualityPct;
   final int threatCount;
-  final int newDeviceCount;
+  final int newNetworkCount;
   final ChannelRating? bestChannel;
   final int? currentChannel;
   final List<ChannelRating> channelRatings;
 
   /// Weakest assessment among every visible network — neighbours included.
   /// Kept for the expert view; the Status screen judges [connectedAssessment].
-  final SecurityAssessment? worstAssessment;
 
   /// Assessment of the network the user is actually on, when it was found in
   /// the scan.
@@ -80,6 +81,13 @@ class DashboardSuccess extends DashboardState {
   /// What the background check logged in the last day, oldest first.
   final List<BackgroundFinding> backgroundFindings;
 
+  /// Raw readings behind the two halves of the path; the last two only after
+  /// a full check on this network.
+  final int? linkSpeedMbps;
+  final int? frequency;
+  final int? gatewayPingMs;
+  final int? dnsLatencyMs;
+
   const DashboardSuccess({
     required this.ssid,
     required this.ip,
@@ -87,14 +95,13 @@ class DashboardSuccess extends DashboardState {
     this.isConnected = false,
     this.needsLocationForSsid = false,
     required this.networkCount,
-    required this.securityScore,
+    this.securityScore,
     this.signalQualityPct,
     required this.threatCount,
-    required this.newDeviceCount,
+    required this.newNetworkCount,
     this.bestChannel,
     this.currentChannel,
     required this.channelRatings,
-    this.worstAssessment,
     this.connectedAssessment,
     this.connectedRssi,
     this.connectedContext,
@@ -110,6 +117,10 @@ class DashboardSuccess extends DashboardState {
     this.signalAt,
     this.mobile,
     this.backgroundFindings = const [],
+    this.linkSpeedMbps,
+    this.frequency,
+    this.gatewayPingMs,
+    this.dnsLatencyMs,
   });
 
   /// True when the phone is on mobile data instead of Wi-Fi.
@@ -141,11 +152,10 @@ class DashboardSuccess extends DashboardState {
       securityScore: securityScore,
       signalQualityPct: qualityPct,
       threatCount: threatCount,
-      newDeviceCount: newDeviceCount,
+      newNetworkCount: newNetworkCount,
       bestChannel: bestChannel,
       currentChannel: currentChannel,
       channelRatings: channelRatings,
-      worstAssessment: worstAssessment,
       connectedAssessment: connectedAssessment,
       connectedRssi: rssi,
       connectedContext: connectedContext,
@@ -161,6 +171,10 @@ class DashboardSuccess extends DashboardState {
       signalAt: at,
       mobile: mobile,
       backgroundFindings: backgroundFindings,
+      linkSpeedMbps: linkSpeedMbps,
+      frequency: frequency,
+      gatewayPingMs: gatewayPingMs,
+      dnsLatencyMs: dnsLatencyMs,
     );
   }
 
@@ -175,11 +189,10 @@ class DashboardSuccess extends DashboardState {
     securityScore,
     signalQualityPct,
     threatCount,
-    newDeviceCount,
+    newNetworkCount,
     bestChannel,
     currentChannel,
     channelRatings,
-    worstAssessment,
     connectedAssessment,
     connectedRssi,
     connectedContext,
@@ -195,6 +208,10 @@ class DashboardSuccess extends DashboardState {
     signalAt,
     mobile,
     backgroundFindings,
+    linkSpeedMbps,
+    frequency,
+    gatewayPingMs,
+    dnsLatencyMs,
   ];
 }
 

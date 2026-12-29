@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:flutter/material.dart';
 import 'package:torcav/core/theme/app_typography.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -8,14 +9,20 @@ import '../../../../features/ai/data/stores/device_label_override_store.dart';
 import '../../../../features/ai/domain/services/device_classifier.dart';
 import '../../data/stores/device_nickname_store.dart';
 import '../../domain/entities/host_scan_result.dart';
+import '../../domain/entities/host_trust_assessment.dart';
+import '../../domain/entities/service_fingerprint.dart';
 import '../../domain/services/host_trust_classifier.dart';
 import 'host_trust_badge.dart';
+import 'package:torcav/core/theme/semantic_colors.dart';
 import 'port_scan_panel.dart';
 
 class HostDeviceCard extends StatefulWidget {
   final HostScanResult host;
 
-  const HostDeviceCard({super.key, required this.host});
+  /// This phone itself — named as such instead of by its address.
+  final bool isSelf;
+
+  const HostDeviceCard({super.key, required this.host, this.isSelf = false});
 
   @override
   State<HostDeviceCard> createState() => _HostDeviceCardState();
@@ -29,10 +36,38 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
   String? _customLabel;
   String? _nickname;
 
+  /// What a port scan run from this card found; null until one finished.
+  List<ServiceFingerprint>? _scanned;
+
+  /// The host as the card knows it now: the sweep's data plus that scan.
+  HostScanResult get _host {
+    final scanned = _scanned;
+    if (scanned == null) return widget.host;
+    return widget.host.copyWith(
+      services: scanned,
+      portsChecked: true,
+      exposureScore: (scanned.length * 7).toDouble().clamp(0, 100),
+    );
+  }
+
   @override
   void initState() {
     super.initState();
-    _nickname = _nicknameStore.get(widget.host.mac);
+    _readNames();
+  }
+
+  @override
+  void didUpdateWidget(HostDeviceCard old) {
+    super.didUpdateWidget(old);
+    if (old.host.identity != widget.host.identity) {
+      _customLabel = null;
+      _readNames();
+    }
+  }
+
+  void _readNames() {
+    final id = widget.host.identity;
+    _nickname = id == null ? null : _nicknameStore.get(id);
     _loadOverride();
   }
 
@@ -41,15 +76,18 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
       context: context,
       builder: (_) => _NicknameDialog(initial: _nickname),
     );
-    if (result == null) return;
-    await _nicknameStore.set(widget.host.mac, result);
+    final id = widget.host.identity;
+    if (result == null || id == null) return;
+    await _nicknameStore.set(id, result);
     if (mounted) {
-      setState(() => _nickname = _nicknameStore.get(widget.host.mac));
+      setState(() => _nickname = _nicknameStore.get(id));
     }
   }
 
   Future<void> _loadOverride() async {
-    final label = await _overrideStore.get(widget.host.mac);
+    final id = widget.host.identity;
+    if (id == null) return;
+    final label = await _overrideStore.get(id);
     if (label != null && mounted) setState(() => _customLabel = label);
   }
 
@@ -62,7 +100,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
             backgroundColor: scheme.surfaceContainerHigh,
             title: Text(
               context.l10n.setDeviceType,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 12,
                 color: scheme.primary,
                 fontWeight: FontWeight.bold,
@@ -74,7 +112,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                   onPressed: () => Navigator.pop(ctx, category),
                   child: Text(
                     context.translateDeviceType(category),
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color:
                           category == (_customLabel ?? widget.host.deviceType)
                               ? scheme.primary
@@ -91,33 +129,48 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                 onPressed: () => Navigator.pop(ctx, '__clear__'),
                 child: Text(
                   context.l10n.resetToAiLabel,
-                  style: GoogleFonts.outfit(color: scheme.error, fontSize: 13),
+                  style: GoogleFonts.schibstedGrotesk(
+                    color: scheme.error,
+                    fontSize: 13,
+                  ),
                 ),
               ),
             ],
           ),
     );
-    if (picked == null) return;
+    final id = widget.host.identity;
+    if (picked == null || id == null) return;
     if (picked == '__clear__') {
-      await _overrideStore.remove(widget.host.mac);
+      await _overrideStore.remove(id);
       if (mounted) setState(() => _customLabel = null);
     } else {
-      await _overrideStore.set(widget.host.mac, picked);
+      await _overrideStore.set(id, picked);
       if (mounted) setState(() => _customLabel = picked);
     }
   }
 
+  /// The card's accent follows the badge, so the two never disagree.
   Color getRiskColor(BuildContext context) {
-    if (widget.host.exposureScore > 7) {
-      return Theme.of(context).colorScheme.error;
-    }
-    if (widget.host.exposureScore > 3) {
-      return Theme.of(context).colorScheme.outline;
-    }
-    return Theme.of(context).colorScheme.tertiary;
+    final scheme = Theme.of(context).colorScheme;
+    return switch (const HostTrustClassifier().classify(_host).level) {
+      HostTrustLevel.risky => scheme.error,
+      HostTrustLevel.caution => context.semantic.warning,
+      HostTrustLevel.safe => scheme.tertiary,
+      HostTrustLevel.unchecked => scheme.outline,
+    };
+  }
+
+  /// The user's own nickname, then "This phone", the device's own hostname,
+  /// then its address and kind.
+  String _title(BuildContext context) {
+    if (_nickname != null) return _nickname!;
+    if (widget.isSelf) return context.l10n.deviceThisPhone;
+    if (widget.host.hostName.isNotEmpty) return widget.host.hostName;
+    return '${widget.host.ip} (${context.translateDeviceType(_customLabel ?? widget.host.deviceType)})';
   }
 
   IconData get _deviceIcon {
+    if (widget.isSelf) return Icons.smartphone_rounded;
     final type = widget.host.deviceType.toLowerCase();
     if (type.contains('router') || type.contains('gateway')) {
       return Icons.router_rounded;
@@ -195,11 +248,8 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                         children: [
                           Flexible(
                             child: Text(
-                              _nickname ??
-                                  (widget.host.hostName.isEmpty
-                                      ? '${widget.host.ip} (${context.translateDeviceType(widget.host.deviceType).toUpperCase()})'
-                                      : widget.host.hostName),
-                              style: GoogleFonts.outfit(
+                              _title(context),
+                              style: GoogleFonts.schibstedGrotesk(
                                 color: scheme.onSurface,
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
@@ -239,41 +289,54 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          ...[
+                          // Without a way to tell this device apart, there
+                          // is nothing to pin a type to.
+                          if (widget.host.identity != null ||
+                              widget.host.deviceType != 'Unknown') ...[
                             Text(
                               ' • ',
                               style: TextStyle(
                                 color: scheme.onSurface.withValues(alpha: 0.3),
                               ),
                             ),
-                            Text(
-                              context.translateDeviceType(
-                                _customLabel ?? widget.host.deviceType,
-                              ),
-                              style: context.type.caption.copyWith(
-                                color:
-                                    _customLabel != null
-                                        ? scheme.tertiary
-                                        : scheme.secondary,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(width: 4),
                             GestureDetector(
-                              onTap: () => _showLabelPicker(context),
-                              child: Icon(
-                                Icons.edit_rounded,
-                                size: 12,
-                                color: scheme.onSurface.withValues(alpha: 0.35),
+                              onTap:
+                                  widget.host.identity == null
+                                      ? null
+                                      : () => _showLabelPicker(context),
+                              child: Text(
+                                context.translateDeviceType(
+                                  _customLabel ?? widget.host.deviceType,
+                                ),
+                                style: context.type.caption.copyWith(
+                                  color:
+                                      _customLabel != null
+                                          ? scheme.tertiary
+                                          : scheme.secondary,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
+                            if (widget.host.identity != null) ...[
+                              const SizedBox(width: 4),
+                              GestureDetector(
+                                onTap: () => _showLabelPicker(context),
+                                child: Icon(
+                                  Icons.edit_rounded,
+                                  size: 12,
+                                  color: scheme.onSurface.withValues(
+                                    alpha: 0.35,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ],
                         ],
                       ),
                     ],
                   ),
                 ),
-                _RiskIndicator(score: widget.host.exposureScore),
+                _RiskIndicator(score: _host.exposureScore),
               ],
             ),
             const SizedBox(height: 16),
@@ -295,8 +358,8 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                   icon: Icons.fingerprint_rounded,
                   color: scheme.onSurfaceVariant,
                 ),
+                const SizedBox(width: 12),
                 if (widget.host.vendor.isNotEmpty) ...[
-                  const SizedBox(width: 12),
                   Expanded(
                     child: _TechDetail(
                       label: context.translateVendor(widget.host.vendor),
@@ -304,17 +367,18 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
                       color: scheme.secondary,
                     ),
                   ),
-                ],
-                if (widget.host.services.isNotEmpty) ...[
+                ] else
+                  const Spacer(),
+                if (_host.services.isNotEmpty) ...[
                   const SizedBox(width: 8),
                   _PortsCountBadge(
-                    count: widget.host.services.length,
+                    count: _host.services.length,
                     color: riskColor,
                   ),
                 ],
                 const SizedBox(width: 8),
                 HostTrustBadge(
-                  assessment: const HostTrustClassifier().classify(widget.host),
+                  assessment: const HostTrustClassifier().classify(_host),
                 ),
                 Icon(
                   _isExpanded
@@ -330,7 +394,7 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
             if (_isExpanded) ...[
               const SizedBox(height: 16),
               const NeonDivider(height: 0.5),
-              if (DeviceNicknameStore.canName(widget.host.mac))
+              if (widget.host.identity != null)
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
@@ -349,7 +413,8 @@ class _HostDeviceCardState extends State<HostDeviceCard> {
               const SizedBox(height: 12),
               PortScanPanel(
                 ip: widget.host.ip,
-                initialServices: widget.host.services,
+                initialServices: _host.services,
+                onScanned: (services) => setState(() => _scanned = services),
               ),
             ],
           ],
@@ -516,8 +581,8 @@ class _RiskIndicator extends StatelessWidget {
     return Column(
       children: [
         NeonText(
-          score.toStringAsFixed(1),
-          style: GoogleFonts.outfit(
+          score.fixed(1),
+          style: GoogleFonts.schibstedGrotesk(
             color: color,
             fontWeight: FontWeight.w900,
             fontSize: 16,
@@ -558,7 +623,7 @@ class _TechDetail extends StatelessWidget {
         Flexible(
           child: Text(
             label,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: color,
               fontSize: 12,
               fontWeight: FontWeight.w600,

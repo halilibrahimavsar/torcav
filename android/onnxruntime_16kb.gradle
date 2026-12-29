@@ -1,0 +1,13 @@
+// The `onnxruntime` pub plugin (1.4.1, last published 2024) ships its own
+// libonnxruntime.so aligned to 4 KB, which crashes on 16 KB page devices and
+// is rejected by Google Play. Its Dart side only needs the C library by name,
+// so swap the bundled binary for Microsoft's 16 KB aligned Android package.
+subprojects { p ->
+    if (p.name == 'onnxruntime') {
+        p.afterEvaluate {
+            p.android.sourceSets.main.jniLibs.srcDirs = []
+            p.dependencies.add('implementation',
+                    'com.microsoft.onnxruntime:onnxruntime-android:1.22.0')
+        }
+    }
+}

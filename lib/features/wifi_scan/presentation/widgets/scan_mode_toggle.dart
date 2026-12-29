@@ -88,7 +88,7 @@ class _ModeButton extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               label,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 13,
                 fontWeight: selected ? FontWeight.bold : FontWeight.w600,
                 color: selected ? color : color.withValues(alpha: 0.5),

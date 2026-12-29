@@ -27,7 +27,7 @@ class HeatmapPoint extends Equatable {
   /// Metric vertical position in meters from origin.
   final double floorY;
 
-  /// Metric vertical position (height) in meters from origin for 3D/AR.
+  /// Metric vertical position (height) in meters from origin.
   final double floorZ;
 
   /// Compass heading in degrees [0-360] at time of measurement.

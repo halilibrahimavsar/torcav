@@ -123,9 +123,10 @@ void main() {
         wpsNetwork,
         context: NetworkContextType.home,
       );
-      // Base WPS deduction is 30; home multiplier 1.5 → 45.
-      expect(100 - neutral.score, 30);
-      expect(100 - home.score, 45);
+      // Base WPS deduction is 15 (a setting to turn off, not an open door);
+      // home multiplier 1.5 → 23.
+      expect(100 - neutral.score, 15);
+      expect(100 - home.score, 23);
     });
 
     test('public context softens WPS — router is not the user\'s', () {
@@ -133,8 +134,8 @@ void main() {
         wpsNetwork,
         context: NetworkContextType.public,
       );
-      // Base 30 × 0.5 → 15.
-      expect(100 - public.score, 15);
+      // Base 15 × 0.5 → 8.
+      expect(100 - public.score, 8);
     });
 
     test('public context amplifies suspicious SSID lure', () {

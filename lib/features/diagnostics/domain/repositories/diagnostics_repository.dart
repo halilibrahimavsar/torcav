@@ -33,5 +33,10 @@ abstract class DiagnosticsRepository {
   /// Runs every probe and emits progress updates. Last event always carries
   /// the fully-populated [DiagnosisInputs] (with nullable fields where a
   /// probe failed) on a `finalize` step.
-  Stream<DiagnosticsProgress> collectInputs();
+  ///
+  /// With [reuseSpeedTestWithin], a speed test measured on this connection
+  /// within that time stands in for a new one: running it again would cost
+  /// the user another 20 seconds and a few hundred megabytes for the same
+  /// answer.
+  Stream<DiagnosticsProgress> collectInputs({Duration? reuseSpeedTestWithin});
 }

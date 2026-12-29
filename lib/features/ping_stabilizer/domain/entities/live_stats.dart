@@ -5,25 +5,33 @@ import 'package:equatable/equatable.dart';
 import 'dns_candidate.dart';
 import 'jitter_sample.dart';
 
-/// Rolling tunnel statistics with EWMA smoothing.
+/// Rolling tunnel statistics for the live view.
 ///
-/// EWMA (exponentially weighted moving average) gives recent samples more
-/// weight than older ones — well-suited for jitter where a few-second-old
-/// value already misrepresents the current path.
+/// The latency figure is an EWMA (exponentially weighted moving average) of
+/// answered probes, which keeps the number from flickering at 1 Hz. Jitter is
+/// already smoothed natively (RFC 3550) and is shown as reported. Unanswered
+/// probes and offline samples are kept in the window — they are what the
+/// "no response" / "no connection" states are read from — but never feed
+/// the averages or the chart.
 class LiveStats extends Equatable {
   static const int windowSize = 60; // 60 samples ≈ 1 minute @ 1 Hz
   static const double alpha = 0.25; // EWMA smoothing factor
 
+  /// Unanswered probes in a row before the view says "no response".
+  static const int noResponseStreak = 3;
+
   final UnmodifiableListView<JitterSample> samples;
   final double ewmaLatencyMs;
-  final double ewmaJitterMs;
+
+  /// Latest native RFC 3550 jitter of an answered probe.
+  final double jitterMs;
   final double lossPct;
   final DnsCandidate? activeDns;
 
   LiveStats._({
     required List<JitterSample> samples,
     required this.ewmaLatencyMs,
-    required this.ewmaJitterMs,
+    required this.jitterMs,
     required this.lossPct,
     required this.activeDns,
   }) : samples = UnmodifiableListView(samples);
@@ -31,7 +39,7 @@ class LiveStats extends Equatable {
   factory LiveStats.empty() => LiveStats._(
     samples: const [],
     ewmaLatencyMs: 0,
-    ewmaJitterMs: 0,
+    jitterMs: 0,
     lossPct: 0,
     activeDns: null,
   );
@@ -41,38 +49,52 @@ class LiveStats extends Equatable {
     if (next.length > windowSize) {
       next.removeRange(0, next.length - windowSize);
     }
+    final answered = !s.lost && !s.offline;
+    final firstAnswer = answered && ewmaLatencyMs == 0;
     final newEwmaLatency =
-        samples.isEmpty
+        !answered
+            ? ewmaLatencyMs
+            : firstAnswer
             ? s.latencyMs
             : alpha * s.latencyMs + (1 - alpha) * ewmaLatencyMs;
-    final newEwmaJitter =
-        samples.isEmpty
-            ? s.jitterMs
-            : alpha * s.jitterMs + (1 - alpha) * ewmaJitterMs;
 
     return LiveStats._(
       samples: next,
       ewmaLatencyMs: newEwmaLatency,
-      ewmaJitterMs: newEwmaJitter,
+      jitterMs: answered ? s.jitterMs : jitterMs,
       lossPct: s.lossPct,
       activeDns: activeDns ?? this.activeDns,
     );
   }
 
-  /// Returns true when the rolling jitter has crossed the supplied threshold
-  /// for at least [consecutiveSamples] samples — used by the recommendation
-  /// engine to raise a jitter card.
-  bool jitterBreached(double thresholdMs, int consecutiveSamples) {
-    if (samples.length < consecutiveSamples) return false;
-    final tail = samples.sublist(samples.length - consecutiveSamples);
-    return tail.every((s) => s.jitterMs > thresholdMs);
+  /// Answered latencies in the window, oldest first — what the chart draws.
+  List<double> get answeredLatencies => [
+    for (final s in samples)
+      if (!s.lost && !s.offline) s.latencyMs,
+  ];
+
+  /// The device has no network right now.
+  bool get offline => samples.isNotEmpty && samples.last.offline;
+
+  /// The resolver has stopped answering (but there is a network).
+  bool get noResponse {
+    if (samples.length < noResponseStreak || offline) return false;
+    return samples
+        .sublist(samples.length - noResponseStreak)
+        .every((s) => s.lost);
   }
+
+  /// Episodes the native engine reports as in progress.
+  Set<StabilizerAlertKind> get activeAlerts =>
+      samples.isEmpty ? const {} : samples.last.activeAlerts;
+
+  double? get baselineMs => samples.isEmpty ? null : samples.last.baselineMs;
 
   @override
   List<Object?> get props => [
     samples,
     ewmaLatencyMs,
-    ewmaJitterMs,
+    jitterMs,
     lossPct,
     activeDns,
   ];

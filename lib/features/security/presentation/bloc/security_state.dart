@@ -32,7 +32,9 @@ class SecurityLoaded extends SecurityState {
   final List<KnownNetwork> knownNetworks;
   final List<TrustedNetworkProfile> trustedNetworkProfiles;
   final List<domain_event.SecurityEvent> recentEvents;
-  final int overallScore;
+
+  /// The connected network's score; null when it has not been checked.
+  final int? overallScore;
   final SecurityScanSummary? scanSummary;
   final DnsTestResult? dnsResult;
   final bool isDnsLoading;
@@ -54,7 +56,7 @@ class SecurityLoaded extends SecurityState {
     required this.knownNetworks,
     required this.trustedNetworkProfiles,
     required this.recentEvents,
-    this.overallScore = 100,
+    this.overallScore,
     this.scanSummary,
     this.dnsResult,
     this.isDnsLoading = false,

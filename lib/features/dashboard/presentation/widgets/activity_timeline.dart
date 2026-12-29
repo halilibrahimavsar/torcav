@@ -245,7 +245,7 @@ class _TimelineCard extends StatelessWidget {
                       item.headline,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: scheme.onSurface,
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -256,7 +256,7 @@ class _TimelineCard extends StatelessWidget {
                       item.subline,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: scheme.onSurfaceVariant,
                         fontSize: 12,
                       ),
@@ -316,7 +316,7 @@ class _EmptyTimeline extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     l10n.runFirstScanDesc,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: scheme.onSurfaceVariant,
                       fontSize: 12,
                     ),

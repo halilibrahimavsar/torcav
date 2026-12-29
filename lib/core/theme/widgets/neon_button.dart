@@ -66,7 +66,7 @@ class NeonButton extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       color: fg,
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

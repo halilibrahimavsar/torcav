@@ -15,7 +15,6 @@ class _ChannelTile extends StatefulWidget {
   final List<ChannelRating> allRatings;
 
   const _ChannelTile({
-    super.key,
     required this.rating,
     required this.accentColor,
     this.isConnected = false,
@@ -80,7 +79,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                       width: 38,
                       child: Text(
                         '${rating.channel}',
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           color: color,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -96,14 +95,14 @@ class _ChannelTileState extends State<_ChannelTile> {
                             children: [
                               Text(
                                 '${rating.frequency} MHz',
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.schibstedGrotesk(
                                   color: onSurface.withValues(alpha: 0.68),
                                   fontSize: 13,
                                 ),
                               ),
                               if (widget.isConnected) ...[
                                 const SizedBox(width: 8),
-                                _PulsingNowBadge(
+                                _NowBadge(
                                   label:
                                       widget.isSibling
                                           ? l10n.dualBandSiblingLabel
@@ -156,7 +155,7 @@ class _ChannelTileState extends State<_ChannelTile> {
                                 ),
                               Text(
                                 _qualityString(l10n, rating.quality),
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.schibstedGrotesk(
                                   color: color,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
@@ -181,9 +180,9 @@ class _ChannelTileState extends State<_ChannelTile> {
                     SizedBox(
                       width: 46,
                       child: Text(
-                        rating.rating.toStringAsFixed(1),
+                        rating.rating.fixed(1),
                         textAlign: TextAlign.right,
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.schibstedGrotesk(
                           color: color,
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
@@ -267,7 +266,7 @@ class _ChannelDrilldown extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: Text(
                 l10n.channelDrilldownEmpty,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 12,
                   color: onSurface.withValues(alpha: 0.5),
                 ),
@@ -314,7 +313,7 @@ class _NetworkRow extends StatelessWidget {
                       ? l10n.hiddenSsidPlaceholder
                       : network.ssid,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color:

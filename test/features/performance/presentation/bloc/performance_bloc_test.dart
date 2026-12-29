@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:torcav/features/performance/domain/entities/speed_test_failure.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_progress.dart';
 import 'package:torcav/features/performance/domain/entities/speed_test_result.dart';
+import 'package:torcav/features/performance/domain/entities/measured_on.dart';
 import 'package:torcav/features/performance/domain/repositories/speed_test_history_repository.dart';
+import 'package:torcav/features/performance/domain/services/measurement_context_service.dart';
 import 'package:torcav/features/performance/domain/usecases/run_speed_test_usecase.dart';
 import 'package:torcav/features/performance/presentation/bloc/performance_bloc.dart';
 
@@ -15,9 +18,12 @@ class _MockHistory extends Mock implements SpeedTestHistoryRepository {}
 
 class _FakeSpeedTestResult extends Fake implements SpeedTestResult {}
 
+class _MockContext extends Mock implements MeasurementContextService {}
+
 void main() {
   late _MockRunSpeedTest runUc;
   late _MockHistory history;
+  late _MockContext measuredOn;
 
   setUpAll(() {
     registerFallbackValue(_FakeSpeedTestResult());
@@ -27,9 +33,13 @@ void main() {
     runUc = _MockRunSpeedTest();
     history = _MockHistory();
     when(() => history.save(any())).thenAnswer((_) async {});
+    measuredOn = _MockContext();
+    when(() => measuredOn.current()).thenAnswer(
+      (_) async => const MeasuredOn(link: MeasuredLink.wifi, ssid: 'Home'),
+    );
   });
 
-  PerformanceBloc build() => PerformanceBloc(runUc, history);
+  PerformanceBloc build() => PerformanceBloc(runUc, history, measuredOn);
 
   group('StartSpeedTest', () {
     blocTest<PerformanceBloc, PerformanceState>(
@@ -119,6 +129,10 @@ void main() {
         // a negative induced latency and hides the problem for good.
         expect(saved.packetLoss, 1.5);
         expect(saved.loadedLatencyMs, 95);
+        // Where it ran is stored with it: only home Wi-Fi results may be
+        // held against the plan.
+        expect(saved.measuredOn.link, MeasuredLink.wifi);
+        expect(saved.measuredOn.ssid, 'Home');
       },
     );
 
@@ -207,6 +221,44 @@ void main() {
             const PerformanceRunning(SpeedTestProgress.idle()),
             isA<PerformanceInitial>(),
           ],
+    );
+  });
+
+  group('a test that measured nothing', () {
+    blocTest<PerformanceBloc, PerformanceState>(
+      'names the reason and saves nothing',
+      build: () {
+        when(() => runUc()).thenAnswer(
+          (_) => Stream.error(
+            const SpeedTestFailure(SpeedTestFailureReason.serverBusy),
+          ),
+        );
+        return build();
+      },
+      act: (bloc) => bloc.add(StartSpeedTest()),
+      verify: (bloc) {
+        expect(
+          (bloc.state as PerformanceFailure).reason,
+          SpeedTestFailureReason.serverBusy,
+        );
+        verifyNever(() => history.save(any()));
+      },
+    );
+
+    blocTest<PerformanceBloc, PerformanceState>(
+      'a finished run with 0 Mbps is a failure too',
+      build: () {
+        when(() => runUc()).thenAnswer(
+          (_) =>
+              Stream.value(const SpeedTestProgress(phase: SpeedTestPhase.done)),
+        );
+        return build();
+      },
+      act: (bloc) => bloc.add(StartSpeedTest()),
+      verify: (bloc) {
+        expect(bloc.state, isA<PerformanceFailure>());
+        verifyNever(() => history.save(any()));
+      },
     );
   });
 }

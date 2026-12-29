@@ -9,7 +9,7 @@ abstract final class BundledFonts {
   static const _dir = 'assets/google_fonts';
 
   static const _licenses = {
-    'Outfit': 'OFL-outfit.txt',
+    'Schibsted Grotesk': 'OFL-schibstedgrotesk.txt',
     'Share Tech Mono': 'OFL-sharetechmono.txt',
   };
 

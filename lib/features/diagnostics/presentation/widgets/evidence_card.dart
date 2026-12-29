@@ -9,6 +9,7 @@ import '../../domain/entities/category_explanation.dart';
 import '../../domain/entities/diagnosis_evidence.dart';
 import '../../domain/entities/diagnostic_action.dart';
 import '../../domain/entities/root_cause_category.dart';
+import '../../domain/usecases/thresholds.dart';
 import 'package:torcav/core/theme/semantic_colors.dart';
 
 class EvidenceCard extends StatefulWidget {
@@ -50,7 +51,7 @@ class _EvidenceCardState extends State<EvidenceCard> {
               Expanded(
                 child: Text(
                   _categoryLabel(evidence.category),
-                  style: GoogleFonts.outfit(
+                  style: GoogleFonts.schibstedGrotesk(
                     color: theme.colorScheme.primary,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -64,9 +65,10 @@ class _EvidenceCardState extends State<EvidenceCard> {
           Text(
             _translate(context, evidence.metricKey, evidence.metricParams) ??
                 evidence.metricLabel,
-            style: GoogleFonts.shareTechMono(
+            style: GoogleFonts.schibstedGrotesk(
               color: theme.colorScheme.onSurface,
-              fontSize: 13,
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 4),
@@ -77,12 +79,16 @@ class _EvidenceCardState extends State<EvidenceCard> {
                   evidence.thresholdParams,
                 ) ??
                 evidence.thresholdLabel,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               color: theme.colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
           ),
-          if (evidence.actions.isNotEmpty) ...[
+          // Fix suggestions only where there is something to fix: on a
+          // healthy finding "Change channel" reads as an instruction.
+          if (evidence.actions.isNotEmpty &&
+              evidence.severity >=
+                  DiagnosticThresholds.primaryCauseSeverityFloor) ...[
             const SizedBox(height: 10),
             Wrap(
               spacing: 8,
@@ -114,7 +120,7 @@ class _EvidenceCardState extends State<EvidenceCard> {
                       _expanded
                           ? context.l10n.hideDetails
                           : context.l10n.whatIsThisHowToFix,
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.schibstedGrotesk(
                         color: theme.colorScheme.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -132,18 +138,25 @@ class _EvidenceCardState extends State<EvidenceCard> {
   }
 
   String _categoryLabel(RootCauseCategory c) => switch (c) {
+    RootCauseCategory.noInternet => context.l10n.categoryInternet,
     RootCauseCategory.weakSignal => context.l10n.categorySignal,
+    RootCauseCategory.wifiLinkLimited => context.l10n.categoryWifiLink,
     RootCauseCategory.crowdedChannel => context.l10n.categoryChannel,
     RootCauseCategory.bufferbloat => context.l10n.categoryBufferbloat,
     RootCauseCategory.ispSlow => context.l10n.categoryIsp,
+    RootCauseCategory.mobileSlow => context.l10n.categoryMobile,
     RootCauseCategory.slowDns => context.l10n.categoryDns,
     RootCauseCategory.healthy => context.l10n.categoryHealthy,
   };
 
+  /// The finding's state in the Status screen's words. "Low" here meant
+  /// "low severity" but read as "signal: low" next to a −50 dBm reading.
   String _severityLabel(double severity) {
-    if (severity >= 0.7) return context.l10n.severityHigh;
-    if (severity >= 0.4) return context.l10n.severityMed;
-    return context.l10n.severityLow;
+    if (severity >= 0.7) return context.l10n.statusLevelProblem;
+    if (severity >= DiagnosticThresholds.primaryCauseSeverityFloor) {
+      return context.l10n.statusLevelAttention;
+    }
+    return context.l10n.statusLevelGood;
   }
 }
 
@@ -231,7 +244,7 @@ class _Section extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           body,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             color: theme.colorScheme.onSurface,
             fontSize: 13,
             height: 1.4,
@@ -310,7 +323,7 @@ class _ActionChip extends StatelessWidget {
           children: [
             Text(
               _label(context, action.labelKey),
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.onSurface,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -381,10 +394,48 @@ String? _translate(
     ),
     'sdMetricIspNoPhy' => l10n.sdMetricIspNoPhy(params?['download'] ?? ''),
     'sdThresholdIsp' => l10n.sdThresholdIsp(params?['healthy'] ?? ''),
+    'sdMetricIspPlan' => l10n.sdMetricIspPlan(
+      params?['download'] ?? '',
+      params?['pct'] ?? '',
+      params?['plan'] ?? '',
+    ),
+    'sdThresholdIspPlan' => l10n.sdThresholdIspPlan(params?['healthy'] ?? ''),
+    'sdMetricWifiLink' => l10n.sdMetricWifiLink(
+      params?['link'] ?? '',
+      params?['plan'] ?? '',
+    ),
+    'sdThresholdWifiLink' => l10n.sdThresholdWifiLink(params?['needed'] ?? ''),
+    'sdWifiLinkLimitedWhatIs' => l10n.sdWifiLinkLimitedWhatIs,
+    'sdWifiLinkLimitedWhyItMatters' => l10n.sdWifiLinkLimitedWhyItMatters,
+    'sdWifiLinkLimitedHowToFix1' => l10n.sdWifiLinkLimitedHowToFix1,
+    'sdWifiLinkLimitedHowToFix2' => l10n.sdWifiLinkLimitedHowToFix2,
+    'sdWifiLinkLimitedHowToFix3' => l10n.sdWifiLinkLimitedHowToFix3,
+    'sdWifiLinkLimitedHowToFix4' => l10n.sdWifiLinkLimitedHowToFix4,
+    'sdWifiLinkLimitedEstimate' => l10n.sdWifiLinkLimitedEstimate(
+      params?['max'] ?? '',
+      params?['plan'] ?? '',
+    ),
     'sdMetricDns' => l10n.sdMetricDns(
       params?['name'] ?? '',
       params?['latency'] ?? 0,
     ),
+    'sdMetricDnsCurrent' => l10n.sdMetricDnsCurrent(
+      params?['latency'] ?? 0,
+      params?['name'] ?? '',
+      params?['best'] ?? 0,
+    ),
+    'sdNoInternetWhatIs' => l10n.sdNoInternetWhatIs,
+    'sdMobileSlowWhatIs' => l10n.sdMobileSlowWhatIs,
+    'sdMobileSlowWhyItMatters' => l10n.sdMobileSlowWhyItMatters,
+    'sdMobileSlowHowToFix1' => l10n.sdMobileSlowHowToFix1,
+    'sdMobileSlowHowToFix2' => l10n.sdMobileSlowHowToFix2,
+    'sdMobileSlowHowToFix3' => l10n.sdMobileSlowHowToFix3,
+    'sdMobileSlowHowToFix4' => l10n.sdMobileSlowHowToFix4,
+    'sdNoInternetWhyItMatters' => l10n.sdNoInternetWhyItMatters,
+    'sdNoInternetHowToFix1' => l10n.sdNoInternetHowToFix1,
+    'sdNoInternetHowToFix2' => l10n.sdNoInternetHowToFix2,
+    'sdNoInternetHowToFix3' => l10n.sdNoInternetHowToFix3,
+    'sdNoInternetHowToFix4' => l10n.sdNoInternetHowToFix4,
     'sdThresholdDns' => l10n.sdThresholdDns(
       params?['healthy'] ?? 0,
       params?['severe'] ?? 0,
@@ -427,7 +478,6 @@ String? _translate(
     'sdSlowDnsWhatIs' => l10n.sdSlowDnsWhatIs,
     'sdSlowDnsWhyItMatters' => l10n.sdSlowDnsWhyItMatters,
     'sdSlowDnsHowToFix1' => l10n.sdSlowDnsHowToFix1,
-    'sdSlowDnsHowToFix2' => l10n.sdSlowDnsHowToFix2,
     'sdSlowDnsHowToFix3' => l10n.sdSlowDnsHowToFix3,
     'sdSlowDnsEstimate' => l10n.sdSlowDnsEstimate(params?['reduction'] ?? 0),
     'sdHealthyWhatIs' => l10n.sdHealthyWhatIs,
@@ -459,7 +509,7 @@ class _StepRow extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
                 height: 1.35,
@@ -500,7 +550,7 @@ class _ImprovementBadge extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 color: theme.colorScheme.onSurface,
                 fontSize: 13,
                 height: 1.35,

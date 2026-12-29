@@ -1,3 +1,4 @@
+import 'package:torcav/core/utils/local_number.dart';
 import 'package:injectable/injectable.dart';
 
 import '../entities/diagnosis_record.dart';
@@ -124,7 +125,7 @@ class DiagnosisReportComposer {
     return const [];
   }
 
-  String _mbps(double value) => value.toStringAsFixed(value >= 100 ? 0 : 1);
+  String _mbps(double value) => value.fixed(value >= 100 ? 0 : 1);
 
   String _stamp(DateTime t) {
     String two(int v) => v.toString().padLeft(2, '0');

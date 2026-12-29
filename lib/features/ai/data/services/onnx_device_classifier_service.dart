@@ -9,6 +9,7 @@ import 'package:onnxruntime/onnxruntime.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../../core/utils/vendor_name.dart';
 import '../../../network_scan/domain/entities/host_scan_result.dart';
 import '../../domain/services/device_classifier.dart';
 import '../stores/device_label_override_store.dart';
@@ -43,12 +44,21 @@ class OnnxDeviceClassifierService {
   /// If the user has set a manual label for this MAC address, that label is
   /// returned immediately with confidence 1.0 — skipping model inference.
   Future<DeviceClassification?> classify(HostScanResult host) async {
-    final override = await _overrideStore.get(host.mac);
+    final override = await _overrideFor(host);
     if (override != null) {
       return DeviceClassification(deviceType: override, confidence: 1.0);
     }
     final features = DeviceFeatureExtractor.extractFeatures(host);
+    // Nothing known about the device: a guess would only be the model's bias.
+    if (_isBlank(features)) return null;
     return _classifyFeatures(features, host);
+  }
+
+  static bool _isBlank(Float32List features) => features.every((v) => v == 0);
+
+  Future<String?> _overrideFor(HostScanResult host) async {
+    final id = host.identity;
+    return id == null ? null : _overrideStore.get(id);
   }
 
   /// Classify a batch of hosts in a background isolate.
@@ -66,13 +76,15 @@ class OnnxDeviceClassifierService {
 
     final overrides = <String, String?>{};
     for (final host in hosts) {
-      overrides[host.mac] = await _overrideStore.get(host.mac);
+      if (host.identity case final id?) {
+        overrides[id] = await _overrideFor(host);
+      }
     }
 
     if (_modelPath == null) {
       // Fallback if model failed to load
       return hosts.map((h) {
-        final override = overrides[h.mac];
+        final override = overrides[h.identity];
         if (override != null) {
           return DeviceClassification(deviceType: override, confidence: 1.0);
         }
@@ -98,7 +110,7 @@ class OnnxDeviceClassifierService {
 
     final results = <DeviceClassification?>[];
     for (var i = 0; i < hosts.length; i++) {
-      final override = overrides[hosts[i].mac];
+      final override = overrides[hosts[i].identity];
       if (override != null) {
         results.add(
           DeviceClassification(deviceType: override, confidence: 1.0),
@@ -131,6 +143,10 @@ class OnnxDeviceClassifierService {
       for (var i = 0; i < params.hosts.length; i++) {
         final host = params.hosts[i];
         final features = params.features[i];
+        if (_isBlank(features)) {
+          results.add(null);
+          continue;
+        }
 
         final inputOrt = OrtValueTensor.createTensorWithDataList(features, [
           1,
@@ -249,7 +265,7 @@ class OnnxDeviceClassifierService {
 
   /// OUI/vendor-name heuristic fallback returning a best-effort device type.
   static DeviceClassification? _vendorHeuristic(HostScanResult host) {
-    final v = host.vendor.toLowerCase();
+    final v = VendorName.known(host.vendor).toLowerCase();
     final h = host.hostName.toLowerCase();
 
     if (_matches(v, h, ['apple', 'iphone', 'ipad'])) {

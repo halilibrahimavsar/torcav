@@ -7,6 +7,7 @@ import 'package:network_info_plus/network_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/theme/widgets/plain_row.dart';
 import '../../../../core/extensions/notification_context_extensions.dart';
 import '../../../../core/utils/oui_lookup.dart';
 import 'package:torcav/core/theme/app_typography.dart';
@@ -95,121 +96,82 @@ class _RouterAdminGuideCardState extends State<RouterAdminGuideCard> {
         _guide?.adminUrl ?? (_gatewayIp != null ? 'http://$_gatewayIp' : null);
     final menuPath = _guide?.menuPath.join(' → ') ?? l10n.guideGenericMenuPath;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        color: color.withValues(alpha: 0.05),
-        border: Border.all(color: color.withValues(alpha: 0.28)),
-      ),
-      // ListTile ink'i en yakın Material'e çizer; dekorlu Container ile tile
-      // arasına şeffaf Material koymazsak framework assertion fırlatır.
-      child: Material(
-        type: MaterialType.transparency,
-        borderRadius: BorderRadius.circular(14),
-        clipBehavior: Clip.antiAlias,
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            dividerColor: Colors.transparent,
-            splashColor: Colors.transparent,
-          ),
-          child: ExpansionTile(
-            tilePadding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 4,
-            ),
-            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            iconColor: color,
-            collapsedIconColor: color.withValues(alpha: 0.7),
-            leading: Icon(Icons.router_rounded, color: color, size: 22),
-            title: Text(
-              l10n.howToChangeChannelTitle,
-              style: GoogleFonts.outfit(
+    return PlainFold(
+      title: l10n.howToChangeChannelTitle,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (!hasConnection)
+              _NoConnectionHint(text: l10n.guideNoConnection, color: color)
+            else ...[
+              _DetectedHeader(
+                ssid: _ssid!,
+                vendorRaw: _vendorRaw,
+                vendorMatched: _guide?.brand,
                 color: color,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                l10n.howToChangeChannelSubtitle,
-                style: context.type.caption.copyWith(
-                  color: onSurface.withValues(alpha: 0.55),
-                ),
-              ),
-            ),
-            children: [
-              if (!hasConnection)
-                _NoConnectionHint(text: l10n.guideNoConnection, color: color)
-              else ...[
-                _DetectedHeader(
-                  ssid: _ssid!,
-                  vendorRaw: _vendorRaw,
-                  vendorMatched: _guide?.brand,
-                  color: color,
-                  onSurface: onSurface,
-                ),
-                const SizedBox(height: 16),
-                _StepBlock(
-                  stepLabel: l10n.guideStep1,
-                  body: l10n.guideStep1Body,
-                  color: color,
-                  onSurface: onSurface,
-                  trailing: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (adminAddress != null)
-                        _AdminAddressRow(address: adminAddress, color: color),
-                      const SizedBox(height: 10),
-                      _CredentialsSubSection(
-                        title: l10n.guideCredentialsHeader,
-                        body: l10n.guideCredentialsBody,
-                        color: color,
-                        onSurface: onSurface,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                _StepBlock(
-                  stepLabel: l10n.guideStep2,
-                  body: l10n.guideStep2Body,
-                  color: color,
-                  onSurface: onSurface,
-                  trailing: _MenuPathRow(
-                    pathLabel: l10n.guideMenuPathLabel,
-                    path: menuPath,
-                    color: color,
-                    onSurface: onSurface,
-                  ),
-                ),
-                const SizedBox(height: 14),
-                _StepBlock(
-                  stepLabel: l10n.guideStep3,
-                  body: l10n.guideStep3Body,
-                  color: color,
-                  onSurface: onSurface,
-                ),
-              ],
-              const SizedBox(height: 18),
-              _CollapsibleNote(
-                icon: Icons.alt_route_rounded,
-                title: l10n.channelWidthHeader,
-                body: l10n.channelWidthBody,
-                color: context.semantic.good,
                 onSurface: onSurface,
               ),
-              const SizedBox(height: 10),
-              _CollapsibleNote(
-                icon: Icons.shield_outlined,
-                title: l10n.guideRisksHeader,
-                body: l10n.guideRisksBody,
-                color: Theme.of(context).colorScheme.secondary,
+              const SizedBox(height: 16),
+              _StepBlock(
+                stepLabel: l10n.guideStep1,
+                body: l10n.guideStep1Body,
+                color: color,
+                onSurface: onSurface,
+                trailing: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (adminAddress != null)
+                      _AdminAddressRow(address: adminAddress, color: color),
+                    const SizedBox(height: 10),
+                    _CredentialsSubSection(
+                      title: l10n.guideCredentialsHeader,
+                      body: l10n.guideCredentialsBody,
+                      color: color,
+                      onSurface: onSurface,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              _StepBlock(
+                stepLabel: l10n.guideStep2,
+                body: l10n.guideStep2Body,
+                color: color,
+                onSurface: onSurface,
+                trailing: _MenuPathRow(
+                  pathLabel: l10n.guideMenuPathLabel,
+                  path: menuPath,
+                  color: color,
+                  onSurface: onSurface,
+                ),
+              ),
+              const SizedBox(height: 14),
+              _StepBlock(
+                stepLabel: l10n.guideStep3,
+                body: l10n.guideStep3Body,
+                color: color,
                 onSurface: onSurface,
               ),
             ],
-          ),
+            const SizedBox(height: 18),
+            _CollapsibleNote(
+              icon: Icons.alt_route_rounded,
+              title: l10n.channelWidthHeader,
+              body: l10n.channelWidthBody,
+              color: context.semantic.good,
+              onSurface: onSurface,
+            ),
+            const SizedBox(height: 10),
+            _CollapsibleNote(
+              icon: Icons.shield_outlined,
+              title: l10n.guideRisksHeader,
+              body: l10n.guideRisksBody,
+              color: Theme.of(context).colorScheme.secondary,
+              onSurface: onSurface,
+            ),
+          ],
         ),
       ),
     );
@@ -238,7 +200,7 @@ class _NoConnectionHint extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.outfit(fontSize: 13, height: 1.4),
+              style: GoogleFonts.schibstedGrotesk(fontSize: 13, height: 1.4),
             ),
           ),
         ],
@@ -302,7 +264,7 @@ class _DetectedHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           '$label: ',
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 12,
             color: onSurface.withValues(alpha: 0.55),
           ),
@@ -351,7 +313,7 @@ class _StepBlock extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           body,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.schibstedGrotesk(
             fontSize: 13,
             height: 1.45,
             color: onSurface.withValues(alpha: 0.82),
@@ -425,23 +387,13 @@ class _AdminAddressRow extends StatelessWidget {
             visualDensity: VisualDensity.compact,
           ),
           const SizedBox(width: 4),
-          ElevatedButton.icon(
+          FilledButton(
             onPressed: () => _open(context),
-            icon: const Icon(Icons.open_in_new_rounded, size: 14),
-            label: Text(
-              l10n.guideOpenInBrowser,
-              style: context.type.label.copyWith(fontWeight: FontWeight.bold),
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              minimumSize: const Size(48, 48),
             ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: color,
-              foregroundColor: Colors.black,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
-              ),
-            ),
+            child: Text(l10n.guideOpenInBrowser),
           ),
         ],
       ),
@@ -518,7 +470,7 @@ class _CredentialsSubSectionState extends State<_CredentialsSubSection> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Text(
                 widget.body,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 13,
                   height: 1.55,
                   color: widget.onSurface.withValues(alpha: 0.85),
@@ -642,7 +594,7 @@ class _CollapsibleNoteState extends State<_CollapsibleNote> {
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
               child: Text(
                 widget.body,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 13,
                   height: 1.5,
                   color: widget.onSurface.withValues(alpha: 0.85),

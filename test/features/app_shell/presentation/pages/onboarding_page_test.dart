@@ -55,8 +55,17 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> continueTo(WidgetTester tester) async {
-    await tester.tap(find.text(l10n.onboardingContinue));
+  /// Moves one step on: "Continue" where the page shows it, "Not now" on the
+  /// location step, which owns its buttons.
+  Future<void> continueTo(
+    WidgetTester tester, [
+    AppLocalizations? local,
+  ]) async {
+    final t = local ?? l10n;
+    final next = find.text(t.onboardingContinue);
+    await tester.tap(
+      next.evaluate().isNotEmpty ? next : find.text(t.notNowLabel),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -70,6 +79,12 @@ void main() {
     await continueTo(tester);
     expect(find.text(l10n.onboardingLocationWhyTitle), findsOneWidget);
     expect(find.text(l10n.onboardingLocationPromise), findsOneWidget);
+    // One primary action here: allowing, not a generic "Continue".
+    expect(
+      find.widgetWithText(FilledButton, l10n.onboardingLocationEnable),
+      findsOneWidget,
+    );
+    expect(find.text(l10n.onboardingContinue), findsNothing);
 
     await continueTo(tester);
     expect(find.text(l10n.onboardingPlanTitle), findsOneWidget);
@@ -103,7 +118,11 @@ void main() {
     expect(start().onPressed, isNotNull);
   });
 
-  testWidgets('a chosen plan speed is saved on Start', (tester) async {
+  /// Walks to the plan step, lets [choose] answer it, and presses Start.
+  Future<void> startWithPlan(
+    WidgetTester tester,
+    Future<void> Function() choose,
+  ) async {
     // Start navigates with go_router, so this one runs under a real router.
     final router = GoRouter(
       initialLocation: AppRoutes.onboarding,
@@ -138,7 +157,7 @@ void main() {
     await tester.pump();
     await continueTo(tester);
     await continueTo(tester);
-    await tester.tap(find.text('100'));
+    await choose();
     await tester.pump();
     await continueTo(tester);
 
@@ -150,9 +169,20 @@ void main() {
     await tester.pump();
 
     await tester.pumpAndSettle();
-
-    expect(getIt<AppSettingsStore>().value.planDownloadMbps, 100);
     expect(find.text('status'), findsOneWidget);
+  }
+
+  testWidgets('a chosen plan speed is saved on Start', (tester) async {
+    await startWithPlan(tester, () => tester.tap(find.text('100')));
+    expect(getIt<AppSettingsStore>().value.planDownloadMbps, 100);
+  });
+
+  testWidgets('a plan outside the presets can be typed', (tester) async {
+    await startWithPlan(
+      tester,
+      () => tester.enterText(find.byType(TextField), '16'),
+    );
+    expect(getIt<AppSettingsStore>().value.planDownloadMbps, 16);
   });
 
   for (final locale in AppLocalizations.supportedLocales) {
@@ -168,11 +198,35 @@ void main() {
           isFalse,
           reason: 'step $step: $error',
         );
-        if (step < 3) {
-          await tester.tap(find.text(local.onboardingContinue));
-          await tester.pumpAndSettle();
-        }
+        if (step < 3) await continueTo(tester, local);
       }
     });
   }
+
+  testWidgets('a permanently denied permission leads to the settings', (
+    tester,
+  ) async {
+    var openedSettings = false;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      _permissions,
+      (call) async {
+        if (call.method == 'checkPermissionStatus') return 0;
+        if (call.method == 'requestPermissions') {
+          final ids = (call.arguments as List).cast<int>();
+          return {for (final id in ids) id: 4}; // permanently denied
+        }
+        if (call.method == 'openAppSettings') return openedSettings = true;
+        return null;
+      },
+    );
+    await pump(tester);
+    await continueTo(tester);
+    await tester.tap(find.text(l10n.onboardingLocationEnable));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.onboardingLocationBlocked), findsOneWidget);
+    await tester.tap(find.text(l10n.openSettingsLabel));
+    await tester.pumpAndSettle();
+    expect(openedSettings, isTrue);
+  });
 }

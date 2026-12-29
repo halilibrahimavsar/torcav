@@ -58,14 +58,14 @@ class _HistoryTabState extends State<_HistoryTab> {
             ),
             title: Text(
               l10n.clearChannelHistoryTitle,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.schibstedGrotesk(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
               ),
             ),
             content: Text(
               l10n.clearChannelHistoryConfirmBody,
-              style: GoogleFonts.outfit(fontSize: 14),
+              style: GoogleFonts.schibstedGrotesk(fontSize: 14),
             ),
             actions: [
               TextButton(
@@ -151,7 +151,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   const SizedBox(width: 8),
                   Text(
                     context.l10n.hourlyHeatmapTitle,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.schibstedGrotesk(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: Theme.of(context).colorScheme.primary,

@@ -8,12 +8,14 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/errors/failures.dart';
 import '../../../../core/network/connectivity_watcher.dart';
+import '../../../../core/settings/app_settings_store.dart';
 import '../../../cellular/data/services/connection_snapshot_service.dart';
 import '../../../cellular/domain/entities/cellular_status.dart';
 import '../../../heatmap/domain/services/connected_signal_service.dart';
 import '../../../monitoring/data/datasources/background_watch_log.dart';
 import '../../../monitoring/domain/entities/background_finding.dart';
 import '../../../monitoring/domain/services/background_findings_importer.dart';
+import '../../../performance/domain/services/current_link_result.dart';
 import '../../../performance/domain/repositories/speed_test_history_repository.dart';
 import '../../../performance/domain/services/scheduled_probe_importer.dart';
 import 'package:torcav/core/network/network_context_type.dart';
@@ -26,6 +28,7 @@ import '../../../wifi_scan/domain/services/channel_rating_engine.dart';
 import '../../../wifi_scan/domain/services/live_scan_service.dart';
 import '../../../wifi_scan/domain/services/scan_session_store.dart';
 import '../../../diagnostics/domain/entities/diagnosis_inputs.dart';
+import '../../../diagnostics/domain/services/latest_check.dart';
 import '../../../diagnostics/domain/usecases/diagnose_usecase.dart';
 import '../../../diagnostics/domain/usecases/get_network_health_score_usecase.dart';
 import '../../../diagnostics/domain/entities/network_health_score.dart';
@@ -64,6 +67,8 @@ class DashboardCubit extends Cubit<DashboardState> {
   final ScheduledProbeImporter _probeImporter;
   final BackgroundFindingsImporter _findingsImporter;
   final BackgroundWatchLog _watchLog;
+  final AppSettingsStore _settings;
+  final LatestCheck _latestCheck;
 
   static const signalPollInterval = Duration(seconds: 3);
   static const scanInterval = Duration(seconds: 60);
@@ -71,6 +76,11 @@ class DashboardCubit extends Cubit<DashboardState> {
   /// Wait for a network change to settle (DHCP, captive checks) before
   /// reading it.
   static const linkSettleDelay = Duration(milliseconds: 1500);
+
+  /// How long the OS must keep saying "no internet" before the screen does.
+  /// Every network starts out unconfirmed for a second or two after joining.
+  @visibleForTesting
+  static Duration unreachableAfter = const Duration(seconds: 6);
 
   /// How far back the "while the app was closed" line looks.
   static const backgroundWindow = Duration(hours: 24);
@@ -80,7 +90,11 @@ class DashboardCubit extends Cubit<DashboardState> {
   Timer? _signalTimer;
   Timer? _scanTimer;
   Timer? _linkDebounce;
+  Timer? _unreachableCheck;
+  DateTime? _unvalidatedSince;
   bool _active = false;
+
+  /// The link the screen was last built from, or the newest one reported.
   LinkState? _lastLink;
 
   Future<void>? _loading;
@@ -108,11 +122,22 @@ class DashboardCubit extends Cubit<DashboardState> {
     this._probeImporter,
     this._findingsImporter,
     this._watchLog,
+    this._settings,
+    this._latestCheck,
   ) : super(const DashboardInitial()) {
     _subscriptions
       ..add(_scanStore.snapshots.listen((_) => load()))
+      // The plan is a diagnosis input: changing it can change the verdict.
+      ..add(
+        _settings.changes
+            .map((s) => s.planDownloadMbps)
+            .distinct()
+            .listen((_) => load()),
+      )
       ..add(_probeImporter.imported.listen((_) => load()))
-      ..add(_findingsImporter.imported.listen((_) => load()));
+      ..add(_findingsImporter.imported.listen((_) => load()))
+      // A check just finished, here or on another screen.
+      ..add(_latestCheck.changes.listen((_) => load()));
   }
 
   /// Starts the live loops while the Status screen is on screen and the
@@ -141,6 +166,8 @@ class DashboardCubit extends Cubit<DashboardState> {
     _scanTimer = null;
     _linkDebounce?.cancel();
     _linkDebounce = null;
+    _unreachableCheck?.cancel();
+    _unreachableCheck = null;
   }
 
   /// "Check again": a scan now (Android's throttle permitting) and a full
@@ -160,13 +187,39 @@ class DashboardCubit extends Cubit<DashboardState> {
   }
 
   void _onLinkChanged(LinkState link) {
-    final previous = _lastLink;
+    // Compared with what the screen shows, not with the previous event: the
+    // watcher is the channel's first listener, so the first event that
+    // reaches this cubit is already a change.
+    if (link == _lastLink) return;
+    // Same network, only confirmed or lost by Android: the check still holds.
+    if (link.transport != _lastLink?.transport) _latestCheck.clear();
     _lastLink = link;
-    if (previous == null || previous == link) return;
     _linkDebounce?.cancel();
     _linkDebounce = Timer(linkSettleDelay, () {
       if (!isClosed) unawaited(_refreshScan(force: true));
     });
+  }
+
+  /// Whether the Wi-Fi (or cable) the phone is on has been without internet
+  /// for [unreachableAfter], going by the OS' own check — nothing is sent.
+  bool _internetUnreachable(LinkState? link) {
+    final fixedLine =
+        link?.transport == LinkTransport.wifi ||
+        link?.transport == LinkTransport.ethernet;
+    if (!fixedLine || link!.validated) {
+      _unvalidatedSince = null;
+      return false;
+    }
+    final since = _unvalidatedSince ??= DateTime.now();
+    final left = unreachableAfter - DateTime.now().difference(since);
+    if (left <= Duration.zero) return true;
+    if (_active) {
+      _unreachableCheck?.cancel();
+      _unreachableCheck = Timer(left, () {
+        if (!isClosed) unawaited(load());
+      });
+    }
+    return false;
   }
 
   /// Reads the Wi-Fi link's signal and updates only that. When the reading
@@ -181,9 +234,14 @@ class DashboardCubit extends Cubit<DashboardState> {
     final signal = await _signalService.getLinkSignal().catchError(
       (Object _) => null,
     );
-    if (isClosed || signal == null) return;
+    if (isClosed) return;
     final latest = state;
     if (latest is! DashboardSuccess || !latest.isConnected) return;
+    if (signal == null) {
+      // The radio stopped answering: the link is probably gone.
+      if (latest.signalAt != null) unawaited(load());
+      return;
+    }
 
     final history = List<int>.from(latest.rssiHistory)..add(signal.rssi);
     if (history.length > 20) history.removeRange(0, history.length - 20);
@@ -211,6 +269,13 @@ class DashboardCubit extends Cubit<DashboardState> {
 
   static int _qualityOf(int rssi) =>
       (((rssi + 100) / 70) * 100).round().clamp(0, 100);
+
+  /// A load that starts after this call, even when an older one is running —
+  /// for a caller that just changed what a load reads.
+  Future<void> reload() async {
+    await _loading;
+    if (!isClosed) await load();
+  }
 
   /// Re-reads everything. Calls made while a load runs share it and queue
   /// one more pass, so bursts of triggers cost at most two loads.
@@ -250,11 +315,22 @@ class DashboardCubit extends Cubit<DashboardState> {
       // Android hides the SSID without location permission (or with location
       // services off); an IP/gateway/BSSID still proves we're on a network,
       // so connectivity must never be inferred from the SSID alone.
-      final isConnected =
+      //
+      // And not from the IP either: on Android 12+ network_info_plus reports
+      // the *active* network's address as the "Wi-Fi IP", which over mobile
+      // data is the operator's. When Android says which link carries the
+      // traffic, that decides; the heuristic only fills in when it cannot.
+      final link = await _connectivity.current().catchError((Object _) => null);
+      if (link != null) _lastLink = link;
+      final isConnected = switch (link?.transport) {
+        LinkTransport.wifi || LinkTransport.ethernet => true,
+        LinkTransport.cellular || LinkTransport.none => false,
+        _ =>
           _cleanSsid(results[0]) != null ||
-          ip != null ||
-          gateway != null ||
-          liveBssid != null;
+              ip != null ||
+              gateway != null ||
+              liveBssid != null,
+      };
       var needsLocationForSsid = false;
       if (isConnected && _cleanSsid(results[0]) == null) {
         try {
@@ -269,9 +345,16 @@ class DashboardCubit extends Cubit<DashboardState> {
           latestSnapshot?.networks.map((n) => n.toWifiNetwork()).toList() ??
           const <WifiNetwork>[];
 
-      // Speed test (Needed early for Health Score)
-      final speedResults = await _speedRepository.getRecent(limit: 1);
-      final lastSpeed = speedResults.isEmpty ? null : speedResults.first;
+      // Speed test (Needed early for Health Score). Only a result measured
+      // on the connection in use now: a mobile-data test must never judge
+      // the Wi-Fi, nor a home test the mobile line.
+      final speedResults = await _speedRepository.getRecent(limit: 50);
+      final lastSpeed = latestOnCurrentLink(
+        speedResults,
+        onWifi: isConnected,
+        bssid: liveBssid,
+        ssid: _cleanSsid(results[0]),
+      );
 
       // The link's signal straight from the radio — newer than any scan.
       final signal =
@@ -281,12 +364,8 @@ class DashboardCubit extends Cubit<DashboardState> {
               )
               : null;
 
-      // Security assessment
-      int secScore = 100;
-      var worstAssessment =
-          (state is DashboardSuccess)
-              ? (state as DashboardSuccess).worstAssessment
-              : null;
+      // Security assessment: the network the phone is on, and no other. A
+      // neighbour's open access point says nothing about how safe the user is.
       final ssidForCtx = _cleanSsid(results[0]) ?? '';
 
       WifiNetwork? connectedNet;
@@ -296,54 +375,55 @@ class DashboardCubit extends Cubit<DashboardState> {
               ? (state as DashboardSuccess).connectedContext
               : null;
 
-      if (networks.isNotEmpty) {
-        final contexts = await Future.wait(
-          networks.map((n) => _contextResolver.resolve(n)),
+      // The access point in use, by address; the name only when Android
+      // hides the address. Another network may carry the same name.
+      var connectedIndex = -1;
+      if (isConnected) {
+        connectedIndex = networks.indexWhere(
+          (n) => n.bssid.toLowerCase() == liveBssid?.toLowerCase(),
         );
-        final assessments =
-            networks.asMap().entries.map((entry) {
-              return _securityAnalyzer.assess(
-                entry.value,
-                localBaseline: networks,
-                context: contexts[entry.key],
-              );
-            }).toList();
-
-        if (assessments.isNotEmpty) {
-          worstAssessment = assessments.reduce(
-            (a, b) => a.score < b.score ? a : b,
-          );
-          secScore = worstAssessment.score;
-
-          if (ssidForCtx.isNotEmpty) {
-            for (var i = 0; i < networks.length; i++) {
-              if (networks[i].ssid == ssidForCtx) {
-                connectedNet = networks[i];
-                connectedCtx = contexts[i];
-                connectedAssessment = assessments[i];
-                break;
-              }
-            }
-          }
+        if (connectedIndex < 0 && ssidForCtx.isNotEmpty) {
+          connectedIndex = networks.indexWhere((n) => n.ssid == ssidForCtx);
         }
       }
 
+      if (connectedIndex >= 0) {
+        connectedNet = networks[connectedIndex];
+        connectedCtx = await _contextResolver.resolve(connectedNet);
+        final trusted = (await _securityRepository.getTrustedNetworkProfiles())
+            .getOrElse(() => const []);
+        connectedAssessment = _securityAnalyzer.assess(
+          connectedNet,
+          localBaseline: networks,
+          context: connectedCtx,
+          trustedProfile:
+              trusted
+                  .where(
+                    (p) =>
+                        p.bssid.toLowerCase() ==
+                        connectedNet!.bssid.toLowerCase(),
+                  )
+                  .firstOrNull,
+          trustedBssids: {for (final p in trusted) p.bssid},
+        );
+      }
+
       // Snapshot diff
-      int newDeviceCount = 0;
+      int newNetworkCount = 0;
       final allSnapshots = _scanStore.all;
       if (allSnapshots.length >= 2) {
         final prev = allSnapshots[allSnapshots.length - 2];
         final prevBssids = prev.networks.map((n) => n.bssid).toSet();
         final latestBssids =
             latestSnapshot!.networks.map((n) => n.bssid).toSet();
-        newDeviceCount = latestBssids.difference(prevBssids).length;
+        newNetworkCount = latestBssids.difference(prevBssids).length;
       }
 
       // Score history: one entry per scan, not one per reload of it.
       final scannedAt = latestSnapshot?.timestamp;
-      if (networks.isNotEmpty && scannedAt != _lastScoredScanAt) {
+      if (connectedAssessment != null && scannedAt != _lastScoredScanAt) {
         _lastScoredScanAt = scannedAt;
-        await _scoreStore.saveScore(secScore);
+        await _scoreStore.saveScore(connectedAssessment.score);
       }
       final recentScores = await _scoreStore.getRecentScores();
       final scoreHistory = recentScores.map((e) => e.score).toList();
@@ -359,29 +439,18 @@ class DashboardCubit extends Cubit<DashboardState> {
               : null;
       int? currentCh;
 
-      if (networks.isNotEmpty && ssidForCtx.isNotEmpty) {
-        final connected = networks.where((n) => n.ssid == ssidForCtx).toList();
-        if (connected.isNotEmpty) {
-          currentCh = connected.first.channel;
-          final List<ChannelRating> band24 =
-              ratings.where((r) => r.frequency < 4000).toList()
-                ..sort((a, b) => b.rating.compareTo(a.rating));
-          final List<ChannelRating> band5 =
-              ratings
-                  .where((r) => r.frequency >= 4000 && r.frequency < 6000)
-                  .toList()
-                ..sort((a, b) => b.rating.compareTo(a.rating));
-          final List<ChannelRating> sameBand =
-              connected.first.frequency < 4000 ? band24 : band5;
-
-          if (sameBand.isNotEmpty &&
-              sameBand.first.channel != currentCh &&
-              sameBand.first.rating > 7.0) {
-            bestCh = sameBand.first;
-          } else {
-            bestCh = null;
-          }
-        }
+      if (connectedNet != null) {
+        currentCh = connectedNet.channel;
+        bestCh = ChannelRatingEngine.clearlyBetter(
+          _ratingEngine.calculateRatings(
+            ChannelRatingEngine.neighboursOf(
+              networks,
+              bssid: connectedNet.bssid,
+              ssid: connectedNet.ssid,
+            ),
+          ),
+          connectedNet,
+        );
       }
 
       // The diagnosis judges the signal the radio reports now, not the one
@@ -422,27 +491,40 @@ class DashboardCubit extends Cubit<DashboardState> {
 
       final backgroundFindings = _recentFindings();
 
-      // Passive diagnosis — feeds both the hero card's "one action" and the
+      // Passive diagnosis — feeds both the screen's "one action" and the
       // Network Health Score. Runs on whatever inputs exist; DiagnoseUseCase
-      // degrades gracefully when probes are missing.
+      // degrades gracefully when probes are missing. What only a full check
+      // measures (router ping, DNS) comes from the last one, while it holds.
+      final check = isConnected ? _latestCheck.inputsFor(liveBssid) : null;
       final diagnosis = _diagnoseUseCase(
         DiagnosisInputs(
           connectedNetwork: connectedNet,
           visibleNetworks: networks,
-          speedTest: lastSpeed,
-          gatewayPingMs: null,
-          dnsBenchmark: null,
+          // The Wi-Fi diagnosis reads only a Wi-Fi result, and holds it
+          // against the home plan only when it was measured on the home line.
+          speedTest: isConnected ? lastSpeed : null,
+          gatewayPingMs: check?.gatewayPingMs,
+          dnsBenchmark: check?.dnsBenchmark,
+          systemDns: check?.systemDns,
           context: connectedCtx ?? NetworkContextType.unknown,
+          planMbps:
+              lastSpeed != null &&
+                      lastSpeed.measuredOn.countsForPlan(
+                        contextOverride: connectedCtx,
+                      )
+                  ? _settings.value.planDownloadMbps
+                  : null,
+          linkSpeedMbps: signal?.linkSpeedMbps,
+          internetUnreachable:
+              _internetUnreachable(link) ||
+              (check?.internetUnreachable ?? false),
         ),
       );
 
       NetworkHealthScore? healthScore;
-      // Score the network the user is on; the weakest neighbour only stands
-      // in when the connected one was not found in the scan.
-      final scoredAssessment = connectedAssessment ?? worstAssessment;
-      if (scoredAssessment != null) {
+      if (connectedAssessment != null) {
         healthScore = _healthScoreUseCase(
-          securityAssessment: scoredAssessment,
+          securityAssessment: connectedAssessment,
           diagnosisResult: diagnosis,
         );
       }
@@ -456,14 +538,13 @@ class DashboardCubit extends Cubit<DashboardState> {
           isConnected: isConnected,
           needsLocationForSsid: needsLocationForSsid,
           networkCount: latestSnapshot?.networks.length ?? 0,
-          securityScore: secScore,
+          securityScore: connectedAssessment?.score,
           signalQualityPct: qualityPct,
           threatCount: unreadCount,
-          newDeviceCount: newDeviceCount,
+          newNetworkCount: newNetworkCount,
           bestChannel: bestCh,
           currentChannel: currentCh,
           channelRatings: ratings,
-          worstAssessment: worstAssessment,
           connectedAssessment: connectedAssessment,
           connectedRssi: signal?.rssi ?? connectedNet?.signalStrength,
           connectedContext: connectedCtx,
@@ -479,6 +560,11 @@ class DashboardCubit extends Cubit<DashboardState> {
           signalAt: signal?.timestamp,
           mobile: mobile,
           backgroundFindings: backgroundFindings,
+          linkSpeedMbps: signal?.linkSpeedMbps,
+          frequency: signal?.frequency ?? connectedNet?.frequency,
+          gatewayPingMs: check?.gatewayPingMs,
+          dnsLatencyMs:
+              check?.systemDns?.latencyMs ?? check?.dnsBenchmark?.latencyMs,
         ),
       );
     } catch (e) {

@@ -12,41 +12,36 @@ Amaç: "yavaş internet" şikayetini ispata dönüştürmek ve sağlayıcı (ISP
 
 ### Domain
 
-- **SpeedTestProgress** entity: canlı ilerleme (phase, latency, jitter, packetLoss, downloadMbps, uploadMbps, loadedLatencyMs).
+- **SpeedTestProgress** entity: canlı ilerleme (phase, phaseProgress, liveMbps, latency, jitter, packetLoss, downloadMbps, uploadMbps, loadedLatencyMs).
 - **SpeedTestResult** entity: nihai snapshot (DB'ye kaydedilir).
 - **SpeedTestPhase** enum: `latency` → `download` → `upload` → `done`.
 - **RunSpeedTestUsecase**: Bloc'un tetiklediği ana giriş.
 
+- **SpeedTestFailure**: test ölçemeden bittiyse nedeni (`offline`, `serverBusy`). Başarısız test sonuç olarak kaydedilmez.
+- **ThroughputMeter**: anlık hız (son 1 sn) ve ısınma payını saymayan ortalama.
+- **LatencyStats**: medyan gecikme, geliş sırasına göre jitter.
+- **ActivityFitEvaluator**: "Bu hız neye yeter?" — 4K, görüşme, oyun, büyük dosya için yeter / sınırda / yetmez ve nedeni.
+
 ### Data
 
-- **SpeedTestRepositoryImpl** (322 satır):
-  - Saf `dart:io HttpClient` tabanlı, 3. parti SDK yok.
-  - **Latency**: 1 warmup + 7 timed ping → ortalama + jitter.
-  - **Download**: 20 MB chunk'ları 10 saniye boyunca tekrar tekrar çek.
-  - **Upload**: 2 MB chunk'ları 10 saniye boyunca gönder.
-  - **Loaded latency**: download sırasında paralel ping ile bufferbloat ölçer.
-  - Toplam süre ≈ 21-22 saniye (bağlantı hızından bağımsız zamana dayalı).
+- **SpeedTestRepositoryImpl**: saf `dart:io HttpClient`, 3. parti SDK yok.
+  - **Gecikme**: 1 ısınma + 7 ölçülen ping; her cevap ayrı yayınlanır.
+  - **İndirme**: 10 sn, 4 paralel akış; sırasında ayrı bağlantıdan yük altında gecikme.
+  - **Yükleme**: 10 sn, 3 paralel akış; parça boyu hıza göre 64 KB–6 MB, yalnız sunucunun onayladığı bayt sayılır.
+  - **İptal**: dinleyici ayrıldığında bütün soketler hemen kapanır.
 - **SpeedTestHistoryRepositoryImpl**: SQLite tablosu ile geçmiş sonuçlar.
 
 ### Presentation
 
-- **PerformanceBloc**: `runSpeedTest()` stream'ini dinler, state transition'lar.
-- **PerformancePage** (761 satır): büyük gauge + aşama göstergesi + tarihçe.
-- **SpeedometerArc** (430 satır): custom painter ile glow'lu hızölçer arcı, animasyonlu ibre.
+- **PerformanceBloc**: test akışını dinler, sonucu ölçüldüğü bağlantıyla kaydeder.
+- **PerformancePage**: sahne → paket hükmü → "neye yeter?" → tek ana düğme → ayrıntılar → geçmiş.
+- **SpeedTestStage** (`widgets/speed_stage/`): kadran (`SpeedDial`), adımlar (`SpeedLegs`), hız eğrisi (`SpeedRibbon`). Teşhis sayfası da aynısını kullanır.
 
 ## Hangi Özellik Eksik?
 
-- **Server-side seçimi yok**: her zaman Cloudflare `speed.cloudflare.com` — bazı ISP'ler peering nedeniyle farklı sonuç gösterebilir; Netflix Fast, M-Lab, Ookla seçeneği opsiyonel olabilir.
-- **IPv4/IPv6 split**: hangi stack ile ölçüm yapıldığı gösterilmiyor; ikisi ayrı ayrı ölçülmüyor.
-- **Sabit test süresi**: 10+10 sn download/upload çok yavaş (1 Mbps) bağlantıda yetersiz; adaptif süre yok.
-- **DNS çözümleme zamanı ayrı ölçülmüyor**: latency'nin ne kadarı DNS, ne kadarı TCP handshake, ne kadarı TLS — ayrışmıyor.
-- **Parallel connection**: tek connection kullanılıyor; çok hızlı bağlantılarda (gigabit) throughput tavanına çarpar — eş zamanlı çoklu stream gerek.
-- **Bufferbloat skoru (A-F)**: loadedLatencyMs hesaplanıyor ama Waveform standardı (A/B/C/D/F) gibi insan-okunabilir skor yok.
-- **Ağa göre gruplama**: her SSID için ayrı tarihçe/ortalama yok (ofis vs ev kıyaslama).
-- **Scheduled tests**: periyodik otomatik test (örn. her gün 20:00) yok.
-- **Veri kullanım uyarısı**: mobil veri üzerinde ~400-500 MB tüketir (gigabit bağlantıda); kullanıcı uyarılmıyor.
-- **Cancellation zayıf**: test başladıktan sonra iptal edip partial sonuçları kaydetme UX'i net değil.
-- **Accuracy claim**: Cloudflare'a en yakın PoP'a gidiyor; "gerçek ISP hızı" iddiasının limitleri belgelenmeli.
+- **Sunucu seçimi yok**: her zaman Cloudflare; operatörün oraya yolu sonucu etkileyebilir.
+- **IPv4/IPv6 ayrımı yok**: hangisiyle ölçüldüğü gösterilmiyor.
+- **DNS / TCP / TLS süreleri** gecikmeden ayrıştırılmıyor.
 
 ## Etik / Legal Olarak Neler Eklenebilir?
 

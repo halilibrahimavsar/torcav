@@ -26,7 +26,7 @@ class TermsOfServicePage extends StatelessWidget {
               centerTitle: true,
               title: Text(
                 l10n.tosTitle,
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.schibstedGrotesk(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                   color: colorScheme.onSurface,
@@ -66,7 +66,7 @@ class TermsOfServicePage extends StatelessWidget {
                 _buildTermSection(
                   context,
                   l10n.tosDisclaimerTitle,
-                  l10n.tosDisclaimerBody,
+                  '${l10n.tosDisclaimerBody}\n\n${l10n.legalDisclaimerBody}',
                 ),
                 _buildTermSection(
                   context,
@@ -116,7 +116,7 @@ class TermsOfServicePage extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             l10n.legalNoticeTitle,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 14,
               fontWeight: FontWeight.w900,
               color: Theme.of(context).colorScheme.error,
@@ -126,7 +126,7 @@ class TermsOfServicePage extends StatelessWidget {
           Text(
             l10n.legalNoticeBody,
             textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               height: 1.4,
@@ -153,7 +153,7 @@ class TermsOfServicePage extends StatelessWidget {
         children: [
           Text(
             title,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 12,
               fontWeight: FontWeight.bold,
               color: isCritical ? colorScheme.error : colorScheme.primary,
@@ -162,7 +162,7 @@ class TermsOfServicePage extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             content,
-            style: GoogleFonts.outfit(
+            style: GoogleFonts.schibstedGrotesk(
               fontSize: 15,
               height: 1.5,
               color: colorScheme.onSurface.withValues(alpha: 0.8),

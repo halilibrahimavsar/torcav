@@ -20,6 +20,13 @@ class SpeedTestProgress extends Equatable {
   /// advance continuously. Phases without a time budget report 0.
   final double phaseProgress;
 
+  /// What the line carries right now (last second), while a transfer runs.
+  ///
+  /// [downloadMbps] / [uploadMbps] are the result so far and barely move
+  /// after a few seconds; this is the reading a live gauge follows. 0 when
+  /// no transfer is running.
+  final double liveMbps;
+
   const SpeedTestProgress({
     required this.phase,
     this.latencyMs = 0,
@@ -29,6 +36,7 @@ class SpeedTestProgress extends Equatable {
     this.packetLoss = 0,
     this.loadedLatencyMs = 0,
     this.phaseProgress = 0,
+    this.liveMbps = 0,
   });
 
   const SpeedTestProgress.idle()
@@ -39,7 +47,17 @@ class SpeedTestProgress extends Equatable {
       uploadMbps = 0,
       packetLoss = 0,
       loadedLatencyMs = 0,
-      phaseProgress = 0;
+      phaseProgress = 0,
+      liveMbps = 0;
+
+  /// The number to show while the test runs: the live reading of the
+  /// transfer in progress, or its result so far when there is none.
+  double get currentMbps => switch (phase) {
+    SpeedTestPhase.upload => liveMbps > 0 ? liveMbps : uploadMbps,
+    SpeedTestPhase.download => liveMbps > 0 ? liveMbps : downloadMbps,
+    SpeedTestPhase.done => downloadMbps,
+    SpeedTestPhase.idle || SpeedTestPhase.latency => 0,
+  };
 
   SpeedTestProgress copyWith({
     SpeedTestPhase? phase,
@@ -50,6 +68,7 @@ class SpeedTestProgress extends Equatable {
     double? packetLoss,
     double? loadedLatencyMs,
     double? phaseProgress,
+    double? liveMbps,
   }) {
     return SpeedTestProgress(
       phase: phase ?? this.phase,
@@ -60,6 +79,7 @@ class SpeedTestProgress extends Equatable {
       packetLoss: packetLoss ?? this.packetLoss,
       loadedLatencyMs: loadedLatencyMs ?? this.loadedLatencyMs,
       phaseProgress: phaseProgress ?? this.phaseProgress,
+      liveMbps: liveMbps ?? this.liveMbps,
     );
   }
 
@@ -73,5 +93,6 @@ class SpeedTestProgress extends Equatable {
     packetLoss,
     loadedLatencyMs,
     phaseProgress,
+    liveMbps,
   ];
 }

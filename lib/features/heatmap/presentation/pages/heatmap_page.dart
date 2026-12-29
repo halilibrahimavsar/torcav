@@ -1,564 +1,424 @@
 import 'dart:async';
-import 'dart:math' as math;
-import 'dart:ui' as ui;
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:torcav/core/theme/app_typography.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:torcav/core/logging/app_logger.dart';
-import 'package:torcav/core/theme/theme_cubit.dart';
-import 'package:torcav/core/storage/hive_storage_service.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:share_plus/share_plus.dart';
+
 import 'package:torcav/core/di/injection.dart';
-import 'package:torcav/core/theme/app_theme.dart';
-import 'package:torcav/core/theme/neon_widgets.dart';
+import 'package:torcav/core/extensions/context_extensions.dart';
+import 'package:torcav/core/logging/app_logger.dart';
 import 'package:torcav/core/services/image_watermark_service.dart';
+import 'package:torcav/core/theme/prominent_disclosure_dialog.dart';
+import 'package:torcav/core/theme/widgets/plain_row.dart';
+import 'package:torcav/core/theme/widgets/plain_sheet.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_point.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_session.dart';
+import 'package:torcav/features/heatmap/domain/services/heatmap_placement_service.dart';
+import 'package:torcav/features/heatmap/domain/services/signal_tier.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/heatmap_bloc.dart';
 import 'package:torcav/features/heatmap/presentation/bloc/scan_phase.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/ar_camera_view.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_page_models.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_tutorial_overlay.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_utility_widgets.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/new_session_dialog.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/session_picker_sheet.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/signal_probe_overlay.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/survey_conclusion_overlay.dart';
+import 'package:torcav/features/heatmap/presentation/signal_tier_label.dart';
+import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_intro.dart';
+import 'package:torcav/features/heatmap/presentation/widgets/heatmap/heatmap_legend.dart';
 import 'package:torcav/features/heatmap/presentation/widgets/heatmap_canvas.dart';
-import 'package:torcav/core/extensions/context_extensions.dart';
-import '../../domain/services/heatmap_placement_service.dart';
-import 'package:torcav/core/theme/semantic_colors.dart';
+import 'package:torcav/features/heatmap/presentation/widgets/walk_result_panel.dart';
+import 'package:torcav/features/heatmap/presentation/widgets/walk_view.dart';
 
-class HeatmapPage extends StatefulWidget {
+/// "It doesn't reach one room": walk the home, see where it is weak, read the
+/// one thing to do about it.
+class HeatmapPage extends StatelessWidget {
   const HeatmapPage({super.key});
 
   @override
-  State<HeatmapPage> createState() => _HeatmapPageState();
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => getIt<HeatmapBloc>()..loadSessions(),
+    child: const HeatmapView(),
+  );
 }
 
-class _HeatmapPageState extends State<HeatmapPage> {
-  bool _showTutorial = false;
+enum _ResultAction { rename, again }
+
+@visibleForTesting
+class HeatmapView extends StatefulWidget {
+  const HeatmapView({super.key});
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkFirstLaunch();
-    });
-  }
+  State<HeatmapView> createState() => _HeatmapViewState();
+}
 
-  Future<void> _checkFirstLaunch() async {
-    final hive = getIt<HiveStorageService>();
-    final hasSeenTutorial = hive.get<bool>('heatmap_tutorial_seen') ?? false;
-
-    if (!hasSeenTutorial) {
-      if (mounted) {
-        setState(() => _showTutorial = true);
-        await hive.save('heatmap_tutorial_seen', true);
-      }
-    }
-  }
-
-  Future<void> _dismissTutorial() async {
-    if (mounted) {
-      setState(() => _showTutorial = false);
-    }
-  }
+class _HeatmapViewState extends State<HeatmapView> {
+  final _mapKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
-    final copy = HeatmapCopy.of(context);
-
-    return BlocProvider(
-      create: (_) => getIt<HeatmapBloc>()..loadSessions(),
-      child: Stack(
-        children: [
-          const _HeatmapView(),
-          if (_showTutorial)
-            HeatmapTutorialOverlay(copy: copy, onDismiss: _dismissTutorial),
-        ],
-      ),
-    );
-  }
-}
-
-class _HeatmapView extends StatefulWidget {
-  const _HeatmapView();
-
-  @override
-  State<_HeatmapView> createState() => _HeatmapViewState();
-}
-
-class _HeatmapViewState extends State<_HeatmapView> {
-  final _cameraViewKey = GlobalKey();
-  final _boundaryKey = GlobalKey();
-
-  /// When not null, we show a premium 'Signal Probe' tooltip.
-  Offset? _probePoint;
-
-  @override
-  Widget build(BuildContext context) {
-    final copy = HeatmapCopy.of(context);
-
     return BlocBuilder<HeatmapBloc, HeatmapState>(
       builder: (context, state) {
         final bloc = context.read<HeatmapBloc>();
-        final theme = Theme.of(context);
-        final colorScheme = theme.colorScheme;
-        final isLight = theme.brightness == Brightness.light;
-
-        final isRecording = state.isRecording;
-        final isScanning = isRecording && state.phase == ScanPhase.scanning;
-        final isReviewing = state.phase == ScanPhase.reviewing;
-
-        final session =
-            isRecording ? state.currentSession : state.selectedSession;
-        final bottomSafe = MediaQuery.viewPaddingOf(context).bottom;
-        final reviewBottomPadding =
-            SurveyConclusionOverlay.reservedHeight + bottomSafe + 16;
-
-        final summary = HeatmapSummary.from(
-          session:
-              session ??
-              HeatmapSession(
-                id: 'idle',
-                name: '',
-                points: const [],
-                createdAt: DateTime.now(),
-              ),
-          currentRssi: state.currentRssi,
-        );
-
-        // Adaptive RSSI range for canvas color scaling
-        final points = session?.points ?? const [];
-        final int minRssi =
-            points.isEmpty ? -90 : points.map((p) => p.rssi).reduce(math.min);
-        final int maxRssi =
-            points.isEmpty ? -35 : points.map((p) => p.rssi).reduce(math.max);
-
+        final result =
+            state.phase == ScanPhase.reviewing ? state.selectedSession : null;
         return PopScope(
-          canPop: !isRecording,
-          onPopInvokedWithResult: (didPop, result) async {
-            if (didPop) return;
-
-            final l10n = context.l10n;
-            final shouldPop =
-                await showDialog<bool>(
-                  context: context,
-                  builder:
-                      (context) => AlertDialog(
-                        backgroundColor: colorScheme.surface,
-                        title: Text(
-                          l10n.endSurveyDialogTitle,
-                          style: GoogleFonts.outfit(
-                            color: colorScheme.primary,
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        content: Text(
-                          isRecording
-                              ? l10n.endSurveyDialogBody
-                              : l10n.endSurveyReviewBody,
-                          style: GoogleFonts.outfit(
-                            color: colorScheme.onSurface,
-                            fontSize: 14,
-                          ),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.of(context).pop(false),
-                            child: Text(
-                              l10n.cancel,
-                              style: GoogleFonts.outfit(
-                                color:
-                                    isLight
-                                        ? AppColors.textMutedLight
-                                        : AppColors.textMuted,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                          if (isRecording)
-                            TextButton(
-                              onPressed: () {
-                                bloc.stopSession();
-                                Navigator.of(context).pop(true);
-                              },
-                              child: Text(
-                                l10n.save,
-                                style: GoogleFonts.outfit(
-                                  color: theme.colorScheme.primary,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ),
-                          TextButton(
-                            onPressed: () {
-                              if (isRecording) bloc.discardSession();
-                              Navigator.of(context).pop(true);
-                            },
-                            child: Text(
-                              isRecording
-                                  ? l10n.discardAction
-                                  : l10n.exitAction,
-                              style: GoogleFonts.outfit(
-                                color: context.semantic.critical,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                ) ??
-                false;
-
-            if (shouldPop && context.mounted) {
-              Navigator.of(context).pop();
-            }
+          canPop: !state.isRecording,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) unawaited(_leaveWalk(context, bloc));
           },
           child: Scaffold(
             backgroundColor: Colors.transparent,
             resizeToAvoidBottomInset: false,
             appBar:
-                isScanning
+                state.isRecording
                     ? null
                     : AppBar(
-                      leading: IconButton(
-                        icon: const Icon(Icons.arrow_back_ios_new_rounded),
-                        onPressed: () async {
-                          if (!isRecording) {
-                            Navigator.of(context).pop();
-                          } else {
-                            unawaited(Navigator.of(context).maybePop());
-                          }
-                        },
+                      title: Text(
+                        result?.name ?? context.l10n.heatmapPageTitle,
                       ),
-                      title: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          NeonText(
-                            copy.pageTitle,
-                            style: GoogleFonts.outfit(
-                              color: context.semantic.info,
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            glowRadius: isLight ? 4 : 8,
-                          ),
-                          Text(
-                            copy.pageSubtitle,
-                            style: context.type.caption.copyWith(
-                              color: theme.colorScheme.onSurface.withValues(
-                                alpha: 0.6,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      actions: [
-                        IconButton(
-                          icon: Icon(
-                            isLight
-                                ? Icons.dark_mode_rounded
-                                : Icons.light_mode_rounded,
-                          ),
-                          color: colorScheme.primary,
-                          tooltip: copy.themeToggleTooltip,
-                          onPressed: () => getIt<ThemeCubit>().toggle(),
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.history_rounded),
-                          color: colorScheme.primary,
-                          tooltip: copy.historyTooltip,
-                          onPressed:
-                              () => _showSessionsPicker(
-                                context,
-                                state.sessions,
-                                copy,
-                              ),
-                        ),
-                      ],
+                      actions:
+                          result == null
+                              ? _introActions(context, state)
+                              : _resultActions(context, bloc, result),
                     ),
-            body: Stack(
-              fit: StackFit.expand,
-              children: [
-                // 2D Result / Idle Layer
-                Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    CanvasBackdrop(summary: summary),
-                    if (session != null)
-                      Positioned.fill(
-                        child: RepaintBoundary(
-                          key: _boundaryKey,
-                          child: HeatmapCanvas(
-                            session: session,
-                            showPath: session.points.isNotEmpty,
-                            minRssi: minRssi,
-                            maxRssi: maxRssi,
-                            coverageScore: state.coverageScore,
-                            sparseRegion: state.sparseRegion,
-                            padding: EdgeInsets.only(
-                              bottom: isReviewing ? reviewBottomPadding : 20,
-                              top: isScanning ? 100 : 20,
-                              left: 20,
-                              right: 20,
-                            ),
-                            onTap: (metric) {
-                              setState(() => _probePoint = metric);
-                            },
-                          ),
-                        ),
-                      ),
-                    if (_shouldShowCanvasEmptyState(state, summary))
-                      CanvasEmptyState(
-                        state: state,
-                        copy: copy,
-                        onStart:
-                            () => _showNewSessionDialog(context, bloc, copy),
-                      ),
-                    if (isReviewing && _probePoint == null && session != null)
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: SurveyConclusionOverlay(
-                          summary: summary,
-                          copy: copy,
-                          // The coverage half of "root cause + evidence +
-                          // action": the survey measured, this says what to
-                          // do about it.
-                          placement: getIt<HeatmapPlacementService>().analyze(
-                            session.points,
-                          ),
-                          onRestart: () => bloc.startSession(session.name),
-                          onDone: bloc.finishSession,
-                          onRename:
-                              () => _handleRename(context, bloc, session, copy),
-                          onShare: () => _handleShare(session, copy),
-                        ),
-                      ),
-                    if (_probePoint != null && session != null)
-                      SignalProbeOverlay(
-                        point: _findNearestPoint(session.points, _probePoint!),
-                        onDismiss: () => setState(() => _probePoint = null),
-                        copy: copy,
-                      ),
-                  ],
-                ),
-
-                // Camera scanning layer — shown during recording.
-                if (isRecording)
-                  ArCameraView(
-                    key: _cameraViewKey,
-                    onFinish: bloc.stopSession,
-                    onDiscard: bloc.discardSession,
-                  ),
-              ],
-            ),
-            floatingActionButton:
-                !isRecording
-                    ? NeonButton(
-                      onPressed:
-                          () => _showNewSessionDialog(context, bloc, copy),
-                      icon: Icons.add_rounded,
-                      label: copy.startSurvey,
-                    )
-                    : null,
+            body:
+                state.isRecording
+                    ? WalkView(onFinish: bloc.stopSession)
+                    : result == null
+                    ? _intro(context, bloc)
+                    : _result(context, bloc, result),
           ),
         );
       },
     );
   }
 
-  void _showNewSessionDialog(
-    BuildContext context,
-    HeatmapBloc bloc,
-    HeatmapCopy copy,
-  ) {
-    showDialog<void>(
-      context: context,
-      builder:
-          (ctx) => BlocProvider.value(
-            value: bloc,
-            child: NewSessionDialog(bloc: bloc, copy: copy),
+  Widget _intro(BuildContext context, HeatmapBloc bloc) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const Expanded(child: HeatmapIntro()),
+      SafeArea(
+        top: false,
+        minimum: EdgeInsets.only(
+          bottom: MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+          child: FilledButton(
+            key: const ValueKey('heatmap-start'),
+            onPressed: () => unawaited(_startWalk(context, bloc)),
+            child: Text(context.l10n.heatmapStartSurvey),
           ),
-    );
-  }
-
-  void _showSessionsPicker(
-    BuildContext context,
-    List<HeatmapSession> sessions,
-    HeatmapCopy copy,
-  ) {
-    final theme = Theme.of(context);
-    final bloc = context.read<HeatmapBloc>();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: theme.colorScheme.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+        ),
       ),
-      builder:
-          (ctx) => BlocProvider.value(
-            value: bloc,
-            child: SessionPickerSheet(
-              sessions: sessions,
-              copy: copy,
-              onSelect: (session) {
-                bloc.selectSession(session);
-                Navigator.of(context).pop();
-              },
-            ),
-          ),
-    );
-  }
+    ],
+  );
 
-  bool _shouldShowCanvasEmptyState(HeatmapState state, HeatmapSummary summary) {
-    return summary.sampleCount == 0;
-  }
-
-  HeatmapPoint? _findNearestPoint(List<HeatmapPoint> points, Offset metric) {
-    if (points.isEmpty) return null;
-    HeatmapPoint? closest;
-    double minSqDist = double.infinity;
-    for (final p in points) {
-      final dx = p.floorX - metric.dx;
-      final dy = p.floorY - metric.dy;
-      final d2 = dx * dx + dy * dy;
-      if (d2 < minSqDist) {
-        minSqDist = d2;
-        closest = p;
-      }
-    }
-    return minSqDist < 25.0 ? closest : null;
-  }
-
-  void _handleRename(
+  Widget _result(
     BuildContext context,
     HeatmapBloc bloc,
     HeatmapSession session,
-    HeatmapCopy copy,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(
+        flex: 5,
+        child: RepaintBoundary(
+          key: _mapKey,
+          child: HeatmapCanvas(
+            session: session,
+            showPath: true,
+            padding: const EdgeInsets.all(20),
+            onTap: (spot) => _showSpot(context, session.points, spot),
+          ),
+        ),
+      ),
+      const Padding(
+        padding: EdgeInsets.fromLTRB(24, 12, 24, 0),
+        child: HeatmapLegend(),
+      ),
+      Flexible(
+        flex: 5,
+        child: WalkResultPanel(
+          suggestion: getIt<HeatmapPlacementService>().analyze(session.points),
+          onDone: bloc.finishSession,
+        ),
+      ),
+    ],
+  );
+
+  List<Widget> _introActions(BuildContext context, HeatmapState state) => [
+    if (state.sessions.isNotEmpty)
+      IconButton(
+        icon: const Icon(Icons.history_rounded),
+        tooltip: context.l10n.heatmapHistoryTooltip,
+        onPressed: () => _showEarlierWalks(context),
+      ),
+  ];
+
+  List<Widget> _resultActions(
+    BuildContext context,
+    HeatmapBloc bloc,
+    HeatmapSession session,
   ) {
-    final theme = Theme.of(context);
-    final isLight = theme.brightness == Brightness.light;
-    final controller = TextEditingController(text: session.name);
-    final result = showDialog<String>(
-      context: context,
-      builder:
-          (ctx) => BlocProvider.value(
-            value: bloc,
-            child: AlertDialog(
-              backgroundColor: theme.colorScheme.surface,
-              title: Text(
-                copy.renameDialogTitle,
-                style: GoogleFonts.outfit(
-                  color: theme.colorScheme.onSurface,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+    final l10n = context.l10n;
+    return [
+      IconButton(
+        icon: const Icon(Icons.share_rounded),
+        tooltip: l10n.heatmapShareHeatmap,
+        onPressed: () => unawaited(_share(context, session)),
+      ),
+      PopupMenuButton<_ResultAction>(
+        onSelected:
+            (action) => switch (action) {
+              _ResultAction.rename => unawaited(
+                _rename(context, bloc, session),
               ),
-              content: TextField(
-                controller: controller,
-                style: GoogleFonts.outfit(color: theme.colorScheme.onSurface),
-                decoration: InputDecoration(
-                  hintText: copy.sessionNameField,
-                  hintStyle: TextStyle(
-                    color:
-                        isLight
-                            ? AppColors.textMutedLight
-                            : AppColors.textMuted,
-                  ),
-                  enabledBorder: UnderlineInputBorder(
-                    borderSide: BorderSide(color: theme.colorScheme.primary),
-                  ),
-                ),
+              _ResultAction.again => unawaited(_startWalk(context, bloc)),
+            },
+        itemBuilder:
+            (_) => [
+              PopupMenuItem(
+                value: _ResultAction.rename,
+                child: Text(l10n.heatmapRenameSurvey),
               ),
+              PopupMenuItem(
+                value: _ResultAction.again,
+                child: Text(l10n.heatmapRestartSurvey),
+              ),
+            ],
+      ),
+    ];
+  }
+
+  /// The walk names itself after the moment and can be renamed once it is
+  /// worth keeping. What location is for is said before Android asks — and
+  /// only if it still has to.
+  Future<void> _startWalk(BuildContext context, HeatmapBloc bloc) async {
+    final l10n = context.l10n;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    if (!await Permission.location.isGranted) {
+      if (!context.mounted) return;
+      final proceed = await showDialog<bool>(
+        context: context,
+        builder:
+            (ctx) => ProminentDisclosureDialog(
+              title: l10n.heatmapPermissionsTitle,
+              description: l10n.newSessionPermLocation,
+              icon: Icons.map_rounded,
+              privacyPoints: [l10n.consentNoTracking],
+              actionLabel: l10n.continueLabel,
+              onAccept: () => Navigator.of(ctx).pop(true),
+              onCancel: () => Navigator.of(ctx).pop(false),
+            ),
+      );
+      if (proceed != true) return;
+      // Step detection runs on the raw accelerometer stream, which needs no
+      // runtime permission — ACTIVITY_RECOGNITION is not requested and is
+      // stripped in the manifest.
+      await Permission.location.request();
+    }
+    if (!context.mounted) return;
+    bloc.startSession(_moment(DateTime.now(), locale));
+  }
+
+  static String _moment(DateTime at, String locale) {
+    // Kurdish has no date symbols of its own in intl.
+    final known = DateFormat.localeExists(locale) ? locale : 'en';
+    return DateFormat.MMMd(known).add_Hm().format(at);
+  }
+
+  Future<void> _leaveWalk(BuildContext context, HeatmapBloc bloc) async {
+    final l10n = context.l10n;
+    if (bloc.state.currentSession?.points.isNotEmpty ?? false) {
+      final leave = await showDialog<bool>(
+        context: context,
+        builder:
+            (ctx) => AlertDialog(
+              title: Text(l10n.endSurveyDialogTitle),
+              content: Text(l10n.endSurveyDialogBody),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  child: Text(
-                    copy.cancel,
-                    style: TextStyle(
-                      color:
-                          isLight
-                              ? AppColors.textMutedLight
-                              : AppColors.textMuted,
-                    ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(ctx).colorScheme.error,
                   ),
+                  onPressed: () => Navigator.of(ctx).pop(true),
+                  child: Text(l10n.walkDiscard),
                 ),
                 TextButton(
-                  onPressed: () => Navigator.pop(ctx, controller.text),
-                  child: Text(
-                    copy.save,
-                    style: TextStyle(color: theme.colorScheme.primary),
-                  ),
+                  onPressed: () => Navigator.of(ctx).pop(false),
+                  child: Text(l10n.walkKeepGoing),
                 ),
               ],
             ),
-          ),
-    );
-
-    result.then((newName) {
-      if (newName != null && newName.isNotEmpty) {
-        bloc.renameSession(newName);
-      }
-    });
+      );
+      if (leave != true) return;
+    }
+    bloc.discardSession();
   }
 
-  Future<void> _handleShare(HeatmapSession session, HeatmapCopy copy) async {
-    try {
-      // Safe type-check: `as RenderRepaintBoundary?` non-null farklı tipte
-      // CastError fırlatabilir. `is!` ile explicit guard + future regression'lar
-      // için log.
-      final renderObject = _boundaryKey.currentContext?.findRenderObject();
-      if (renderObject is! RenderRepaintBoundary) {
-        if (renderObject != null) {
-          AppLogger.w(
-            'Heatmap share: expected RenderRepaintBoundary, '
-            'got ${renderObject.runtimeType}',
-          );
-        }
-        return;
+  void _showEarlierWalks(BuildContext context) {
+    final bloc = context.read<HeatmapBloc>();
+    final l10n = context.l10n;
+    unawaited(
+      showPlainSheet<void>(
+        context,
+        title: l10n.heatmapSavedSurveysTitle,
+        children:
+            (sheet) => [
+              BlocBuilder<HeatmapBloc, HeatmapState>(
+                bloc: bloc,
+                builder: (_, state) {
+                  if (state.sessions.isEmpty) {
+                    return Text(l10n.heatmapNoSavedSurveys);
+                  }
+                  return Column(
+                    children: [
+                      for (final session in state.sessions)
+                        PlainRow(
+                          title: session.name,
+                          subtitle: placementText(
+                            l10n,
+                            getIt<HeatmapPlacementService>()
+                                .analyze(session.points)
+                                .headlineKey,
+                          ),
+                          divider: session != state.sessions.last,
+                          onTap: () {
+                            Navigator.of(sheet).pop();
+                            bloc.selectSession(session);
+                          },
+                          trailing: IconButton(
+                            icon: const Icon(Icons.delete_outline_rounded),
+                            tooltip: l10n.heatmapDeleteSurveyTooltip,
+                            onPressed:
+                                () => unawaited(bloc.deleteSession(session.id)),
+                          ),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
+      ),
+    );
+  }
+
+  /// How the signal was where the map was touched. Touching where nobody
+  /// walked says nothing, because nothing was measured there.
+  void _showSpot(BuildContext context, List<HeatmapPoint> points, Offset at) {
+    HeatmapPoint? nearest;
+    var best = 4.0; // within two metres
+    for (final p in points) {
+      final distance = (Offset(p.floorX, p.floorY) - at).distanceSquared;
+      if (distance < best) {
+        best = distance;
+        nearest = p;
       }
-      final boundary = renderObject;
+    }
+    if (nearest == null) return;
+    final l10n = context.l10n;
+    final spot = nearest;
+    unawaited(
+      showPlainSheet<void>(
+        context,
+        title: l10n.walkSpotTitle(signalTierFor(spot.rssi).label(l10n)),
+        children:
+            (_) => [
+              PlainRow(title: l10n.rssiLabel, value: '${spot.rssi} dBm'),
+              if (spot.ssid.isNotEmpty)
+                PlainRow(title: l10n.networkLabel, value: spot.ssid),
+              PlainRow(
+                title: l10n.capturedLabel,
+                value: DateFormat('HH:mm').format(spot.timestamp),
+                divider: false,
+              ),
+            ],
+      ),
+    );
+  }
 
-      final image = await boundary.toImage(pixelRatio: 3.0);
+  Future<void> _rename(
+    BuildContext context,
+    HeatmapBloc bloc,
+    HeatmapSession session,
+  ) async {
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _RenameDialog(initial: session.name),
+    );
+    if (name != null && name.trim().isNotEmpty) {
+      await bloc.renameSession(name.trim());
+    }
+  }
 
-      // Add Torcav watermark
-      final watermarkService = getIt<ImageWatermarkService>();
-      final watermarkedImage = await watermarkService.addWatermark(
-        image,
-        titleText: copy.shareSubject,
-        subtitleText: copy.shareText,
+  Future<void> _share(BuildContext context, HeatmapSession session) async {
+    final l10n = context.l10n;
+    try {
+      final map = _mapKey.currentContext?.findRenderObject();
+      if (map is! RenderRepaintBoundary) return;
+      final marked = await getIt<ImageWatermarkService>().addWatermark(
+        await map.toImage(pixelRatio: 3),
+        titleText: l10n.heatmapShareSubject,
+        subtitleText: l10n.heatmapShareText,
       );
-
-      final byteData = await watermarkedImage.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
-      if (byteData == null) return;
-
-      final buffer = byteData.buffer.asUint8List();
-
-      final tempDir = await getTemporaryDirectory();
-      final file = File('${tempDir.path}/torcav_heatmap_${session.id}.png');
-      await file.writeAsBytes(buffer);
-
+      final png = await marked.toByteData(format: ui.ImageByteFormat.png);
+      if (png == null) return;
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/torcav_heatmap_${session.id}.png');
+      await file.writeAsBytes(png.buffer.asUint8List());
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
-          subject: copy.shareSubject,
-          text: copy.shareText,
+          subject: l10n.heatmapShareSubject,
+          text: l10n.heatmapShareText,
         ),
       );
     } catch (e, stack) {
       AppLogger.e('Heatmap share failed', error: e, stackTrace: stack);
     }
+  }
+}
+
+class _RenameDialog extends StatefulWidget {
+  const _RenameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_RenameDialog> createState() => _RenameDialogState();
+}
+
+class _RenameDialogState extends State<_RenameDialog> {
+  late final _name = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.heatmapRenameDialogTitle),
+      content: TextField(
+        controller: _name,
+        autofocus: true,
+        decoration: InputDecoration(labelText: l10n.heatmapSessionNameField),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(_name.text),
+          child: Text(l10n.heatmapSave),
+        ),
+      ],
+    );
   }
 }

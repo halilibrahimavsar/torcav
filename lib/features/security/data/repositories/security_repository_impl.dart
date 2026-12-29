@@ -20,7 +20,6 @@ import '../datasources/vulnerability_data_source.dart';
 import '../../domain/services/captive_portal_detector.dart';
 import '../../domain/services/gateway_drift_detector.dart';
 import '../../domain/services/network_context_resolver.dart';
-import '../../domain/usecases/deauth_detector.dart';
 import '../../domain/usecases/security_analyzer.dart';
 import '../../domain/usecases/arp_spoofing_detector.dart';
 import '../../domain/usecases/dns_security_usecase.dart';
@@ -36,7 +35,6 @@ import '../../../network_scan/domain/entities/vulnerability_finding.dart';
 class SecurityRepositoryImpl implements SecurityRepository {
   final SecurityLocalDataSource _localDataSource;
   final NotificationService _notificationService;
-  final DeauthDetector _deauthDetector;
   final SecurityAnalyzer _securityAnalyzer;
   final NetworkContextResolver _contextResolver;
   final DnsDataSource _dnsDataSource;
@@ -60,7 +58,6 @@ class SecurityRepositoryImpl implements SecurityRepository {
   SecurityRepositoryImpl(
     this._localDataSource,
     this._notificationService,
-    this._deauthDetector,
     this._securityAnalyzer,
     this._contextResolver,
     this._dnsDataSource,
@@ -478,7 +475,16 @@ class SecurityRepositoryImpl implements SecurityRepository {
       final dnsResult = await _dnsDataSource.performTest();
       final allFindings = <SecurityFinding>[];
       final lanDevices = <NetworkDevice>[];
-      var worstScore = 100;
+      // The score is the connected network's. A neighbour's open access
+      // point says nothing about how safe the user is.
+      int? connectedScore;
+      final connectedSsid =
+          networks
+              .where(
+                (n) => n.bssid.toLowerCase() == connectedBssid?.toLowerCase(),
+              )
+              .firstOrNull
+              ?.ssid;
       final now = DateTime.now();
 
       final allLanFindings = <LanExposureFinding>[];
@@ -592,25 +598,36 @@ class SecurityRepositoryImpl implements SecurityRepository {
         final vRes = await findVulnerabilities(network.bssid);
         final vulnerabilities = vRes.getOrElse(() => []);
 
-        final resolvedTrusted = exactTrusted ?? trustedBySsid.firstOrNull;
+        // Context belongs to the network name; the drift baseline only to the
+        // very radio that was trusted.
         final context = await _contextResolver.resolve(
           network,
-          trustedProfile: resolvedTrusted,
+          trustedProfile: exactTrusted ?? trustedBySsid.firstOrNull,
         );
         final assessment = _securityAnalyzer.assess(
           network,
           localBaseline: networks,
-          trustedProfile: resolvedTrusted,
+          trustedProfile: exactTrusted,
           hardwareVulnerabilities: vulnerabilities,
           isDeepScan: isDeepScan,
           context: context,
           trustedBssids: trustedProfiles.map((p) => p.bssid).toSet(),
         );
 
+        final isConnectedNetwork =
+            connectedBssid != null &&
+            network.bssid.toLowerCase() == connectedBssid.toLowerCase();
+        if (isConnectedNetwork) connectedScore = assessment.score;
+
+        // Findings and alerts are about the user's own networks: the one in
+        // use and the ones they trust.
+        final isOwnNetwork =
+            isConnectedNetwork ||
+            network.ssid == connectedSsid ||
+            trustedBySsid.isNotEmpty;
+        if (!isOwnNetwork) continue;
+
         allFindings.addAll(assessment.evidenceFindings);
-        if (assessment.score < worstScore) {
-          worstScore = assessment.score;
-        }
 
         // Map critical findings to SecurityEvents (Notifications)
         for (final finding in assessment.evidenceFindings) {
@@ -632,12 +649,7 @@ class SecurityRepositoryImpl implements SecurityRepository {
               (a) => a.type == eventType && a.bssid == network.bssid,
             )) {
               alerts.add(event);
-              // OS notifications are reserved for the connected network:
-              // a neighbour's open/WEP AP is recorded in history but must
-              // not page the user on every scan cycle.
-              final isConnectedNetwork =
-                  connectedBssid != null &&
-                  network.bssid.toLowerCase() == connectedBssid.toLowerCase();
+              // OS notifications are reserved for the connected network.
               if (isConnectedNetwork &&
                   _throttle.allow(eventType, network.bssid, now)) {
                 await _notificationService.showSecurityAlert(event);
@@ -646,18 +658,21 @@ class SecurityRepositoryImpl implements SecurityRepository {
           }
         }
 
-        // Update trust confirmation if no drift detected
+        // Keep the trusted baseline current while its security holds, so
+        // that a channel change is not held against it later.
         if (exactTrusted != null) {
-          final drift = NetworkFingerprint.fromWifiNetwork(
-            network,
-          ).driftAgainst(exactTrusted.fingerprint);
-          if (drift.isEmpty) {
+          final current = NetworkFingerprint.fromWifiNetwork(network);
+          if (current
+              .securityRegressionsAgainst(exactTrusted.fingerprint)
+              .isEmpty) {
             await saveTrustedNetworkProfile(
-              exactTrusted.copyWith(lastConfirmedAt: now),
+              exactTrusted.copyWith(
+                fingerprint: current.filledFrom(exactTrusted.fingerprint),
+                lastConfirmedAt: now,
+              ),
             );
           }
-        } else if (connectedBssid != null &&
-            network.bssid.toLowerCase() == connectedBssid.toLowerCase()) {
+        } else if (isConnectedNetwork) {
           // Auto-trust only the network we are actually connected to.
           // Promoting every repeatedly-seen neighbour AP would fill the
           // trusted list with third-party BSSIDs and exempt a persistent
@@ -670,16 +685,6 @@ class SecurityRepositoryImpl implements SecurityRepository {
         await saveSecurityEvents(alerts);
       }
 
-      // Deauth burst detection (heuristic)
-      final deauthEvent = _deauthDetector.evaluate(networks);
-      if (deauthEvent != null) {
-        alerts.add(deauthEvent);
-        await saveSecurityEvent(deauthEvent);
-        if (_throttle.allow(deauthEvent.type, deauthEvent.bssid, now)) {
-          await _notificationService.showSecurityAlert(deauthEvent);
-        }
-      }
-
       final dedupedFindings = <String, SecurityFinding>{};
       for (final finding in allFindings) {
         final key = '${finding.ruleId}:${finding.subject}:${finding.evidence}';
@@ -690,8 +695,9 @@ class SecurityRepositoryImpl implements SecurityRepository {
         AssessmentSession(
           sessionKey: 'assessment_${now.microsecondsSinceEpoch}',
           createdAt: now,
-          overallScore: worstScore,
-          overallStatus: _statusFromScore(worstScore),
+          overallScore: connectedScore,
+          overallStatus:
+              connectedScore == null ? null : _statusFromScore(connectedScore),
           wifiFindings: dedupedFindings.values.toList(),
           lanFindings: allLanFindings,
           dnsResult: dnsResult,
@@ -746,9 +752,9 @@ class SecurityRepositoryImpl implements SecurityRepository {
   SecurityEventType? _mapRuleIdToEventType(String ruleId) {
     return switch (ruleId) {
       'wifi.suspicious_sibling_ap' => SecurityEventType.evilTwinDetected,
-      'trusted.baseline_drift' => SecurityEventType.evilTwinDetected,
-      'wifi.legacy_wpa' || 'wifi.wep' => SecurityEventType.encryptionDowngraded,
-      'wifi.open_network' => SecurityEventType.encryptionDowngraded,
+      // High only when the security mode itself got weaker. A network that
+      // was always open or outdated is a standing finding, not an event.
+      'trusted.baseline_drift' => SecurityEventType.encryptionDowngraded,
       _ => null,
     };
   }

@@ -19,6 +19,9 @@ const _allKeys = <String>[
   'failureScanConsentRequired',
   'failureScanTargetTooLarge',
   'failureDeepScanBlocked',
+  'failureVpnPermissionDenied',
+  'failureStabilizerStart',
+  'failureCallHealth',
 ];
 
 Future<AppLocalizations> _l10n(WidgetTester tester, Locale locale) async {

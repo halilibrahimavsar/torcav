@@ -5,19 +5,24 @@ import 'routes.dart';
 import '../../features/splash/presentation/pages/splash_page.dart';
 import '../../features/app_shell/presentation/pages/onboarding_page.dart';
 import '../../features/app_shell/presentation/pages/app_shell_page.dart';
+import '../../features/app_shell/presentation/widgets/tab_branch_container.dart';
 import '../../features/dashboard/presentation/pages/dashboard_page.dart';
-import '../../features/app_shell/presentation/pages/operations_hub_page.dart';
+import '../../features/app_shell/presentation/pages/solve_page.dart';
+import '../../features/dashboard/presentation/pages/raw_data_page.dart';
+import '../../features/network_scan/presentation/pages/devices_page.dart';
+import '../../features/security/presentation/pages/dns_test_page.dart';
 import '../../features/security/presentation/pages/security_center_page.dart';
 import '../../features/security/presentation/pages/router_hardening_wizard_page.dart';
 import '../../features/security/presentation/pages/evil_twin_detail_page.dart';
 import '../../features/security/presentation/pages/breach_monitor_page.dart';
-import '../../features/performance/presentation/pages/speed_hub_page.dart';
+import '../../features/diagnostics/presentation/pages/speed_doctor_page.dart';
+import '../../features/performance/presentation/pages/performance_page.dart';
+import '../../features/performance/presentation/pages/provider_report_page.dart';
 import '../../features/ping_stabilizer/presentation/pages/ping_stabilizer_page.dart';
 import '../../features/monitoring/presentation/pages/spectrum_optimization_page.dart';
 import '../../features/heatmap/presentation/pages/heatmap_page.dart';
 import '../../features/reports/presentation/pages/reports_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
-import '../../features/app_shell/presentation/pages/profile_hub_page.dart';
 import '../../features/settings/presentation/pages/privacy_policy_page.dart';
 import '../../features/settings/presentation/pages/terms_of_service_page.dart';
 import '../../features/wifi_share/presentation/pages/wifi_share_page.dart';
@@ -38,10 +43,16 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.onboarding,
       builder: (context, state) => const OnboardingPage(),
     ),
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       builder: (context, state, navigationShell) {
         return AppShellPage(navigationShell: navigationShell);
       },
+      // Fades between tabs and turns Back on a tab into "go to Status".
+      navigatorContainerBuilder:
+          (context, navigationShell, children) => TabBranchContainer(
+            navigationShell: navigationShell,
+            children: children,
+          ),
       branches: [
         StatefulShellBranch(
           routes: [
@@ -71,8 +82,6 @@ final GoRouter appRouter = GoRouter(
                           context.push(AppRoutes.reports);
                         case 'settings':
                           context.push(AppRoutes.settings);
-                        case 'profile':
-                          context.push(AppRoutes.profile);
                         case 'ping_stabilizer':
                           context.push(AppRoutes.pingStabilizer);
                         case 'router-hardening':
@@ -89,10 +98,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.discovery,
-              builder:
-                  (context, state) => DiscoveryTabPage(
-                    showLan: state.uri.queryParameters['view'] == 'lan',
-                  ),
+              builder: (context, state) => const DevicesPage(),
             ),
           ],
         ),
@@ -100,7 +106,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.operations,
-              builder: (context, state) => const OperationsHubPage(),
+              builder: (context, state) => const SolvePage(),
             ),
           ],
         ),
@@ -134,8 +140,21 @@ final GoRouter appRouter = GoRouter(
       parentNavigatorKey: rootNavigatorKey,
       path: AppRoutes.speedHub,
       builder:
-          (context, state) => SpeedHubPage(
-            initialDiagnose: state.uri.queryParameters['mode'] == 'diagnose',
+          (context, state) => PerformancePage(
+            autoStart: state.uri.queryParameters['mode'] == 'test',
+          ),
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: AppRoutes.providerReport,
+      builder: (context, state) => const ProviderReportPage(),
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: AppRoutes.oneTap,
+      builder:
+          (context, state) => SpeedDoctorPage(
+            autoStart: state.uri.queryParameters['start'] == '1',
           ),
     ),
     GoRoute(
@@ -146,7 +165,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,
       path: AppRoutes.pingStabilizer,
-      builder: (context, state) => const PingStabilizerPage(),
+      builder:
+          (context, state) => PingStabilizerPage(
+            showDns: state.uri.queryParameters['section'] == 'dns',
+          ),
     ),
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,
@@ -175,8 +197,18 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,
-      path: AppRoutes.profile,
-      builder: (context, state) => const ProfileHubPage(),
+      path: AppRoutes.rawData,
+      builder: (context, state) => const RawDataPage(),
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: AppRoutes.networkMap,
+      builder: (context, state) => const NetworkMapPage(),
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: AppRoutes.dnsTest,
+      builder: (context, state) => const DnsTestPage(),
     ),
     GoRoute(
       parentNavigatorKey: rootNavigatorKey,

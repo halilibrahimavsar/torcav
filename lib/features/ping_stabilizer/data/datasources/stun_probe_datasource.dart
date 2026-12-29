@@ -94,8 +94,11 @@ class StunProbeDataSourceImpl implements StunProbeDataSource {
       }
 
       // Step 2: Probe Server 2 from the SAME socket to test port mapping consistency
-      NatType natType = NatType.coneNat;
-      if (target2 != null) {
+      // Two destinations are needed to see whether the mapping changes. The
+      // two names often resolve to one address, which would look consistent
+      // on any NAT — that says nothing, so the type stays unknown.
+      NatType natType = NatType.unknown;
+      if (target2 != null && target2.address != target1.address) {
         final res2 = await _probeServer(
           socket: socket,
           target: target2,

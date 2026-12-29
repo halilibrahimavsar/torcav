@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:torcav/core/l10n/app_localizations.dart';
-import 'package:torcav/features/heatmap/presentation/widgets/heatmap/placement_advice_card.dart';
+import 'package:torcav/features/heatmap/presentation/widgets/walk_result_panel.dart';
 import 'package:torcav/features/heatmap/domain/entities/heatmap_point.dart';
 import 'package:torcav/features/heatmap/domain/entities/placement_suggestion.dart';
 import 'package:torcav/features/heatmap/domain/services/heatmap_placement_service.dart';
@@ -124,20 +124,24 @@ void main() {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: Scaffold(body: PlacementAdviceCard(suggestion: result)),
+          home: Scaffold(
+            body: WalkResultPanel(suggestion: result, onDone: () {}),
+          ),
         ),
       );
       await tester.pump();
 
-      // A missing key collapses the card to an empty box; a raw key would
-      // show up as literal text.
+      // An unknown key falls back to "nothing was measured", which would be
+      // false for a walk that measured something.
       expect(
-        find.byType(SizedBox).evaluate().isEmpty ||
-            find.text(result.headlineKey).evaluate().isEmpty,
-        isTrue,
+        placementText(l10n, result.headlineKey) == l10n.placementNoSurvey,
+        points.isEmpty,
         reason: '${result.headlineKey} did not resolve',
       );
-      expect(find.byType(Icon), findsWidgets, reason: 'card rendered empty');
+      final detail = result.suggestionKey;
+      if (detail != null) {
+        expect(placementText(l10n, detail), isNot(l10n.placementNoSurvey));
+      }
       expect(find.text(result.headlineKey), findsNothing);
     }
 

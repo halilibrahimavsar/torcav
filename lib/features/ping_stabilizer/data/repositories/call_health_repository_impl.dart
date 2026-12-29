@@ -18,6 +18,17 @@ class CallHealthRepositoryImpl implements CallHealthRepository {
     try {
       final probe = await _dataSource.performProbe();
 
+      // Nothing came back: there is no latency or jitter to score, and a
+      // "bad call quality" made of zeros would blame the line for it.
+      if (probe.packetLossPct >= 100) {
+        return const Left(
+          NetworkFailure(
+            'Call health: the STUN server did not answer',
+            messageKey: 'failureCallHealthNoReply',
+          ),
+        );
+      }
+
       final rFactor = MosCalculator.calculateRFactor(
         rttMs: probe.rttMs,
         jitterMs: probe.jitterMs,
@@ -39,7 +50,12 @@ class CallHealthRepositoryImpl implements CallHealthRepository {
 
       return Right(result);
     } catch (e) {
-      return Left(NetworkFailure('Call health assessment failed: $e'));
+      return Left(
+        NetworkFailure(
+          'Call health assessment failed: $e',
+          messageKey: 'failureCallHealth',
+        ),
+      );
     }
   }
 }

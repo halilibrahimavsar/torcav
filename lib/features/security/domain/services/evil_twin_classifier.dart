@@ -25,6 +25,9 @@ class EvilTwinClassifier {
   /// Confidence threshold above which a pair is flagged as a candidate.
   static const double candidateThreshold = 0.5;
 
+  /// Floor for an open copy of an encrypted network's name.
+  static const double openImitationConfidence = 0.7;
+
   final MeshVendorDatabase _meshDb;
 
   const EvilTwinClassifier({
@@ -98,6 +101,14 @@ class EvilTwinClassifier {
       earlyMitigations.add(EvilTwinSignal.knownMeshVendor);
     }
 
+    // One side open and the other encrypted is the textbook twin. Nearby
+    // MAC addresses or a shared mesh prefix are easy to imitate, so they do
+    // not clear it; only a shared Wi-Fi 7 link address does.
+    final openImitation =
+        _isOpenVsSecured(target.security, peer.security) &&
+        !earlyMitigations.contains(EvilTwinSignal.sharedMldMac);
+    if (openImitation) earlyMitigations.clear();
+
     if (earlyMitigations.isNotEmpty) {
       // Cross-band sibling alone is "soft": only honour it as a hard
       // dismissal when paired with one more legitimacy signal OR when the
@@ -111,7 +122,7 @@ class EvilTwinClassifier {
             s == EvilTwinSignal.knownMeshVendor,
       );
       final wouldHaveSeriousSuspicion =
-          _securityRank(peer.security) != _securityRank(target.security) ||
+          _isDowngrade(target.security, peer.security) ||
           _ouiPrefix(peer.bssid) != _ouiPrefix(target.bssid);
       if (hasHardLegit || !wouldHaveSeriousSuspicion) {
         return EvilTwinAssessment.legitimate(
@@ -131,7 +142,7 @@ class EvilTwinClassifier {
       suspicions.add(EvilTwinSignal.ouiMismatch);
     }
 
-    if (_securityRank(target.security) != _securityRank(peer.security)) {
+    if (_isDowngrade(target.security, peer.security)) {
       suspicions.add(EvilTwinSignal.securityDowngrade);
     }
 
@@ -173,8 +184,11 @@ class EvilTwinClassifier {
       0,
       (acc, s) => acc + s.weight,
     );
-    final confidence =
+    var confidence =
         (suspicionScore - mitigationScore).clamp(0.0, 1.0).toDouble();
+    if (openImitation && confidence < openImitationConfidence) {
+      confidence = openImitationConfidence;
+    }
 
     return EvilTwinAssessment(
       confidence: confidence,
@@ -253,4 +267,20 @@ class EvilTwinClassifier {
     SecurityType.wpa3 => 4,
     SecurityType.unknown => -1,
   };
+
+  /// WPA2 next to WPA3 is how ordinary dual- and tri-band routers are set up
+  /// (6 GHz requires WPA3). A downgrade is one side below WPA2 and the other
+  /// at WPA2 or above.
+  bool _isDowngrade(SecurityType a, SecurityType b) {
+    final ra = _securityRank(a);
+    final rb = _securityRank(b);
+    if (ra < 0 || rb < 0) return false;
+    return (ra < 3 && rb >= 3) || (rb < 3 && ra >= 3);
+  }
+
+  bool _isOpenVsSecured(SecurityType a, SecurityType b) {
+    final ra = _securityRank(a);
+    final rb = _securityRank(b);
+    return (ra == 0 && rb >= 2) || (rb == 0 && ra >= 2);
+  }
 }

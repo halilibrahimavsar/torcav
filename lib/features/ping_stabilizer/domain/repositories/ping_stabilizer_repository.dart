@@ -4,6 +4,7 @@ import '../../../../core/errors/failures.dart';
 import '../entities/dns_candidate.dart';
 import '../entities/jitter_sample.dart';
 import '../entities/stabilization_session.dart';
+import '../entities/stabilizer_preflight.dart';
 
 /// Domain-level facade for the on-device VPN tunnel that performs ping
 /// stabilization. Implementations bridge to platform code through a
@@ -14,6 +15,16 @@ abstract class PingStabilizerRepository {
   /// Whether the native tunnel is running now, whoever started it. False
   /// when it cannot be determined.
   Future<bool> isTunnelRunning();
+
+  /// Private DNS / other-VPN state, checked right before a start.
+  Future<StabilizerPreflight> preflight();
+
+  /// True once when the tunnel stopped without the user stopping it.
+  Future<bool> consumeUnexpectedStop();
+
+  /// The network's own resolvers (ISP or modem), measured alongside the
+  /// public candidates as the reference. Empty when unknown.
+  Future<List<String>> systemDnsServers();
 
   /// Triggers the system VPN consent dialog. Resolves once the user grants
   /// (or denies) permission.
@@ -27,9 +38,9 @@ abstract class PingStabilizerRepository {
   Stream<JitterSample> observeSamples();
 
   /// Fires when the native tunnel terminates outside of the cubit's
-  /// `stop()` flow — e.g. the user tapped "Stop" in the notification or
-  /// revoked the VPN from system settings.
-  Stream<void> observeTunnelStopped();
+  /// `stop()` flow — e.g. the user tapped "Stop" in the notification,
+  /// another VPN took over, or strict Private DNS was switched on.
+  Stream<StabilizerStopReason> observeTunnelStopped();
 
   Future<Either<Failure, List<DnsCandidate>>> benchmarkDns(
     List<DnsCandidate> candidates,

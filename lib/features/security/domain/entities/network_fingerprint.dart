@@ -87,38 +87,47 @@ class NetworkFingerprint extends Equatable {
     };
   }
 
-  List<String> driftAgainst(NetworkFingerprint baseline) {
+  /// Security settings that got weaker since [baseline], measured on the same
+  /// radio. Channel, band, width, standard and name visibility move on their
+  /// own (auto-channel, firmware updates) and are not security findings.
+  List<String> securityRegressionsAgainst(NetworkFingerprint baseline) {
     final changes = <String>[];
-
-    void addIfChanged<T>(String label, T current, T previous) {
-      if (current != previous) {
-        changes.add(label);
-      }
-    }
-
-    addIfChanged('BSSID', bssid, baseline.bssid);
-    addIfChanged('Security', security, baseline.security);
-    addIfChanged('Vendor', vendor, baseline.vendor);
-    addIfChanged('Hidden SSID', isHidden, baseline.isHidden);
-    addIfChanged('Channel', channel, baseline.channel);
-    addIfChanged('Frequency', frequency, baseline.frequency);
-    addIfChanged('Band', bandLabel, baseline.bandLabel);
-    addIfChanged(
-      'Channel Width',
-      channelWidthMhz ?? -1,
-      baseline.channelWidthMhz ?? -1,
-    );
-    addIfChanged(
-      'Wi-Fi Standard',
-      wifiStandard ?? '',
-      baseline.wifiStandard ?? '',
-    );
-    addIfChanged('WPS', hasWps ?? false, baseline.hasWps ?? false);
-    addIfChanged('PMF', hasPmf ?? false, baseline.hasPmf ?? false);
-    addIfChanged('AP MLD MAC', apMldMac ?? '', baseline.apMldMac ?? '');
-
+    final now = _securityRank(security);
+    final then = _securityRank(baseline.security);
+    if (now >= 0 && then >= 0 && now < then) changes.add('Security');
+    if (baseline.hasWps == false && hasWps == true) changes.add('WPS');
+    if (baseline.hasPmf == true && hasPmf == false) changes.add('PMF');
     return changes;
   }
+
+  /// This fingerprint, keeping what [baseline] knew where this scan could not
+  /// tell (null is "not reported", not "off").
+  NetworkFingerprint filledFrom(NetworkFingerprint baseline) {
+    return NetworkFingerprint(
+      ssid: ssid,
+      bssid: bssid,
+      security: _securityRank(security) < 0 ? baseline.security : security,
+      vendor: vendor,
+      isHidden: isHidden,
+      channel: channel,
+      frequency: frequency,
+      bandLabel: bandLabel,
+      channelWidthMhz: channelWidthMhz ?? baseline.channelWidthMhz,
+      wifiStandard: wifiStandard ?? baseline.wifiStandard,
+      hasWps: hasWps ?? baseline.hasWps,
+      hasPmf: hasPmf ?? baseline.hasPmf,
+      apMldMac: apMldMac ?? baseline.apMldMac,
+    );
+  }
+
+  static int _securityRank(String name) => switch (name) {
+    'open' => 0,
+    'wep' => 1,
+    'wpa' => 2,
+    'wpa2' => 3,
+    'wpa3' => 4,
+    _ => -1,
+  };
 
   static String _bandLabelFor(int frequency) {
     if (frequency >= 5925) {

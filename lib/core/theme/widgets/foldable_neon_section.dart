@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../motion/motion.dart';
 import 'neon_section_header.dart';
 
 // ── Foldable Neon Section ────────────────────────────────────────────
@@ -47,24 +48,31 @@ class _FoldableNeonSectionState extends State<FoldableNeonSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
-          onTap: _toggleExpand,
-          behavior: HitTestBehavior.opaque,
-          child: NeonSectionHeader(
-            label: widget.label,
-            icon: widget.icon,
-            color: widget.color,
-            leading: widget.infoBadge,
-            trailing: Icon(
-              _isExpanded
-                  ? Icons.expand_less_rounded
-                  : Icons.expand_more_rounded,
-              color: widget.color,
-              size: 20,
+        Semantics(
+          button: true,
+          expanded: _isExpanded,
+          child: InkWell(
+            onTap: _toggleExpand,
+            borderRadius: BorderRadius.circular(12),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: NeonSectionHeader(
+                label: widget.label,
+                icon: widget.icon,
+                color: widget.color,
+                leading: widget.infoBadge,
+                trailing: Icon(
+                  _isExpanded
+                      ? Icons.expand_less_rounded
+                      : Icons.expand_more_rounded,
+                  color: widget.color,
+                  size: 20,
+                ),
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         AnimatedCrossFade(
           firstChild: const SizedBox(width: double.infinity, height: 0),
           secondChild: widget.child,
@@ -72,7 +80,7 @@ class _FoldableNeonSectionState extends State<FoldableNeonSection> {
               _isExpanded
                   ? CrossFadeState.showSecond
                   : CrossFadeState.showFirst,
-          duration: const Duration(milliseconds: 300),
+          duration: Motion.of(context, Motion.medium),
         ),
       ],
     );

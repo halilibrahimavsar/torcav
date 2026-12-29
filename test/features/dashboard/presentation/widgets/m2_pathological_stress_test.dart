@@ -1,21 +1,13 @@
-import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:torcav/core/presentation/widgets/hud_telemetry_wave.dart';
-import 'package:torcav/features/app_shell/presentation/bloc/operations_status_cubit.dart';
-import 'package:torcav/features/app_shell/presentation/pages/operations_hub_page.dart';
 import 'package:torcav/features/dashboard/presentation/widgets/live_metrics_bento.dart';
 import 'package:torcav/features/security/domain/entities/security_event.dart';
 import 'package:torcav/features/wifi_scan/domain/entities/channel_rating.dart';
 
 import '../../../../helpers/fixtures.dart';
-import '../../../../helpers/test_harness.dart';
 import '../../../../helpers/widget_pump.dart';
-
-class _MockOperationsStatusCubit extends MockCubit<OperationsStatus>
-    implements OperationsStatusCubit {}
 
 void main() {
   setUpAll(() {
@@ -156,7 +148,7 @@ void main() {
         List<int> rssiHistory = const [-60, -50],
         List<int> scoreHistory = const [80, 85, 90],
         List<ChannelRating> channelRatings = const [],
-        int newDeviceCount = 2,
+        int newNetworkCount = 2,
         List<SecurityEvent> recentEvents = const [],
         double? lastDownloadMbps = 100.5,
         double? lastUploadMbps = 25.2,
@@ -169,7 +161,7 @@ void main() {
           rssiHistory: rssiHistory,
           scoreHistory: scoreHistory,
           channelRatings: channelRatings,
-          newDeviceCount: newDeviceCount,
+          newNetworkCount: newNetworkCount,
           recentEvents: recentEvents,
           lastDownloadMbps: lastDownloadMbps,
           lastUploadMbps: lastUploadMbps,
@@ -201,7 +193,7 @@ void main() {
             signalQualityPct: null,
             rssiHistory: const [],
             scoreHistory: const [],
-            newDeviceCount: 0,
+            newNetworkCount: 0,
             lastDownloadMbps: null,
             lastUploadMbps: null,
           ),
@@ -229,7 +221,7 @@ void main() {
                   networkCount: 9999,
                 ),
               ),
-              newDeviceCount: 999999,
+              newNetworkCount: 999999,
               recentEvents: List.generate(
                 20,
                 (i) => buildSecurityEvent(
@@ -272,7 +264,7 @@ void main() {
                           key: ValueKey('${loc.languageCode}_2x'),
                           rssiHistory: const [-70, -60, -50],
                           scoreHistory: const [60, 75, 88],
-                          newDeviceCount: 5,
+                          newNetworkCount: 5,
                           lastDownloadMbps: 120.4,
                           lastUploadMbps: 35.1,
                         ),
@@ -326,95 +318,6 @@ void main() {
             expect(tester.takeException(), isNull);
           }
           await tester.pump(const Duration(milliseconds: 500));
-        },
-      );
-    });
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 5. OperationsHubPage Pathological Stress & Status Surfacing
-    // ══════════════════════════════════════════════════════════════════════════
-    group('OperationsHubPage Stress', () {
-      late _MockOperationsStatusCubit statusCubit;
-
-      setUp(() async {
-        await setupHarness();
-        statusCubit = _MockOperationsStatusCubit();
-        when(() => statusCubit.load()).thenAnswer((_) async {});
-        when(() => statusCubit.state).thenReturn(const OperationsStatus());
-        replaceSingleton<OperationsStatusCubit>(statusCubit);
-      });
-
-      tearDown(tearDownHarness);
-
-      testWidgets(
-        'OperationsHubPage renders with pathological 99999 unread alerts and 10000 Mbps speed',
-        (tester) async {
-          when(() => statusCubit.state).thenReturn(
-            OperationsStatus(
-              unreadAlerts: 99999,
-              lastSpeedTest: buildSpeedTestResult(
-                id: 99999,
-                downloadMbps: 99999.9,
-                uploadMbps: 88888.8,
-                latencyMs: 1.2,
-                jitterMs: 0.1,
-              ),
-            ),
-          );
-
-          await pumpAppWidget(
-            tester,
-            const OperationsHubPage(),
-            surfaceSize: const Size(360, 780),
-          );
-          await tester.pump(const Duration(milliseconds: 500));
-          expect(tester.takeException(), isNull);
-        },
-      );
-
-      testWidgets('Zero-size constraint (0x0) on OperationsHubPage', (
-        tester,
-      ) async {
-        await pumpAppWidget(
-          tester,
-          const SizedBox(width: 0, height: 0, child: OperationsHubPage()),
-        );
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(tester.takeException(), isNull);
-      });
-
-      testWidgets(
-        'OperationsHubPage on 360x780 with 2.0x text scale renders without overflow across 4 locales',
-        (tester) async {
-          for (final loc in [
-            const Locale('en'),
-            const Locale('de'),
-            const Locale('tr'),
-            const Locale('ku'),
-          ]) {
-            await pumpAppWidget(
-              tester,
-              Builder(
-                builder:
-                    (context) => MediaQuery(
-                      data: MediaQuery.of(
-                        context,
-                      ).copyWith(textScaler: const TextScaler.linear(2.0)),
-                      child: const OperationsHubPage(),
-                    ),
-              ),
-              locale: loc,
-              surfaceSize: const Size(360, 780),
-            );
-            await tester.pump();
-            await tester.pump(const Duration(milliseconds: 500));
-            expect(
-              tester.takeException(),
-              isNull,
-              reason:
-                  'OperationsHubPage overflowed in ${loc.languageCode} at 2.0x scale',
-            );
-          }
         },
       );
     });

@@ -4,9 +4,11 @@ import 'dart:io';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../core/errors/failures.dart';
+import '../../../../core/network/local_link.dart';
 import '../../../ai/data/services/onnx_device_classifier_service.dart';
 import '../../domain/entities/host_scan_result.dart';
 import '../../domain/entities/network_device.dart';
+import '../../domain/entities/network_scan_policy.dart';
 import '../../domain/entities/network_scan_profile.dart';
 import '../../domain/repositories/network_scan_repository.dart';
 import '../datasources/arp_data_source.dart';
@@ -23,6 +25,7 @@ class NetworkScanRepositoryImpl implements NetworkScanRepository {
   final NetbiosDataSource _netbiosDataSource;
   final OnnxDeviceClassifierService _deviceClassifier;
   final AppSettingsStore _appSettingsStore;
+  final LocalLink _localLink;
 
   NetworkScanRepositoryImpl(
     this._arpDataSource,
@@ -31,12 +34,39 @@ class NetworkScanRepositoryImpl implements NetworkScanRepository {
     this._netbiosDataSource,
     this._deviceClassifier,
     this._appSettingsStore,
+    this._localLink,
   );
+
+  /// Why [target] may not be scanned, or null when it may. Every scan in the
+  /// app passes through here: only a private range, and only while the phone
+  /// is on Wi-Fi or cable — on mobile data the "local" range is the
+  /// operator's network, with other subscribers in it.
+  Future<ScanFailure?> _refusal(String target) async {
+    if (!NetworkScanPolicy.standard.isTargetSafe(target)) {
+      return const ScanFailure(
+        'Target is not a private /24 or smaller.',
+        messageKey: 'failureScanTargetNotLocal',
+      );
+    }
+    if ((await _localLink.read()).isOffLan) {
+      return const ScanFailure(
+        'No Wi-Fi or cable network.',
+        messageKey: 'failureScanNeedsLocalNetwork',
+      );
+    }
+    return null;
+  }
 
   @override
   Stream<Either<Failure, List<NetworkDevice>>> scanNetwork(
     String subnet,
   ) async* {
+    final refusal = await _refusal(subnet);
+    if (refusal != null) {
+      yield Left(refusal);
+      return;
+    }
+
     final List<NetworkDevice> devices = [];
 
     await for (final host in _arpDataSource.discoverHostsStream(
@@ -61,6 +91,12 @@ class NetworkScanRepositoryImpl implements NetworkScanRepository {
     NetworkScanProfile profile = NetworkScanProfile.fast,
     PortScanMethod method = PortScanMethod.auto,
   }) async* {
+    final refusal = await _refusal(target);
+    if (refusal != null) {
+      yield Left(refusal);
+      return;
+    }
+
     try {
       // Start discovery in parallel with ARP scan to build caches
       final mdnsFuture = _mdnsDataSource.discoverServices();
